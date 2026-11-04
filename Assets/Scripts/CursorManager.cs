@@ -4,7 +4,6 @@ namespace WarThunderClone
 {
     internal enum CursorState
     {
-        None,
         MouseInput,
         FreeLook,
         UI
