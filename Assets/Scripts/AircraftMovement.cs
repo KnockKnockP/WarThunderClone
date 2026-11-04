@@ -28,7 +28,7 @@ namespace WarThunderClone
             Vector3 forward = rigidbody.rotation * Vector3.forward,
                     velocity = rigidbody.linearVelocity,
                     direction = speed > 0.01f ? velocity / speed : forward,
-                    steering = rigidbody.rotation * GetSteering(forward),
+                    steering = rigidbody.rotation * GetSteering(),
                     target = Quaternion.AngleAxis(steering.magnitude * dt * Mathf.Rad2Deg, steering.normalized) * forward,
                     requested = Vector3.ProjectOnPlane((target * speed - velocity) / dt - Physics.gravity, direction),
                     normal = Vector3.ClampMagnitude(requested, maximumG * 9.81f * Mathf.Clamp01(speedScale));
@@ -45,27 +45,20 @@ namespace WarThunderClone
             Vector3 nextDirection = nextVelocity.sqrMagnitude > 0.0001f ? nextVelocity.normalized : forward,
                     turn = GetTurnVelocity(forward, nextDirection),
                     localTurn = Quaternion.Inverse(rigidbody.rotation) * turn;
-            rigidbody.angularVelocity = turn + rigidbody.rotation * Vector3.forward * (aircraftInput.KeyboardInput_.z * rollRate * Mathf.Deg2Rad);
+            rigidbody.angularVelocity = turn + rigidbody.rotation * Vector3.forward * (aircraftInput.KeyboardInput.z * rollRate * Mathf.Deg2Rad);
             Input_ = new Vector3(Mathf.Clamp(localTurn.x * Mathf.Rad2Deg / turnRate,
                                              -1f,
                                              1f),
                                  Mathf.Clamp(localTurn.y * Mathf.Rad2Deg / turnRate,
                                              -1f,
                                              1f),
-                                 aircraftInput.KeyboardInput_.z);
+                                 aircraftInput.KeyboardInput.z);
         }
 
-        private Vector3 GetSteering(Vector3 forward)
+        private Vector3 GetSteering()
         {
-            Vector3 keyboard = aircraftInput.KeyboardInput_, rates = Vector3.zero;
-            if (aircraftInput.MouseAim.IsGuiding)
-                rates = Quaternion.Inverse(rigidbody.rotation) * GetTurnVelocity(forward, aircraftInput.MouseAim.AimDirection);
-
-            if (Mathf.Abs(keyboard.x) > 0.001f)
-                rates.x = keyboard.x * turnRate * Mathf.Deg2Rad;
-
-            if (Mathf.Abs(keyboard.y) > 0.001f)
-                rates.y = keyboard.y * turnRate * Mathf.Deg2Rad;
+            Vector3 keyboard = aircraftInput.KeyboardInput;
+            Vector3 rates = new(keyboard.x * turnRate * Mathf.Deg2Rad, keyboard.y * turnRate * Mathf.Deg2Rad, 0f);
 
             return Vector3.ClampMagnitude(rates, turnRate * Mathf.Deg2Rad);
         }

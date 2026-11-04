@@ -14,9 +14,8 @@ namespace WarThunderClone
         }
 
         private AircraftScript _aircraft;
-        internal AircraftMouseAim MouseAim;
 
-        internal Vector3 KeyboardInput_;
+        internal Vector3 KeyboardInput;
         internal float Throttle { get; private set; } = 1f;
 
         private readonly Queue<WeaponCommand> _weaponCommands = new();
@@ -43,8 +42,8 @@ namespace WarThunderClone
 
                     case WeaponCommand.FireStart:
                         _aircraft.FireWeaponStart();
-                        
                         break;
+                    
                     case WeaponCommand.FireStop:
                         _aircraft.FireWeaponStop();
                         break;
@@ -54,15 +53,15 @@ namespace WarThunderClone
 
         private void UpdateInput()
         {
-            KeyboardInput_.x = Input.GetAxisRaw("Vertical");
-            KeyboardInput_.z = -Input.GetAxisRaw("Horizontal");
+            KeyboardInput.x = Input.GetAxisRaw("Vertical");
+            KeyboardInput.z = -Input.GetAxisRaw("Horizontal");
 
             if (Input.GetKey(KeyCode.Q))
-                KeyboardInput_.y = -1f;
+                KeyboardInput.y = -1f;
             else if (Input.GetKey(KeyCode.E))
-                KeyboardInput_.y = 1f;
+                KeyboardInput.y = 1f;
             else
-                KeyboardInput_.y = 0f;
+                KeyboardInput.y = 0f;
         }
 
         private void UpdateThrottle()

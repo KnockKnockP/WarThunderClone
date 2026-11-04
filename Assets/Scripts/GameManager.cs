@@ -21,7 +21,6 @@ namespace WarThunderClone
         
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
-        private AircraftMouseAim _mouseAim;
 
         private AircraftCamera _aircraftCamera;
         private bool _gameEnded;
@@ -42,10 +41,6 @@ namespace WarThunderClone
             _aircraftCamera = camera.GetComponent<AircraftCamera>();
             _aircraftCamera.Initialize(_spawnedPlayer.transform);
 
-            _mouseAim = camera.GetComponent<AircraftMouseAim>();
-            _mouseAim.Initialize(_spawnedPlayer.transform);
-            _spawnedPlayer.GetComponent<AircraftInput>().MouseAim = _mouseAim;
-
             SpawnDummyAAA();
         }
 
@@ -61,13 +56,7 @@ namespace WarThunderClone
             }
 
             if (FindAnyObjectByType<DummyAAAScript>(FindObjectsInactive.Include) == null)
-            {
                 EndGame("You Win");
-                return;
-            }
-
-            if (Input.GetKeyDown(KeyCode.I))
-                _mouseAim.enabled = !_mouseAim.enabled;
         }
 
         private void EndGame(string message)
@@ -77,7 +66,6 @@ namespace WarThunderClone
             resultPanel.SetActive(true);
 
             _spawnedPlayer.GetComponent<AircraftInput>().enabled = false;
-            _mouseAim.enabled = false;
             _aircraftCamera.enabled = false;
             cursorManager.State = CursorState.UI;
             Time.timeScale = 0f;

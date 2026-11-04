@@ -293,9 +293,8 @@ GameObject:
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
-  - component: {fileID: 330585549}
   m_Layer: 0
-  m_Name: Main Camera
+  m_Name: Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -432,25 +431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftCamera
   camera: {fileID: 330585545}
-  cursorManager: {fileID: 168458127}
-  mouseAim: {fileID: 330585549}
   viewOffset: {x: 0, y: 5, z: -32}
-  sensitivity: 3
---- !u!114 &330585549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9e5e2f85da54556865c8129c9cf87e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftMouseAim
-  camera: {fileID: 330585545}
-  cursorManager: {fileID: 168458127}
-  uiPrefab: {fileID: 5326282121842923470, guid: 151cacf151390c54f81d8f51e38a55a7, type: 3}
   sensitivity: 3
 --- !u!1 &410087039
 GameObject:
@@ -1155,10 +1136,10 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 168458125}
-  - {fileID: 330585546}
+  - {fileID: 85450048}
   - {fileID: 410087041}
   - {fileID: 832575519}
-  - {fileID: 2000000041}
   - {fileID: 1933455818}
+  - {fileID: 330585546}
   - {fileID: 2000000001}
-  - {fileID: 85450048}
+  - {fileID: 2000000041}

@@ -4,7 +4,6 @@ namespace WarThunderClone
 {
     internal enum CursorState
     {
-        MouseInput,
         FreeLook,
         UI
     }
@@ -22,7 +21,6 @@ namespace WarThunderClone
 
                 Cursor.lockState = value switch
                 {
-                    CursorState.MouseInput => CursorLockMode.Locked,
                     CursorState.FreeLook => CursorLockMode.Locked,
                     _ => CursorLockMode.None
                 };
@@ -30,6 +28,6 @@ namespace WarThunderClone
             }
         }
 
-        private void Awake() => State = CursorState.MouseInput;
+        private void Awake() => State = CursorState.FreeLook;
     }
 }
