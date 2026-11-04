@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 3219848183647363181}
   - component: {fileID: 1342155733234267757}
   - component: {fileID: 6515638541492425486}
-  - component: {fileID: 8100000000000000001}
+  - component: {fileID: 989285375014258095}
   - component: {fileID: 3209361142880452218}
   - component: {fileID: 8100000000000000003}
   m_Layer: 0
@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
---- !u!114 &8100000000000000001
+--- !u!114 &989285375014258095
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -203,18 +203,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1600544458037731291}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27189cba9c0249b9b7433ca3842e5641, type: 3}
+  m_Script: {fileID: 11500000, guid: 43c57906ace14f745902e5e273297d41, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftMovement
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 1342155733234267757}
-  aircraftInput: {fileID: 6515638541492425486}
-  turnRate: 60
-  rollRate: 240
-  maximumG: 9
-  cornerSpeed: 180
-  acceleration: 12
-  drag: 0.00006
-  turnDrag: 0.2
+  referenceArea: 52.5
+  liftSlope: 3.5
+  sideSlope: 1
+  maximumLiftCoefficient: 1.5
+  zeroLiftDrag: 0.02
+  inducedDrag: 0.15
 --- !u!114 &3209361142880452218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,7 +232,7 @@ MonoBehaviour:
   - {fileID: 8100000000000000003}
   weaponsTypes: 01000000i
   ammos: a3020000i
-  movement: {fileID: 8100000000000000001}
+  aeroBody: {fileID: 989285375014258095}
   leftElevator: {fileID: 5626422364992784360}
   rightElevator: {fileID: 2244496191833097444}
   leftSpoiler: {fileID: 5835682218062232269}

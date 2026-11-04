@@ -4,13 +4,13 @@ namespace WarThunderClone
 {
     internal sealed class F14Script : AircraftScript
     {
-        [Header("Dependencies"), SerializeField] private AircraftMovement movement;
+        [Header("Dependencies"), SerializeField] private AeroBody aeroBody;
 
         [Header("Visuals"), SerializeField] private Transform leftElevator, rightElevator;
         [SerializeField] private Transform leftSpoiler, rightSpoiler;
         [SerializeField] private Transform[] rudders;
 
-        // m/s
+        //m/s
         [Header("Initial State"), Min(0f), SerializeField] private float initialSpeed = 200f;
 
         private Transform[] _pivots;
@@ -48,13 +48,14 @@ namespace WarThunderClone
         private void FixedUpdate()
         {
             UpdateTelemetry();
-            movement.Simulate();
+            aeroBody.Simulate();
         }
 
         private void LateUpdate()
         {
-            UpdateUI(movement.Throttle);
+            UpdateUI(0f);
 
+            /*
             Vector3 command = movement.Input_;
             Animate(0,
                     Mathf.Max(0f, command.z) * 45f,
@@ -84,6 +85,7 @@ namespace WarThunderClone
             Animate(5,
                     -command.y * 30f,
                     Vector3.up);
+           */
         }
 
         private void Animate(int index,

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class IrSourceScript : MonoBehaviour
+    internal sealed class IrSource : MonoBehaviour
     {
         [Serializable]
         private struct IrSettings
