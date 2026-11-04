@@ -5,6 +5,7 @@ namespace WarThunderClone
     internal sealed class F14Script : AircraftScript
     {
         [Header("Dependencies"), SerializeField] private AeroBody aeroBody;
+        [SerializeField] private AircraftInput aircraftInput;
 
         [Header("Visuals"), SerializeField] private Transform leftElevator, rightElevator;
         [SerializeField] private Transform leftSpoiler, rightSpoiler;
@@ -48,15 +49,20 @@ namespace WarThunderClone
         private void FixedUpdate()
         {
             UpdateTelemetry();
+            
+            float pull = -aircraftInput.Stick.x;
+            aeroBody.PitchG = pull >= 0f ? pull * (maximumG - 1f) + 1f : pull * (1f - minimumG) + 1f;
+            aeroBody.YawG = aircraftInput.Stick.y * maximumYawG;
+            aeroBody.RollRate = aircraftInput.Stick.z * rollRate * Mathf.Deg2Rad;
+            aeroBody.Thrust = aircraftInput.Throttle * maximumThrust;
             aeroBody.Simulate();
         }
 
         private void LateUpdate()
         {
-            UpdateUI(0f);
-
-            /*
-            Vector3 command = movement.Input_;
+            UpdateUI(aircraftInput.Throttle);
+            
+            Vector3 command = aircraftInput.Stick;
             Animate(0,
                     Mathf.Max(0f, command.z) * 45f,
                     new Vector3(1f,
@@ -85,7 +91,6 @@ namespace WarThunderClone
             Animate(5,
                     -command.y * 30f,
                     Vector3.up);
-           */
         }
 
         private void Animate(int index,

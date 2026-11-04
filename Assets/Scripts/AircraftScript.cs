@@ -8,6 +8,12 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody;
         [SerializeField] private AircraftUI uiPrefab;
 
+        [Header("Aerodynamics"), SerializeField] protected float minimumG = -3f;
+        [SerializeField] protected float maximumG = 7.5f,
+                                         maximumYawG = 1f,
+                                         rollRate = 200f,
+                                         maximumThrust = 238000f;
+
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
 
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
@@ -17,9 +23,9 @@ namespace WarThunderClone
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
         
-        // m/s
+        //m/s
         internal float Speed { get; private set; }
-        // m
+        //m
         internal float Altitude { get; private set; }
         internal float AoA { get; private set; }
         internal float GForce { get; private set; }
@@ -28,15 +34,13 @@ namespace WarThunderClone
 
         public float MaxHealth => maxHealth;
 
-        private float currentHealth;
+        private float _currentHealth;
         public float CurrentHealth
         {
-            get => currentHealth;
-            set {
-                currentHealth = Mathf.Clamp(value,
-                                            0f,
-                                            MaxHealth);
-            }
+            get => _currentHealth;
+            set => _currentHealth = Mathf.Clamp(value,
+                                                0f,
+                                                MaxHealth);
         }
 
         private readonly Dictionary<WeaponType, int> _weapons = new();

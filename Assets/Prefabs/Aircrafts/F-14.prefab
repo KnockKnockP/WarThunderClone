@@ -104,8 +104,8 @@ GameObject:
   - component: {fileID: 4375176181501779110}
   - component: {fileID: 3219848183647363181}
   - component: {fileID: 1342155733234267757}
-  - component: {fileID: 6515638541492425486}
   - component: {fileID: 989285375014258095}
+  - component: {fileID: 6515638541492425486}
   - component: {fileID: 3209361142880452218}
   - component: {fileID: 8100000000000000003}
   m_Layer: 0
@@ -163,7 +163,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1600544458037731291}
   serializedVersion: 5
-  m_Mass: 22075.887
+  m_Mass: 23080
   m_LinearDamping: 0
   m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0.5561936, z: 0.23904902}
@@ -182,18 +182,6 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
---- !u!114 &6515638541492425486
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1600544458037731291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
 --- !u!114 &989285375014258095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,11 +196,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 1342155733234267757}
   referenceArea: 52.5
-  liftSlope: 3.5
-  sideSlope: 1
-  maximumLiftCoefficient: 1.5
-  zeroLiftDrag: 0.02
-  inducedDrag: 0.15
+  liftSlope: 5.76
+  sideSlope: 0.86
+  maximumLiftCoefficient: 1.83
+  zeroLiftDrag: 0.025
+  inducedDrag: 0.076
+  response: 4
+  maximumTurnRate: 1.05
+  maximumSideslip: 0.175
+  fullControlSpeed: 150
+--- !u!114 &6515638541492425486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600544458037731291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
 --- !u!114 &3209361142880452218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,12 +231,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14Script
   rigidbody: {fileID: 1342155733234267757}
   uiPrefab: {fileID: 741785631597957335, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
+  minimumG: -3
+  maximumG: 7.5
+  maximumYawG: 1
+  rollRate: 200
+  maximumThrust: 238000
   maxHealth: 100
   weapons:
   - {fileID: 8100000000000000003}
   weaponsTypes: 01000000i
   ammos: a3020000i
   aeroBody: {fileID: 989285375014258095}
+  aircraftInput: {fileID: 6515638541492425486}
   leftElevator: {fileID: 5626422364992784360}
   rightElevator: {fileID: 2244496191833097444}
   leftSpoiler: {fileID: 5835682218062232269}

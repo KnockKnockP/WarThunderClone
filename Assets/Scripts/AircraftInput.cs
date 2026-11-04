@@ -15,10 +15,12 @@ namespace WarThunderClone
 
         private AircraftScript _aircraft;
 
-        internal Vector3 KeyboardInput;
+        internal Vector3 Stick;
         internal float Throttle { get; private set; } = 1f;
 
         private readonly Queue<WeaponCommand> _weaponCommands = new();
+        
+        private static float Smooth(float current, float target) => Mathf.MoveTowards(current, target, (target == 0f ? 4f : 2f) * Time.deltaTime);
 
         private void Awake() => _aircraft = GetComponent<AircraftScript>();
         
@@ -53,15 +55,20 @@ namespace WarThunderClone
 
         private void UpdateInput()
         {
-            KeyboardInput.x = Input.GetAxisRaw("Vertical");
-            KeyboardInput.z = -Input.GetAxisRaw("Horizontal");
+            Vector3 keyboard;
+            keyboard.x = Input.GetAxisRaw("Vertical");
+            keyboard.z = -Input.GetAxisRaw("Horizontal");
 
             if (Input.GetKey(KeyCode.Q))
-                KeyboardInput.y = -1f;
+                keyboard.y = -1f;
             else if (Input.GetKey(KeyCode.E))
-                KeyboardInput.y = 1f;
+                keyboard.y = 1f;
             else
-                KeyboardInput.y = 0f;
+                keyboard.y = 0f;
+
+            Stick.x = Smooth(Stick.x, keyboard.x);
+            Stick.y = Smooth(Stick.y, keyboard.y);
+            Stick.z = Smooth(Stick.z, keyboard.z);
         }
 
         private void UpdateThrottle()
