@@ -8,12 +8,6 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody;
         [SerializeField] private AircraftUI uiPrefab;
 
-        [Header("Aerodynamics"), SerializeField] protected float minimumG = -3f;
-        [SerializeField] protected float maximumG = 7.5f,
-                                         maximumYawG = 1f,
-                                         rollRate = 200f,
-                                         maximumThrust = 238000f;
-
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
 
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();

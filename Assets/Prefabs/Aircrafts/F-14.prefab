@@ -205,6 +205,11 @@ MonoBehaviour:
   maximumTurnRate: 1.05
   maximumSideslip: 0.175
   fullControlSpeed: 150
+  minimumG: -3
+  maximumG: 7.5
+  maximumYawG: 1
+  rollRate: 200
+  maximumThrust: 238000
 --- !u!114 &6515638541492425486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,11 +236,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14Script
   rigidbody: {fileID: 1342155733234267757}
   uiPrefab: {fileID: 741785631597957335, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
-  minimumG: -3
-  maximumG: 7.5
-  maximumYawG: 1
-  rollRate: 200
-  maximumThrust: 238000
   maxHealth: 100
   weapons:
   - {fileID: 8100000000000000003}

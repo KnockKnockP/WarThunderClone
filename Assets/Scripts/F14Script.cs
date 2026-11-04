@@ -51,10 +51,10 @@ namespace WarThunderClone
             UpdateTelemetry();
             
             float pull = -aircraftInput.Stick.x;
-            aeroBody.PitchG = pull >= 0f ? pull * (maximumG - 1f) + 1f : pull * (1f - minimumG) + 1f;
-            aeroBody.YawG = aircraftInput.Stick.y * maximumYawG;
-            aeroBody.RollRate = aircraftInput.Stick.z * rollRate * Mathf.Deg2Rad;
-            aeroBody.Thrust = aircraftInput.Throttle * maximumThrust;
+            aeroBody.PitchG = pull >= 0f ? pull * (aeroBody.MaximumG - 1f) + 1f : pull * (1f - aeroBody.MinimumG) + 1f;
+            aeroBody.YawG = aircraftInput.Stick.y * aeroBody.MaximumYawG;
+            aeroBody.RollRate = aircraftInput.Stick.z * aeroBody.MaximumRollRate;
+            aeroBody.Throttle = aircraftInput.Throttle;
             aeroBody.Simulate();
         }
 
