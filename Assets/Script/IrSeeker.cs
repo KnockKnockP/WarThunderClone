@@ -7,10 +7,15 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private Transform _transform;
 
         //Degrees
-        [Header("Seeker"), Min(0f), SerializeField] private float fov = 3.5f, foR = 80f;
+        [Header("Seeker"), Min(0f), SerializeField] private float fov = 3.5f;
+        [Min(0f), SerializeField] private float foR = 80f,
+        //Degrees/s
+                                                gimbalSpeed = 20f;
         [SerializeField] private IrBand irBand = IrBand.MWIR;
         //W/m^2
         [SerializeField] private float minimumIntensity = 0.00000015f;
+
+        [Header("Collision"), SerializeField] private LayerMask blockingMask;
         
         internal bool HasIrSource { get; private set; }
         internal Vector3 IrSourceDirection { get; private set; }
@@ -18,6 +23,29 @@ namespace WarThunderClone
         internal float IrSourceIntensity { get; private set; }
 
         internal Vector3 GimbalDirectionOffset { get; private set; }
+
+#if UNITY_EDITOR
+        [Header("Editor Debug"), Min(0.1f), SerializeField] private float debugViewDistance = 10f;
+
+        private void OnDrawGizmos()
+        {
+            if (_transform == null)
+                return;
+
+            Vector3 origin = _transform.position;
+            Vector3 bodyDirection = _transform.forward;
+            Vector3 seekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+            float distance = Mathf.Max(0.1f, debugViewDistance);
+            float gimbalRadius = distance * Mathf.Tan(Mathf.Clamp(foR * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
+            float seekerRadius = distance * Mathf.Tan(Mathf.Clamp(fov * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
+
+            using (new UnityEditor.Handles.DrawingScope(HasIrSource ? Color.red : Color.white))
+            {
+                UnityEditor.Handles.DrawWireDisc(origin + bodyDirection * distance, bodyDirection, gimbalRadius);
+                UnityEditor.Handles.DrawWireDisc(origin + seekerDirection * distance, seekerDirection, seekerRadius);
+            }
+        }
+#endif
 
         private void Update()
         {
@@ -48,8 +76,9 @@ namespace WarThunderClone
                 float distance = Mathf.Sqrt(distanceSquared);
                 if (Physics.Raycast(origin,
                                     toSource / distance,
-                                    out RaycastHit hit, distance) &&
-                    hit.collider.GetComponentInParent<IrSource>() != irSource)
+                                    distance,
+                                    blockingMask,
+                                    QueryTriggerInteraction.Ignore))
                     continue;
                 
                 if (candidate == null || signal > candidateIntensity)
@@ -69,17 +98,15 @@ namespace WarThunderClone
 
         private void UpdateGimbal()
         {
-            if (!HasIrSource)
-            {
-                GimbalDirectionOffset = Vector3.zero;
-                return;
-            }
+            Vector3 toSource = HasIrSource ? Quaternion.Inverse(_transform.rotation) * IrSourceDirection : Vector3.forward, limitedGimbal = Vector3.RotateTowards(Vector3.forward,
+                                                                                                                                                                  toSource,
+                                                                                                                                                                  foR * 0.5f * Mathf.Deg2Rad,
+                                                                                                                                                                  0f);
 
-            Vector3 toSource = Quaternion.Inverse(_transform.rotation) * IrSourceDirection, limitedGimbal = Vector3.RotateTowards(Vector3.forward,
-                                                                                                                                  toSource,
-                                                                                                                                  foR * 0.5f * Mathf.Deg2Rad,
-                                                                                                                                  0f);
-            GimbalDirectionOffset = limitedGimbal - Vector3.forward;
+            GimbalDirectionOffset = Vector3.RotateTowards((Vector3.forward + GimbalDirectionOffset).normalized,
+                                                          limitedGimbal,
+                                                          gimbalSpeed * Mathf.Deg2Rad * Time.deltaTime,
+                                                          0f) - Vector3.forward;
         }
     }
 }

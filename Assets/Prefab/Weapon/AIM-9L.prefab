@@ -169,5 +169,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSeeker
   _transform: {fileID: 6696175628736900971}
   fov: 3.5
+  foR: 80
+  gimbalSpeed: 20
   irBand: 1
   minimumIntensity: 0.00000015
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 8
+  debugViewDistance: 10
