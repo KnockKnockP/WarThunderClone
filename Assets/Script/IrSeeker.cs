@@ -8,7 +8,7 @@ namespace WarThunderClone
 {
     internal sealed class IrSeeker : MonoBehaviour
     {
-        [Header("Dependencies"), SerializeField] private Transform _transform;
+        [Header("Dependencies"),  SerializeField] private Transform _transform;
 
         //Degrees
         [Header("Seeker"), Min(0f), SerializeField] private float fov = 3.5f;
