@@ -1,5 +1,9 @@
 using UnityEngine;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 namespace WarThunderClone
 {
     internal sealed class IrSeeker : MonoBehaviour
@@ -24,32 +28,9 @@ namespace WarThunderClone
 
         internal Vector3 GimbalDirectionOffset { get; private set; }
 
-#if UNITY_EDITOR
-        [Header("Editor Debug"), Min(0.1f), SerializeField] private float debugViewDistance = 10f;
-
-        private void OnDrawGizmos()
-        {
-            if (_transform == null)
-                return;
-
-            Vector3 origin = _transform.position;
-            Vector3 bodyDirection = _transform.forward;
-            Vector3 seekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
-            float distance = Mathf.Max(0.1f, debugViewDistance);
-            float gimbalRadius = distance * Mathf.Tan(Mathf.Clamp(foR * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
-            float seekerRadius = distance * Mathf.Tan(Mathf.Clamp(fov * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
-
-            using (new UnityEditor.Handles.DrawingScope(HasIrSource ? Color.red : Color.white))
-            {
-                UnityEditor.Handles.DrawWireDisc(origin + bodyDirection * distance, bodyDirection, gimbalRadius);
-                UnityEditor.Handles.DrawWireDisc(origin + seekerDirection * distance, seekerDirection, seekerRadius);
-            }
-        }
-#endif
-
         private void Update()
         {
-            //One thing to consider: background/seeker noise.
+            //One thing to consider: this code lacks background / seeker noise.
             UpdateSeeker();
             UpdateGimbal();
         }
@@ -108,5 +89,36 @@ namespace WarThunderClone
                                                           gimbalSpeed * Mathf.Deg2Rad * Time.deltaTime,
                                                           0f) - Vector3.forward;
         }
+        
+#if UNITY_EDITOR
+        [Header("Editor"), Min(0.1f), SerializeField] private float debugDistance = 10f;
+        
+        private void OnDrawGizmos()
+        {
+            if (_transform == null)
+                return;
+
+            Vector3 origin = _transform.position,
+                    bodyDirection = _transform.forward,
+                    seekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+            float distance = Mathf.Max(0.1f, debugDistance),
+                  gimbalRadius = distance * Mathf.Tan(Mathf.Clamp(foR * 0.5f,
+                                                                  0f,
+                                                                  89f) * Mathf.Deg2Rad),
+                  seekerRadius = distance * Mathf.Tan(Mathf.Clamp(fov * 0.5f,
+                                                                  0f, 
+                                                                  89f) * Mathf.Deg2Rad);
+
+            using (new Handles.DrawingScope(HasIrSource ? Color.red : Color.white))
+            {
+                Handles.DrawWireDisc(origin + bodyDirection * distance,
+                                     bodyDirection,
+                                     gimbalRadius);
+                Handles.DrawWireDisc(origin + seekerDirection * distance,
+                                     seekerDirection,
+                                     seekerRadius);
+            }
+        }
+#endif
     }
 }
