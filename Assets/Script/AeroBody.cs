@@ -50,17 +50,21 @@ namespace WarThunderClone
                        RollRate,
                        Throttle;
 
-        internal void Simulate()
+        internal void Simulate(float externalThrust = 0f)
         {
-            Vector3 velocity = rigidbody.linearVelocity;
+            float densityRatio = Mathf.Exp(-rigidbody.position.y / 8500f);
+            Vector3 baseForce = rigidbody.rotation * Vector3.forward * (Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse) + externalThrust)
+                                + Physics.gravity * rigidbody.mass, velocity = rigidbody.linearVelocity;
             float speed = velocity.magnitude;
             if (speed < 1f)
+            {
+                rigidbody.AddForce(baseForce);
                 return;
+            }
             
             Vector3 local = Quaternion.Inverse(rigidbody.rotation) * velocity;
             float alpha = Mathf.Atan2(-local.y, local.z),
                   beta = Mathf.Atan2(local.x, local.z),
-                  densityRatio = Mathf.Exp(-rigidbody.position.y / 8500f),
                   density = densityRatio * 1.225f,
                   pressure = density * speed * speed * referenceArea * 0.5f,
                   lift = Mathf.Clamp(liftSlope * alpha,
@@ -72,11 +76,10 @@ namespace WarThunderClone
             Vector3 direction = velocity / speed,
                     liftAxis = Vector3.ProjectOnPlane(rigidbody.rotation * Vector3.up, direction).normalized,
                     sideAxis = Vector3.ProjectOnPlane(rigidbody.rotation * Vector3.right, direction).normalized,
-                    force = liftAxis * (pressure * lift) -
-                            direction * (pressure * drag) -
-                            sideAxis * (pressure * sideSlope * beta) +
-                            rigidbody.rotation * Vector3.forward * (Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse)) +
-                            Physics.gravity * rigidbody.mass;
+                    force = liftAxis * (pressure * lift)
+                            - direction * (pressure * drag)
+                            - sideAxis * (pressure * sideSlope * beta)
+                            + baseForce;
             
             float weight = rigidbody.mass * Physics.gravity.magnitude,
                   alphaLimit = maximumLiftCoefficient / liftSlope,
