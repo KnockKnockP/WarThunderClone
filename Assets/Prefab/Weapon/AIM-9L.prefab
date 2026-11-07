@@ -216,11 +216,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1600544458037731291}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77524d639c03ff540ab5e47b50a348f3, type: 3}
+  m_Script: {fileID: 11500000, guid: e69d42ffd42348749f88405d06294404, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Rocket
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Aim9LScript
   aeroBody: {fileID: 9112334628592931190}
   rocketMotor: {fileID: 4609885156113632589}
+  seeker: {fileID: 3433986652127234422}
 --- !u!1 &1844261478968544678
 GameObject:
   m_ObjectHideFlags: 0

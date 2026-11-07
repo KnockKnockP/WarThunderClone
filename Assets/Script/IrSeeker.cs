@@ -28,9 +28,9 @@ namespace WarThunderClone
 
         internal Vector3 GimbalDirectionOffset { get; private set; }
 
-        private void Update()
+        internal void Simulate()
         {
-            //One thing to consider: this code lacks background / seeker noise.
+            //TODO: This code lacks background / seeker noise.
             UpdateSeeker();
             UpdateGimbal();
         }
@@ -74,7 +74,7 @@ namespace WarThunderClone
             IrSourceDirection = HasIrSource ? direction.normalized : Vector3.zero;
             IrSourceIntensity = HasIrSource ? candidateIntensity : 0f;
             
-            Debug.Log($"Has: {HasIrSource}, Direction: {IrSourceDirection}, Intensity: {IrSourceIntensity}, Gimbal: {GimbalDirectionOffset}");
+            //Debug.Log($"Has: {HasIrSource}, Direction: {IrSourceDirection}, Intensity: {IrSourceIntensity}, Gimbal: {GimbalDirectionOffset}");
         }
 
         private void UpdateGimbal()

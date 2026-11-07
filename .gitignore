@@ -7,6 +7,9 @@
 #
 .idea/
 
+# PowerPoint temporary lock files
+~$*.pptx
+
 .utmp/
 /[Ll]ibrary/
 /[Tt]emp/

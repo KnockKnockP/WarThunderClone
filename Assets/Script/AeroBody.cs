@@ -38,12 +38,19 @@ namespace WarThunderClone
         //N
         [Header("Propulsion"), Min(0f), SerializeField] private float maximumThrust = 238000f;
         [Min(0f), SerializeField] private float thrustLapse = 0.7f;
+        
+        private float DensityRatio => Mathf.Exp(-rigidbody.position.y / 8500f);
 
         internal float MinimumG => minimumG;
+        
         internal float MaximumG => maximumG;
+        
         internal float MaximumYawG => maximumYawG;
+        
         //radians/s
         internal float MaximumRollRate => rollRate * Mathf.Deg2Rad;
+
+        internal Vector3 Velocity => rigidbody.linearVelocity;
 
         internal float PitchG = 1f,
                        YawG,
@@ -52,9 +59,8 @@ namespace WarThunderClone
 
         internal void Simulate(float externalThrust = 0f)
         {
-            float densityRatio = Mathf.Exp(-rigidbody.position.y / 8500f);
-            Vector3 baseForce = rigidbody.rotation * Vector3.forward * (Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse) + externalThrust)
-                                + Physics.gravity * rigidbody.mass, velocity = rigidbody.linearVelocity;
+            float densityRatio = DensityRatio;
+            Vector3 baseForce = (GetThrustAcceleration(externalThrust) + Physics.gravity) * rigidbody.mass, velocity = rigidbody.linearVelocity;
             float speed = velocity.magnitude;
             if (speed < 1f)
             {
@@ -70,7 +76,7 @@ namespace WarThunderClone
                   lift = Mathf.Clamp(liftSlope * alpha,
                                      -maximumLiftCoefficient,
                                      maximumLiftCoefficient),
-                  mach = speed / Mathf.Max(295f, 340f - 0.0039f * rigidbody.position.y),
+                  mach = speed / Mathf.Max(295f, 340f - rigidbody.position.y * 0.0039f),
                   drag = inducedDrag * lift * lift + zeroLiftDrag * dragRise.Evaluate(mach);
 
             Vector3 direction = velocity / speed,
@@ -100,18 +106,25 @@ namespace WarThunderClone
                                            maximumSideslip),
                   pathPitchRate = Vector3.Dot(force, liftAxis) / (rigidbody.mass * speed),
                   pathYawRate = Vector3.Dot(force, sideAxis) / (rigidbody.mass * speed),
+                  authority = Mathf.Clamp01(pressure / (fullControlSpeed * fullControlSpeed * referenceArea * 0.5f * 1.225f )),
+                  turnRateLimit = maximumTurnRate * authority,
                   pitchUp = Mathf.Clamp(response * (wantedAlpha - alpha) + pathPitchRate,
-                                        -maximumTurnRate,
-                                        maximumTurnRate),
+                                        -turnRateLimit,
+                                        turnRateLimit),
                   yawRight = Mathf.Clamp(pathYawRate - response * (wantedBeta - beta),
-                                         -maximumTurnRate,
-                                         maximumTurnRate),
-                  authority = Mathf.Clamp01(pressure / (fullControlSpeed * fullControlSpeed * referenceArea * 0.5f * 1.225f));
+                                         -turnRateLimit,
+                                         turnRateLimit);
 
             rigidbody.AddForce(force);
             rigidbody.angularVelocity = rigidbody.rotation * new Vector3(-pitchUp,
                                                                          yawRight,
                                                                          roll * authority);
+        }
+        
+        internal Vector3 GetThrustAcceleration(float externalThrust = 0f)
+        {
+            float densityRatio = DensityRatio, thrust = Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse) + externalThrust;
+            return rigidbody.rotation * Vector3.forward * (thrust / rigidbody.mass);
         }
     }
 }
