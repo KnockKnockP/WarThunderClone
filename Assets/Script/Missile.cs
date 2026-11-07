@@ -12,6 +12,8 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float proximityFuzeRadius = 9f;
 
         [SerializeField] private LayerMask proximityFuzeLayer;
+        
+        [Header("Proportional Navigation"), Min(0f), SerializeField] protected float pnValue = 3f;
 
         private float _launchTime;
 
