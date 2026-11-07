@@ -1,6 +1,8 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace WarThunderClone
 {
@@ -11,14 +13,23 @@ namespace WarThunderClone
         [Header("Player"), SerializeField] private GameObject playerAircraft;
         [SerializeField] private Transform spawnPosition;
 
-        [Header("Dummy AAA"), SerializeField] private GameObject dummyAAAPrefab;
-        [SerializeField] private Vector3 boundaryStart = new(-5000f, 0f, -5000f), boundaryEnd = new(5000f, 10f, 5000f);
-        [Min(0), SerializeField] private int dummyAAACount = 20;
+        [Header("Area"), SerializeField] private GameObject dummyAAAPrefab;
+        [SerializeField] private Area[] areas;
 
         [Header("Result UI"), SerializeField] private GameObject resultPanel;
         [SerializeField] private Text resultText;
         [SerializeField] private Button restartButton;
         
+        [Serializable]
+        private sealed class Area
+        {
+            public BoxCollider bounds;
+            public TargetScript targetPrefab;
+            
+            [Min(0)] public int minDummyAAACount, maxDummyAAACount;
+            [Range(0f, 1f)] public float dummyAAATargetBias;
+        }
+
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
 
@@ -41,7 +52,8 @@ namespace WarThunderClone
             _aircraftCamera = camera.GetComponent<AircraftCamera>();
             _aircraftCamera.Initialize(_spawnedPlayer.transform);
 
-            SpawnDummyAAA();
+            foreach (Area area in areas)
+                SpawnArea(area);
         }
 
         private void Update()
@@ -77,23 +89,55 @@ namespace WarThunderClone
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
-        private void SpawnDummyAAA()
+        private void SpawnArea(Area area)
         {
-            Vector3 minimum = Vector3.Min(boundaryStart, boundaryEnd), maximum = Vector3.Max(boundaryStart, boundaryEnd);
-            for (int i = 0; i < dummyAAACount; ++i)
-            {
-                Vector3 position = new(Random.Range(minimum.x, maximum.x),
-                                       maximum.y,
-                                       Random.Range(minimum.z, maximum.z));
+            Bounds bounds = area.bounds.bounds;
+            area.bounds.enabled = false;
 
-                if (Physics.Raycast(position,
-                                    Vector3.down,
-                                    out RaycastHit hit,
-                                    maximum.y - minimum.y,
-                                    Physics.DefaultRaycastLayers,
-                                    QueryTriggerInteraction.Ignore))
-                    Instantiate(dummyAAAPrefab, hit.point, Quaternion.identity);
+            Vector3 targetPosition = GetRandomPoint(bounds);
+            if (TryGetGround(targetPosition,
+                             bounds,
+                             out Vector3 targetGround))
+            {
+                targetPosition = targetGround;
+                Instantiate(area.targetPrefab,
+                            targetPosition,
+                            Quaternion.identity);
             }
+
+            int count = Random.Range(area.minDummyAAACount, area.maxDummyAAACount + 1);
+            for (int i = 0; i < count; ++i)
+            {
+                Vector3 position = Vector3.Lerp(GetRandomPoint(bounds),
+                                                targetPosition,
+                                                area.dummyAAATargetBias);
+                if (TryGetGround(position,
+                                 bounds,
+                                 out Vector3 ground))
+                    Instantiate(dummyAAAPrefab,
+                                ground,
+                                Quaternion.identity);
+            }
+        }
+
+        private static Vector3 GetRandomPoint(Bounds bounds) => new(Random.Range(bounds.min.x, bounds.max.x),
+                                                                    bounds.max.y,
+                                                                    Random.Range(bounds.min.z, bounds.max.z));
+
+        private static bool TryGetGround(Vector3 position,
+                                         Bounds bounds,
+                                         out Vector3 ground)
+        {
+            position.y = bounds.max.y;
+            
+            bool hit = Physics.Raycast(position,
+                                       Vector3.down,
+                                       out RaycastHit raycastHit,
+                                       bounds.size.y,
+                                       Physics.DefaultRaycastLayers,
+                                       QueryTriggerInteraction.Ignore);
+            ground = hit ? raycastHit.point : position;
+            return hit;
         }
     }
 }
