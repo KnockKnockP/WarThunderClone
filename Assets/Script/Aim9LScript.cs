@@ -16,8 +16,8 @@ namespace WarThunderClone
         {
             DrawDefaultInspector();
             
-            if (GUILayout.Button("Ignite Motor"))
-                ((Aim9LScript)target).IgniteMotor();
+            if (GUILayout.Button("Launch"))
+                ((Aim9LScript)target).Launch();
         }
     }
 #endif

@@ -635,6 +635,14 @@ PrefabInstance:
       value: AIM-9L
       objectReference: {fileID: 0}
     - target: {fileID: 3433986652127234422, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
+      propertyPath: foR
+      value: 168.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433986652127234422, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
+      propertyPath: fov
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3433986652127234422, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
       propertyPath: gimbalSpeed
       value: 100
       objectReference: {fileID: 0}
@@ -746,7 +754,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 100000, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
       propertyPath: m_LocalPosition.x

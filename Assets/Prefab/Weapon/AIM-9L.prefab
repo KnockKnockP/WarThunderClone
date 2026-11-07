@@ -221,6 +221,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Aim9LScript
   aeroBody: {fileID: 9112334628592931190}
   rocketMotor: {fileID: 4609885156113632589}
+  guidanceDelay: 0.5
+  proximityFuzeDelay: 0.5
+  proximityFuzeRadius: 9
+  proximityFuzeLayer:
+    serializedVersion: 2
+    m_Bits: 64
   seeker: {fileID: 3433986652127234422}
 --- !u!1 &1844261478968544678
 GameObject:
