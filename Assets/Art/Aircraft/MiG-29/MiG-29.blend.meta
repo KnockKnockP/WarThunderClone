@@ -3,7 +3,12 @@ guid: e2e23ea35da73874ab10c5a218a235ae
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Canopy | neutral smoked glazing
+    second: {fileID: 2100000, guid: ca5d176b6c87581793bf1359567785df, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
