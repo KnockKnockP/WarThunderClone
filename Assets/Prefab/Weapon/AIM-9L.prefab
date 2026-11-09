@@ -61,7 +61,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
@@ -222,6 +222,7 @@ MonoBehaviour:
   weaponType: 2
   aeroBody: {fileID: 9112334628592931190}
   rocketMotor: {fileID: 4609885156113632589}
+  rigidbody: {fileID: 2655812242521441873}
   guidanceDelay: 0.5
   proximityFuzeDelay: 0.5
   proximityFuzeRadius: 9

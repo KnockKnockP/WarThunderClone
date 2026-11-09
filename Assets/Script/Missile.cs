@@ -4,6 +4,8 @@ namespace WarThunderClone
 {
     internal class Missile : Rocket
     {
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
+        
         //s
         [Header("Guidance"), Min(0f), SerializeField] private float guidanceDelay = 0.4f;
         
@@ -28,6 +30,7 @@ namespace WarThunderClone
 
             Launched = true;
             _launchTime = Time.time;
+            rigidbody.isKinematic = false;
             
             base.FireWeaponStart();
         }
