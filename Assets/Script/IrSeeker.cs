@@ -20,9 +20,7 @@ namespace WarThunderClone
         [Header("Collision"), SerializeField] private LayerMask blockingMask;
         
         internal bool HasIrSource { get; private set; }
-
         internal Vector3 IrSourceDirection { get; private set; }
-
         //W/m^2
         internal float IrSourceIntensity { get; private set; }
 

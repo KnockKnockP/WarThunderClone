@@ -14,6 +14,8 @@ namespace WarThunderClone
         [SerializeField] private List<WeaponType> weaponsTypes = new();
         [SerializeField] private List<int> ammos = new();
 
+        [Header("Pylons"), SerializeField] private Pylon[] pylons;
+
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
         
@@ -50,6 +52,9 @@ namespace WarThunderClone
         protected virtual void Awake()
         {
             CurrentHealth = MaxHealth;
+
+            foreach (Pylon pylon in pylons)
+                pylon.Initialize(rigidbody);
 
             for (int i = 0; i < weaponsTypes.Count; ++i)
                 _weapons.Add(weaponsTypes[i], ammos[i]);

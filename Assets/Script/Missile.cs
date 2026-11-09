@@ -52,7 +52,7 @@ namespace WarThunderClone
                                                                     proximityFuzeLayer,
                                                                     QueryTriggerInteraction.Ignore))
                 {
-                    if (collider.transform.IsChildOf(transform))
+                    if (collider.transform.IsChildOf(transform) || collider.transform.IsChildOf(Owner))
                         continue;
 
                     Detonate();

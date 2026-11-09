@@ -6,6 +6,8 @@ namespace WarThunderClone
     {
         [SerializeField] private WeaponType weaponType;
 
+        internal Transform Owner;
+
         internal WeaponType Weapon => weaponType;
 
         internal abstract void FireWeaponStart();
