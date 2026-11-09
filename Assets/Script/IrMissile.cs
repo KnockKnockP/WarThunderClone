@@ -22,6 +22,8 @@ namespace WarThunderClone
             _losRate = Vector3.Lerp(_losRate,
                                     newLosRate,
                                     1f - Mathf.Exp(-Time.deltaTime / filterTime));
+            
+            //_losRate = Vector3.Cross(previousIrSourceDirection, seeker.IrSourceDirection) / Time.deltaTime;
         }
 
         protected override void UpdateGuidance() => SetGuidanceAcceleration(Vector3.Cross(_losRate, aeroBody.Velocity) * pnValue);

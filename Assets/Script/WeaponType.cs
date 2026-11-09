@@ -3,6 +3,7 @@ namespace WarThunderClone
     internal enum WeaponType
     {
         None,
-        M61A1
+        M61A1,
+        AIM_9L
     }
 }

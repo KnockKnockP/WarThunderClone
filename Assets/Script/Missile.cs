@@ -19,6 +19,8 @@ namespace WarThunderClone
 
         internal bool Launched { get; private set; }
 
+        internal override void FireWeaponStart() => Launch();
+
         internal void Launch()
         {
             if (Launched)
@@ -27,7 +29,7 @@ namespace WarThunderClone
             Launched = true;
             _launchTime = Time.time;
             
-            IgniteMotor();
+            base.FireWeaponStart();
         }
 
         protected sealed override void UpdateFlightControls()
@@ -77,10 +79,7 @@ namespace WarThunderClone
             if (velocity.sqrMagnitude < 1f)
                 return;
 
-            Vector3 aerodynamicAcceleration =
-                    Vector3.ProjectOnPlane(acceleration - Physics.gravity - aeroBody.GetThrustAcceleration(MotorThrust),
-                        velocity.normalized),
-                localAcceleration = aeroBody.transform.InverseTransformDirection(aerodynamicAcceleration);
+            Vector3 aerodynamicAcceleration = Vector3.ProjectOnPlane(acceleration - Physics.gravity - aeroBody.GetThrustAcceleration(MotorThrust), velocity.normalized), localAcceleration = aeroBody.transform.InverseTransformDirection(aerodynamicAcceleration);
             float gravity = Physics.gravity.magnitude;
 
             aeroBody.PitchG = localAcceleration.y / gravity;

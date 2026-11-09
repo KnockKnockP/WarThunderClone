@@ -12,9 +12,7 @@ namespace WarThunderClone
 
         //Degrees
         [Header("Seeker"), Min(0f), SerializeField] private float fov = 3.5f;
-        [Min(0f), SerializeField] private float foR = 80f,
-        //Degrees/s
-                                                gimbalSpeed = 20f;
+        [Min(0f), SerializeField] private float foR = 80f, gimbalSpeed = 20f;
         [SerializeField] private IrBand irBand = IrBand.MWIR;
         //W/m^2
         [SerializeField] private float minimumIntensity = 0.00000015f;
@@ -22,17 +20,33 @@ namespace WarThunderClone
         [Header("Collision"), SerializeField] private LayerMask blockingMask;
         
         internal bool HasIrSource { get; private set; }
+
         internal Vector3 IrSourceDirection { get; private set; }
+
         //W/m^2
         internal float IrSourceIntensity { get; private set; }
 
         internal Vector3 GimbalDirectionOffset { get; private set; }
 
+        private Vector3 _worldSeekerDirection;
+
         internal void Simulate()
         {
             //TODO: This code lacks background / seeker noise.
+            GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
+            
             UpdateSeeker();
             UpdateGimbal();
+            
+            _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+        }
+
+        private Vector3 GetLocalGimbalDirection()
+        {
+            Vector3 direction = _worldSeekerDirection.sqrMagnitude > 0f ? Quaternion.Inverse(_transform.rotation) * _worldSeekerDirection : (Vector3.forward + GimbalDirectionOffset).normalized;
+            return Vector3.RotateTowards(Vector3.forward,
+                                         direction, foR * 0.5f * Mathf.Deg2Rad,
+                                         0f);
         }
 
         private void UpdateSeeker()
@@ -92,31 +106,102 @@ namespace WarThunderClone
         
 #if UNITY_EDITOR
         [Header("Editor"), Min(0.1f), SerializeField] private float debugDistance = 10f;
+        [SerializeField] private bool drawInGameView = true;
+        [Min(0.001f), SerializeField] private float debugLineWidth = 0.05f;
+
+        private LineRenderer[] _debugCircles;
+        private Material _debugMaterial;
+
+        private void GetDebugCircle(bool seeker, out Vector3 center, out Vector3 normal, out float radius)
+        {
+            float distance = Mathf.Max(0.1f, debugDistance), angle = seeker ? fov : foR;
+            normal = seeker ? _transform.rotation * GetLocalGimbalDirection() : _transform.forward;
+            center = _transform.position + normal * distance;
+            radius = distance * Mathf.Tan(Mathf.Clamp(angle * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
+        }
+
+        private void LateUpdate()
+        {
+            if (!Application.isPlaying || !drawInGameView || _transform == null)
+            {
+                DestroyDebugCircles();
+                return;
+            }
+
+            if (_debugCircles == null)
+            {
+                _debugMaterial = new Material(Shader.Find("Hidden/Internal-Colored")) { hideFlags = HideFlags.HideAndDontSave };
+                _debugMaterial.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                _debugMaterial.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                _debugMaterial.SetInt("_Cull", (int)UnityEngine.Rendering.CullMode.Off);
+                _debugMaterial.SetInt("_ZWrite", 0);
+                _debugMaterial.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.Always);
+                _debugMaterial.renderQueue = 4000;
+                _debugCircles = new LineRenderer[2];
+                for (int i = 0; i < _debugCircles.Length; i++)
+                {
+                    var circle = new GameObject(i == 0 ? "Gimbal debug circle" : "Seeker debug circle") { hideFlags = HideFlags.HideAndDontSave };
+                    circle.transform.SetParent(_transform, false);
+                    LineRenderer line = circle.AddComponent<LineRenderer>();
+                    line.sharedMaterial = _debugMaterial;
+                    line.useWorldSpace = true;
+                    line.loop = true;
+                    line.positionCount = 96;
+                    line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    line.receiveShadows = false;
+                    _debugCircles[i] = line;
+                }
+            }
+
+            for (int i = 0; i < _debugCircles.Length; i++)
+            {
+                LineRenderer line = _debugCircles[i];
+                GetDebugCircle(i == 1, out Vector3 center, out Vector3 normal, out float radius);
+                Quaternion rotation = Quaternion.FromToRotation(Vector3.forward, normal);
+                line.startWidth = line.endWidth = debugLineWidth;
+                line.startColor = line.endColor = HasIrSource ? Color.red : Color.white;
+                for (int point = 0; point < line.positionCount; point++)
+                {
+                    float angle = point * (2f * Mathf.PI / line.positionCount);
+                    line.SetPosition(point, center + rotation * new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius);
+                }
+            }
+        }
+
+        private void OnDisable() => DestroyDebugCircles();
+
+        private void OnDestroy() => DestroyDebugCircles();
+
+        private void DestroyDebugCircles()
+        {
+            if (_debugCircles != null)
+                foreach (LineRenderer line in _debugCircles)
+                    if (line != null)
+                    {
+                        if (Application.isPlaying) Destroy(line.gameObject);
+                        else DestroyImmediate(line.gameObject);
+                    }
+            _debugCircles = null;
+            if (_debugMaterial != null)
+            {
+                if (Application.isPlaying) Destroy(_debugMaterial);
+                else DestroyImmediate(_debugMaterial);
+            }
+            _debugMaterial = null;
+        }
         
         private void OnDrawGizmos()
         {
             if (_transform == null)
                 return;
 
-            Vector3 origin = _transform.position,
-                    bodyDirection = _transform.forward,
-                    seekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
-            float distance = Mathf.Max(0.1f, debugDistance),
-                  gimbalRadius = distance * Mathf.Tan(Mathf.Clamp(foR * 0.5f,
-                                                                  0f,
-                                                                  89f) * Mathf.Deg2Rad),
-                  seekerRadius = distance * Mathf.Tan(Mathf.Clamp(fov * 0.5f,
-                                                                  0f, 
-                                                                  89f) * Mathf.Deg2Rad);
-
             using (new Handles.DrawingScope(HasIrSource ? Color.red : Color.white))
             {
-                Handles.DrawWireDisc(origin + bodyDirection * distance,
-                                     bodyDirection,
-                                     gimbalRadius);
-                Handles.DrawWireDisc(origin + seekerDirection * distance,
-                                     seekerDirection,
-                                     seekerRadius);
+                for (int i = 0; i < 2; i++)
+                {
+                    GetDebugCircle(i == 1, out Vector3 center, out Vector3 normal, out float radius);
+                    Handles.DrawWireDisc(center, normal, radius);
+                }
             }
         }
 #endif
