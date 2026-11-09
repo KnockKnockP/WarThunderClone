@@ -3,9 +3,49 @@ guid: 1c6f42761510d7b4b801bd7003f838af
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • upper tactical gray
+    second: {fileID: 2100000, guid: 831cdeacdd2659268045e3a2c04f6fcf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • lower light gray
+    second: {fileID: 2100000, guid: 7b9669c5ebfa5e288b383c363ad15d0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • radome gray
+    second: {fileID: 2100000, guid: 90fd8d08d94252799c1538ead4959e4e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • cavity and seals
+    second: {fileID: 2100000, guid: d3ee73ffe37b5085bfa917051c640279, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • F110 titanium petals
+    second: {fileID: 2100000, guid: 548ff3a1a8ce5a99ab03b75b72a0f29c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • dark engine shrouds
+    second: {fileID: 2100000, guid: 5fc2df902a1b511f917a377905b8562d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • tinted canopy
+    second: {fileID: 2100000, guid: fa8118ca5ba75beab317bb907b4bf185, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: F14B • panel lines
+    second: {fileID: 2100000, guid: 34af71d20bf7561286f6fe6aeb3192c4, type: 2}
   materials:
-    materialImportMode: 2
+    materialImportMode: 1
     materialName: 0
     materialSearch: 1
     materialLocation: 1
@@ -85,7 +125,7 @@ ModelImporter:
     normalSmoothingSource: 0
     calculateBlendshapeNormalsDeltaFromImportedNormals: 0
   referencedClips: []
-  importAnimation: 1
+  importAnimation: 0
   humanDescription:
     serializedVersion: 3
     human: []
