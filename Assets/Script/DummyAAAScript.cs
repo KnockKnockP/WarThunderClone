@@ -15,8 +15,6 @@ namespace WarThunderClone
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
 
-        private Rigidbody _target;
-
         private bool _isFiring;
         private double _nextFireTime;
 
@@ -41,8 +39,6 @@ namespace WarThunderClone
             CurrentHealth = MaxHealth;
             SetNewFiringTime();
         }
-
-        private void Start() => _target = FindAnyObjectByType<AircraftScript>().GetComponent<Rigidbody>();
 
         private void FixedUpdate()
         {
@@ -74,7 +70,12 @@ namespace WarThunderClone
         //TODO: Make it return false if the target is outside of range or is friendly.
         private bool Aim()
         {
-            Vector3 direction = GetLeadDirection(_target.worldCenterOfMass - gun.MuzzlePoint.position, _target.linearVelocity - rigidbody.GetPointVelocity(gun.MuzzlePoint.position));
+            GameManager manager = GameManager.Instance;
+            Rigidbody target = manager.PlayerRigidbody;
+            if (target == null)
+                return false;
+
+            Vector3 direction = GetLeadDirection(target.worldCenterOfMass - gun.MuzzlePoint.position, target.linearVelocity - rigidbody.GetPointVelocity(gun.MuzzlePoint.position));
             pivot.rotation = Quaternion.FromToRotation(gun.MuzzlePoint.forward, direction) * pivot.rotation;
             return true;
         }

@@ -23,6 +23,8 @@ namespace WarThunderClone
         private static float Smooth(float current, float target) => Mathf.MoveTowards(current, target, (target == 0f ? 4f : 2f) * Time.deltaTime);
 
         private void Awake() => _aircraft = GetComponent<AircraftScript>();
+
+        internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
         
         private void Update()
         {
@@ -73,8 +75,7 @@ namespace WarThunderClone
 
         private void UpdateThrottle()
         {
-            Throttle += Input.mouseScrollDelta.y * 0.1f;
-            Throttle = Mathf.Clamp01(Throttle);
+            SetThrottle(Throttle + Input.mouseScrollDelta.y * 0.1f);
         }
         
         private void UpdateWeapons()

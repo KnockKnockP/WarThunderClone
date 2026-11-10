@@ -52,6 +52,8 @@ namespace WarThunderClone
 
         internal Vector3 Velocity => rigidbody.linearVelocity;
 
+        internal float Mach => Atmosphere.GetMachNumber(Velocity.magnitude, rigidbody.position.y);
+
         internal float PitchG = 1f,
                        YawG,
                        RollRate,
@@ -76,8 +78,7 @@ namespace WarThunderClone
                   lift = Mathf.Clamp(liftSlope * alpha,
                                      -maximumLiftCoefficient,
                                      maximumLiftCoefficient),
-                  mach = speed / Mathf.Max(295f, 340f - rigidbody.position.y * 0.0039f),
-                  drag = inducedDrag * lift * lift + zeroLiftDrag * dragRise.Evaluate(mach);
+                  drag = inducedDrag * lift * lift + zeroLiftDrag * dragRise.Evaluate(Mach);
 
             Vector3 direction = velocity / speed,
                     liftAxis = Vector3.ProjectOnPlane(rigidbody.rotation * Vector3.up, direction).normalized,

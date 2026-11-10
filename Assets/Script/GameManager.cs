@@ -7,7 +7,7 @@ using Random = UnityEngine.Random;
 
 namespace WarThunderClone
 {
-    internal sealed class GameManager : MonoBehaviour
+    internal sealed class GameManager : Singleton<GameManager>
     {
         [Header("Dependencies"), SerializeField] private CursorManager cursorManager;
 
@@ -37,8 +37,14 @@ namespace WarThunderClone
         private bool _gameEnded;
         private readonly List<TargetScript> _spawnedTargets = new();
 
-        private void Awake()
+        internal Rigidbody PlayerRigidbody { get; private set; }
+
+        protected override void Awake()
         {
+            base.Awake();
+            if (Instance != this)
+                return;
+
             Time.timeScale = 1f;
             resultPanel.SetActive(false);
 
@@ -49,6 +55,7 @@ namespace WarThunderClone
                                          spawnPosition.position,
                                          spawnPosition.rotation);
             _spawnedAircraft = _spawnedPlayer.GetComponent<AircraftScript>();
+            PlayerRigidbody = _spawnedPlayer.GetComponent<Rigidbody>();
             _spawnedAircraft.InitializeLoadout(loadout);
             _spawnedAircraft.InstantiateUI();
             

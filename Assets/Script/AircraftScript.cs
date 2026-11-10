@@ -7,6 +7,7 @@ namespace WarThunderClone
     internal abstract class AircraftScript : MonoBehaviour, IHealth
     {
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody;
+        [SerializeField] private AircraftInput aircraftInput;
         [SerializeField] private AircraftUI uiPrefab;
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
@@ -49,6 +50,26 @@ namespace WarThunderClone
         protected virtual void Awake() => CurrentHealth = MaxHealth;
 
         protected virtual void Start() => InitializeLoadout();
+
+        internal FlightState CaptureFlightState() => new()
+        {
+            Position = rigidbody.position,
+            Rotation = rigidbody.rotation,
+            Velocity = rigidbody.linearVelocity,
+            AngularVelocity = rigidbody.angularVelocity,
+            Throttle = aircraftInput.Throttle
+        };
+
+        internal void ApplyFlightState(FlightState state)
+        {
+            rigidbody.position = state.Position;
+            rigidbody.rotation = state.Rotation;
+            rigidbody.linearVelocity = state.Velocity;
+            rigidbody.angularVelocity = state.AngularVelocity;
+            aircraftInput.SetThrottle(state.Throttle);
+            
+            ResetTelemetry();
+        }
 
         internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null)
         {
