@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -36,8 +37,20 @@ namespace WarThunderClone
                 _neutralRotations[i] = _pivots[i].localRotation;
         }
 
-        private void Start()
+        protected override void ConfigureLoadout(AircraftLoadoutDefinition loadout)
         {
+            if (loadout is not F14AircraftLoadoutDefinition f14Loadout)
+                return;
+
+            LoadoutManager manager = LoadoutManager.Instance;
+            pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.leftOuterPylonSide), manager.GetWeaponPrefab(f14Loadout.leftOuterPylonBottom));
+            pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.rightOuterPylonSide), manager.GetWeaponPrefab(f14Loadout.rightOuterPylonBottom));
+        }
+
+        protected override void Start()
+        {
+            base.Start();
+
             rigidbody.linearVelocity = rigidbody.rotation * Vector3.forward * initialSpeed;
             rigidbody.angularVelocity = Vector3.zero;
 

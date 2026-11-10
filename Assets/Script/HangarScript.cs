@@ -13,22 +13,17 @@ namespace WarThunderClone
         [Header("Contents"), SerializeField] private Transform aircraftList;
         [SerializeField] private RectTransform loadoutContent;
         [SerializeField] private TMP_Text aircraftTitle;
-        [SerializeField] private AircraftLoadoutDefinition[] defaultLoadouts;
 
         [Header("UI Prefabs"), SerializeField] private Button aircraftButtonPrefab;
         [SerializeField] private TMP_Text textPrefab;
         [SerializeField] private HangarDropdown dropdownPrefab;
 
-        private readonly Dictionary<AircraftType, AircraftLoadoutDefinition> _loadouts = new();
         private readonly Dictionary<AircraftType, Button> _aircraftButtons = new();
         private AircraftType _selectedAircraft = AircraftType.F_14;
         private AircraftLoadoutDefinition _selectedLoadout;
         
         private void Awake()
         {
-            foreach (AircraftLoadoutDefinition definition in defaultLoadouts)
-                _loadouts.Add(definition.Aircraft, Instantiate(definition));
-
             foreach (AircraftType aircraft in Enum.GetValues(typeof(AircraftType)))
             {
                 Button button = Instantiate(aircraftButtonPrefab, aircraftList);
@@ -62,7 +57,8 @@ namespace WarThunderClone
             foreach (KeyValuePair<AircraftType, Button> entry in _aircraftButtons)
                 entry.Value.interactable = entry.Key != aircraft;
             
-            if (_loadouts.TryGetValue(aircraft, out _selectedLoadout))
+            _selectedLoadout = LoadoutManager.Instance.GetLoadout(aircraft);
+            if (_selectedLoadout != null)
             {
                 _selectedLoadout.Validate();
                 _selectedLoadout.BuildUI(this);
@@ -83,16 +79,10 @@ namespace WarThunderClone
                                                                    options,
                                                                    selection,
                                                                    value =>
-            {
-                onChanged(value);
-                loadout.Validate();
-            });
-        }
-
-        private void OnDestroy()
-        {
-            foreach (AircraftLoadoutDefinition aircraftLoadoutDefinition in _loadouts.Values)
-                Destroy(aircraftLoadoutDefinition);
+                                                                   {
+                                                                       onChanged(value);
+                                                                       loadout.Validate();
+                                                                   });
         }
     }
 }

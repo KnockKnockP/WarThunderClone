@@ -42,10 +42,14 @@ namespace WarThunderClone
             resultPanel.SetActive(false);
             restartButton.onClick.AddListener(Restart);
 
+            LoadoutManager manager = LoadoutManager.Instance;
+            AircraftLoadoutDefinition loadout = manager.GetLoadout(AircraftType.F_14);
+
             _spawnedPlayer = Instantiate(playerAircraft,
                                          spawnPosition.position,
                                          spawnPosition.rotation);
             _spawnedAircraft = _spawnedPlayer.GetComponent<AircraftScript>();
+            _spawnedAircraft.InitializeLoadout(loadout);
             _spawnedAircraft.InstantiateUI();
             
             Camera camera = FindAnyObjectByType<Camera>();

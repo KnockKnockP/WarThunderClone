@@ -14,7 +14,7 @@ namespace WarThunderClone
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
         private readonly List<WeaponType> _weaponTypes = new();
 
-        [Header("Pylons"), SerializeField] private Pylon[] pylons;
+        [Header("Pylons"), SerializeField] protected Pylon[] pylons;
 
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
@@ -43,20 +43,34 @@ namespace WarThunderClone
 
         internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
 
+        private bool _loadoutInitialized;
         private WeaponScript _firingWeapon;
 
-        protected virtual void Awake()
-        {
-            CurrentHealth = MaxHealth;
+        protected virtual void Awake() => CurrentHealth = MaxHealth;
 
-            if (pylons != null)
-                foreach (Pylon pylon in pylons)
-                    if (pylon != null)
-                        pylon.Initialize(rigidbody);
+        protected virtual void Start() => InitializeLoadout();
+
+        internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null)
+        {
+            if (_loadoutInitialized)
+                return;
+
+            if (loadout != null)
+            {
+                loadout.Validate();
+                ConfigureLoadout(loadout);
+            }
+            
+            foreach (Pylon pylon in pylons)
+                pylon.Initialize(rigidbody);
 
             UpdateWeaponTypes();
             SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
+            
+            _loadoutInitialized = true;
         }
+
+        protected virtual void ConfigureLoadout(AircraftLoadoutDefinition loadout) {}
 
         private int GetAmmo(WeaponType weaponType)
         {

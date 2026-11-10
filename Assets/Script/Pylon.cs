@@ -39,6 +39,12 @@ namespace WarThunderClone
             }
         }
         
+        internal void SetLoadout(params WeaponScript[] prefabs)
+        {
+            for (int i = 0; i < slots.Length; ++i)
+                slots[i].prefab = prefabs[i];
+        }
+
         internal void Initialize(Rigidbody aircraft)
         {
             _aircraft = aircraft;
