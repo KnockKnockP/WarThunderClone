@@ -27,6 +27,8 @@ namespace WarThunderClone
                 Physics.IgnoreCollision(collider, ignoreCollider);
 
             rigidbody.linearVelocity = velocity;
+            GameManager.Instance.RegisterPlayerProjectile(transform, ignore);
+            
             Destroy(gameObject, lifeTime);
         }
 

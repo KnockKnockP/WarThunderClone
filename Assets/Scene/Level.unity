@@ -293,6 +293,13 @@ MonoBehaviour:
   cursorManager: {fileID: 168458127}
   playerAircraft: {fileID: 1600544458037731291, guid: 3115dd340bdc9ae4c836f4ae6820b435, type: 3}
   spawnPosition: {fileID: 1933455818}
+  additionalAircraft:
+  - aircraft: 1
+    prefab: {fileID: 4738166375894383491, guid: d3becd65810843d459073dc28b8928cd, type: 3}
+  - aircraft: 2
+    prefab: {fileID: 0}
+  - aircraft: 3
+    prefab: {fileID: 0}
   dummyAAAPrefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
   areas:
   - bounds: {fileID: 2057810560}

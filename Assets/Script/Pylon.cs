@@ -45,7 +45,7 @@ namespace WarThunderClone
                 slots[i].prefab = prefabs[i];
         }
 
-        internal void Initialize(Rigidbody aircraft)
+        internal void Initialize(Rigidbody aircraft, Transform owner = null)
         {
             _aircraft = aircraft;
 
@@ -57,9 +57,16 @@ namespace WarThunderClone
                 WeaponScript weaponScript = Instantiate(slot.prefab, slot.mount);
                 _weapons.Add(weaponScript);
 
-                weaponScript.Owner = _aircraft.transform;
+                weaponScript.Owner = owner != null ? owner : _aircraft.transform;
                 IgnoreOwnerCollisions(weaponScript);
             }
+        }
+
+        internal void RefreshOwnerCollisions()
+        {
+            foreach (WeaponScript weapon in _weapons)
+                if (weapon != null)
+                    IgnoreOwnerCollisions(weapon);
         }
 
         internal void GetWeaponTypes(List<WeaponType> weaponTypes)
@@ -105,6 +112,7 @@ namespace WarThunderClone
                 _weapons.RemoveAt(i);
                 
                 IgnoreOwnerCollisions(weapon);
+                GameManager.Instance.RegisterPlayerProjectile(weapon.transform, weapon.Owner);
                 weapon.FireWeaponStart();
                 return true;
             }

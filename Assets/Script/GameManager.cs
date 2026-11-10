@@ -9,16 +9,12 @@ namespace WarThunderClone
 {
     internal sealed class GameManager : Singleton<GameManager>
     {
-        [Header("Dependencies"), SerializeField] private CursorManager cursorManager;
-
-        [Header("Player"), SerializeField] private GameObject playerAircraft;
-        [SerializeField] private Transform spawnPosition;
-
-        [Header("Area"), SerializeField] private GameObject dummyAAAPrefab;
-        [SerializeField] private Area[] areas;
-
-        [Header("Result UI"), SerializeField] private GameObject resultPanel;
-        [SerializeField] private Text resultText;
+        [Serializable]
+        private struct AircraftSlot
+        {
+            public AircraftType aircraft;
+            public AircraftScript prefab;
+        }
         
         [Serializable]
         private sealed class Area
@@ -29,6 +25,18 @@ namespace WarThunderClone
             [Min(0)] public int minDummyAAACount, maxDummyAAACount;
             [Range(0f, 1f)] public float dummyAAATargetBias;
         }
+        
+        [Header("Dependencies"), SerializeField] private CursorManager cursorManager;
+
+        [Header("Player"), SerializeField] private GameObject playerAircraft;
+        [SerializeField] private Transform spawnPosition;
+        [SerializeField] private AircraftSlot[] additionalAircraft = Array.Empty<AircraftSlot>();
+
+        [Header("Area"), SerializeField] private GameObject dummyAAAPrefab;
+        [SerializeField] private Area[] areas;
+
+        [Header("Result UI"), SerializeField] private GameObject resultPanel;
+        [SerializeField] private Text resultText;
 
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
@@ -36,6 +44,12 @@ namespace WarThunderClone
         private AircraftCamera _aircraftCamera;
         private bool _gameEnded;
         private readonly List<TargetScript> _spawnedTargets = new();
+        
+        private Transform _playerRoot;
+        private readonly Dictionary<AircraftType, AircraftScript> _aircraft = new();
+        private AircraftType? _requestedAircraft;
+        
+        private readonly List<Collider> _playerProjectiles = new();
 
         internal Rigidbody PlayerRigidbody { get; private set; }
 
@@ -49,14 +63,33 @@ namespace WarThunderClone
             resultPanel.SetActive(false);
 
             LoadoutManager manager = LoadoutManager.Instance;
-            AircraftLoadoutDefinition loadout = manager.GetLoadout(AircraftType.F_14);
+            _playerRoot = new GameObject("Player").transform;
 
             _spawnedPlayer = Instantiate(playerAircraft,
                                          spawnPosition.position,
-                                         spawnPosition.rotation);
+                                         spawnPosition.rotation,
+                                         _playerRoot);
             _spawnedAircraft = _spawnedPlayer.GetComponent<AircraftScript>();
             PlayerRigidbody = _spawnedPlayer.GetComponent<Rigidbody>();
-            _spawnedAircraft.InitializeLoadout(loadout);
+            _aircraft.Add(AircraftType.F_14, _spawnedAircraft);
+
+            Transform aircraftBuffer = new GameObject("Aircraft Buffer").transform;
+            aircraftBuffer.SetParent(_playerRoot, false);
+            aircraftBuffer.gameObject.SetActive(false);
+            foreach (AircraftSlot slot in additionalAircraft)
+            {
+                if (slot.prefab == null || slot.aircraft == AircraftType.F_14)
+                    continue;
+
+                AircraftScript aircraft = Instantiate(slot.prefab, aircraftBuffer);
+                _aircraft.Add(slot.aircraft, aircraft);
+                
+                aircraft.gameObject.SetActive(false);
+                aircraft.transform.SetParent(_playerRoot, false);
+            }
+            Destroy(aircraftBuffer.gameObject);
+
+            _spawnedAircraft.InitializeLoadout(manager.GetLoadout(AircraftType.F_14), _playerRoot);
             _spawnedAircraft.InstantiateUI();
             
             Camera camera = FindAnyObjectByType<Camera>();
@@ -72,9 +105,85 @@ namespace WarThunderClone
             if (_gameEnded)
                 return;
 
+            if (Input.GetKeyDown(KeyCode.Alpha1))
+                RequestAircraftSwitch(AircraftType.F_14);
+            else if (Input.GetKeyDown(KeyCode.Alpha2))
+                RequestAircraftSwitch(AircraftType.MiG_29);
+            else if (Input.GetKeyDown(KeyCode.Alpha3))
+                RequestAircraftSwitch(AircraftType.F_16);
+            else if (Input.GetKeyDown(KeyCode.Alpha4))
+                RequestAircraftSwitch(AircraftType.F_15);
+
             _spawnedTargets.RemoveAll(target => target == null);
             if (_spawnedTargets.Count == 0)
                 EndGame("You Win");
+        }
+        
+        private void FixedUpdate()
+        {
+            if (_gameEnded || !_requestedAircraft.HasValue)
+                return;
+
+            AircraftType aircraftType = _requestedAircraft.Value;
+            _requestedAircraft = null;
+            
+            AircraftScript next = _aircraft[aircraftType];
+            if (next == null || next == _spawnedAircraft)
+                return;
+
+            FlightState flightState = _spawnedAircraft.CaptureFlightState();
+            AircraftInput previousInput = _spawnedPlayer.GetComponent<AircraftInput>();
+            Vector3 stick = previousInput.Stick;
+            
+            _spawnedAircraft.FireWeaponStop();
+            previousInput.ClearWeaponCommands();
+            
+            _spawnedAircraft.SetUIVisible(false);
+            _spawnedPlayer.SetActive(false);
+
+            next.gameObject.SetActive(true);
+            next.InitializeLoadout(LoadoutManager.Instance.GetLoadout(aircraftType), _playerRoot);
+            next.ApplyFlightState(flightState);
+            
+            AircraftInput input = next.GetComponent<AircraftInput>();
+            input.ClearWeaponCommands();
+            input.Stick = stick;
+
+            _spawnedAircraft = next;
+            _spawnedPlayer = next.gameObject;
+            
+            PlayerRigidbody = next.GetComponent<Rigidbody>();
+            Physics.SyncTransforms();
+            
+            next.RefreshWeaponCollisions();
+            RefreshProjectileCollisions();
+            
+            next.SetUIVisible(true);
+            _aircraftCamera.SetTarget(next.transform);
+        }
+
+        internal void RequestAircraftSwitch(AircraftType aircraft)
+        {
+            if (!_gameEnded && _aircraft.ContainsKey(aircraft))
+                _requestedAircraft = aircraft;
+        }
+
+        internal void RegisterPlayerProjectile(Transform projectile, Transform owner)
+        {
+            if (owner != _playerRoot)
+                return;
+
+            _playerProjectiles.AddRange(projectile.GetComponentsInChildren<Collider>());
+        }
+
+        private void RefreshProjectileCollisions()
+        {
+            _playerProjectiles.RemoveAll(collider => collider == null);
+            
+            Collider[] aircraftColliders = _spawnedPlayer.GetComponentsInChildren<Collider>();
+            foreach (Collider projectile in _playerProjectiles)
+                foreach (Collider aircraftCollider in aircraftColliders)
+                    Physics.IgnoreCollision(projectile, aircraftCollider);
         }
 
         private void EndGame(string message)

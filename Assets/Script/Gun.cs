@@ -109,7 +109,7 @@ namespace WarThunderClone
                                         muzzlePoint.rotation);
             bullet.Initialize(MuzzleVelocity,
                               damage,
-                              transform);
+                              Owner != null ? Owner : transform);
         }
 
         protected virtual bool TryConsumeAmmo() => true;

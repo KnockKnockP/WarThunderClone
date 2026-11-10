@@ -50,6 +50,13 @@ namespace WarThunderClone
             _fieldOfView = camera.fieldOfView;
             _zoomFieldOfView = 2f * Mathf.Atan(Mathf.Tan(_fieldOfView * 0.5f * Mathf.Deg2Rad) / 2f) * Mathf.Rad2Deg;
         }
+        
+        private void LateUpdate()
+        {
+            camera.fieldOfView = Input.GetMouseButton(1) ? _zoomFieldOfView : _fieldOfView;
+
+            UpdateOrbit(new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")));
+        }
 
         internal void Initialize(Transform aircraft)
         {
@@ -60,13 +67,6 @@ namespace WarThunderClone
             _referenceRotation = _rotation;
 
             SetTransform();
-        }
-
-        private void LateUpdate()
-        {
-            camera.fieldOfView = Input.GetMouseButton(1) ? _zoomFieldOfView : _fieldOfView;
-
-            UpdateOrbit(new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")));
         }
 
         private void UpdateOrbit(Vector2 mouseDelta)
@@ -83,6 +83,12 @@ namespace WarThunderClone
             _offset = orbit * _referenceOffset;
             _rotation = orbit * _referenceRotation;
 
+            SetTransform();
+        }
+        
+        internal void SetTarget(Transform aircraft)
+        {
+            _aircraft = aircraft;
             SetTransform();
         }
 

@@ -25,6 +25,8 @@ namespace WarThunderClone
         private void Awake() => _aircraft = GetComponent<AircraftScript>();
 
         internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
+
+        internal void ClearWeaponCommands() => _weaponCommands.Clear();
         
         private void Update()
         {
@@ -89,5 +91,7 @@ namespace WarThunderClone
             if (Input.GetMouseButtonUp(0))
                 _weaponCommands.Enqueue(WeaponCommand.FireStop);
         }
+        
+        private void OnDisable() => ClearWeaponCommands();
     }
 }

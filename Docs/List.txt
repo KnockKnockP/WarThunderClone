@@ -4,8 +4,8 @@
 //4. AIM-9M
 5. MK-82
 6. F-14 ORD UI
-7. MiG-29
-8. Aircraft Switching
+#MiG-29
+#Aircraft Switching
 9. Gsh
 10. MiG-29 Gun CCIP UI
 11. R-73
@@ -17,3 +17,10 @@
 17. R-27ER
 18. MiG-29 STT HUD
 19. MiG-29 HMS
+20. SAM
+21. F-16
+22. AGM-88 (HAS)
+23. F-15E
+24. F-15E STT
+25. F-15E Gun CCIP
+26. F-15E Bomb CCIP

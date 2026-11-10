@@ -7,7 +7,6 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField]
         private AeroBody aeroBody;
 
-        [SerializeField] private AircraftInput aircraftInput;
 
         [Header("Visuals"), SerializeField] private Transform leftStabilator, rightStabilator;
         [SerializeField] private IrSource[] engineSources;

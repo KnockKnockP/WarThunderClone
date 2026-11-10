@@ -70,8 +70,7 @@ namespace WarThunderClone
         //TODO: Make it return false if the target is outside of range or is friendly.
         private bool Aim()
         {
-            GameManager manager = GameManager.Instance;
-            Rigidbody target = manager.PlayerRigidbody;
+            Rigidbody target = GameManager.Instance.PlayerRigidbody;
             if (target == null)
                 return false;
 

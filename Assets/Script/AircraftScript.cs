@@ -7,7 +7,7 @@ namespace WarThunderClone
     internal abstract class AircraftScript : MonoBehaviour, IHealth
     {
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody;
-        [SerializeField] private AircraftInput aircraftInput;
+        [SerializeField] protected AircraftInput aircraftInput;
         [SerializeField] private AircraftUI uiPrefab;
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
@@ -66,12 +66,13 @@ namespace WarThunderClone
             rigidbody.rotation = state.Rotation;
             rigidbody.linearVelocity = state.Velocity;
             rigidbody.angularVelocity = state.AngularVelocity;
+            rigidbody.PublishTransform();
             aircraftInput.SetThrottle(state.Throttle);
             
             ResetTelemetry();
         }
 
-        internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null)
+        internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null, Transform owner = null)
         {
             if (_loadoutInitialized)
                 return;
@@ -82,8 +83,12 @@ namespace WarThunderClone
                 ConfigureLoadout(loadout);
             }
             
+            Transform weaponOwner = owner != null ? owner : transform;
+            foreach (WeaponScript weapon in weapons)
+                weapon.Owner = weaponOwner;
+
             foreach (Pylon pylon in pylons)
-                pylon.Initialize(rigidbody);
+                pylon.Initialize(rigidbody, weaponOwner);
 
             UpdateWeaponTypes();
             SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
@@ -92,6 +97,12 @@ namespace WarThunderClone
         }
 
         protected virtual void ConfigureLoadout(AircraftLoadoutDefinition loadout) {}
+
+        internal void RefreshWeaponCollisions()
+        {
+            foreach (Pylon pylon in pylons)
+                pylon.RefreshOwnerCollisions();
+        }
 
         private int GetAmmo(WeaponType weaponType)
         {
@@ -177,13 +188,24 @@ namespace WarThunderClone
 
         internal void InstantiateUI()
         {
-            if (uiPrefab != null)
+            if (_ui == null && uiPrefab != null)
             {
                 _ui = Instantiate(uiPrefab);
                 _ui.Initialize(this);
             }
 
-            UpdateUI(0f);
+            if (_ui != null)
+                _ui.gameObject.SetActive(true);
+            
+            UpdateUI(aircraftInput.Throttle);
+        }
+
+        internal void SetUIVisible(bool visible)
+        {
+            if (visible)
+                InstantiateUI();
+            else if (_ui != null)
+                _ui.gameObject.SetActive(false);
         }
 
         protected void UpdateUI(float throttle)

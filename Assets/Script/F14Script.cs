@@ -5,7 +5,6 @@ namespace WarThunderClone
     internal sealed class F14Script : AircraftScript
     {
         [Header("Dependencies"), SerializeField] private AeroBody aeroBody;
-        [SerializeField] private AircraftInput aircraftInput;
 
         [Header("Visuals"), SerializeField] private Transform leftElevator, rightElevator;
         [SerializeField] private Transform leftSpoiler, rightSpoiler;
