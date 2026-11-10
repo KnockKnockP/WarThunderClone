@@ -12,7 +12,7 @@ namespace WarThunderClone
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
 
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
-        [SerializeField] private List<WeaponType> weaponsTypes = new();
+        private readonly List<WeaponType> _weaponTypes = new();
 
         [Header("Pylons"), SerializeField] private Pylon[] pylons;
 
@@ -40,9 +40,23 @@ namespace WarThunderClone
         }
 
         internal WeaponType SelectedWeapon;
-        private WeaponScript SelectedWeaponScript => weapons.Find(weapon => weapon.Weapon == SelectedWeapon);
 
-        internal int Ammo => GetAmmo(SelectedWeapon);
+        internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
+
+        private WeaponScript _firingWeapon;
+
+        protected virtual void Awake()
+        {
+            CurrentHealth = MaxHealth;
+
+            if (pylons != null)
+                foreach (Pylon pylon in pylons)
+                    if (pylon != null)
+                        pylon.Initialize(rigidbody);
+
+            UpdateWeaponTypes();
+            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
+        }
 
         private int GetAmmo(WeaponType weaponType)
         {
@@ -51,35 +65,80 @@ namespace WarThunderClone
                 if (weapon != null && weapon.Weapon == weaponType)
                     ammo += weapon.Ammo;
 
+            if (pylons != null)
+                foreach (Pylon pylon in pylons)
+                    if (pylon != null)
+                        ammo += pylon.GetAmmo(weaponType);
+
             return Math.Min(ammo, int.MaxValue);
         }
 
-        protected virtual void Awake()
+        private void UpdateWeaponTypes()
         {
-            CurrentHealth = MaxHealth;
+            _weaponTypes.Clear();
 
-            foreach (Pylon pylon in pylons)
-                pylon.Initialize(rigidbody);
+            foreach (WeaponScript weapon in weapons)
+                if (weapon != null &&
+                    weapon.Ammo > 0 &&
+                    weapon.Weapon != WeaponType.None &&
+                    !_weaponTypes.Contains(weapon.Weapon))
+                    _weaponTypes.Add(weapon.Weapon);
+
+            if (pylons != null)
+                foreach (Pylon pylon in pylons)
+                    if (pylon != null)
+                        pylon.GetWeaponTypes(_weaponTypes);
         }
 
         internal void CycleWeapon()
         {
-            if (weaponsTypes.Count == 0)
-                return;
-
             FireWeaponStop();
-            SelectedWeapon = weaponsTypes[(weaponsTypes.IndexOf(SelectedWeapon) + 1) % weaponsTypes.Count];
+            UpdateWeaponTypes();
+
+            SelectedWeapon = _weaponTypes.Count > 0
+                ? _weaponTypes[(_weaponTypes.IndexOf(SelectedWeapon) + 1) % _weaponTypes.Count]
+                : WeaponType.None;
         }
 
         internal virtual void FireWeaponStart()
         {
-            if (Ammo <= 0)
+            if (SelectedWeapon == WeaponType.None)
+            {
+                FireWeaponStop();
                 return;
+            }
 
-            SelectedWeaponScript.FireWeaponStart();
+            foreach (WeaponScript weapon in weapons)
+            {
+                if (weapon == null ||
+                    weapon.Weapon != SelectedWeapon ||
+                    weapon.Ammo <= 0)
+                    continue;
+
+                if (_firingWeapon != weapon)
+                    FireWeaponStop();
+
+                _firingWeapon = weapon;
+                weapon.FireWeaponStart();
+                return;
+            }
+
+            FireWeaponStop();
+
+            if (pylons != null)
+                foreach (Pylon pylon in pylons)
+                    if (pylon != null && pylon.TryDetach(SelectedWeapon))
+                        return;
         }
 
-        internal virtual void FireWeaponStop() => SelectedWeaponScript.FireWeaponStop();
+        internal virtual void FireWeaponStop()
+        {
+            WeaponScript weapon = _firingWeapon;
+            _firingWeapon = null;
+
+            if (weapon != null)
+                weapon.FireWeaponStop();
+        }
 
         internal void InstantiateUI()
         {

@@ -22,8 +22,6 @@ namespace WarThunderClone
         {
             base.Awake();
             
-            SelectedWeapon = WeaponType.M61A1;
-
             _pivots = new[]
             {
                 leftSpoiler,

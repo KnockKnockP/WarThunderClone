@@ -56,14 +56,34 @@ namespace WarThunderClone
             }
         }
 
-        internal void TryDetach(WeaponType weaponType)
+        internal void GetWeaponTypes(List<WeaponType> weaponTypes)
         {
-            //Deferring collision ignore for now
-            
+            foreach (WeaponScript weapon in _weapons)
+                if (weapon != null &&
+                    weapon.Ammo > 0 &&
+                    weapon.Weapon != WeaponType.None &&
+                    !weaponTypes.Contains(weapon.Weapon))
+                    weaponTypes.Add(weapon.Weapon);
+        }
+
+        internal int GetAmmo(WeaponType weaponType)
+        {
+            int ammo = 0;
+            foreach (WeaponScript weapon in _weapons)
+                if (weapon != null && weapon.Weapon == weaponType)
+                    ammo += weapon.Ammo;
+
+            return Math.Min(ammo, int.MaxValue);
+        }
+
+        internal bool TryDetach(WeaponType weaponType)
+        {
             for (int i = 0; i < _weapons.Count; i++)
             {
                 WeaponScript weapon = _weapons[i];
-                if (weapon == null || weapon.Weapon != weaponType)
+                if (weapon == null ||
+                    weapon.Weapon != weaponType ||
+                    weapon.Ammo <= 0)
                     continue;
                 
                 weapon.transform.parent = null;
@@ -80,8 +100,10 @@ namespace WarThunderClone
                 
                 IgnoreOwnerCollisions(weapon);
                 weapon.FireWeaponStart();
-                return;
+                return true;
             }
+
+            return false;
         }
     }
     

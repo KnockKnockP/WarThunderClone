@@ -27,6 +27,10 @@ namespace WarThunderClone
 
         internal Vector3 GetBulletPosition(float time) => muzzlePoint.position + MuzzleVelocity * time + Physics.gravity * (0.5f * time * time);
 
+        protected virtual bool CanFire => isActiveAndEnabled;
+
+        private void FixedUpdate() => FireShots(true);
+        
         internal Vector3 TryGetImpactPoint()
         {
             Vector3 previous = muzzlePoint.position, point = previous;
@@ -58,10 +62,6 @@ namespace WarThunderClone
             }
             return point;
         }
-
-        protected virtual bool CanFire => isActiveAndEnabled;
-
-        private void FixedUpdate() => FireShots(true);
 
         internal override void FireWeaponStart()
         {

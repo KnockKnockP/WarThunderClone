@@ -521,7 +521,6 @@ MonoBehaviour:
   maxHealth: 100
   weapons:
   - {fileID: 8100000000000000003}
-  weaponsTypes: 01000000i
   pylons:
   - {fileID: 6993136344864269752}
   - {fileID: 5995110820496145426}
