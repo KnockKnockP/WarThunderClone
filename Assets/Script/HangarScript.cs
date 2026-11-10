@@ -62,8 +62,13 @@ namespace WarThunderClone
             foreach (KeyValuePair<AircraftType, Button> entry in _aircraftButtons)
                 entry.Value.interactable = entry.Key != aircraft;
             
-            _selectedLoadout.Validate();
-            _selectedLoadout.BuildUI(this);
+            if (_loadouts.TryGetValue(aircraft, out _selectedLoadout))
+            {
+                _selectedLoadout.Validate();
+                _selectedLoadout.BuildUI(this);
+            }
+            //else
+            //    AddText("Customization for this aircraft is not available yet.");
         }
 
         internal void AddText(string text) => Instantiate(textPrefab, loadoutContent).text = text;
