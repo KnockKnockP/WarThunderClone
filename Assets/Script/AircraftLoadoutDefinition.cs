@@ -7,5 +7,7 @@ namespace WarThunderClone
         internal abstract AircraftType Aircraft { get; }
 
         internal abstract void Validate();
+
+        internal abstract void BuildUI(HangarScript hangarScript);
     }
 }
