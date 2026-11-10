@@ -1580,7 +1580,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000030518, y: -40}
+  m_AnchoredPosition: {x: 0, y: -40}
   m_SizeDelta: {x: 0, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1822527108
@@ -2180,7 +2180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!222 &4470499082274560632
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2272,7 +2272,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0.92600006}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -48, y: 0}
+  m_SizeDelta: {x: -48, y: -1000.0801}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &5748679816520688246
 MonoBehaviour:
@@ -2486,7 +2486,7 @@ MonoBehaviour:
   aircraftTitle: {fileID: 1282808756}
   defaultLoadouts:
   - {fileID: 11400000, guid: f0145d560e074bc44836e7756ff9e05f, type: 2}
-  aircraftButtonPrefab: {fileID: 1305959560435261320, guid: 5216ea8d547386b48b198a58a8812833, type: 3}
+  aircraftButtonPrefab: {fileID: 3418658460448756364, guid: ffe0e2ef0e0125c479d5542679393dc1, type: 3}
   textPrefab: {fileID: 1409046790057082497, guid: 11fbc27c19701354e8b13d30ef8f705f, type: 3}
   dropdownPrefab: {fileID: 7486599880349185629, guid: ba75e413361d1274eabbd452097d1532, type: 3}
 --- !u!114 &8024277373453905817
@@ -2623,8 +2623,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000061035156}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.00012207031}
+  m_SizeDelta: {x: 0, y: -929.284}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

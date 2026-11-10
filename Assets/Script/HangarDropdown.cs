@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace WarThunderClone
 {
     internal sealed class HangarDropdown : MonoBehaviour
     {
-        [SerializeField] private Text label;
-        [SerializeField] private Dropdown dropdown;
+        [SerializeField] private TMP_Text label;
+        [SerializeField] private TMP_Dropdown dropdown;
 
         private WeaponType[] _options;
         private Action<WeaponType> _onChanged;
@@ -30,7 +30,7 @@ namespace WarThunderClone
                 labels.Add(option.ToString());
             
             dropdown.AddOptions(labels);
-            //dropdown.value = 0;
+            dropdown.value = Mathf.Max(0, Array.IndexOf(_options, selection));
             dropdown.onValueChanged.AddListener(OnValueChanged);
         }
 
