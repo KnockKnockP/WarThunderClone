@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -18,7 +19,6 @@ namespace WarThunderClone
 
         [Header("Result UI"), SerializeField] private GameObject resultPanel;
         [SerializeField] private Text resultText;
-        [SerializeField] private Button restartButton;
         
         [Serializable]
         private sealed class Area
@@ -35,12 +35,12 @@ namespace WarThunderClone
 
         private AircraftCamera _aircraftCamera;
         private bool _gameEnded;
+        private readonly List<TargetScript> _spawnedTargets = new();
 
         private void Awake()
         {
             Time.timeScale = 1f;
             resultPanel.SetActive(false);
-            restartButton.onClick.AddListener(Restart);
 
             LoadoutManager manager = LoadoutManager.Instance;
             AircraftLoadoutDefinition loadout = manager.GetLoadout(AircraftType.F_14);
@@ -65,13 +65,8 @@ namespace WarThunderClone
             if (_gameEnded)
                 return;
 
-            if (_spawnedAircraft.CurrentHealth <= 0f)
-            {
-                EndGame("You Died");
-                return;
-            }
-
-            if (FindAnyObjectByType<DummyAAAScript>(FindObjectsInactive.Include) == null)
+            _spawnedTargets.RemoveAll(target => target == null);
+            if (_spawnedTargets.Count == 0)
                 EndGame("You Win");
         }
 
@@ -87,7 +82,9 @@ namespace WarThunderClone
             Time.timeScale = 0f;
         }
 
-        private void Restart()
+        public void ToMainMenu() => SceneManager.LoadScene("MainMenu");
+
+        public void Restart()
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -104,9 +101,9 @@ namespace WarThunderClone
                              out Vector3 targetGround))
             {
                 targetPosition = targetGround;
-                Instantiate(area.targetPrefab,
-                            targetPosition,
-                            Quaternion.identity);
+                _spawnedTargets.Add(Instantiate(area.targetPrefab,
+                                                targetPosition,
+                                                Quaternion.identity));
             }
 
             int count = Random.Range(area.minDummyAAACount, area.maxDummyAAACount + 1);
