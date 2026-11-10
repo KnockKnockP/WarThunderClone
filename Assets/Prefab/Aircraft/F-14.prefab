@@ -522,7 +522,6 @@ MonoBehaviour:
   weapons:
   - {fileID: 8100000000000000003}
   weaponsTypes: 01000000i
-  ammos: a3020000i
   pylons:
   - {fileID: 6993136344864269752}
   - {fileID: 5995110820496145426}
@@ -556,6 +555,7 @@ MonoBehaviour:
   damage: 10
   muzzleSpeed: 1000
   aircraft: {fileID: 3209361142880452218}
+  ammo: 675
 --- !u!1 &1637503895988658283
 GameObject:
   m_ObjectHideFlags: 0

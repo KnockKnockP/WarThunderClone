@@ -6,9 +6,21 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft;
 
+        [Header("Ammunition"), Min(0), SerializeField] private int ammo = 675;
+
+        internal override int Ammo => ammo;
+
         protected override bool CanFire => base.CanFire &&
                                            aircraft.SelectedWeapon == Weapon &&
-                                           aircraft.Ammo > 0;
-        protected override bool TryConsumeAmmo() => aircraft.SelectedWeapon == Weapon && aircraft.TryConsumeAmmo(Weapon);
+                                           Ammo > 0;
+
+        protected override bool TryConsumeAmmo()
+        {
+            if (!CanFire)
+                return false;
+
+            --ammo;
+            return true;
+        }
     }
 }

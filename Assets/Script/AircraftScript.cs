@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +13,6 @@ namespace WarThunderClone
 
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
         [SerializeField] private List<WeaponType> weaponsTypes = new();
-        [SerializeField] private List<int> ammos = new();
 
         [Header("Pylons"), SerializeField] private Pylon[] pylons;
 
@@ -39,14 +39,19 @@ namespace WarThunderClone
                                                 MaxHealth);
         }
 
-        private readonly Dictionary<WeaponType, int> _weapons = new();
         internal WeaponType SelectedWeapon;
         private WeaponScript SelectedWeaponScript => weapons.Find(weapon => weapon.Weapon == SelectedWeapon);
 
-        internal int Ammo
+        internal int Ammo => GetAmmo(SelectedWeapon);
+
+        private int GetAmmo(WeaponType weaponType)
         {
-            get => _weapons.GetValueOrDefault(SelectedWeapon, 0);
-            private set => _weapons[SelectedWeapon] = value;
+            int ammo = 0;
+            foreach (WeaponScript weapon in weapons)
+                if (weapon != null && weapon.Weapon == weaponType)
+                    ammo += weapon.Ammo;
+
+            return Math.Min(ammo, int.MaxValue);
         }
 
         protected virtual void Awake()
@@ -55,9 +60,6 @@ namespace WarThunderClone
 
             foreach (Pylon pylon in pylons)
                 pylon.Initialize(rigidbody);
-
-            for (int i = 0; i < weaponsTypes.Count; ++i)
-                _weapons.Add(weaponsTypes[i], ammos[i]);
         }
 
         internal void CycleWeapon()
@@ -78,16 +80,6 @@ namespace WarThunderClone
         }
 
         internal virtual void FireWeaponStop() => SelectedWeaponScript.FireWeaponStop();
-
-        internal bool TryConsumeAmmo(WeaponType weapon)
-        {
-            int ammo = _weapons[weapon];
-            if (ammo <= 0)
-                return false;
-
-            _weapons[weapon] = ammo - 1;
-            return true;
-        }
 
         internal void InstantiateUI()
         {

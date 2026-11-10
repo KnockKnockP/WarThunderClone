@@ -19,6 +19,7 @@ namespace WarThunderClone
         private double _nextShootTime;
 
         internal bool IsFiring { get; private set; }
+        internal override int Ammo => int.MaxValue;
         internal Transform MuzzlePoint => muzzlePoint;
         internal float MuzzleSpeed => muzzleSpeed;
 

@@ -10,6 +10,8 @@ namespace WarThunderClone
 
         internal WeaponType Weapon => weaponType;
 
+        internal abstract int Ammo { get; }
+
         internal abstract void FireWeaponStart();
         internal virtual void FireWeaponStop() { }
     }

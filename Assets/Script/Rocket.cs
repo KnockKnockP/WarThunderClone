@@ -9,6 +9,8 @@ namespace WarThunderClone
 
         protected float MotorThrust { get; private set; }
 
+        internal override int Ammo => rocketMotor.Ignited ? 0 : 1;
+
         protected virtual void FixedUpdate()
         {
             MotorThrust = rocketMotor.Simulate();
