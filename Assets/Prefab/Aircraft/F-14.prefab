@@ -552,7 +552,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 11400000, guid: 90cf9ae55cd04d03b2973f906be7467e, type: 3}
   roundsPerMinute: 6000
   damage: 10
-  muzzleSpeed: 1000
+  muzzleSpeed: 1030
   aircraft: {fileID: 3209361142880452218}
   ammo: 675
 --- !u!1 &1637503895988658283

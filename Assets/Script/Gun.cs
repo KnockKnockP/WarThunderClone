@@ -24,43 +24,9 @@ namespace WarThunderClone
 
         internal Vector3 MuzzleVelocity => muzzlePoint.forward * muzzleSpeed + rigidbody.GetPointVelocity(muzzlePoint.position);
 
-        internal Vector3 GetBulletPosition(float time) => muzzlePoint.position + MuzzleVelocity * time + Physics.gravity * (0.5f * time * time);
-
         protected virtual bool CanFire => isActiveAndEnabled;
 
         private void FixedUpdate() => FireShots(true);
-        
-        internal Vector3 TryGetImpactPoint()
-        {
-            Vector3 previous = muzzlePoint.position, point = previous;
-            int mask = Physics.AllLayers & ~(1 << bulletPrefab.gameObject.layer);
-            for (float time = 0f; time < bulletPrefab.LifeTime; time = Mathf.Min(time + 0.1f, bulletPrefab.LifeTime))
-            {
-                point = GetBulletPosition(time);
-                Vector3 direction = point - previous;
-                RaycastHit closest = default;
-                bool hasHit = false;
-                foreach (RaycastHit hit in Physics.SphereCastAll(previous,
-                                                                 bulletPrefab.Radius,
-                                                                 direction.normalized,
-                                                                 direction.magnitude,
-                                                                 mask,
-                                                                 QueryTriggerInteraction.Ignore))
-                {
-                    if (hit.collider.transform.IsChildOf(transform) || (hasHit && hit.distance >= closest.distance))
-                        continue;
-
-                    closest = hit;
-                    hasHit = true;
-                }
-
-                if (hasHit)
-                    return closest.point;
-
-                previous = point;
-            }
-            return point;
-        }
 
         internal override void FireWeaponStart()
         {
@@ -112,6 +78,18 @@ namespace WarThunderClone
         }
 
         protected virtual bool TryConsumeAmmo() => true;
+        
+        internal bool TryGetImpactPoint(out Vector3 impactPoint)
+        {
+            int mask = Physics.AllLayers & ~(1 << bulletPrefab.gameObject.layer);
+            return Ballistics.TryPredictImpact(muzzlePoint.position,
+                                               MuzzleVelocity,
+                                               0f,
+                                               bulletPrefab.LifeTime,
+                                               mask,
+                                               Owner != null ? Owner : transform,
+                                               out impactPoint);
+        }
 
         private void OnDisable() => IsFiring = false;
     }

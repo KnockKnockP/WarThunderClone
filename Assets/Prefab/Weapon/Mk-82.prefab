@@ -97,6 +97,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Bomb
   weaponType: 3
   rigidbody: {fileID: 7111080766832823637}
+  referenceArea: 0.05856
+  dragCoefficient: 0.15
+  maximumPredictionTime: 120
+  predictionRadius: 0.16
+  impactLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
 --- !u!1 &6981897167163779269
 GameObject:
   m_ObjectHideFlags: 0

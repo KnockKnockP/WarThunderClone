@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: F-14Loadout
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14AircraftLoadoutDefinition
   leftOuterPylonSide: 2
-  leftOuterPylonBottom: 2
+  leftOuterPylonBottom: 3
   rightOuterPylonSide: 2
-  rightOuterPylonBottom: 2
+  rightOuterPylonBottom: 3

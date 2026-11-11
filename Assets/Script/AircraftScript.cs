@@ -149,6 +149,8 @@ namespace WarThunderClone
 
         internal WeaponScript GetNextWeapon() => GetNextWeapon(out _);
 
+        internal Vector3 GetPointVelocity(Vector3 position) => rigidbody.GetPointVelocity(position);
+
         private WeaponScript GetNextWeapon(out Pylon sourcePylon)
         {
             sourcePylon = null;
