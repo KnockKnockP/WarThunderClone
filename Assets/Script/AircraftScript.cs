@@ -17,6 +17,13 @@ namespace WarThunderClone
 
         [Header("Pylons"), SerializeField] protected Pylon[] pylons;
 
+        [Header("Countermeasures"), SerializeField] private Transform dispenser;
+        
+        [Header("Flares"), SerializeField] private Flare flarePrefab;
+        [Min(0), SerializeField] private int flareCount;
+        //m/s
+        [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
+
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
         
@@ -43,6 +50,8 @@ namespace WarThunderClone
         internal WeaponType SelectedWeapon;
 
         internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
+
+        internal int FlareCount => flareCount;
 
         private bool _loadoutInitialized;
         private WeaponScript _firingWeapon;
@@ -142,14 +151,25 @@ namespace WarThunderClone
             FireWeaponStop();
             UpdateWeaponTypes();
 
-            SelectedWeapon = _weaponTypes.Count > 0
-                ? _weaponTypes[(_weaponTypes.IndexOf(SelectedWeapon) + 1) % _weaponTypes.Count]
-                : WeaponType.None;
+            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[(_weaponTypes.IndexOf(SelectedWeapon) + 1) % _weaponTypes.Count] : WeaponType.None;
         }
 
         internal WeaponScript GetNextWeapon() => GetNextWeapon(out _);
 
         internal Vector3 GetPointVelocity(Vector3 position) => rigidbody.GetPointVelocity(position);
+
+        internal void DispenseFlare()
+        {
+            if (flareCount <= 0)
+                return;
+            
+            Flare flare = Instantiate(flarePrefab,
+                                      dispenser.position,
+                                      dispenser.rotation);
+            flare.Initialize(GetPointVelocity(dispenser.position) + dispenser.forward * flareEjectionSpeed);
+            
+            --flareCount;
+        }
 
         private WeaponScript GetNextWeapon(out Pylon sourcePylon)
         {

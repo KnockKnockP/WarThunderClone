@@ -9,7 +9,8 @@ namespace WarThunderClone
         {
             Cycle,
             FireStart,
-            FireStop
+            FireStop,
+            DispenseFlare
         }
 
         private AircraftScript _aircraft;
@@ -52,6 +53,10 @@ namespace WarThunderClone
                     case WeaponCommand.FireStop:
                         _aircraft.FireWeaponStop();
                         break;
+
+                    case WeaponCommand.DispenseFlare:
+                        _aircraft.DispenseFlare();
+                        break;
                 }
             }
         }
@@ -74,10 +79,7 @@ namespace WarThunderClone
             Stick.z = Smooth(Stick.z, keyboard.z);
         }
 
-        private void UpdateThrottle()
-        {
-            SetThrottle(Throttle + Input.mouseScrollDelta.y * 0.1f);
-        }
+        private void UpdateThrottle() => SetThrottle(Throttle + Input.mouseScrollDelta.y * 0.1f);
         
         private void UpdateWeapons()
         {
@@ -89,6 +91,9 @@ namespace WarThunderClone
             
             if (Input.GetMouseButtonUp(0))
                 _weaponCommands.Enqueue(WeaponCommand.FireStop);
+
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+                _weaponCommands.Enqueue(WeaponCommand.DispenseFlare);
         }
         
         private void OnDisable() => ClearWeaponCommands();

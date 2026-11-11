@@ -37,15 +37,5 @@ namespace WarThunderClone
 
             return null;
         }
-
-        protected override void OnDestroy()
-        {
-            return;
-            
-            foreach (AircraftLoadoutDefinition loadout in _loadouts.Values)
-                Destroy(loadout);
-
-            base.OnDestroy();
-        }
     }
 }
