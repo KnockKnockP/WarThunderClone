@@ -8,6 +8,7 @@ using UnityEditor;
 
 namespace WarThunderClone
 {
+    [DefaultExecutionOrder(-100)]
     internal sealed class Pylon : MonoBehaviour
     {
         [Serializable]
@@ -17,11 +18,24 @@ namespace WarThunderClone
             public WeaponScript prefab;
         }
 
+        private struct Attachment
+        {
+            public Rigidbody Body;
+            public Vector3 LocalPosition;
+            public Quaternion LocalRotation;
+            public RigidbodyInterpolation Interpolation;
+        }
+
         [SerializeField] private Slot[] slots;
 
         private Rigidbody _aircraft;
         private readonly List<WeaponScript> _weapons = new();
-        
+        private readonly Dictionary<WeaponScript, Attachment> _attachments = new();
+
+        private void FixedUpdate() => SynchronizeAttachedBodies();
+
+        private void LateUpdate() => SynchronizeAttachedBodies();
+
         private static void IgnoreOwnerCollisions(WeaponScript weapon)
         {
             Collider[] weaponColliders = weapon.GetComponentsInChildren<Collider>(), ownerColliders = weapon.Owner.GetComponentsInChildren<Collider>();
@@ -38,7 +52,7 @@ namespace WarThunderClone
                 }
             }
         }
-        
+
         internal void SetLoadout(params WeaponScript[] prefabs)
         {
             for (int i = 0; i < slots.Length; ++i)
@@ -57,6 +71,18 @@ namespace WarThunderClone
                 WeaponScript weaponScript = Instantiate(slot.prefab, slot.mount);
                 _weapons.Add(weaponScript);
 
+                Rigidbody body = weaponScript.GetComponent<Rigidbody>();
+                _attachments.Add(weaponScript, new Attachment
+                {
+                    Body = body,
+                    LocalPosition = weaponScript.transform.localPosition,
+                    LocalRotation = weaponScript.transform.localRotation,
+                    Interpolation = body.interpolation
+                });
+
+                body.interpolation = RigidbodyInterpolation.None;
+                body.isKinematic = true;
+
                 weaponScript.Owner = owner != null ? owner : _aircraft.transform;
                 IgnoreOwnerCollisions(weaponScript);
             }
@@ -67,6 +93,21 @@ namespace WarThunderClone
             foreach (WeaponScript weapon in _weapons)
                 if (weapon != null)
                     IgnoreOwnerCollisions(weapon);
+        }
+
+        internal void SynchronizeAttachedBodies()
+        {
+            foreach (WeaponScript weapon in _weapons)
+            {
+                if (weapon == null)
+                    continue;
+
+                Attachment attachment = _attachments[weapon];
+                weapon.transform.SetLocalPositionAndRotation(attachment.LocalPosition, attachment.LocalRotation);
+                attachment.Body.position = weapon.transform.position;
+                attachment.Body.rotation = weapon.transform.rotation;
+                attachment.Body.PublishTransform();
+            }
         }
 
         internal void GetWeaponTypes(List<WeaponType> weaponTypes)
@@ -98,10 +139,15 @@ namespace WarThunderClone
                     weapon.Weapon != weaponType ||
                     weapon.Ammo <= 0)
                     continue;
-                
+
+                SynchronizeAttachedBodies();
                 weapon.transform.parent = null;
-                
-                Rigidbody rigidbody = weapon.GetComponent<Rigidbody>();
+
+                Attachment attachment = _attachments[weapon];
+                Rigidbody rigidbody = attachment.Body;
+                rigidbody.interpolation = attachment.Interpolation;
+                _attachments.Remove(weapon);
+
                 rigidbody.isKinematic = false;
                 if (_aircraft != null)
                 {
@@ -110,7 +156,7 @@ namespace WarThunderClone
                 }
 
                 _weapons.RemoveAt(i);
-                
+
                 IgnoreOwnerCollisions(weapon);
                 GameManager.Instance.RegisterPlayerProjectile(weapon.transform, weapon.Owner);
                 weapon.FireWeaponStart();
@@ -120,7 +166,7 @@ namespace WarThunderClone
             return false;
         }
     }
-    
+
 #if UNITY_EDITOR
     [CustomEditor(typeof(Pylon))]
     internal sealed class PylonEditor : Editor

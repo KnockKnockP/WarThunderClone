@@ -67,6 +67,10 @@ namespace WarThunderClone
             rigidbody.linearVelocity = state.Velocity;
             rigidbody.angularVelocity = state.AngularVelocity;
             rigidbody.PublishTransform();
+
+            foreach (Pylon pylon in pylons)
+                pylon.SynchronizeAttachedBodies();
+
             aircraftInput.SetThrottle(state.Throttle);
             
             ResetTelemetry();
