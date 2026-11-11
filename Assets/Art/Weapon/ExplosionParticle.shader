@@ -1,9 +1,15 @@
 Shader "WarThunderClone/Explosion Particle"
 {
+    Properties
+    {
+        [HDR] _TintColor ("Tint Color", Color) = (1, 1, 1, 1)
+        [Enum(UnityEngine.Rendering.BlendMode)] _DestinationBlend ("Destination Blend", Float) = 10
+    }
+
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderType"="Transparent" }
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend SrcAlpha [_DestinationBlend]
         ZWrite Off
         Cull Off
 
@@ -13,6 +19,8 @@ Shader "WarThunderClone/Explosion Particle"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+
+            float4 _TintColor;
 
             struct Vertex
             {
@@ -40,6 +48,7 @@ Shader "WarThunderClone/Explosion Particle"
             float4 frag(Fragment input) : SV_Target
             {
                 float radiusSquared = dot(input.uv, input.uv);
+                input.color *= _TintColor;
                 input.color.a *= 1 - smoothstep(0.1, 1, radiusSquared);
                 return input.color;
             }
