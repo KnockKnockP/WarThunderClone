@@ -99,11 +99,13 @@ MonoBehaviour:
   rigidbody: {fileID: 7111080766832823637}
   referenceArea: 0.05856
   dragCoefficient: 0.15
-  maximumPredictionTime: 120
-  predictionRadius: 0.16
   impactLayers:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 379
+  explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
+  blastRadius: 50
+  blastDamage: 300
+  explosionVisualScale: 50
 --- !u!1 &6981897167163779269
 GameObject:
   m_ObjectHideFlags: 0

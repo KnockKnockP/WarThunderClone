@@ -229,6 +229,10 @@ MonoBehaviour:
   proximityFuzeLayer:
     serializedVersion: 2
     m_Bits: 64
+  explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
+  blastRadius: 20
+  blastDamage: 200
+  explosionVisualScale: 10
   pnValue: 3
   seeker: {fileID: 3433986652127234422}
   filterTime: 0.05

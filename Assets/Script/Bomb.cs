@@ -10,13 +10,37 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float dragCoefficient = 0.15f;
         [SerializeField] private LayerMask impactLayers = Physics.DefaultRaycastLayers;
 
-        private bool _released;
+        [Header("Explosion"), SerializeField] private Explosion explosionPrefab;
+        
+        //m
+        [Min(0f), SerializeField] private float blastRadius = 50f,
+                                                blastDamage = 300f,
+                                                explosionVisualScale = 20f;
+
+        private bool _released, _detonated;
 
         internal override int Ammo => _released ? 0 : 1;
 
         private float DragAreaPerMass => dragCoefficient * referenceArea / rigidbody.mass;
 
         internal Vector3 ReleasePosition => rigidbody.worldCenterOfMass;
+        
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (!_released || _detonated)
+                return;
+
+            _detonated = true;
+            
+            ContactPoint contact = collision.GetContact(0);
+            Vector3 position = contact.point + contact.normal * 0.05f;
+            explosionPrefab.Explode(position,
+                                    blastRadius,
+                                    blastDamage,
+                                    explosionVisualScale);
+
+            Destroy(gameObject);
+        }
 
         internal override void FireWeaponStart()
         {
@@ -45,13 +69,5 @@ namespace WarThunderClone
                                                                                                                          impactLayers,
                                                                                                                          Owner != null ? Owner : transform,
                                                                                                                          out impactPoint);
-
-        private void OnCollisionEnter(Collision collision)
-        {
-            if (_released)
-                Destroy(gameObject);
-            
-            Debug.Log("Mk-82 Fuze");
-        }
     }
 }

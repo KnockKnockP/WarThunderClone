@@ -14,12 +14,20 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float proximityFuzeRadius = 9f;
 
         [SerializeField] private LayerMask proximityFuzeLayer;
+
+        [Header("Explosion"), SerializeField] private Explosion explosionPrefab;
+        [Min(0f), SerializeField] private float blastRadius = 20f,
+                                                blastDamage = 50f,
+                                                explosionVisualScale = 5f;
         
         [Header("Proportional Navigation"), Min(0f), SerializeField] protected float pnValue = 3f;
 
         private float _launchTime;
+        private bool _detonated;
 
         internal bool Launched { get; private set; }
+
+        private void OnCollisionEnter(Collision collision) => Detonate();
 
         internal override void FireWeaponStart() => Launch();
 
@@ -70,9 +78,15 @@ namespace WarThunderClone
 
         private void Detonate()
         {
-            Debug.Log("Proxy fuze.");
+            if (_detonated)
+                return;
+
+            _detonated = true;
             
-            enabled = false;
+            explosionPrefab.Explode(transform.position,
+                                    blastRadius,
+                                    blastDamage,
+                                    explosionVisualScale);
             Destroy(gameObject);
         }
 
