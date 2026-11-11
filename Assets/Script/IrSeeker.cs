@@ -15,7 +15,9 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float foR = 80f, gimbalSpeed = 20f;
         [SerializeField] private IrBand irBand = IrBand.MWIR;
         //W/m^2
-        [SerializeField] private float minimumIntensity = 0.00000015f;
+        [Min(0f), SerializeField] private float minimumIntensity = 0.00000035f;
+
+        [Header("Atmospheric Transmission"), Min(0f), SerializeField] private float atmosphericExtinction = 0.1f;
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask;
         
@@ -62,7 +64,9 @@ namespace WarThunderClone
                 if (angle > halfFov || distanceSquared == 0f)
                     continue;
 
-                float intensity = irSource.GetCurrentIntensity(irBand, origin), signal = intensity / distanceSquared;
+                float intensity = irSource.GetCurrentIntensity(irBand, origin),
+                      transmission = Atmosphere.GetIrTransmission(origin, irSource.transform.position, atmosphericExtinction),
+                      signal = intensity / distanceSquared * transmission;
                 if (signal < minimumIntensity)
                     continue;
 

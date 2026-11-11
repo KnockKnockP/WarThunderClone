@@ -8,7 +8,6 @@ using UnityEditor;
 
 namespace WarThunderClone
 {
-    [DefaultExecutionOrder(-100)]
     internal sealed class Pylon : MonoBehaviour
     {
         [Serializable]

@@ -39,7 +39,7 @@ namespace WarThunderClone
         [Header("Propulsion"), Min(0f), SerializeField] private float maximumThrust = 238000f;
         [Min(0f), SerializeField] private float thrustLapse = 0.7f;
         
-        private float DensityRatio => Mathf.Exp(-rigidbody.position.y / 8500f);
+        private float DensityRatio => Atmosphere.GetDensityRatio(rigidbody.position.y);
 
         internal float MinimumG => minimumG;
         
@@ -78,14 +78,15 @@ namespace WarThunderClone
                   lift = Mathf.Clamp(liftSlope * alpha,
                                      -maximumLiftCoefficient,
                                      maximumLiftCoefficient),
-                  drag = inducedDrag * lift * lift + zeroLiftDrag * dragRise.Evaluate(Mach);
+                  side = sideSlope * beta,
+                  drag = inducedDrag * (lift * lift + side * side) + zeroLiftDrag * dragRise.Evaluate(Mach);
 
             Vector3 direction = velocity / speed,
                     liftAxis = Vector3.ProjectOnPlane(rigidbody.rotation * Vector3.up, direction).normalized,
                     sideAxis = Vector3.ProjectOnPlane(rigidbody.rotation * Vector3.right, direction).normalized,
                     force = liftAxis * (pressure * lift)
                             - direction * (pressure * drag)
-                            - sideAxis * (pressure * sideSlope * beta)
+                            - sideAxis * (pressure * side)
                             + baseForce;
             
             float weight = rigidbody.mass * Physics.gravity.magnitude,

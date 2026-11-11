@@ -150,6 +150,8 @@ namespace WarThunderClone
                 : WeaponType.None;
         }
 
+        internal WeaponScript GetNextWeapon() => GetNextWeapon(out _);
+
         private WeaponScript GetNextWeapon(out Pylon sourcePylon)
         {
             sourcePylon = null;

@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    [DefaultExecutionOrder(-10)]
     internal sealed class DummyAAAScript : MonoBehaviour, IHealth
     {
         [Header("Dependencies"), SerializeField] private Gun gun;
