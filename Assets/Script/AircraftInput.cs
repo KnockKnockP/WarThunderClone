@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    [RequireComponent(typeof(AircraftScript))]
     internal sealed class AircraftInput : MonoBehaviour
     {
         private enum WeaponCommand

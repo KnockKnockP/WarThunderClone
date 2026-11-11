@@ -59,12 +59,7 @@ namespace WarThunderClone
             
             _selectedLoadout = LoadoutManager.Instance.GetLoadout(aircraft);
             if (_selectedLoadout != null)
-            {
-                _selectedLoadout.Validate();
                 _selectedLoadout.BuildUI(this);
-            }
-            //else
-            //    AddText("Customization for this aircraft is not available yet.");
         }
 
         internal void AddText(string text) => Instantiate(textPrefab, loadoutContent).text = text;
@@ -78,11 +73,7 @@ namespace WarThunderClone
             Instantiate(dropdownPrefab, loadoutContent).Initialize(text,
                                                                    options,
                                                                    selection,
-                                                                   value =>
-                                                                   {
-                                                                       onChanged(value);
-                                                                       loadout.Validate();
-                                                                   });
+                                                                   onChanged);
         }
     }
 }

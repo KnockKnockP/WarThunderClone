@@ -4,6 +4,7 @@ namespace WarThunderClone
     {
         None,
         M61A1,
-        AIM_9L
+        AIM_9L,
+        Mk_82
     }
 }

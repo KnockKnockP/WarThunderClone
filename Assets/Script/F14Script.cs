@@ -41,8 +41,22 @@ namespace WarThunderClone
                 return;
 
             LoadoutManager manager = LoadoutManager.Instance;
-            pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.leftOuterPylonSide), manager.GetWeaponPrefab(f14Loadout.leftOuterPylonBottom));
-            pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.rightOuterPylonSide), manager.GetWeaponPrefab(f14Loadout.rightOuterPylonBottom));
+            pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.leftOuterPylonSide), 0);
+            pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.rightOuterPylonSide), 0);
+
+            WeaponScript mk82 = manager.GetWeaponPrefab(WeaponType.Mk_82);
+            if (f14Loadout.leftOuterPylonBottom == WeaponType.Mk_82)
+            {
+                pylons[0].SetLoadout(mk82, 1);
+                pylons[0].SetLoadout(mk82, 2);
+            } else
+                pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.leftOuterPylonBottom), 1);
+            if (f14Loadout.rightOuterPylonBottom == WeaponType.Mk_82)
+            {
+                pylons[1].SetLoadout(mk82, 1);
+                pylons[1].SetLoadout(mk82, 2);
+            } else
+                pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.rightOuterPylonBottom), 1);
         }
 
         protected override void Start()

@@ -1972,6 +1972,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f0145d560e074bc44836e7756ff9e05f, type: 2}
   weaponPrefabs:
   - {fileID: 1785201590994045384, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
+  - {fileID: 5771410034545000938, guid: 4940658642ac9c24c957b0645d6c555b, type: 3}
 --- !u!224 &2138416990
 RectTransform:
   m_ObjectHideFlags: 0

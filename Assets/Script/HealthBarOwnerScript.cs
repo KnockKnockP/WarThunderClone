@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 namespace WarThunderClone
 {
-    [RequireComponent(typeof(IHealth))]
     internal sealed class HealthBarOwnerScript : MonoBehaviour
     {
         [SerializeField] private Slider healthBarPrefab;

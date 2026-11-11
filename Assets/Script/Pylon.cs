@@ -52,11 +52,13 @@ namespace WarThunderClone
             }
         }
 
-        internal void SetLoadout(params WeaponScript[] prefabs)
-        {
-            for (int i = 0; i < slots.Length; ++i)
-                slots[i].prefab = prefabs[i];
-        }
+        //internal void SetLoadout(params WeaponScript[] prefabs)
+        //{
+        //    for (int i = 0; i < slots.Length; ++i)
+        //        slots[i].prefab = prefabs[i];
+        //}
+
+        internal void SetLoadout(WeaponScript prefab, int index) => slots[index].prefab = prefab;
 
         internal void Initialize(Rigidbody aircraft, Transform owner = null)
         {

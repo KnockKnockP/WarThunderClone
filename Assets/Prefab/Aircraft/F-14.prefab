@@ -517,6 +517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14Script
   rigidbody: {fileID: 1342155733234267757}
+  aircraftInput: {fileID: 6515638541492425486}
   uiPrefab: {fileID: 741785631597957335, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
   maxHealth: 100
   weapons:
@@ -525,7 +526,6 @@ MonoBehaviour:
   - {fileID: 6993136344864269752}
   - {fileID: 5995110820496145426}
   aeroBody: {fileID: 989285375014258095}
-  aircraftInput: {fileID: 6515638541492425486}
   leftElevator: {fileID: 5626422364992784360}
   rightElevator: {fileID: 2244496191833097444}
   leftSpoiler: {fileID: 889389239627097283}
@@ -1873,6 +1873,10 @@ PrefabInstance:
     - target: {fileID: 2875722628627993612, guid: c2a2a252fa97d1a43aeb3eb3c7f8a39e, type: 3}
       propertyPath: m_Name
       value: RightPylon
+      objectReference: {fileID: 0}
+    - target: {fileID: 3265448498069126163, guid: c2a2a252fa97d1a43aeb3eb3c7f8a39e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.36
       objectReference: {fileID: 0}
     - target: {fileID: 5318018880178342140, guid: c2a2a252fa97d1a43aeb3eb3c7f8a39e, type: 3}
       propertyPath: m_LocalPosition.x

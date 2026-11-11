@@ -82,10 +82,7 @@ namespace WarThunderClone
                 return;
 
             if (loadout != null)
-            {
-                loadout.Validate();
                 ConfigureLoadout(loadout);
-            }
             
             Transform weaponOwner = owner != null ? owner : transform;
             foreach (WeaponScript weapon in weapons)

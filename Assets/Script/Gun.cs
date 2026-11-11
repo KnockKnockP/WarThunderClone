@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    [RequireComponent(typeof(IHealth))]
     internal class Gun : WeaponScript
     {
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;

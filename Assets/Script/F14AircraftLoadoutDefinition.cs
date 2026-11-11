@@ -10,6 +10,13 @@ namespace WarThunderClone
             WeaponType.None,
             WeaponType.AIM_9L
         };
+
+        private static readonly WeaponType[] OuterPylonBottomSelections =
+        {
+            WeaponType.None,
+            WeaponType.AIM_9L,
+            WeaponType.Mk_82
+        };
         
         public WeaponType leftOuterPylonSide = WeaponType.AIM_9L;
         public WeaponType leftOuterPylonBottom = WeaponType.AIM_9L;
@@ -19,8 +26,6 @@ namespace WarThunderClone
 
         internal override AircraftType Aircraft => AircraftType.F_14;
 
-        internal override void Validate() {}
-
         internal override void BuildUI(HangarScript hangarScript)
         {
             hangarScript.AddText("Left Outer Pylon");
@@ -29,7 +34,7 @@ namespace WarThunderClone
                                      leftOuterPylonSide, 
                                      value => leftOuterPylonSide = value);
             hangarScript.AddDropdown("Bottom Mount",
-                                     OuterPylonSelections,
+                                     OuterPylonBottomSelections,
                                      leftOuterPylonBottom,
                                      value => leftOuterPylonBottom = value);
 
@@ -39,7 +44,7 @@ namespace WarThunderClone
                                      rightOuterPylonSide,
                                      value => rightOuterPylonSide = value);
             hangarScript.AddDropdown("Bottom Mount",
-                                     OuterPylonSelections,
+                                     OuterPylonBottomSelections,
                                      rightOuterPylonBottom,
                                      value => rightOuterPylonBottom = value);
         }
