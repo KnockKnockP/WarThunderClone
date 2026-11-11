@@ -130,40 +130,44 @@ namespace WarThunderClone
             return Math.Min(ammo, int.MaxValue);
         }
 
+        internal WeaponScript GetNextWeapon(WeaponType weaponType)
+        {
+            foreach (WeaponScript weapon in _weapons)
+                if (weapon != null &&
+                    weapon.Weapon == weaponType &&
+                    weapon.Ammo > 0)
+                    return weapon;
+
+            return null;
+        }
+
         internal bool TryDetach(WeaponType weaponType)
         {
-            for (int i = 0; i < _weapons.Count; i++)
+            WeaponScript weapon = GetNextWeapon(weaponType);
+            if (weapon == null)
+                return false;
+
+            SynchronizeAttachedBodies();
+            weapon.transform.parent = null;
+
+            Attachment attachment = _attachments[weapon];
+            Rigidbody rigidbody = attachment.Body;
+            rigidbody.interpolation = attachment.Interpolation;
+            _attachments.Remove(weapon);
+
+            rigidbody.isKinematic = false;
+            if (_aircraft != null)
             {
-                WeaponScript weapon = _weapons[i];
-                if (weapon == null ||
-                    weapon.Weapon != weaponType ||
-                    weapon.Ammo <= 0)
-                    continue;
-
-                SynchronizeAttachedBodies();
-                weapon.transform.parent = null;
-
-                Attachment attachment = _attachments[weapon];
-                Rigidbody rigidbody = attachment.Body;
-                rigidbody.interpolation = attachment.Interpolation;
-                _attachments.Remove(weapon);
-
-                rigidbody.isKinematic = false;
-                if (_aircraft != null)
-                {
-                    rigidbody.linearVelocity = _aircraft.GetPointVelocity(rigidbody.worldCenterOfMass);
-                    rigidbody.angularVelocity = _aircraft.angularVelocity;
-                }
-
-                _weapons.RemoveAt(i);
-
-                IgnoreOwnerCollisions(weapon);
-                GameManager.Instance.RegisterPlayerProjectile(weapon.transform, weapon.Owner);
-                weapon.FireWeaponStart();
-                return true;
+                rigidbody.linearVelocity = _aircraft.GetPointVelocity(rigidbody.worldCenterOfMass);
+                rigidbody.angularVelocity = _aircraft.angularVelocity;
             }
 
-            return false;
+            _weapons.Remove(weapon);
+
+            IgnoreOwnerCollisions(weapon);
+            GameManager.Instance.RegisterPlayerProjectile(weapon.transform, weapon.Owner);
+            weapon.FireWeaponStart();
+            return true;
         }
     }
 

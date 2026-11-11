@@ -150,35 +150,52 @@ namespace WarThunderClone
                 : WeaponType.None;
         }
 
+        private WeaponScript GetNextWeapon(out Pylon sourcePylon)
+        {
+            sourcePylon = null;
+            if (SelectedWeapon == WeaponType.None)
+                return null;
+
+            foreach (WeaponScript weapon in weapons)
+                if (weapon != null &&
+                    weapon.Weapon == SelectedWeapon &&
+                    weapon.Ammo > 0)
+                    return weapon;
+
+            foreach (Pylon pylon in pylons)
+            {
+                WeaponScript weapon = pylon.GetNextWeapon(SelectedWeapon);
+                if (weapon == null)
+                    continue;
+
+                sourcePylon = pylon;
+                return weapon;
+            }
+
+            return null;
+        }
+
         internal virtual void FireWeaponStart()
         {
-            if (SelectedWeapon == WeaponType.None)
+            WeaponScript weapon = GetNextWeapon(out Pylon sourcePylon);
+            if (weapon == null)
             {
                 FireWeaponStop();
                 return;
             }
 
-            foreach (WeaponScript weapon in weapons)
+            if (sourcePylon != null)
             {
-                if (weapon == null ||
-                    weapon.Weapon != SelectedWeapon ||
-                    weapon.Ammo <= 0)
-                    continue;
-
-                if (_firingWeapon != weapon)
-                    FireWeaponStop();
-
-                _firingWeapon = weapon;
-                weapon.FireWeaponStart();
+                FireWeaponStop();
+                sourcePylon.TryDetach(weapon.Weapon);
                 return;
             }
 
-            FireWeaponStop();
+            if (_firingWeapon != weapon)
+                FireWeaponStop();
 
-            if (pylons != null)
-                foreach (Pylon pylon in pylons)
-                    if (pylon != null && pylon.TryDetach(SelectedWeapon))
-                        return;
+            _firingWeapon = weapon;
+            weapon.FireWeaponStart();
         }
 
         internal virtual void FireWeaponStop()
