@@ -12,12 +12,10 @@ namespace WarThunderClone
 
         protected override void UpdateSensor()
         {
-            Vector3 previousIrSourceDirection = seeker.IrSourceDirection;
             seeker.Simulate();
 
-            Vector3 newLosRate = Vector3.Cross(previousIrSourceDirection, seeker.IrSourceDirection) / Time.deltaTime;
             _losRate = Vector3.Lerp(_losRate,
-                                    newLosRate,
+                                    seeker.IrSourceAngularVelocity,
                                     1f - Mathf.Exp(-Time.deltaTime / filterTime));
         }
 

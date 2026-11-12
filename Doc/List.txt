@@ -1,5 +1,7 @@
 //4. AIM-9M
 11. R-73
+11 + 1 && 19 - 1: MiG-29 Fake R-73 HUD
+19. MiG-29 HMS
 12. Radar, STT, RWS
 13. Generic Radar UI
 14. AIM-7M
@@ -7,7 +9,6 @@
 16. Generic RWR
 17. R-27ER
 18. MiG-29 STT HUD
-19. MiG-29 HMS
 20. SAM
 21. F-16
 22. AGM-88 (HAS)

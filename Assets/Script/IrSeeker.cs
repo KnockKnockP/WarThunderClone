@@ -32,13 +32,29 @@ namespace WarThunderClone
         private Vector3 _worldSeekerDirection;
         internal bool HasIrSource { get; private set; }
         internal Vector3 IrSourceDirection { get; private set; }
+        //radians/s
+        internal Vector3 IrSourceAngularVelocity { get; private set; }
+        internal Vector3 PredictedIrSourceDirection { get; private set; }
+
+        private static Vector3 RotateDirectionTowards(Vector3 current,
+                                                      Vector3 target,
+                                                      float maximumAngle)
+        {
+            float angle = Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
+            return angle > 0f ? Vector3.Slerp(current,
+                                              target,
+                                              Mathf.Min(1f, maximumAngle / angle)) : current;
+        }
 
         internal void Simulate()
         {
             //TODO: This code lacks background / seeker noise.
             GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
 
+            Vector3 previousDirection = IrSourceDirection;
             UpdateSeeker();
+            UpdateAngularVelocity(previousDirection);
+            UpdatePrediction();
             UpdateGimbal();
 
             _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
@@ -47,9 +63,9 @@ namespace WarThunderClone
         private Vector3 GetLocalGimbalDirection()
         {
             Vector3 direction = _worldSeekerDirection.sqrMagnitude > 0f ? Quaternion.Inverse(_transform.rotation) * _worldSeekerDirection : (Vector3.forward + GimbalDirectionOffset).normalized;
-            return Vector3.RotateTowards(Vector3.forward,
-                                         direction, foR * 0.5f * Mathf.Deg2Rad,
-                                         0f);
+            return RotateDirectionTowards(Vector3.forward,
+                                          direction,
+                                          foR * 0.5f * Mathf.Deg2Rad);
         }
 
         private void UpdateSeeker()
@@ -94,17 +110,35 @@ namespace WarThunderClone
             IrSourceIntensity = HasIrSource ? candidateIntensity : 0f;
         }
 
+        private void UpdateAngularVelocity(Vector3 previousDirection)
+        {
+            IrSourceAngularVelocity = Vector3.zero;
+            if (!HasIrSource ||
+                previousDirection.sqrMagnitude == 0f ||
+                Time.deltaTime <= 0f)
+                return;
+
+            Vector3 axis = Vector3.Cross(previousDirection, IrSourceDirection);
+            float sine = axis.magnitude, cosine = Vector3.Dot(previousDirection, IrSourceDirection);
+            if (sine > 0f)
+                IrSourceAngularVelocity = axis / sine * (Mathf.Atan2(sine, cosine) / Time.deltaTime);
+        }
+
+        private void UpdatePrediction()
+        {
+            float angularSpeed = IrSourceAngularVelocity.magnitude;
+            PredictedIrSourceDirection = angularSpeed > 0f ? Quaternion.AngleAxis(angularSpeed * Time.deltaTime * Mathf.Rad2Deg, IrSourceAngularVelocity / angularSpeed) * IrSourceDirection : IrSourceDirection;
+        }
+
         private void UpdateGimbal()
         {
-            Vector3 toSource = HasIrSource ? Quaternion.Inverse(_transform.rotation) * IrSourceDirection : Vector3.forward, limitedGimbal = Vector3.RotateTowards(Vector3.forward,
-                                                                                                                                                                  toSource,
-                                                                                                                                                                  foR * 0.5f * Mathf.Deg2Rad,
-                                                                                                                                                                  0f);
+            Vector3 toSource = HasIrSource ? Quaternion.Inverse(_transform.rotation) * PredictedIrSourceDirection : Vector3.forward, limitedGimbal = RotateDirectionTowards(Vector3.forward,
+                                                                                                                                                                            toSource,
+                                                                                                                                                                            foR * 0.5f * Mathf.Deg2Rad);
 
-            GimbalDirectionOffset = Vector3.RotateTowards((Vector3.forward + GimbalDirectionOffset).normalized,
-                                                          limitedGimbal,
-                                                          gimbalSpeed * Mathf.Deg2Rad * Time.deltaTime,
-                                                          0f) - Vector3.forward;
+            GimbalDirectionOffset = RotateDirectionTowards((Vector3.forward + GimbalDirectionOffset).normalized,
+                                                           limitedGimbal,
+                                                           gimbalSpeed * Mathf.Deg2Rad * Time.deltaTime) - Vector3.forward;
         }
 
 #if UNITY_EDITOR
