@@ -6467,7 +6467,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 2467084155453087936}
@@ -7776,6 +7776,7 @@ GameObject:
   - component: {fileID: 8574492113341856093}
   - component: {fileID: 8343755672676309469}
   - component: {fileID: 4738166375894383491}
+  - component: {fileID: 8100000000000000300}
   - component: {fileID: 3296667147063075417}
   m_Layer: 6
   m_Name: MiG-29
@@ -7797,6 +7798,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8100000000000000302}
   - {fileID: 4577296042769795132}
   - {fileID: 1590599296119649085}
   - {fileID: 4560496088316553427}
@@ -7862,7 +7864,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43c57906ace14f745902e5e273297d41, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 8574492113341856093}
   referenceArea: 38
@@ -7953,10 +7955,10 @@ MonoBehaviour:
   maximumTurnRate: 1.2
   maximumSideslip: 0.17453292
   fullControlSpeed: 150
-  minimumG: -2.5
   maximumG: 9
   maximumYawG: 1
   rollRate: 240
+  minimumG: -2.5
   maximumThrust: 162790.4
   thrustLapse: 0.7
 --- !u!114 &4738166375894383491
@@ -7969,13 +7971,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c14d2a8b4943467397a202007963dfc9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29Script
   rigidbody: {fileID: 8574492113341856093}
+  aircraftInput: {fileID: 3296667147063075417}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
-  hudPrefab: {fileID: 0}
+  hudPrefab: {fileID: 8100000000000000103, guid: df9e97cd19af46a789286af08f2db3f9, type: 3}
   maxHealth: 100
-  weapons: []
+  weapons:
+  - {fileID: 8100000000000000300}
   pylons:
   - {fileID: 2570401868889848255}
   - {fileID: 4232370060457272962}
@@ -7983,13 +7987,37 @@ MonoBehaviour:
   - {fileID: 4036354102816402909}
   - {fileID: 6946037652217468923}
   - {fileID: 4632640824442178099}
+  dispenser: {fileID: 0}
+  flarePrefab: {fileID: 0}
+  flareEjectionSpeed: 10
+  flareCount: 0
   aeroBody: {fileID: 8343755672676309469}
-  aircraftInput: {fileID: 3296667147063075417}
   leftStabilator: {fileID: 4150026301014856489}
   rightStabilator: {fileID: 434069971178169502}
   engineSources:
   - {fileID: 1879899681527384587}
   - {fileID: 1856022937957404778}
+--- !u!114 &8100000000000000300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130011872743867466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b2f4627e6f844ac9e6068e682ac8e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftGun
+  weaponType: 4
+  rigidbody: {fileID: 8574492113341856093}
+  bulletPrefab: {fileID: 11400000, guid: 04a96f25b6b34c539dca50e6b0533357, type: 3}
+  muzzlePoint: {fileID: 8100000000000000302}
+  roundsPerMinute: 1500
+  damage: 27
+  muzzleSpeed: 860
+  aircraft: {fileID: 4738166375894383491}
+  ammo: 150
 --- !u!114 &3296667147063075417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8000,7 +8028,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
 --- !u!1 &2150506867067392422
 GameObject:
@@ -8317,7 +8345,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 6595579768788892156}
@@ -16642,7 +16670,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 997087615957089645}
@@ -20056,7 +20084,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 5399766937345934577}
@@ -24821,7 +24849,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 2272081294885368615}
@@ -27028,7 +27056,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
   swir:
     minimum: 88
@@ -29191,7 +29219,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 7642753931772053384}
@@ -29317,6 +29345,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8100000000000000301
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8100000000000000302}
+  m_Layer: 6
+  m_Name: GSh-301 Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8100000000000000302
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000301}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.7700002, y: 0.5990425, z: 2.54}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1346872986064290015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8102244634931140683
 GameObject:
   m_ObjectHideFlags: 0
@@ -29449,7 +29508,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
   swir:
     minimum: 88

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -13,7 +14,7 @@ namespace WarThunderClone
 
         [Header("Player"), SerializeField] private GameObject playerAircraft;
         [SerializeField] private Transform spawnPosition;
-        [SerializeField] private AircraftSlot[] additionalAircraft = Array.Empty<AircraftSlot>();
+        [SerializeField] private AircraftSlot[] additionalAircraft;
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
         private AircraftCamera _aircraftCamera;
@@ -22,7 +23,7 @@ namespace WarThunderClone
         private AircraftType? _requestedAircraft;
         internal Rigidbody PlayerRigidbody { get; private set; }
 
-        [Header("Area"), SerializeField] private GameObject dummyAAAPrefab;
+        [Header("Area"), SerializeField] private GameObject dummyAaaPrefab;
         [SerializeField] private CombatArea[] areas;
         private readonly List<TargetScript> _spawnedTargets = new();
 
@@ -225,16 +226,16 @@ namespace WarThunderClone
                                                 Quaternion.identity));
             }
 
-            int count = Random.Range(area.MinDummyAAACount, area.MaxDummyAAACount + 1);
+            int count = Random.Range(area.MinDummyAaaCount, area.MaxDummyAaaCount + 1);
             for (int i = 0; i < count; ++i)
             {
                 Vector3 position = Vector3.Lerp(GetRandomPoint(bounds),
                                                 targetPosition,
-                                                area.DummyAAATargetBias);
+                                                area.DummyAaaTargetBias);
                 if (TryGetGround(position,
                                  bounds,
                                  out Vector3 ground))
-                    Instantiate(dummyAAAPrefab,
+                    Instantiate(dummyAaaPrefab,
                                 ground,
                                 Quaternion.identity);
             }

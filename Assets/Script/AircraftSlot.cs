@@ -8,6 +8,7 @@ namespace WarThunderClone
     {
         [SerializeField] private AircraftType aircraft;
         internal AircraftType Aircraft => aircraft;
+        
         [SerializeField] private AircraftScript prefab;
         internal AircraftScript Prefab => prefab;
     }

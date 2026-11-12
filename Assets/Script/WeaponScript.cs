@@ -5,8 +5,10 @@ namespace WarThunderClone
     internal abstract class WeaponScript : MonoBehaviour
     {
         internal Transform Owner { get; set; }
+        
         [SerializeField] private WeaponType weaponType;
         internal WeaponType Weapon => weaponType;
+        
         internal abstract int Ammo { get; }
 
         internal abstract void FireWeaponStart();

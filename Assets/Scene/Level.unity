@@ -357,13 +357,13 @@ MonoBehaviour:
     prefab: {fileID: 0}
   - aircraft: 3
     prefab: {fileID: 0}
-  dummyAAAPrefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
+  dummyAaaPrefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
   areas:
   - bounds: {fileID: 2057810560}
+    minDummyAaaCount: 5
+    maxDummyAaaCount: 10
     targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}
-    minDummyAAACount: 10
-    maxDummyAAACount: 20
-    dummyAAATargetBias: 0.7
+    dummyAaaTargetBias: 0.7
   resultPanel: {fileID: 2000000000}
   resultText: {fileID: 2000000013}
 --- !u!114 &168458127

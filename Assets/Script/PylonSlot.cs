@@ -8,6 +8,7 @@ namespace WarThunderClone
     {
         [SerializeField] private Transform mount;
         internal Transform Mount => mount;
+        
         [SerializeField] private WeaponScript prefab;
         internal WeaponScript Prefab
         {

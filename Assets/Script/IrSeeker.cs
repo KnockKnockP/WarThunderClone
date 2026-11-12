@@ -13,7 +13,7 @@ namespace WarThunderClone
         //Degrees
         [Header("Seeker"), Min(0f), SerializeField] private float fov = 3.5f;
         [Min(0f), SerializeField] private float foR = 80f, gimbalSpeed = 20f;
-        [SerializeField] private IrBand irBand = IrBand.MWIR;
+        [SerializeField] private IrBand irBand = IrBand.Mwir;
         //W/m^2
         [Min(0f), SerializeField] private float minimumIntensity = 0.00000035f;
         [Header("Atmospheric Transmission"), Min(0f), SerializeField] private float atmosphericExtinction = 0.1f;

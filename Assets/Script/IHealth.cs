@@ -2,7 +2,7 @@ namespace WarThunderClone
 {
     internal interface IHealth
     {
-        float MaxHealth { get; }
-        float CurrentHealth { get; set; }
+        public float MaxHealth { get; }
+        public float CurrentHealth { get; set; }
     }
 }

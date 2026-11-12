@@ -49,6 +49,8 @@ namespace WarThunderClone
         //m
         internal float Altitude { get; private set; }
         internal float GForce { get; private set; }
+        //m/s^2
+        internal float SpeedChangeRate { get; private set; }
 
         protected virtual void Awake() => CurrentHealth = MaxHealth;
 
@@ -58,8 +60,10 @@ namespace WarThunderClone
 
         protected virtual void OnDestroy()
         {
-            Destroy(_telemetry.gameObject);
-            Destroy(_hud.gameObject);
+            if (_telemetry != null)
+                Destroy(_telemetry.gameObject);
+            if (_hud != null)
+                Destroy(_hud.gameObject);
         }
 
         private int GetAmmo(WeaponType weaponType)
@@ -135,6 +139,7 @@ namespace WarThunderClone
             Vector3 velocity = rigidbody.linearVelocity;
 
             Speed = velocity.magnitude;
+            SpeedChangeRate = _hasPreviousVelocity ? (Speed - _previousVelocity.magnitude) / Time.fixedDeltaTime : 0f;
             Altitude = rigidbody.position.y;
 
             Vector3 localVelocity = worldToBody * velocity;

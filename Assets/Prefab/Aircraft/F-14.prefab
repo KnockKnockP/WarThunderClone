@@ -308,9 +308,9 @@ GameObject:
   - component: {fileID: 3219848183647363181}
   - component: {fileID: 1342155733234267757}
   - component: {fileID: 989285375014258095}
-  - component: {fileID: 6515638541492425486}
   - component: {fileID: 3209361142880452218}
   - component: {fileID: 8100000000000000003}
+  - component: {fileID: 6515638541492425486}
   m_Layer: 6
   m_Name: F-14
   m_TagString: Untagged
@@ -487,24 +487,12 @@ MonoBehaviour:
   maximumTurnRate: 1.05
   maximumSideslip: 0.175
   fullControlSpeed: 150
-  minimumG: -3
   maximumG: 7.5
   maximumYawG: 1
   rollRate: 200
+  minimumG: -3
   maximumThrust: 238000
   thrustLapse: 0.7
---- !u!114 &6515638541492425486
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1600544458037731291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
 --- !u!114 &3209361142880452218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,8 +517,8 @@ MonoBehaviour:
   - {fileID: 5995110820496145426}
   dispenser: {fileID: 8100000000000000022}
   flarePrefab: {fileID: 8100000000000000031, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
-  flareCount: 30
   flareEjectionSpeed: 10
+  flareCount: 30
   aeroBody: {fileID: 989285375014258095}
   leftElevator: {fileID: 5626422364992784360}
   rightElevator: {fileID: 2244496191833097444}
@@ -557,13 +545,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftGun
   weaponType: 1
   rigidbody: {fileID: 1342155733234267757}
-  muzzlePoint: {fileID: 8100000000000000012}
   bulletPrefab: {fileID: 11400000, guid: 90cf9ae55cd04d03b2973f906be7467e, type: 3}
+  muzzlePoint: {fileID: 8100000000000000012}
   roundsPerMinute: 6000
   damage: 10
   muzzleSpeed: 1030
   aircraft: {fileID: 3209361142880452218}
   ammo: 675
+--- !u!114 &6515638541492425486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600544458037731291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
 --- !u!1 &1637503895988658283
 GameObject:
   m_ObjectHideFlags: 0
@@ -1516,14 +1516,14 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 90fd8d08d94252799c1538ead4959e4e, type: 2}
-  - {fileID: 2100000, guid: 831cdeacdd2659268045e3a2c04f6fcf, type: 2}
-  - {fileID: 2100000, guid: 7b9669c5ebfa5e288b383c363ad15d0f, type: 2}
-  - {fileID: 2100000, guid: d3ee73ffe37b5085bfa917051c640279, type: 2}
-  - {fileID: 2100000, guid: 5fc2df902a1b511f917a377905b8562d, type: 2}
-  - {fileID: 2100000, guid: 548ff3a1a8ce5a99ab03b75b72a0f29c, type: 2}
   - {fileID: 2100000, guid: 34af71d20bf7561286f6fe6aeb3192c4, type: 2}
+  - {fileID: 2100000, guid: 90fd8d08d94252799c1538ead4959e4e, type: 2}
+  - {fileID: 2100000, guid: d3ee73ffe37b5085bfa917051c640279, type: 2}
+  - {fileID: 2100000, guid: 831cdeacdd2659268045e3a2c04f6fcf, type: 2}
+  - {fileID: 2100000, guid: 548ff3a1a8ce5a99ab03b75b72a0f29c, type: 2}
   - {fileID: 2100000, guid: fa8118ca5ba75beab317bb907b4bf185, type: 2}
+  - {fileID: 2100000, guid: 5fc2df902a1b511f917a377905b8562d, type: 2}
+  - {fileID: 2100000, guid: 7b9669c5ebfa5e288b383c363ad15d0f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

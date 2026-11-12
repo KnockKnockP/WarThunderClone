@@ -7,9 +7,7 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private Collider collider;
         [SerializeField] private Rigidbody rigidbody;
         private float _damage;
-        private float Radius => ((SphereCollider)collider).radius * Mathf.Max(transform.lossyScale.x,
-                                                                               transform.lossyScale.y,
-                                                                               transform.lossyScale.z);
+        
         //s
         [Header("Bullet"), Min(0.1f), SerializeField] private float lifeTime = 5f;
         internal float LifeTime => lifeTime;

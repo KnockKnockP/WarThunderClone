@@ -31,8 +31,8 @@ namespace WarThunderClone
         {
             IrSettings irSettings = irBand switch
             {
-                IrBand.SWIR => swir,
-                IrBand.MWIR => mwir,
+                IrBand.Swir => swir,
+                IrBand.Mwir => mwir,
                 _ => lwir
             };
             float aspect = (Vector3.Dot(transform.forward, (seekerPosition - transform.position).normalized) + 1f) * 0.5f;

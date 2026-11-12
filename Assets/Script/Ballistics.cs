@@ -24,7 +24,6 @@ namespace WarThunderClone
         internal static bool TryPredictImpact(Vector3 position,
                                               Vector3 velocity,
                                               float dragAreaPerMass,
-                                              //float radius,
                                               float maximumTime,
                                               int layerMask,
                                               Transform ignore,

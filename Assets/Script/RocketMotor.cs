@@ -7,6 +7,7 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float burnTime = 5.23f;
         private float _remainingBurnTime;
         internal bool Ignited { get; private set; }
+        
         [Header("Motor"), Min(0f), SerializeField] private float thrust = 11832f;
         internal float Thrust => thrust;
 

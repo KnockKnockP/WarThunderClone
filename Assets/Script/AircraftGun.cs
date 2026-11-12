@@ -10,6 +10,9 @@ namespace WarThunderClone
                                            Ammo > 0;
         [Header("Ammunition"), Min(0), SerializeField] private int ammo = 675;
         internal override int Ammo => ammo;
+        internal int AmmoCapacity { get; private set; }
+
+        private void Awake() => AmmoCapacity = ammo;
 
         protected override bool TryConsumeAmmo()
         {

@@ -24,7 +24,7 @@ namespace WarThunderClone
         private bool _detonated;
         private bool Launched { get; set; }
 
-        private void OnCollisionEnter(Collision collision) => Detonate();
+        private void OnCollisionEnter(Collision _) => Detonate();
 
         private void Detonate()
         {
