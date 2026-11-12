@@ -7972,7 +7972,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29Script
   rigidbody: {fileID: 8574492113341856093}
-  uiPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
+  telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
+  hudPrefab: {fileID: 0}
   maxHealth: 100
   weapons: []
   pylons:

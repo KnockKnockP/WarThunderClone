@@ -8,7 +8,8 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody;
         [SerializeField] protected AircraftInput aircraftInput;
-        [SerializeField] private AircraftUI uiPrefab;
+        [SerializeField] private AircraftTelemetry telemetryPrefab;
+        [SerializeField] private AircraftHUD hudPrefab;
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
 
@@ -35,7 +36,8 @@ namespace WarThunderClone
         internal float AoA { get; private set; }
         internal float GForce { get; private set; }
 
-        private AircraftUI _ui;
+        private AircraftTelemetry _telemetry;
+        private AircraftHUD _hud;
 
         public float MaxHealth => maxHealth;
 
@@ -60,6 +62,8 @@ namespace WarThunderClone
         protected virtual void Awake() => CurrentHealth = MaxHealth;
 
         protected virtual void Start() => InitializeLoadout();
+
+        protected virtual void LateUpdate() => UpdateTelemetryUI(aircraftInput.Throttle);
 
         internal FlightState CaptureFlightState() => new()
         {
@@ -231,30 +235,38 @@ namespace WarThunderClone
 
         internal void InstantiateUI()
         {
-            if (_ui == null && uiPrefab != null)
-            {
-                _ui = Instantiate(uiPrefab);
-                _ui.Initialize(this);
-            }
+            if (_telemetry == null)
+                _telemetry = Instantiate(telemetryPrefab);
 
-            if (_ui != null)
-                _ui.gameObject.SetActive(true);
+            if (_hud == null)
+            {
+                _hud = Instantiate(hudPrefab);
+                _hud.Initialize(this);
+            }
             
-            UpdateUI(aircraftInput.Throttle);
+            _telemetry.gameObject.SetActive(true);
+            _hud.gameObject.SetActive(true);
+            
+            UpdateTelemetryUI(aircraftInput.Throttle);
         }
 
         internal void SetUIVisible(bool visible)
         {
             if (visible)
                 InstantiateUI();
-            else if (_ui != null)
-                _ui.gameObject.SetActive(false);
+            else
+            {
+                _telemetry.gameObject.SetActive(false);
+                _hud.gameObject.SetActive(false);
+            }
         }
 
-        protected void UpdateUI(float throttle)
+        protected void UpdateTelemetryUI(float throttle) =>_telemetry.SetData(this, throttle);
+
+        protected virtual void OnDestroy()
         {
-            if (_ui != null)
-                _ui.SetData(this, throttle);
+            Destroy(_telemetry.gameObject);
+            Destroy(_hud.gameObject);
         }
 
         protected void ResetTelemetry()

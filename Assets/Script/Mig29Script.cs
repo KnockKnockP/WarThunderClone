@@ -46,10 +46,10 @@ namespace WarThunderClone
             aeroBody.Simulate();
         }
 
-        private void LateUpdate()
+        protected override void LateUpdate()
         {
-            UpdateUI(aircraftInput.Throttle);
-
+            base.LateUpdate();
+            
             Vector3 command = aircraftInput.Stick;
             _leftDeflection = Mathf.MoveTowards(_leftDeflection,
                 Mathf.Clamp(-command.x + command.z * 0.5f, -1f, 1f) * 25f,

@@ -83,10 +83,10 @@ namespace WarThunderClone
             aeroBody.Simulate();
         }
 
-        private void LateUpdate()
+        protected override void LateUpdate()
         {
-            UpdateUI(aircraftInput.Throttle);
-
+            base.LateUpdate();
+            
             foreach (IrSource source in engineSources)
                 source.Level = aircraftInput.Throttle;
             

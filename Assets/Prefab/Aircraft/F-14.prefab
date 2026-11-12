@@ -519,7 +519,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14Script
   rigidbody: {fileID: 1342155733234267757}
   aircraftInput: {fileID: 6515638541492425486}
-  uiPrefab: {fileID: 741785631597957335, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
+  telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
+  hudPrefab: {fileID: 8100000000000000103, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
   maxHealth: 100
   weapons:
   - {fileID: 8100000000000000003}

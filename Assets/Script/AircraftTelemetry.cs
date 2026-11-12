@@ -3,16 +3,9 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class AircraftUI : MonoBehaviour
+    internal sealed class AircraftTelemetry : MonoBehaviour
     {
         [SerializeField] private TMP_Text telemetryText;
-        [SerializeField] private AircraftHUD hud;
-
-        internal void Initialize(AircraftScript aircraft)
-        {
-            if (hud != null)
-                hud.Initialize(aircraft);
-        }
 
         internal void SetData(AircraftScript aircraftScript, float throttle) => telemetryText.text =
 $@"Speed: {UnitConvertor.MetresPerSecondToKnots(aircraftScript.Speed):0} kt
