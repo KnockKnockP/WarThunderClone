@@ -22,7 +22,35 @@ namespace WarThunderClone
         protected override void Awake()
         {
             base.Awake();
-            
+            InitializeControlSurfaces();
+        }
+
+        protected override void Start()
+        {
+            base.Start();
+
+            rigidbody.linearVelocity = rigidbody.rotation * Vector3.forward * initialSpeed;
+            rigidbody.angularVelocity = Vector3.zero;
+
+            ResetTelemetry();
+        }
+
+        private void FixedUpdate()
+        {
+            UpdateTelemetry();
+            UpdateFlightControls();
+            aeroBody.Simulate();
+        }
+
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            UpdateEngineIrSources();
+            AnimateControlSurfaces();
+        }
+        
+        private void InitializeControlSurfaces()
+        {
             _pivots = new[]
             {
                 leftSpoiler,
@@ -60,36 +88,24 @@ namespace WarThunderClone
             } else
                 pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.rightOuterPylonBottom), 1);
         }
-
-        protected override void Start()
+        
+        private void UpdateFlightControls()
         {
-            base.Start();
-
-            rigidbody.linearVelocity = rigidbody.rotation * Vector3.forward * initialSpeed;
-            rigidbody.angularVelocity = Vector3.zero;
-
-            ResetTelemetry();
-        }
-
-        private void FixedUpdate()
-        {
-            UpdateTelemetry();
-            
             float pull = -aircraftInput.Stick.x;
             aeroBody.PitchG = pull >= 0f ? pull * (aeroBody.MaximumG - 1f) + 1f : pull * (1f - aeroBody.MinimumG) + 1f;
             aeroBody.YawG = aircraftInput.Stick.y * aeroBody.MaximumYawG;
             aeroBody.RollRate = aircraftInput.Stick.z * aeroBody.MaximumRollRate;
             aeroBody.Throttle = aircraftInput.Throttle;
-            aeroBody.Simulate();
         }
 
-        protected override void LateUpdate()
+        private void UpdateEngineIrSources()
         {
-            base.LateUpdate();
-            
             foreach (IrSource source in engineSources)
                 source.Level = aircraftInput.Throttle;
-            
+        }
+
+        private void AnimateControlSurfaces()
+        {
             Vector3 command = aircraftInput.Stick;
             Animate(0,
                     Mathf.Max(0f, command.z) * 45f,

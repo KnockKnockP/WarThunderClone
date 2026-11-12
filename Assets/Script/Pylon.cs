@@ -19,6 +19,7 @@ namespace WarThunderClone
 
         private struct Attachment
         {
+            public WeaponScript Weapon;
             public Rigidbody Body;
             public Vector3 LocalPosition;
             public Quaternion LocalRotation;
@@ -28,35 +29,11 @@ namespace WarThunderClone
         [SerializeField] private Slot[] slots;
 
         private Rigidbody _aircraft;
-        private readonly List<WeaponScript> _weapons = new();
-        private readonly Dictionary<WeaponScript, Attachment> _attachments = new();
+        private readonly List<Attachment> _attachments = new();
 
         private void FixedUpdate() => SynchronizeAttachedBodies();
 
         private void LateUpdate() => SynchronizeAttachedBodies();
-
-        private static void IgnoreOwnerCollisions(WeaponScript weapon)
-        {
-            Collider[] weaponColliders = weapon.GetComponentsInChildren<Collider>(), ownerColliders = weapon.Owner.GetComponentsInChildren<Collider>();
-            foreach (Collider weaponCollider in weaponColliders)
-            {
-                foreach (Collider ownerCollider in ownerColliders)
-                {
-                    if (ownerCollider.transform.IsChildOf(weapon.transform))
-                        continue;
-
-                    Physics.IgnoreCollision(weaponCollider,
-                                            ownerCollider,
-                                            true);
-                }
-            }
-        }
-
-        //internal void SetLoadout(params WeaponScript[] prefabs)
-        //{
-        //    for (int i = 0; i < slots.Length; ++i)
-        //        slots[i].prefab = prefabs[i];
-        //}
 
         internal void SetLoadout(WeaponScript prefab, int index) => slots[index].prefab = prefab;
 
@@ -70,11 +47,10 @@ namespace WarThunderClone
                     continue;
 
                 WeaponScript weaponScript = Instantiate(slot.prefab, slot.mount);
-                _weapons.Add(weaponScript);
-
                 Rigidbody body = weaponScript.GetComponent<Rigidbody>();
-                _attachments.Add(weaponScript, new Attachment
+                _attachments.Add(new Attachment
                 {
+                    Weapon = weaponScript,
                     Body = body,
                     LocalPosition = weaponScript.transform.localPosition,
                     LocalRotation = weaponScript.transform.localRotation,
@@ -85,25 +61,25 @@ namespace WarThunderClone
                 body.isKinematic = true;
 
                 weaponScript.Owner = owner != null ? owner : _aircraft.transform;
-                IgnoreOwnerCollisions(weaponScript);
+                ProjectileCollisions.IgnoreOwner(weaponScript.transform, weaponScript.Owner);
             }
         }
 
         internal void RefreshOwnerCollisions()
         {
-            foreach (WeaponScript weapon in _weapons)
-                if (weapon != null)
-                    IgnoreOwnerCollisions(weapon);
+            foreach (Attachment attachment in _attachments)
+                if (attachment.Weapon != null)
+                    ProjectileCollisions.IgnoreOwner(attachment.Weapon.transform, attachment.Weapon.Owner);
         }
 
         internal void SynchronizeAttachedBodies()
         {
-            foreach (WeaponScript weapon in _weapons)
+            foreach (Attachment attachment in _attachments)
             {
+                WeaponScript weapon = attachment.Weapon;
                 if (weapon == null)
                     continue;
 
-                Attachment attachment = _attachments[weapon];
                 weapon.transform.SetLocalPositionAndRotation(attachment.LocalPosition, attachment.LocalRotation);
                 attachment.Body.position = weapon.transform.position;
                 attachment.Body.rotation = weapon.transform.rotation;
@@ -113,60 +89,66 @@ namespace WarThunderClone
 
         internal void GetWeaponTypes(List<WeaponType> weaponTypes)
         {
-            foreach (WeaponScript weapon in _weapons)
+            foreach (Attachment attachment in _attachments)
+            {
+                WeaponScript weapon = attachment.Weapon;
                 if (weapon != null &&
                     weapon.Ammo > 0 &&
                     weapon.Weapon != WeaponType.None &&
                     !weaponTypes.Contains(weapon.Weapon))
                     weaponTypes.Add(weapon.Weapon);
+            }
         }
 
         internal int GetAmmo(WeaponType weaponType)
         {
             int ammo = 0;
-            foreach (WeaponScript weapon in _weapons)
+            foreach (Attachment attachment in _attachments)
+            {
+                WeaponScript weapon = attachment.Weapon;
                 if (weapon != null && weapon.Weapon == weaponType)
                     ammo += weapon.Ammo;
+            }
 
-            return Math.Min(ammo, int.MaxValue);
+            return ammo;
         }
 
         internal WeaponScript GetNextWeapon(WeaponType weaponType)
         {
-            foreach (WeaponScript weapon in _weapons)
+            foreach (Attachment attachment in _attachments)
+            {
+                WeaponScript weapon = attachment.Weapon;
                 if (weapon != null &&
                     weapon.Weapon == weaponType &&
                     weapon.Ammo > 0)
                     return weapon;
+            }
 
             return null;
         }
 
-        internal bool TryDetach(WeaponType weaponType)
+        internal bool TryRelease(WeaponScript weapon)
         {
-            WeaponScript weapon = GetNextWeapon(weaponType);
-            if (weapon == null)
+            if (weapon == null || weapon.Ammo <= 0)
+                return false;
+
+            int index = _attachments.FindIndex(attachment => attachment.Weapon == weapon);
+            if (index < 0)
                 return false;
 
             SynchronizeAttachedBodies();
             weapon.transform.parent = null;
 
-            Attachment attachment = _attachments[weapon];
+            Attachment attachment = _attachments[index];
             Rigidbody rigidbody = attachment.Body;
             rigidbody.interpolation = attachment.Interpolation;
-            _attachments.Remove(weapon);
+            _attachments.RemoveAt(index);
 
             rigidbody.isKinematic = false;
-            if (_aircraft != null)
-            {
-                rigidbody.linearVelocity = _aircraft.GetPointVelocity(rigidbody.worldCenterOfMass);
-                rigidbody.angularVelocity = _aircraft.angularVelocity;
-            }
+            rigidbody.linearVelocity = _aircraft.GetPointVelocity(rigidbody.worldCenterOfMass);
+            rigidbody.angularVelocity = _aircraft.angularVelocity;
 
-            _weapons.Remove(weapon);
-
-            IgnoreOwnerCollisions(weapon);
-            GameManager.Instance.RegisterPlayerProjectile(weapon.transform, weapon.Owner);
+            GameManager.Instance.RegisterProjectile(weapon.transform, weapon.Owner);
             weapon.FireWeaponStart();
             return true;
         }
@@ -184,8 +166,12 @@ namespace WarThunderClone
 
             _weaponType = (WeaponType)EditorGUILayout.EnumPopup("Weapon Type", _weaponType);
 
-            if (GUILayout.Button("Launch"))
-                ((Pylon)target).TryDetach(_weaponType);
+            using (new EditorGUI.DisabledScope(!Application.isPlaying))
+                if (GUILayout.Button("Release"))
+                {
+                    Pylon pylon = (Pylon)target;
+                    pylon.TryRelease(pylon.GetNextWeapon(_weaponType));
+                }
         }
     }
 #endif

@@ -131,30 +131,38 @@ namespace WarThunderClone
             }
 
             if (_debugCircles == null)
-            {
-                _debugMaterial = new Material(Shader.Find("Hidden/Internal-Colored")) { hideFlags = HideFlags.HideAndDontSave };
-                _debugMaterial.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-                _debugMaterial.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-                _debugMaterial.SetInt("_Cull", (int)UnityEngine.Rendering.CullMode.Off);
-                _debugMaterial.SetInt("_ZWrite", 0);
-                _debugMaterial.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.Always);
-                _debugMaterial.renderQueue = 4000;
-                _debugCircles = new LineRenderer[2];
-                for (int i = 0; i < _debugCircles.Length; i++)
-                {
-                    var circle = new GameObject(i == 0 ? "Gimbal debug circle" : "Seeker debug circle") { hideFlags = HideFlags.HideAndDontSave };
-                    circle.transform.SetParent(_transform, false);
-                    LineRenderer line = circle.AddComponent<LineRenderer>();
-                    line.sharedMaterial = _debugMaterial;
-                    line.useWorldSpace = true;
-                    line.loop = true;
-                    line.positionCount = 96;
-                    line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    line.receiveShadows = false;
-                    _debugCircles[i] = line;
-                }
-            }
+                CreateDebugCircles();
 
+            UpdateDebugCircles();
+        }
+
+        private void CreateDebugCircles()
+        {
+            _debugMaterial = new Material(Shader.Find("Hidden/Internal-Colored")) { hideFlags = HideFlags.HideAndDontSave };
+            _debugMaterial.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            _debugMaterial.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            _debugMaterial.SetInt("_Cull", (int)UnityEngine.Rendering.CullMode.Off);
+            _debugMaterial.SetInt("_ZWrite", 0);
+            _debugMaterial.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.Always);
+            _debugMaterial.renderQueue = 4000;
+            _debugCircles = new LineRenderer[2];
+            for (int i = 0; i < _debugCircles.Length; i++)
+            {
+                var circle = new GameObject(i == 0 ? "Gimbal debug circle" : "Seeker debug circle") { hideFlags = HideFlags.HideAndDontSave };
+                circle.transform.SetParent(_transform, false);
+                LineRenderer line = circle.AddComponent<LineRenderer>();
+                line.sharedMaterial = _debugMaterial;
+                line.useWorldSpace = true;
+                line.loop = true;
+                line.positionCount = 96;
+                line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                line.receiveShadows = false;
+                _debugCircles[i] = line;
+            }
+        }
+
+        private void UpdateDebugCircles()
+        {
             for (int i = 0; i < _debugCircles.Length; i++)
             {
                 LineRenderer line = _debugCircles[i];

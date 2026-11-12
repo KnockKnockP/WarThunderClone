@@ -49,7 +49,7 @@ namespace WarThunderClone
         private readonly Dictionary<AircraftType, AircraftScript> _aircraft = new();
         private AircraftType? _requestedAircraft;
         
-        private readonly List<Collider> _playerProjectiles = new();
+        private readonly List<Transform> _playerProjectiles = new();
 
         internal Rigidbody PlayerRigidbody { get; private set; }
 
@@ -63,6 +63,52 @@ namespace WarThunderClone
             resultPanel.SetActive(false);
 
             LoadoutManager manager = LoadoutManager.Instance;
+            SpawnPlayerAircraft();
+            SpawnAdditionalAircraft();
+
+            _spawnedAircraft.InitializeLoadout(manager.GetLoadout(AircraftType.F_14), _playerRoot);
+            _spawnedAircraft.InstantiateUI();
+            InitializeCamera();
+
+            foreach (Area area in areas)
+                SpawnArea(area);
+        }
+
+        private void Update()
+        {
+            if (_gameEnded)
+                return;
+
+            UpdateAircraftSwitchInput();
+            _spawnedTargets.RemoveAll(target => target == null);
+            if (_spawnedTargets.Count == 0)
+                EndGame("You Win");
+        }
+        
+        private void FixedUpdate()
+        {
+            if (_gameEnded || !_requestedAircraft.HasValue)
+                return;
+
+            AircraftType aircraftType = _requestedAircraft.Value;
+            _requestedAircraft = null;
+            SwitchAircraft(aircraftType);
+        }
+        
+        private void UpdateAircraftSwitchInput()
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1))
+                RequestAircraftSwitch(AircraftType.F_14);
+            else if (Input.GetKeyDown(KeyCode.Alpha2))
+                RequestAircraftSwitch(AircraftType.MiG_29);
+            else if (Input.GetKeyDown(KeyCode.Alpha3))
+                RequestAircraftSwitch(AircraftType.F_16);
+            else if (Input.GetKeyDown(KeyCode.Alpha4))
+                RequestAircraftSwitch(AircraftType.F_15);
+        }
+        
+        private void SpawnPlayerAircraft()
+        {
             _playerRoot = new GameObject("Player").transform;
 
             _spawnedPlayer = Instantiate(playerAircraft,
@@ -72,7 +118,10 @@ namespace WarThunderClone
             _spawnedAircraft = _spawnedPlayer.GetComponent<AircraftScript>();
             PlayerRigidbody = _spawnedPlayer.GetComponent<Rigidbody>();
             _aircraft.Add(AircraftType.F_14, _spawnedAircraft);
+        }
 
+        private void SpawnAdditionalAircraft()
+        {
             Transform aircraftBuffer = new GameObject("Aircraft Buffer").transform;
             aircraftBuffer.SetParent(_playerRoot, false);
             aircraftBuffer.gameObject.SetActive(false);
@@ -88,45 +137,17 @@ namespace WarThunderClone
                 aircraft.transform.SetParent(_playerRoot, false);
             }
             Destroy(aircraftBuffer.gameObject);
+        }
 
-            _spawnedAircraft.InitializeLoadout(manager.GetLoadout(AircraftType.F_14), _playerRoot);
-            _spawnedAircraft.InstantiateUI();
-            
+        private void InitializeCamera()
+        {
             Camera camera = FindAnyObjectByType<Camera>();
             _aircraftCamera = camera.GetComponent<AircraftCamera>();
             _aircraftCamera.Initialize(_spawnedPlayer.transform);
-
-            foreach (Area area in areas)
-                SpawnArea(area);
         }
 
-        private void Update()
+        private void SwitchAircraft(AircraftType aircraftType)
         {
-            if (_gameEnded)
-                return;
-
-            if (Input.GetKeyDown(KeyCode.Alpha1))
-                RequestAircraftSwitch(AircraftType.F_14);
-            else if (Input.GetKeyDown(KeyCode.Alpha2))
-                RequestAircraftSwitch(AircraftType.MiG_29);
-            else if (Input.GetKeyDown(KeyCode.Alpha3))
-                RequestAircraftSwitch(AircraftType.F_16);
-            else if (Input.GetKeyDown(KeyCode.Alpha4))
-                RequestAircraftSwitch(AircraftType.F_15);
-
-            _spawnedTargets.RemoveAll(target => target == null);
-            if (_spawnedTargets.Count == 0)
-                EndGame("You Win");
-        }
-        
-        private void FixedUpdate()
-        {
-            if (_gameEnded || !_requestedAircraft.HasValue)
-                return;
-
-            AircraftType aircraftType = _requestedAircraft.Value;
-            _requestedAircraft = null;
-            
             AircraftScript next = _aircraft[aircraftType];
             if (next == null || next == _spawnedAircraft)
                 return;
@@ -155,8 +176,7 @@ namespace WarThunderClone
             PlayerRigidbody = next.GetComponent<Rigidbody>();
             Physics.SyncTransforms();
             
-            next.RefreshWeaponCollisions();
-            RefreshProjectileCollisions();
+            RefreshPlayerWeaponCollisions();
             
             next.SetUIVisible(true);
             _aircraftCamera.SetTarget(next.transform);
@@ -168,22 +188,24 @@ namespace WarThunderClone
                 _requestedAircraft = aircraft;
         }
 
-        internal void RegisterPlayerProjectile(Transform projectile, Transform owner)
+        internal void RegisterProjectile(Transform projectile, Transform owner)
         {
+            ProjectileCollisions.IgnoreOwner(projectile, owner);
+
             if (owner != _playerRoot)
                 return;
 
-            _playerProjectiles.AddRange(projectile.GetComponentsInChildren<Collider>());
+            _playerProjectiles.Add(projectile);
         }
 
-        private void RefreshProjectileCollisions()
+        private void RefreshPlayerWeaponCollisions()
         {
-            _playerProjectiles.RemoveAll(collider => collider == null);
+            _spawnedAircraft.RefreshWeaponCollisions();
+            _playerProjectiles.RemoveAll(projectile => projectile == null);
             
             Collider[] aircraftColliders = _spawnedPlayer.GetComponentsInChildren<Collider>();
-            foreach (Collider projectile in _playerProjectiles)
-                foreach (Collider aircraftCollider in aircraftColliders)
-                    Physics.IgnoreCollision(projectile, aircraftCollider);
+            foreach (Transform projectile in _playerProjectiles)
+                ProjectileCollisions.IgnoreOwner(projectile, aircraftColliders);
         }
 
         private void EndGame(string message)

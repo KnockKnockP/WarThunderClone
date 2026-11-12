@@ -32,7 +32,12 @@ namespace WarThunderClone
         private void FixedUpdate()
         {
             UpdateTelemetry();
+            UpdateFlightControls();
+            aeroBody.Simulate();
+        }
 
+        private void UpdateFlightControls()
+        {
             float mach = aeroBody.Mach;
             float maximumG = Mathf.Min(aeroBody.MaximumG, mach > 0.85f ? 7f : 9f);
             float minimumG = Mathf.Max(aeroBody.MinimumG, mach > 0.85f ? -1.5f : -2.5f);
@@ -43,13 +48,17 @@ namespace WarThunderClone
             aeroBody.YawG = aircraftInput.Stick.y * aeroBody.MaximumYawG;
             aeroBody.RollRate = aircraftInput.Stick.z * aeroBody.MaximumRollRate;
             aeroBody.Throttle = aircraftInput.Throttle;
-            aeroBody.Simulate();
         }
 
         protected override void LateUpdate()
         {
             base.LateUpdate();
-            
+            AnimateControlSurfaces();
+            UpdateEngineIrSources();
+        }
+
+        private void AnimateControlSurfaces()
+        {
             Vector3 command = aircraftInput.Stick;
             _leftDeflection = Mathf.MoveTowards(_leftDeflection,
                 Mathf.Clamp(-command.x + command.z * 0.5f, -1f, 1f) * 25f,
@@ -60,7 +69,10 @@ namespace WarThunderClone
             leftStabilator.localRotation = _leftNeutralRotation * Quaternion.AngleAxis(_leftDeflection, Vector3.right);
             rightStabilator.localRotation =
                 _rightNeutralRotation * Quaternion.AngleAxis(_rightDeflection, Vector3.right);
+        }
 
+        private void UpdateEngineIrSources()
+        {
             foreach (IrSource source in engineSources)
                 source.Level = aircraftInput.Throttle;
         }

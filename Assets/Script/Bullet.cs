@@ -23,11 +23,8 @@ namespace WarThunderClone
         {
             _damage = damage;
 
-            foreach (Collider ignoreCollider in ignore.GetComponentsInChildren<Collider>())
-                Physics.IgnoreCollision(collider, ignoreCollider);
-
             rigidbody.linearVelocity = velocity;
-            GameManager.Instance.RegisterPlayerProjectile(transform, ignore);
+            GameManager.Instance.RegisterProjectile(transform, ignore);
             
             Destroy(gameObject, lifeTime);
         }

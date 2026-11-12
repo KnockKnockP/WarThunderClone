@@ -213,7 +213,7 @@ namespace WarThunderClone
             if (sourcePylon != null)
             {
                 FireWeaponStop();
-                sourcePylon.TryDetach(weapon.Weapon);
+                sourcePylon.TryRelease(weapon);
                 return;
             }
 

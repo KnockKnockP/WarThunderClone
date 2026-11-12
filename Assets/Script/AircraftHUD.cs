@@ -39,48 +39,57 @@ namespace WarThunderClone
                 ccipLine.gameObject.SetActive(false);
 
             if (gunMode)
-            {
-                ammoText.text = $"G\n{_aircraft.Ammo / 100}";
-                
-                pipperImage.sprite = pipperSprite;
-                if (_gun.TryGetImpactPoint(out Vector3 impactPoint))
-                    SetPipperPosition(impactPoint);
-                else
-                    pipper.gameObject.SetActive(false);
-            }
+                UpdateGunDisplay();
             else if (sidewinderMode)
-            {
-                ammoText.text = $"SW\n{_aircraft.Ammo}";
-                
-                IrMissile missile = _aircraft.GetNextWeapon() as IrMissile;
-                IrSeeker seeker = missile != null ? missile.Seeker : null;
-                bool hasIrSource = seeker != null && seeker.HasIrSource;
-                pipperImage.sprite = hasIrSource ? pipperSprite : boresightSprite;
-
-                Vector3 direction = hasIrSource ? seeker.IrSourceDirection : _aircraft.transform.forward;
-                SetPipperPosition(_camera.transform.position + direction);
-            }
+                UpdateSidewinderDisplay();
             else if (ordnanceMode)
-            {
-                ammoText.text = "ORD";
-                pipperImage.sprite = pipperSprite;
-
-                Bomb bomb = _aircraft.GetNextWeapon() as Bomb;
-                if (bomb != null && bomb.TryGetImpactPoint(_aircraft.GetPointVelocity(bomb.ReleasePosition), out Vector3 impactPoint))
-                {
-                    if (SetPipperPosition(impactPoint))
-                        SetCcipLine(impactPoint);
-                    else
-                        ccipLine.gameObject.SetActive(false);
-                }
-                else
-                {
-                    pipper.gameObject.SetActive(false);
-                    ccipLine.gameObject.SetActive(false);
-                }
-            }
+                UpdateOrdnanceDisplay();
             else
                 pipper.gameObject.SetActive(false);
+        }
+
+        private void UpdateGunDisplay()
+        {
+            ammoText.text = $"G\n{_aircraft.Ammo / 100}";
+            pipperImage.sprite = pipperSprite;
+            
+            if (_gun.TryGetImpactPoint(out Vector3 impactPoint))
+                SetPipperPosition(impactPoint);
+            else
+                pipper.gameObject.SetActive(false);
+        }
+
+        private void UpdateSidewinderDisplay()
+        {
+            ammoText.text = $"SW\n{_aircraft.Ammo}";
+
+            IrMissile missile = _aircraft.GetNextWeapon() as IrMissile;
+            IrSeeker seeker = missile != null ? missile.Seeker : null;
+            bool hasIrSource = seeker != null && seeker.HasIrSource;
+            pipperImage.sprite = hasIrSource ? pipperSprite : boresightSprite;
+
+            Vector3 direction = hasIrSource ? seeker.IrSourceDirection : _aircraft.transform.forward;
+            SetPipperPosition(_camera.transform.position + direction);
+        }
+
+        private void UpdateOrdnanceDisplay()
+        {
+            ammoText.text = "ORD";
+            pipperImage.sprite = pipperSprite;
+
+            Bomb bomb = _aircraft.GetNextWeapon() as Bomb;
+            if (bomb != null && bomb.TryGetImpactPoint(_aircraft.GetPointVelocity(bomb.ReleasePosition), out Vector3 impactPoint))
+            {
+                if (SetPipperPosition(impactPoint))
+                    SetCcipLine(impactPoint);
+                else
+                    ccipLine.gameObject.SetActive(false);
+            }
+            else
+            {
+                pipper.gameObject.SetActive(false);
+                ccipLine.gameObject.SetActive(false);
+            }
         }
 
         private void SetCcipLine(Vector3 impactPoint)
