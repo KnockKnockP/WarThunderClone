@@ -18,6 +18,7 @@ Ammo: {aircraftScript.Ammo}
 Engine: {Mathf.Clamp01(throttle) * 100f:0}%
 
 G: {aircraftScript.GForce:0}G
+AoA: {aircraftScript.AoA:0}°
 Durability: {aircraftScript.CurrentHealth:0}
 ";
     }

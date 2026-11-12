@@ -8011,7 +8011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftGun
   weaponType: 4
   rigidbody: {fileID: 8574492113341856093}
-  bulletPrefab: {fileID: 11400000, guid: 04a96f25b6b34c539dca50e6b0533357, type: 3}
+  bulletPrefab: {fileID: 11400000, guid: 90cf9ae55cd04d03b2973f906be7467e, type: 3}
   muzzlePoint: {fileID: 8100000000000000302}
   roundsPerMinute: 1500
   damage: 27

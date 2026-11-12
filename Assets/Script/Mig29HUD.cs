@@ -21,7 +21,7 @@ namespace WarThunderClone
 
         private void UpdateTelemetry()
         {
-            speedText.text = Mathf.RoundToInt(Aircraft.Speed * 3.6f).ToString();
+            speedText.text = Mathf.RoundToInt(UnitConvertor.MetresPerSecondToKilometresPerHour(Aircraft.Speed)).ToString();
             altitudeText.text = Mathf.RoundToInt(Aircraft.Altitude).ToString();
         }
 

@@ -1,11 +1,11 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace WarThunderClone
 {
     internal sealed class F14HUD : AircraftHUD
     {
-        [Header("F-14"), SerializeField] private Text ammoText;
+        [Header("F-14"), SerializeField] private TMP_Text ammoText;
         [SerializeField] private RectTransform ccipLine;
         [SerializeField] private Sprite boresightSprite;
 

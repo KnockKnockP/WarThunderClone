@@ -42,13 +42,14 @@ namespace WarThunderClone
 
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
-        private float AoA { get; set; }
         //m/s
         internal float Speed { get; private set; }
         internal float Mach => Atmosphere.GetMachNumber(Speed, Altitude);
         //m
         internal float Altitude { get; private set; }
         internal float GForce { get; private set; }
+        //degrees
+        internal float AoA { get; private set; }
         //m/s^2
         internal float SpeedChangeRate { get; private set; }
 

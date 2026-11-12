@@ -182,6 +182,8 @@ MonoBehaviour:
 
     G: 0G
 
+    AoA: 0°
+
     Durability: 100'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
