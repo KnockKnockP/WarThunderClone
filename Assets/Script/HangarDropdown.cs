@@ -9,9 +9,10 @@ namespace WarThunderClone
     {
         [SerializeField] private TMP_Text label;
         [SerializeField] private TMP_Dropdown dropdown;
-
         private WeaponType[] _options;
         private Action<WeaponType> _onChanged;
+
+        private void OnValueChanged(int index) => _onChanged?.Invoke(_options[index]);
 
         internal void Initialize(string text,
                                  WeaponType[] options,
@@ -24,16 +25,14 @@ namespace WarThunderClone
 
             dropdown.onValueChanged.RemoveListener(OnValueChanged);
             dropdown.ClearOptions();
-            
+
             List<string> labels = new(_options.Length);
             foreach (WeaponType option in _options)
                 labels.Add(option.ToString());
-            
+
             dropdown.AddOptions(labels);
             dropdown.value = Mathf.Max(0, Array.IndexOf(_options, selection));
             dropdown.onValueChanged.AddListener(OnValueChanged);
         }
-
-        private void OnValueChanged(int index) => _onChanged?.Invoke(_options[index]);
     }
 }

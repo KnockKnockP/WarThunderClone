@@ -4,10 +4,10 @@ namespace WarThunderClone
 {
     internal struct FlightState
     {
-        internal Vector3 Position;
-        internal Quaternion Rotation;
-        internal Vector3 Velocity;
-        internal Vector3 AngularVelocity;
-        internal float Throttle;
+        internal Vector3 Position { get; set; }
+        internal Quaternion Rotation { get; set; }
+        internal Vector3 Velocity { get; set; }
+        internal Vector3 AngularVelocity { get; set; }
+        internal float Throttle { get; set; }
     }
 }

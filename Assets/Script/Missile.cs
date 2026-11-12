@@ -5,48 +5,45 @@ namespace WarThunderClone
     internal class Missile : Rocket
     {
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
-        
+
         //s
         [Header("Guidance"), Min(0f), SerializeField] private float guidanceDelay = 0.4f;
-        
+        [Header("Proportional Navigation"), Min(0f), SerializeField] protected float pnValue = 3f;
+
         [Header("Proximity Fuze"), Min(0f), SerializeField] private float proximityFuzeDelay = 1.8f;
         //m
         [Min(0f), SerializeField] private float proximityFuzeRadius = 9f;
-
         [SerializeField] private LayerMask proximityFuzeLayer;
 
         [Header("Explosion"), SerializeField] private Explosion explosionPrefab;
         [Min(0f), SerializeField] private float blastRadius = 20f,
                                                 blastDamage = 50f,
                                                 explosionVisualScale = 5f;
-        
-        [Header("Proportional Navigation"), Min(0f), SerializeField] protected float pnValue = 3f;
 
         private float _launchTime;
         private bool _detonated;
-
-        internal bool Launched { get; private set; }
+        private bool Launched { get; set; }
 
         private void OnCollisionEnter(Collision collision) => Detonate();
 
-        internal override void FireWeaponStart() => Launch();
-
-        internal void Launch()
+        private void Detonate()
         {
-            if (Launched)
+            if (_detonated)
                 return;
 
-            Launched = true;
-            _launchTime = Time.time;
-            rigidbody.isKinematic = false;
-            
-            base.FireWeaponStart();
+            _detonated = true;
+
+            explosionPrefab.Explode(transform.position,
+                                    blastRadius,
+                                    blastDamage,
+                                    explosionVisualScale);
+            Destroy(gameObject);
         }
 
         protected sealed override void UpdateFlightControls()
         {
             base.UpdateFlightControls();
-            
+
             UpdateSensor();
 
             if (!Launched)
@@ -76,20 +73,6 @@ namespace WarThunderClone
 
         protected virtual void UpdateGuidance() {}
 
-        private void Detonate()
-        {
-            if (_detonated)
-                return;
-
-            _detonated = true;
-            
-            explosionPrefab.Explode(transform.position,
-                                    blastRadius,
-                                    blastDamage,
-                                    explosionVisualScale);
-            Destroy(gameObject);
-        }
-
         protected void SetGuidanceAcceleration(Vector3 acceleration)
         {
             Vector3 velocity = aeroBody.Velocity;
@@ -101,6 +84,20 @@ namespace WarThunderClone
 
             aeroBody.PitchG = localAcceleration.y / gravity;
             aeroBody.YawG = localAcceleration.x / gravity;
+        }
+
+        internal override void FireWeaponStart() => Launch();
+
+        internal void Launch()
+        {
+            if (Launched)
+                return;
+
+            Launched = true;
+            _launchTime = Time.time;
+            rigidbody.isKinematic = false;
+
+            base.FireWeaponStart();
         }
     }
 }

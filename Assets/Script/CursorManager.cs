@@ -11,7 +11,6 @@ namespace WarThunderClone
     internal sealed class CursorManager : MonoBehaviour
     {
         private CursorState _state;
-
         internal CursorState State
         {
             get => _state;

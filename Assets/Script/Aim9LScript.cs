@@ -12,13 +12,15 @@ namespace WarThunderClone
     [CustomEditor(typeof(Aim9LScript))]
     internal sealed class Aim9LScriptEditor : Editor
     {
+#if UNITY_EDITOR
         public override void OnInspectorGUI()
         {
             DrawDefaultInspector();
-            
+
             if (GUILayout.Button("Launch"))
                 ((Aim9LScript)target).Launch();
         }
+#endif
     }
 #endif
 }

@@ -1,41 +1,30 @@
-using System;
 using UnityEngine;
 
 namespace WarThunderClone
 {
     internal sealed class IrSource : MonoBehaviour
     {
-        [Serializable]
-        private struct IrSettings
-        {
-            //W/sr
-            public float minimum, maximum;
-
-            public float frontMinimumMultiplier, aspectExponent;
-        }
-
         [Header("Intensity"), SerializeField] private IrSettings swir = new()
         {
-            minimum = 180f,
-            maximum = 1200f,
-            frontMinimumMultiplier = 0.01f,
-            aspectExponent = 6f 
+            Minimum = 180f,
+            Maximum = 1200f,
+            FrontMinimumMultiplier = 0.01f,
+            AspectExponent = 6f
         };
         [SerializeField] private IrSettings mwir = new()
         {
-            minimum = 700f,
-            maximum = 2050f,
-            frontMinimumMultiplier = 0.1f,
-            aspectExponent = 1f
+            Minimum = 700f,
+            Maximum = 2050f,
+            FrontMinimumMultiplier = 0.1f,
+            AspectExponent = 1f
         },
                                             lwir = new()
-        { 
-            minimum = 400f,
-            maximum = 500f,
-            frontMinimumMultiplier = 0.5f,
-            aspectExponent = 0.5f
+        {
+            Minimum = 400f,
+            Maximum = 500f,
+            FrontMinimumMultiplier = 0.5f,
+            AspectExponent = 0.5f
         };
-        
         internal float Level { get; set; }
 
         internal float GetCurrentIntensity(IrBand irBand, Vector3 seekerPosition)
@@ -47,12 +36,12 @@ namespace WarThunderClone
                 _ => lwir
             };
             float aspect = (Vector3.Dot(transform.forward, (seekerPosition - transform.position).normalized) + 1f) * 0.5f;
-            
-            return Mathf.Lerp(irSettings.minimum,
-                              irSettings.maximum,
-                              Level) * Mathf.Lerp(irSettings.frontMinimumMultiplier,
+
+            return Mathf.Lerp(irSettings.Minimum,
+                              irSettings.Maximum,
+                              Level) * Mathf.Lerp(irSettings.FrontMinimumMultiplier,
                                                   1f,
-                                                  Mathf.Pow(aspect, irSettings.aspectExponent));
+                                                  Mathf.Pow(aspect, irSettings.AspectExponent));
         }
     }
 }

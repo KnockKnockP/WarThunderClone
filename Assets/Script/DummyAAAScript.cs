@@ -11,24 +11,21 @@ namespace WarThunderClone
         //s
         [Header("Burst"), SerializeField] private Vector2 fireInterval = new(1f, 1.5f);
         [Min(0.1f), SerializeField] private float burstDuration = 1f;
-
-        [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
-
         private bool _isFiring;
         private double _nextFireTime;
 
+        [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
         public float MaxHealth => maxHealth;
-
-        private float currentHealth;
+        private float _currentHealth;
         public float CurrentHealth
         {
-            get => currentHealth;
+            get => _currentHealth;
             set {
-                currentHealth = Mathf.Clamp(value,
+                _currentHealth = Mathf.Clamp(value,
                                             0f,
                                             MaxHealth);
 
-                if (currentHealth <= 0f)
+                if (_currentHealth <= 0f)
                     Destroy(gameObject);
             }
         }

@@ -49,7 +49,7 @@ namespace WarThunderClone
                 float distance = segment.magnitude;
                 if (distance == 0f)
                     continue;
-                
+
                 RaycastHit[] hits = Physics.RaycastAll(previous,
                                                        segment / distance,
                                                        distance,

@@ -4,7 +4,10 @@ namespace WarThunderClone
 {
     internal sealed class AircraftCamera : MonoBehaviour
     {
+        private const float MaximumPitch = 89f;
+
         [Header("Dependencies"), SerializeField] private Camera camera;
+        private Transform _aircraft;
 
         [Header("Camera"), SerializeField]
         private Vector3 viewOffset = new(0f,
@@ -13,19 +16,15 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float sensitivity = 3f;
         //degrees
         [Min(0f), SerializeField] private float centeredAngle = 20f;
+        private bool IsCentered => Vector3.Angle(transform.forward, _aircraft.forward) <= centeredAngle;
 
-        private Transform _aircraft;
         private float _fieldOfView, _zoomFieldOfView;
-        
+
         private Vector3 _offset, _referenceOffset;
         private Quaternion _rotation,
                            _referenceRotation,
                            _heading = Quaternion.identity;
-        
         private float _yaw, _pitch;
-        
-        internal bool IsCentered => Vector3.Angle(transform.forward, _aircraft.forward) <= centeredAngle;
-
         private Vector3 DefaultOffset => DefaultRotation * viewOffset;
         private Quaternion DefaultRotation
         {
@@ -42,31 +41,18 @@ namespace WarThunderClone
                 return Quaternion.AngleAxis(-pitch, _heading * Vector3.right) * _heading;
             }
         }
-        
-        private const float MaximumPitch = 89f;
 
         private void Awake()
         {
             _fieldOfView = camera.fieldOfView;
             _zoomFieldOfView = 2f * Mathf.Atan(Mathf.Tan(_fieldOfView * 0.5f * Mathf.Deg2Rad) / 2f) * Mathf.Rad2Deg;
         }
-        
+
         private void LateUpdate()
         {
             camera.fieldOfView = Input.GetMouseButton(1) ? _zoomFieldOfView : _fieldOfView;
 
             UpdateOrbit(new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")));
-        }
-
-        internal void Initialize(Transform aircraft)
-        {
-            _aircraft = aircraft;
-            _offset = DefaultOffset;
-            _rotation = DefaultRotation;
-            _referenceOffset = _offset;
-            _referenceRotation = _rotation;
-
-            SetTransform();
         }
 
         private void UpdateOrbit(Vector2 mouseDelta)
@@ -85,13 +71,24 @@ namespace WarThunderClone
 
             SetTransform();
         }
-        
+
+        private void SetTransform() => transform.SetPositionAndRotation(_aircraft.position + _offset, _rotation);
+
+        internal void Initialize(Transform aircraft)
+        {
+            _aircraft = aircraft;
+            _offset = DefaultOffset;
+            _rotation = DefaultRotation;
+            _referenceOffset = _offset;
+            _referenceRotation = _rotation;
+
+            SetTransform();
+        }
+
         internal void SetTarget(Transform aircraft)
         {
             _aircraft = aircraft;
             SetTransform();
         }
-
-        private void SetTransform() => transform.SetPositionAndRotation(_aircraft.position + _offset, _rotation);
     }
 }

@@ -5,9 +5,7 @@ namespace WarThunderClone
     internal sealed class TargetScript : MonoBehaviour, IHealth
     {
         [Header("Health"), Min(0f), SerializeField] private float maxHealth = 100f;
-
         public float MaxHealth => maxHealth;
-        
         private float _currentHealth;
         public float CurrentHealth
         {

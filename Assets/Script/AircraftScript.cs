@@ -8,39 +8,14 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody;
         [SerializeField] protected AircraftInput aircraftInput;
+
         [SerializeField] private AircraftTelemetry telemetryPrefab;
         [SerializeField] private AircraftHUD hudPrefab;
-
-        [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
-
-        [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
-        private readonly List<WeaponType> _weaponTypes = new();
-
-        [Header("Pylons"), SerializeField] protected Pylon[] pylons;
-
-        [Header("Countermeasures"), SerializeField] private Transform dispenser;
-        
-        [Header("Flares"), SerializeField] private Flare flarePrefab;
-        [Min(0), SerializeField] private int flareCount;
-        //m/s
-        [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
-
-        private bool _hasPreviousVelocity;
-        private Vector3 _previousVelocity;
-        
-        //m/s
-        internal float Speed { get; private set; }
-        internal float Mach => Atmosphere.GetMachNumber(Speed, Altitude);
-        //m
-        internal float Altitude { get; private set; }
-        internal float AoA { get; private set; }
-        internal float GForce { get; private set; }
-
         private AircraftTelemetry _telemetry;
         private AircraftHUD _hud;
 
+        [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
         public float MaxHealth => maxHealth;
-
         private float _currentHealth;
         public float CurrentHealth
         {
@@ -50,14 +25,30 @@ namespace WarThunderClone
                                                 MaxHealth);
         }
 
-        internal WeaponType SelectedWeapon;
-
-        internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
-
-        internal int FlareCount => flareCount;
-
+        [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
+        private readonly List<WeaponType> _weaponTypes = new();
         private bool _loadoutInitialized;
         private WeaponScript _firingWeapon;
+        [Header("Pylons"), SerializeField] protected Pylon[] pylons;
+        internal WeaponType SelectedWeapon { get; private set; }
+        internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
+
+        [Header("Countermeasures"), SerializeField] private Transform dispenser;
+        [Header("Flares"), SerializeField] private Flare flarePrefab;
+        //m/s
+        [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
+        [Min(0), SerializeField] private int flareCount;
+        private int FlareCount => flareCount;
+
+        private bool _hasPreviousVelocity;
+        private Vector3 _previousVelocity;
+        private float AoA { get; set; }
+        //m/s
+        internal float Speed { get; private set; }
+        internal float Mach => Atmosphere.GetMachNumber(Speed, Altitude);
+        //m
+        internal float Altitude { get; private set; }
+        internal float GForce { get; private set; }
 
         protected virtual void Awake() => CurrentHealth = MaxHealth;
 
@@ -65,58 +56,10 @@ namespace WarThunderClone
 
         protected virtual void LateUpdate() => UpdateTelemetryUI(aircraftInput.Throttle);
 
-        internal FlightState CaptureFlightState() => new()
+        protected virtual void OnDestroy()
         {
-            Position = rigidbody.position,
-            Rotation = rigidbody.rotation,
-            Velocity = rigidbody.linearVelocity,
-            AngularVelocity = rigidbody.angularVelocity,
-            Throttle = aircraftInput.Throttle
-        };
-
-        internal void ApplyFlightState(FlightState state)
-        {
-            rigidbody.position = state.Position;
-            rigidbody.rotation = state.Rotation;
-            rigidbody.linearVelocity = state.Velocity;
-            rigidbody.angularVelocity = state.AngularVelocity;
-            rigidbody.PublishTransform();
-
-            foreach (Pylon pylon in pylons)
-                pylon.SynchronizeAttachedBodies();
-
-            aircraftInput.SetThrottle(state.Throttle);
-            
-            ResetTelemetry();
-        }
-
-        internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null, Transform owner = null)
-        {
-            if (_loadoutInitialized)
-                return;
-
-            if (loadout != null)
-                ConfigureLoadout(loadout);
-            
-            Transform weaponOwner = owner != null ? owner : transform;
-            foreach (WeaponScript weapon in weapons)
-                weapon.Owner = weaponOwner;
-
-            foreach (Pylon pylon in pylons)
-                pylon.Initialize(rigidbody, weaponOwner);
-
-            UpdateWeaponTypes();
-            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
-            
-            _loadoutInitialized = true;
-        }
-
-        protected virtual void ConfigureLoadout(AircraftLoadoutDefinition loadout) {}
-
-        internal void RefreshWeaponCollisions()
-        {
-            foreach (Pylon pylon in pylons)
-                pylon.RefreshOwnerCollisions();
+            Destroy(_telemetry.gameObject);
+            Destroy(_hud.gameObject);
         }
 
         private int GetAmmo(WeaponType weaponType)
@@ -151,31 +94,6 @@ namespace WarThunderClone
                         pylon.GetWeaponTypes(_weaponTypes);
         }
 
-        internal void CycleWeapon()
-        {
-            FireWeaponStop();
-            UpdateWeaponTypes();
-
-            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[(_weaponTypes.IndexOf(SelectedWeapon) + 1) % _weaponTypes.Count] : WeaponType.None;
-        }
-
-        internal WeaponScript GetNextWeapon() => GetNextWeapon(out _);
-
-        internal Vector3 GetPointVelocity(Vector3 position) => rigidbody.GetPointVelocity(position);
-
-        internal void DispenseFlare()
-        {
-            if (flareCount <= 0)
-                return;
-            
-            Flare flare = Instantiate(flarePrefab,
-                                      dispenser.position,
-                                      dispenser.rotation);
-            flare.Initialize(GetPointVelocity(dispenser.position) + dispenser.forward * flareEjectionSpeed);
-            
-            --flareCount;
-        }
-
         private WeaponScript GetNextWeapon(out Pylon sourcePylon)
         {
             sourcePylon = null;
@@ -199,6 +117,111 @@ namespace WarThunderClone
             }
 
             return null;
+        }
+
+        private void UpdateTelemetryUI(float throttle) => _telemetry.SetData(this, throttle);
+
+        protected virtual void ConfigureLoadout(AircraftLoadoutDefinition loadout) {}
+
+        protected void ResetTelemetry()
+        {
+            _hasPreviousVelocity = false;
+            UpdateTelemetry();
+        }
+
+        protected void UpdateTelemetry()
+        {
+            Quaternion worldToBody = Quaternion.Inverse(rigidbody.rotation);
+            Vector3 velocity = rigidbody.linearVelocity;
+
+            Speed = velocity.magnitude;
+            Altitude = rigidbody.position.y;
+
+            Vector3 localVelocity = worldToBody * velocity;
+            AoA = Mathf.Atan2(-localVelocity.y, localVelocity.z) * Mathf.Rad2Deg;
+
+            Vector3 acceleration = _hasPreviousVelocity ? (velocity - _previousVelocity) / Time.fixedDeltaTime : Vector3.zero;
+            GForce = !_hasPreviousVelocity ? 0f : Vector3.ProjectOnPlane(acceleration - Physics.gravity, velocity.normalized).magnitude / 9.81f;
+
+            _hasPreviousVelocity = true;
+            _previousVelocity = velocity;
+        }
+
+        internal FlightState CaptureFlightState() => new()
+        {
+            Position = rigidbody.position,
+            Rotation = rigidbody.rotation,
+            Velocity = rigidbody.linearVelocity,
+            AngularVelocity = rigidbody.angularVelocity,
+            Throttle = aircraftInput.Throttle
+        };
+
+        internal void ApplyFlightState(FlightState state)
+        {
+            rigidbody.position = state.Position;
+            rigidbody.rotation = state.Rotation;
+            rigidbody.linearVelocity = state.Velocity;
+            rigidbody.angularVelocity = state.AngularVelocity;
+            rigidbody.PublishTransform();
+
+            foreach (Pylon pylon in pylons)
+                pylon.SynchronizeAttachedBodies();
+
+            aircraftInput.SetThrottle(state.Throttle);
+
+            ResetTelemetry();
+        }
+
+        internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null, Transform owner = null)
+        {
+            if (_loadoutInitialized)
+                return;
+
+            if (loadout != null)
+                ConfigureLoadout(loadout);
+
+            Transform weaponOwner = owner != null ? owner : transform;
+            foreach (WeaponScript weapon in weapons)
+                weapon.Owner = weaponOwner;
+
+            foreach (Pylon pylon in pylons)
+                pylon.Initialize(rigidbody, weaponOwner);
+
+            UpdateWeaponTypes();
+            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
+
+            _loadoutInitialized = true;
+        }
+
+        internal void RefreshWeaponCollisions()
+        {
+            foreach (Pylon pylon in pylons)
+                pylon.RefreshOwnerCollisions();
+        }
+
+        internal void CycleWeapon()
+        {
+            FireWeaponStop();
+            UpdateWeaponTypes();
+
+            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[(_weaponTypes.IndexOf(SelectedWeapon) + 1) % _weaponTypes.Count] : WeaponType.None;
+        }
+
+        internal WeaponScript GetNextWeapon() => GetNextWeapon(out _);
+
+        internal Vector3 GetPointVelocity(Vector3 position) => rigidbody.GetPointVelocity(position);
+
+        internal void DispenseFlare()
+        {
+            if (flareCount <= 0)
+                return;
+
+            Flare flare = Instantiate(flarePrefab,
+                                      dispenser.position,
+                                      dispenser.rotation);
+            flare.Initialize(GetPointVelocity(dispenser.position) + dispenser.forward * flareEjectionSpeed);
+
+            --flareCount;
         }
 
         internal virtual void FireWeaponStart()
@@ -243,10 +266,10 @@ namespace WarThunderClone
                 _hud = Instantiate(hudPrefab);
                 _hud.Initialize(this);
             }
-            
+
             _telemetry.gameObject.SetActive(true);
             _hud.gameObject.SetActive(true);
-            
+
             UpdateTelemetryUI(aircraftInput.Throttle);
         }
 
@@ -259,38 +282,6 @@ namespace WarThunderClone
                 _telemetry.gameObject.SetActive(false);
                 _hud.gameObject.SetActive(false);
             }
-        }
-
-        protected void UpdateTelemetryUI(float throttle) =>_telemetry.SetData(this, throttle);
-
-        protected virtual void OnDestroy()
-        {
-            Destroy(_telemetry.gameObject);
-            Destroy(_hud.gameObject);
-        }
-
-        protected void ResetTelemetry()
-        {
-            _hasPreviousVelocity = false;
-            UpdateTelemetry();
-        }
-
-        protected void UpdateTelemetry()
-        {
-            Quaternion worldToBody = Quaternion.Inverse(rigidbody.rotation);
-            Vector3 velocity = rigidbody.linearVelocity;
-
-            Speed = velocity.magnitude;
-            Altitude = rigidbody.position.y;
-
-            Vector3 localVelocity = worldToBody * velocity;
-            AoA = Mathf.Atan2(-localVelocity.y, localVelocity.z) * Mathf.Rad2Deg;
-
-            Vector3 acceleration = _hasPreviousVelocity ? (velocity - _previousVelocity) / Time.fixedDeltaTime : Vector3.zero;
-            GForce = !_hasPreviousVelocity ? 0f : Vector3.ProjectOnPlane(acceleration - Physics.gravity, velocity.normalized).magnitude / 9.81f;
-
-            _hasPreviousVelocity = true;
-            _previousVelocity = velocity;
         }
     }
 }

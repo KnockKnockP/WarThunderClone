@@ -13,34 +13,27 @@ namespace WarThunderClone
         [Header("Contents"), SerializeField] private Transform aircraftList;
         [SerializeField] private RectTransform loadoutContent;
         [SerializeField] private TMP_Text aircraftTitle;
+        private readonly Dictionary<AircraftType, Button> _aircraftButtons = new();
+        private AircraftType _selectedAircraft = AircraftType.F_14;
+        private AircraftLoadoutDefinition _selectedLoadout;
 
         [Header("UI Prefabs"), SerializeField] private Button aircraftButtonPrefab;
         [SerializeField] private TMP_Text textPrefab;
         [SerializeField] private HangarDropdown dropdownPrefab;
 
-        private readonly Dictionary<AircraftType, Button> _aircraftButtons = new();
-        private AircraftType _selectedAircraft = AircraftType.F_14;
-        private AircraftLoadoutDefinition _selectedLoadout;
-        
         private void Awake()
         {
             foreach (AircraftType aircraft in Enum.GetValues(typeof(AircraftType)))
             {
                 Button button = Instantiate(aircraftButtonPrefab, aircraftList);
                 _aircraftButtons.Add(aircraft, button);
-                
+
                 button.GetComponentInChildren<TMP_Text>().text = aircraft.ToString();
                 button.onClick.AddListener(() => SelectAircraft(aircraft));
             }
         }
-        
+
         private void OnEnable() => SelectAircraft(_selectedAircraft);
-        
-        public void BackToMainMenu()
-        {
-            mainMenu.SetActive(true);
-            gameObject.SetActive(false);
-        }
 
         private void SelectAircraft(AircraftType aircraft)
         {
@@ -52,11 +45,11 @@ namespace WarThunderClone
             }
 
             _selectedAircraft = aircraft;
-            
+
             aircraftTitle.text = aircraft.ToString();
             foreach (KeyValuePair<AircraftType, Button> entry in _aircraftButtons)
                 entry.Value.interactable = entry.Key != aircraft;
-            
+
             _selectedLoadout = LoadoutManager.Instance.GetLoadout(aircraft);
             if (_selectedLoadout != null)
                 _selectedLoadout.BuildUI(this);
@@ -74,6 +67,12 @@ namespace WarThunderClone
                                                                    options,
                                                                    selection,
                                                                    onChanged);
+        }
+
+        public void BackToMainMenu()
+        {
+            mainMenu.SetActive(true);
+            gameObject.SetActive(false);
         }
     }
 }

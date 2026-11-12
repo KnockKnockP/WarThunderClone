@@ -22,42 +22,35 @@ namespace WarThunderClone
                                                                new Keyframe(1.7f, 1.2f),
                                                                new Keyframe(2f, 1.1f),
                                                                new Keyframe(2.4f, 1.05f));
-        
+        private float DensityRatio => Atmosphere.GetDensityRatio(rigidbody.position.y);
+
         [Header("Control"), Min(0f), SerializeField] private float response = 4f;
         //radians
         [Min(0f), SerializeField] private float maximumTurnRate = 1.05f, maximumSideslip = 0.175f;
         //m/s
         [Min(1f), SerializeField] private float fullControlSpeed = 150f;
+        internal float PitchG { get; set; } = 1f;
+        internal float YawG { get; set; }
+        internal float RollRate { get; set; }
 
-        [Header("Limits"), SerializeField] private float minimumG = -3f;
         [Min(0f), SerializeField] private float maximumG = 7.5f,
                                                 maximumYawG = 1f,
         //degrees/s
                                                 rollRate = 200f;
+        [Header("Limits"), SerializeField] private float minimumG = -3f;
+        internal float MinimumG => minimumG;
+        internal float MaximumG => maximumG;
+        internal float MaximumYawG => maximumYawG;
+        //radians/s
+        internal float MaximumRollRate => rollRate * Mathf.Deg2Rad;
 
         //N
         [Header("Propulsion"), Min(0f), SerializeField] private float maximumThrust = 238000f;
         [Min(0f), SerializeField] private float thrustLapse = 0.7f;
-        
-        private float DensityRatio => Atmosphere.GetDensityRatio(rigidbody.position.y);
-
-        internal float MinimumG => minimumG;
-        
-        internal float MaximumG => maximumG;
-        
-        internal float MaximumYawG => maximumYawG;
-        
-        //radians/s
-        internal float MaximumRollRate => rollRate * Mathf.Deg2Rad;
+        internal float Throttle { get; set; }
 
         internal Vector3 Velocity => rigidbody.linearVelocity;
-
         internal float Mach => Atmosphere.GetMachNumber(Velocity.magnitude, rigidbody.position.y);
-
-        internal float PitchG = 1f,
-                       YawG,
-                       RollRate,
-                       Throttle;
 
         internal void Simulate(float externalThrust = 0f)
         {
@@ -69,7 +62,7 @@ namespace WarThunderClone
                 rigidbody.AddForce(baseForce);
                 return;
             }
-            
+
             Vector3 local = Quaternion.Inverse(rigidbody.rotation) * velocity;
             float alpha = Mathf.Atan2(-local.y, local.z),
                   beta = Mathf.Atan2(local.x, local.z),
@@ -88,7 +81,7 @@ namespace WarThunderClone
                             - direction * (pressure * drag)
                             - sideAxis * (pressure * side)
                             + baseForce;
-            
+
             float weight = rigidbody.mass * Physics.gravity.magnitude,
                   alphaLimit = maximumLiftCoefficient / liftSlope,
                   pitchG = Mathf.Clamp(PitchG,
@@ -122,7 +115,7 @@ namespace WarThunderClone
                                                                          yawRight,
                                                                          roll * authority);
         }
-        
+
         internal Vector3 GetThrustAcceleration(float externalThrust = 0f)
         {
             float densityRatio = DensityRatio, thrust = Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse) + externalThrust;

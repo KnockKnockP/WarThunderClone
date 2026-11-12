@@ -16,31 +16,57 @@ namespace WarThunderClone
         [SerializeField] private IrBand irBand = IrBand.MWIR;
         //W/m^2
         [Min(0f), SerializeField] private float minimumIntensity = 0.00000035f;
-
         [Header("Atmospheric Transmission"), Min(0f), SerializeField] private float atmosphericExtinction = 0.1f;
-
         [Header("Collision"), SerializeField] private LayerMask blockingMask;
-        
+
+        //W/m^2
+        private float IrSourceIntensity { get; set; }
+        private Vector3 GimbalDirectionOffset { get; set; }
+        private Vector3 _worldSeekerDirection;
         internal bool HasIrSource { get; private set; }
         internal Vector3 IrSourceDirection { get; private set; }
-        //W/m^2
-        internal float IrSourceIntensity { get; private set; }
 
-        internal Vector3 GimbalDirectionOffset { get; private set; }
+#if UNITY_EDITOR
+        [Header("Editor"), Min(0.1f), SerializeField] private float debugDistance = 10f;
+        [SerializeField] private bool drawInGameView = true;
+        [Min(0.001f), SerializeField] private float debugLineWidth = 0.05f;
+        private LineRenderer[] _debugCircles;
+        private Material _debugMaterial;
 
-        private Vector3 _worldSeekerDirection;
-
-        internal void Simulate()
+        private void LateUpdate()
         {
-            //TODO: This code lacks background / seeker noise.
-            GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
-            
-            UpdateSeeker();
-            UpdateGimbal();
-            
-            _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+            if (!Application.isPlaying || !drawInGameView || _transform == null)
+            {
+                DestroyDebugCircles();
+                return;
+            }
+
+            if (_debugCircles == null)
+                CreateDebugCircles();
+
+            UpdateDebugCircles();
         }
 
+        private void OnDrawGizmos()
+        {
+            if (_transform == null)
+                return;
+
+            using (new Handles.DrawingScope(HasIrSource ? Color.red : Color.white))
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    GetDebugCircle(i == 1, out Vector3 center, out Vector3 normal, out float radius);
+                    Handles.DrawWireDisc(center, normal, radius);
+                }
+            }
+        }
+
+        private void OnDisable() => DestroyDebugCircles();
+
+        private void OnDestroy() => DestroyDebugCircles();
+
+#endif
         private Vector3 GetLocalGimbalDirection()
         {
             Vector3 direction = _worldSeekerDirection.sqrMagnitude > 0f ? Quaternion.Inverse(_transform.rotation) * _worldSeekerDirection : (Vector3.forward + GimbalDirectionOffset).normalized;
@@ -77,7 +103,7 @@ namespace WarThunderClone
                                     blockingMask,
                                     QueryTriggerInteraction.Ignore))
                     continue;
-                
+
                 if (candidate == null || signal > candidateIntensity)
                 {
                     candidate = irSource;
@@ -85,11 +111,11 @@ namespace WarThunderClone
                     direction = toSource;
                 }
             }
-            
+
             HasIrSource = candidate != null;
             IrSourceDirection = HasIrSource ? direction.normalized : Vector3.zero;
             IrSourceIntensity = HasIrSource ? candidateIntensity : 0f;
-            
+
             //Debug.Log($"Has: {HasIrSource}, Direction: {IrSourceDirection}, Intensity: {IrSourceIntensity}, Gimbal: {GimbalDirectionOffset}");
         }
 
@@ -105,35 +131,14 @@ namespace WarThunderClone
                                                           gimbalSpeed * Mathf.Deg2Rad * Time.deltaTime,
                                                           0f) - Vector3.forward;
         }
-        
+
 #if UNITY_EDITOR
-        [Header("Editor"), Min(0.1f), SerializeField] private float debugDistance = 10f;
-        [SerializeField] private bool drawInGameView = true;
-        [Min(0.001f), SerializeField] private float debugLineWidth = 0.05f;
-
-        private LineRenderer[] _debugCircles;
-        private Material _debugMaterial;
-
         private void GetDebugCircle(bool seeker, out Vector3 center, out Vector3 normal, out float radius)
         {
             float distance = Mathf.Max(0.1f, debugDistance), angle = seeker ? fov : foR;
             normal = seeker ? _transform.rotation * GetLocalGimbalDirection() : _transform.forward;
             center = _transform.position + normal * distance;
             radius = distance * Mathf.Tan(Mathf.Clamp(angle * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
-        }
-
-        private void LateUpdate()
-        {
-            if (!Application.isPlaying || !drawInGameView || _transform == null)
-            {
-                DestroyDebugCircles();
-                return;
-            }
-
-            if (_debugCircles == null)
-                CreateDebugCircles();
-
-            UpdateDebugCircles();
         }
 
         private void CreateDebugCircles()
@@ -178,10 +183,6 @@ namespace WarThunderClone
             }
         }
 
-        private void OnDisable() => DestroyDebugCircles();
-
-        private void OnDestroy() => DestroyDebugCircles();
-
         private void DestroyDebugCircles()
         {
             if (_debugCircles != null)
@@ -199,21 +200,17 @@ namespace WarThunderClone
             }
             _debugMaterial = null;
         }
-        
-        private void OnDrawGizmos()
-        {
-            if (_transform == null)
-                return;
 
-            using (new Handles.DrawingScope(HasIrSource ? Color.red : Color.white))
-            {
-                for (int i = 0; i < 2; i++)
-                {
-                    GetDebugCircle(i == 1, out Vector3 center, out Vector3 normal, out float radius);
-                    Handles.DrawWireDisc(center, normal, radius);
-                }
-            }
-        }
 #endif
+        internal void Simulate()
+        {
+            //TODO: This code lacks background / seeker noise.
+            GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
+
+            UpdateSeeker();
+            UpdateGimbal();
+
+            _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+        }
     }
 }

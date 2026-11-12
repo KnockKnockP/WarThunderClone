@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,45 +9,28 @@ namespace WarThunderClone
 {
     internal sealed class Pylon : MonoBehaviour
     {
-        [Serializable]
-        private struct Slot
-        {
-            public Transform mount;
-            public WeaponScript prefab;
-        }
-
-        private struct Attachment
-        {
-            public WeaponScript Weapon;
-            public Rigidbody Body;
-            public Vector3 LocalPosition;
-            public Quaternion LocalRotation;
-            public RigidbodyInterpolation Interpolation;
-        }
-
-        [SerializeField] private Slot[] slots;
-
+        [SerializeField] private PylonSlot[] slots;
         private Rigidbody _aircraft;
-        private readonly List<Attachment> _attachments = new();
+        private readonly List<PylonAttachment> _attachments = new();
 
         private void FixedUpdate() => SynchronizeAttachedBodies();
 
         private void LateUpdate() => SynchronizeAttachedBodies();
 
-        internal void SetLoadout(WeaponScript prefab, int index) => slots[index].prefab = prefab;
+        internal void SetLoadout(WeaponScript prefab, int index) => slots[index].Prefab = prefab;
 
         internal void Initialize(Rigidbody aircraft, Transform owner = null)
         {
             _aircraft = aircraft;
 
-            foreach (Slot slot in slots)
+            foreach (PylonSlot slot in slots)
             {
-                if (slot.prefab == null)
+                if (slot.Prefab == null)
                     continue;
 
-                WeaponScript weaponScript = Instantiate(slot.prefab, slot.mount);
+                WeaponScript weaponScript = Instantiate(slot.Prefab, slot.Mount);
                 Rigidbody body = weaponScript.GetComponent<Rigidbody>();
-                _attachments.Add(new Attachment
+                _attachments.Add(new PylonAttachment
                 {
                     Weapon = weaponScript,
                     Body = body,
@@ -67,14 +49,14 @@ namespace WarThunderClone
 
         internal void RefreshOwnerCollisions()
         {
-            foreach (Attachment attachment in _attachments)
+            foreach (PylonAttachment attachment in _attachments)
                 if (attachment.Weapon != null)
                     ProjectileCollisions.IgnoreOwner(attachment.Weapon.transform, attachment.Weapon.Owner);
         }
 
         internal void SynchronizeAttachedBodies()
         {
-            foreach (Attachment attachment in _attachments)
+            foreach (PylonAttachment attachment in _attachments)
             {
                 WeaponScript weapon = attachment.Weapon;
                 if (weapon == null)
@@ -89,7 +71,7 @@ namespace WarThunderClone
 
         internal void GetWeaponTypes(List<WeaponType> weaponTypes)
         {
-            foreach (Attachment attachment in _attachments)
+            foreach (PylonAttachment attachment in _attachments)
             {
                 WeaponScript weapon = attachment.Weapon;
                 if (weapon != null &&
@@ -103,7 +85,7 @@ namespace WarThunderClone
         internal int GetAmmo(WeaponType weaponType)
         {
             int ammo = 0;
-            foreach (Attachment attachment in _attachments)
+            foreach (PylonAttachment attachment in _attachments)
             {
                 WeaponScript weapon = attachment.Weapon;
                 if (weapon != null && weapon.Weapon == weaponType)
@@ -115,7 +97,7 @@ namespace WarThunderClone
 
         internal WeaponScript GetNextWeapon(WeaponType weaponType)
         {
-            foreach (Attachment attachment in _attachments)
+            foreach (PylonAttachment attachment in _attachments)
             {
                 WeaponScript weapon = attachment.Weapon;
                 if (weapon != null &&
@@ -139,7 +121,7 @@ namespace WarThunderClone
             SynchronizeAttachedBodies();
             weapon.transform.parent = null;
 
-            Attachment attachment = _attachments[index];
+            PylonAttachment attachment = _attachments[index];
             Rigidbody rigidbody = attachment.Body;
             rigidbody.interpolation = attachment.Interpolation;
             _attachments.RemoveAt(index);
@@ -158,6 +140,7 @@ namespace WarThunderClone
     [CustomEditor(typeof(Pylon))]
     internal sealed class PylonEditor : Editor
     {
+#if UNITY_EDITOR
         private WeaponType _weaponType = WeaponType.AIM_9L;
 
         public override void OnInspectorGUI()
@@ -173,6 +156,7 @@ namespace WarThunderClone
                     pylon.TryRelease(pylon.GetNextWeapon(_weaponType));
                 }
         }
+#endif
     }
 #endif
 }

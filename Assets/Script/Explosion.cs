@@ -10,24 +10,11 @@ namespace WarThunderClone
 
         private void Awake() => Destroy(gameObject, lifetime);
 
-        internal void Explode(Vector3 position,
-                              float radius,
-                              float damage,
-                              float visualScale)
-        {
-            Explosion effect = Instantiate(this,
-                                           position,
-                                           Quaternion.identity);
-            effect.transform.localScale = Vector3.one * visualScale;
-            
-            effect.ApplyDamage(radius, damage);
-        }
-
         private void ApplyDamage(float radius, float damage)
         {
             Vector3 origin = transform.position;
             Dictionary<IHealth, Vector3> targets = new();
-            
+
             foreach (Collider collider in Physics.OverlapSphere(origin,
                                                                 radius,
                                                                 damageLayers,
@@ -54,6 +41,19 @@ namespace WarThunderClone
                 float distance = Vector3.Distance(origin, target.Value);
                 target.Key.CurrentHealth -= damage * Mathf.Clamp01(1f - distance / radius);
             }
+        }
+
+        internal void Explode(Vector3 position,
+                              float radius,
+                              float damage,
+                              float visualScale)
+        {
+            Explosion effect = Instantiate(this,
+                                           position,
+                                           Quaternion.identity);
+            effect.transform.localScale = Vector3.one * visualScale;
+
+            effect.ApplyDamage(radius, damage);
         }
     }
 }

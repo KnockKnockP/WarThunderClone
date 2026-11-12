@@ -8,7 +8,6 @@ namespace WarThunderClone
         [SerializeField] private Slider healthBarPrefab;
         [SerializeField] private Vector3 offset = new(0f, 5f, 0f);
         [Min(0f), SerializeField] private float scale = 0.001f;
-
         private IHealth _health;
         private Slider _healthBar;
         private Camera _camera;

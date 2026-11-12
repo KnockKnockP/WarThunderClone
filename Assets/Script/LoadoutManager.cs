@@ -7,7 +7,6 @@ namespace WarThunderClone
     {
         [SerializeField] private AircraftLoadoutDefinition[] defaultLoadouts;
         [SerializeField] private WeaponScript[] weaponPrefabs;
-
         private readonly Dictionary<AircraftType, AircraftLoadoutDefinition> _loadouts = new();
 
         protected override void Awake()

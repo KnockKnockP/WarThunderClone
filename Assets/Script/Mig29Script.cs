@@ -7,12 +7,11 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField]
         private AeroBody aeroBody;
 
-
         [Header("Visuals"), SerializeField] private Transform leftStabilator, rightStabilator;
-        [SerializeField] private IrSource[] engineSources;
-
         private Quaternion _leftNeutralRotation, _rightNeutralRotation;
         private float _leftDeflection, _rightDeflection;
+
+        [SerializeField] private IrSource[] engineSources;
 
         protected override void Awake()
         {
@@ -36,6 +35,13 @@ namespace WarThunderClone
             aeroBody.Simulate();
         }
 
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            AnimateControlSurfaces();
+            UpdateEngineIrSources();
+        }
+
         private void UpdateFlightControls()
         {
             float mach = aeroBody.Mach;
@@ -48,13 +54,6 @@ namespace WarThunderClone
             aeroBody.YawG = aircraftInput.Stick.y * aeroBody.MaximumYawG;
             aeroBody.RollRate = aircraftInput.Stick.z * aeroBody.MaximumRollRate;
             aeroBody.Throttle = aircraftInput.Throttle;
-        }
-
-        protected override void LateUpdate()
-        {
-            base.LateUpdate();
-            AnimateControlSurfaces();
-            UpdateEngineIrSources();
         }
 
         private void AnimateControlSurfaces()

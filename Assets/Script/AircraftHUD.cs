@@ -10,22 +10,14 @@ namespace WarThunderClone
         [SerializeField] private Image pipperImage;
         [SerializeField] private Text ammoText;
         [SerializeField] private RectTransform ccipLine;
+        private Camera _camera;
+        private Canvas _canvas;
 
         [Header("Symbols"), SerializeField] private Sprite boresightSprite;
         [SerializeField] private Sprite pipperSprite;
 
         private AircraftScript _aircraft;
         private AircraftGun _gun;
-        private Camera _camera;
-        private Canvas _canvas;
-
-        internal void Initialize(AircraftScript aircraft)
-        {
-            _aircraft = aircraft;
-            _gun = aircraft.GetComponent<AircraftGun>();
-            _camera = FindAnyObjectByType<Camera>();
-            _canvas = hud.GetComponentInParent<Canvas>();
-        }
 
         private void LateUpdate()
         {
@@ -52,7 +44,7 @@ namespace WarThunderClone
         {
             ammoText.text = $"G\n{_aircraft.Ammo / 100}";
             pipperImage.sprite = pipperSprite;
-            
+
             if (_gun.TryGetImpactPoint(out Vector3 impactPoint))
                 SetPipperPosition(impactPoint);
             else
@@ -116,6 +108,14 @@ namespace WarThunderClone
                                                                     out Vector2 position);
             pipper.anchoredPosition = position;
             return true;
+        }
+
+        internal void Initialize(AircraftScript aircraft)
+        {
+            _aircraft = aircraft;
+            _gun = aircraft.GetComponent<AircraftGun>();
+            _camera = FindAnyObjectByType<Camera>();
+            _canvas = hud.GetComponentInParent<Canvas>();
         }
     }
 }

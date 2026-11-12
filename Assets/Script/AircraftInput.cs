@@ -5,36 +5,16 @@ namespace WarThunderClone
 {
     internal sealed class AircraftInput : MonoBehaviour
     {
-        private enum WeaponCommand
-        {
-            Cycle,
-            FireStart,
-            FireStop,
-            DispenseFlare
-        }
-
         private AircraftScript _aircraft;
 
-        internal Vector3 Stick;
+        internal Vector3 Stick { get; set; }
         internal float Throttle { get; private set; } = 1f;
 
         private readonly Queue<WeaponCommand> _weaponCommands = new();
-        
+
         private static float Smooth(float current, float target) => Mathf.MoveTowards(current, target, (target == 0f ? 4f : 2f) * Time.deltaTime);
 
         private void Awake() => _aircraft = GetComponent<AircraftScript>();
-
-        internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
-
-        internal void ClearWeaponCommands() => _weaponCommands.Clear();
-        
-        private void Update()
-        {
-            UpdateInput();
-            UpdateThrottle();
-
-            UpdateWeapons();
-        }
 
         private void FixedUpdate()
         {
@@ -49,7 +29,7 @@ namespace WarThunderClone
                     case WeaponCommand.FireStart:
                         _aircraft.FireWeaponStart();
                         break;
-                    
+
                     case WeaponCommand.FireStop:
                         _aircraft.FireWeaponStop();
                         break;
@@ -60,6 +40,16 @@ namespace WarThunderClone
                 }
             }
         }
+
+        private void Update()
+        {
+            UpdateInput();
+            UpdateThrottle();
+
+            UpdateWeapons();
+        }
+
+        private void OnDisable() => ClearWeaponCommands();
 
         private void UpdateInput()
         {
@@ -74,28 +64,30 @@ namespace WarThunderClone
             else
                 keyboard.y = 0f;
 
-            Stick.x = Smooth(Stick.x, keyboard.x);
-            Stick.y = Smooth(Stick.y, keyboard.y);
-            Stick.z = Smooth(Stick.z, keyboard.z);
+            Stick = new Vector3(Smooth(Stick.x, keyboard.x),
+                                Smooth(Stick.y, keyboard.y),
+                                Smooth(Stick.z, keyboard.z));
         }
 
         private void UpdateThrottle() => SetThrottle(Throttle + Input.mouseScrollDelta.y * 0.1f);
-        
+
         private void UpdateWeapons()
         {
             if (Input.GetKeyDown(KeyCode.Tab))
                 _weaponCommands.Enqueue(WeaponCommand.Cycle);
-            
+
             if (Input.GetMouseButtonDown(0))
                 _weaponCommands.Enqueue(WeaponCommand.FireStart);
-            
+
             if (Input.GetMouseButtonUp(0))
                 _weaponCommands.Enqueue(WeaponCommand.FireStop);
 
             if (Input.GetKeyDown(KeyCode.LeftShift))
                 _weaponCommands.Enqueue(WeaponCommand.DispenseFlare);
         }
-        
-        private void OnDisable() => ClearWeaponCommands();
+
+        internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
+
+        internal void ClearWeaponCommands() => _weaponCommands.Clear();
     }
 }

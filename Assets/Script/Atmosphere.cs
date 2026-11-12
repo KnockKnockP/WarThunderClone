@@ -5,7 +5,7 @@ namespace WarThunderClone
     internal static class Atmosphere
     {
         private const float GasConstant = 287.05287f, StandardGravity = 9.80665f;
-        
+
         private static readonly float[] LayerHeights =
         {
             11000f,
@@ -34,28 +34,20 @@ namespace WarThunderClone
             float altitude = Mathf.Max(0f, altitudeMetres), baseHeight = 0f;
             temperature = 288.15f;
             pressure = 101325f;
-            
+
             for (int i = 0; i < LayerHeights.Length; i++)
             {
                 float height = Mathf.Min(altitude, LayerHeights[i]) - baseHeight, lapse = LapseRates[i], nextTemperature = temperature + lapse * height;
                 pressure *= lapse == 0f ? Mathf.Exp(-StandardGravity * height / (GasConstant * temperature)) : Mathf.Pow(nextTemperature / temperature, -StandardGravity / (GasConstant * lapse));
                 temperature = nextTemperature;
-                
+
                 if (altitude <= LayerHeights[i])
                     return;
-                
+
                 baseHeight = LayerHeights[i];
             }
-            
-            pressure *= Mathf.Exp(-StandardGravity * (altitude - baseHeight) / (GasConstant * temperature));
-        }
 
-        internal static float GetDensityRatio(float altitudeMetres)
-        {
-            GetState(altitudeMetres,
-                     out float temperature,
-                     out float pressure);
-            return pressure / (GasConstant * temperature * 1.225f);
+            pressure *= Mathf.Exp(-StandardGravity * (altitude - baseHeight) / (GasConstant * temperature));
         }
 
         private static float GetSpeedOfSound(float altitudeMetres)
@@ -66,22 +58,30 @@ namespace WarThunderClone
             return Mathf.Sqrt(GasConstant * temperature * 1.4f);
         }
 
+        internal static float GetDensityRatio(float altitudeMetres)
+        {
+            GetState(altitudeMetres,
+                     out float temperature,
+                     out float pressure);
+            return pressure / (GasConstant * temperature * 1.225f);
+        }
+
         internal static float GetIrTransmission(Vector3 origin,
                                                 Vector3 target,
                                                 float seaLevelExtinctionPerKilometre)
         {
             const int samples = 8;
-            
+
             float densityRatio = 0f;
             for (int i = 0; i < samples; i++)
                 densityRatio += GetDensityRatio(Mathf.Lerp(origin.y,
                                                 target.y,
                                                 (i + 0.5f) / samples));
-            
+
             float airColumnKilometres = Vector3.Distance(origin, target) * 0.001f * densityRatio / samples;
             return Mathf.Exp(-Mathf.Max(0f, seaLevelExtinctionPerKilometre) * airColumnKilometres);
         }
-        
+
         internal static float GetMachNumber(float airspeedMetresPerSecond, float altitudeMetres) => airspeedMetresPerSecond / GetSpeedOfSound(altitudeMetres);
     }
 }

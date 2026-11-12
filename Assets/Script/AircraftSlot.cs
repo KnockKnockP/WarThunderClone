@@ -1,0 +1,14 @@
+using System;
+using UnityEngine;
+
+namespace WarThunderClone
+{
+    [Serializable]
+    internal struct AircraftSlot
+    {
+        [SerializeField] private AircraftType aircraft;
+        internal AircraftType Aircraft => aircraft;
+        [SerializeField] private AircraftScript prefab;
+        internal AircraftScript Prefab => prefab;
+    }
+}

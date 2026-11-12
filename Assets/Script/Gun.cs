@@ -6,46 +6,25 @@ namespace WarThunderClone
     internal class Gun : WeaponScript
     {
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
-        [SerializeField] private Transform muzzlePoint;
         [SerializeField] private Bullet bulletPrefab;
+        private Vector3 MuzzleVelocity => muzzlePoint.forward * muzzleSpeed + rigidbody.GetPointVelocity(muzzlePoint.position);
+        [SerializeField] private Transform muzzlePoint;
+        internal Transform MuzzlePoint => muzzlePoint;
 
         [Header("Parameters"), Min(1f), SerializeField] private float roundsPerMinute = 600f;
         [Min(0f), SerializeField] private float damage = 10f;
-
         //m/s
         [Min(1f), SerializeField] private float muzzleSpeed = 1000f;
-
-        private double _nextShootTime;
-
-        internal bool IsFiring { get; private set; }
-        internal override int Ammo => int.MaxValue;
-        internal Transform MuzzlePoint => muzzlePoint;
         internal float MuzzleSpeed => muzzleSpeed;
 
-        internal Vector3 MuzzleVelocity => muzzlePoint.forward * muzzleSpeed + rigidbody.GetPointVelocity(muzzlePoint.position);
-
+        private double _nextShootTime;
+        private bool IsFiring { get; set; }
         protected virtual bool CanFire => isActiveAndEnabled;
+        internal override int Ammo => int.MaxValue;
 
         private void FixedUpdate() => FireShots(true);
 
-        internal override void FireWeaponStart()
-        {
-            if (IsFiring || !CanFire)
-                return;
-
-            IsFiring = true;
-
-            double now = Time.fixedTimeAsDouble;
-            _nextShootTime = Math.Max(_nextShootTime, now);
-
-            FireShots(true);
-        }
-
-        internal override void FireWeaponStop()
-        {
-            FireShots(false);
-            IsFiring = false;
-        }
+        private void OnDisable() => IsFiring = false;
 
         private void FireShots(bool includeEnd)
         {
@@ -78,7 +57,26 @@ namespace WarThunderClone
         }
 
         protected virtual bool TryConsumeAmmo() => true;
-        
+
+        internal override void FireWeaponStart()
+        {
+            if (IsFiring || !CanFire)
+                return;
+
+            IsFiring = true;
+
+            double now = Time.fixedTimeAsDouble;
+            _nextShootTime = Math.Max(_nextShootTime, now);
+
+            FireShots(true);
+        }
+
+        internal override void FireWeaponStop()
+        {
+            FireShots(false);
+            IsFiring = false;
+        }
+
         internal bool TryGetImpactPoint(out Vector3 impactPoint)
         {
             int mask = Physics.AllLayers & ~(1 << bulletPrefab.gameObject.layer);
@@ -90,7 +88,5 @@ namespace WarThunderClone
                                                Owner != null ? Owner : transform,
                                                out impactPoint);
         }
-
-        private void OnDisable() => IsFiring = false;
     }
 }

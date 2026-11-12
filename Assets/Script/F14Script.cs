@@ -9,15 +9,14 @@ namespace WarThunderClone
         [Header("Visuals"), SerializeField] private Transform leftElevator, rightElevator;
         [SerializeField] private Transform leftSpoiler, rightSpoiler;
         [SerializeField] private Transform[] rudders;
+        private Transform[] _pivots;
+        private Quaternion[] _neutralRotations;
+        private readonly float[] _deflections = new float[6];
 
         [Header("Infrared"), SerializeField] private IrSource[] engineSources;
 
         //m/s
         [Header("Initial State"), Min(0f), SerializeField] private float initialSpeed = 200f;
-
-        private Transform[] _pivots;
-        private Quaternion[] _neutralRotations;
-        private readonly float[] _deflections = new float[6];
 
         protected override void Awake()
         {
@@ -48,7 +47,7 @@ namespace WarThunderClone
             UpdateEngineIrSources();
             AnimateControlSurfaces();
         }
-        
+
         private void InitializeControlSurfaces()
         {
             _pivots = new[]
@@ -65,30 +64,6 @@ namespace WarThunderClone
                 _neutralRotations[i] = _pivots[i].localRotation;
         }
 
-        protected override void ConfigureLoadout(AircraftLoadoutDefinition loadout)
-        {
-            if (loadout is not F14AircraftLoadoutDefinition f14Loadout)
-                return;
-
-            LoadoutManager manager = LoadoutManager.Instance;
-            pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.leftOuterPylonSide), 0);
-            pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.rightOuterPylonSide), 0);
-
-            WeaponScript mk82 = manager.GetWeaponPrefab(WeaponType.Mk_82);
-            if (f14Loadout.leftOuterPylonBottom == WeaponType.Mk_82)
-            {
-                pylons[0].SetLoadout(mk82, 1);
-                pylons[0].SetLoadout(mk82, 2);
-            } else
-                pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.leftOuterPylonBottom), 1);
-            if (f14Loadout.rightOuterPylonBottom == WeaponType.Mk_82)
-            {
-                pylons[1].SetLoadout(mk82, 1);
-                pylons[1].SetLoadout(mk82, 2);
-            } else
-                pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.rightOuterPylonBottom), 1);
-        }
-        
         private void UpdateFlightControls()
         {
             float pull = -aircraftInput.Stick.x;
@@ -145,6 +120,30 @@ namespace WarThunderClone
                                                     target,
                                                     120f * Time.deltaTime);
             _pivots[index].localRotation = _neutralRotations[index] * Quaternion.AngleAxis(_deflections[index], axis);
+        }
+
+        protected override void ConfigureLoadout(AircraftLoadoutDefinition loadout)
+        {
+            if (loadout is not F14AircraftLoadoutDefinition f14Loadout)
+                return;
+
+            LoadoutManager manager = LoadoutManager.Instance;
+            pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.LeftOuterPylonSide), 0);
+            pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.RightOuterPylonSide), 0);
+
+            WeaponScript mk82 = manager.GetWeaponPrefab(WeaponType.Mk_82);
+            if (f14Loadout.LeftOuterPylonBottom == WeaponType.Mk_82)
+            {
+                pylons[0].SetLoadout(mk82, 1);
+                pylons[0].SetLoadout(mk82, 2);
+            } else
+                pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.LeftOuterPylonBottom), 1);
+            if (f14Loadout.RightOuterPylonBottom == WeaponType.Mk_82)
+            {
+                pylons[1].SetLoadout(mk82, 1);
+                pylons[1].SetLoadout(mk82, 2);
+            } else
+                pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.RightOuterPylonBottom), 1);
         }
     }
 }

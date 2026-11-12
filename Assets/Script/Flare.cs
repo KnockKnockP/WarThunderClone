@@ -6,10 +6,8 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
         [SerializeField] private ParticleSystem smokeTrail;
-
         //s
         [Header("Flare"), Min(0.1f), SerializeField] private float burnTime = 4f;
-        
         [Header("Ballistics"), Min(0f), SerializeField] private float referenceArea = 0.004728f;
         [Min(0f), SerializeField] private float dragCoefficient = 1f;
 
@@ -27,7 +25,7 @@ namespace WarThunderClone
 
             Destroy(gameObject);
         }
-        
+
         internal void Initialize(Vector3 releaseVelocity) => rigidbody.linearVelocity = releaseVelocity;
     }
 }

@@ -4,20 +4,17 @@ namespace WarThunderClone
 {
     internal class IrMissile : Missile
     {
-        [Header("Dependencies"), SerializeField] private IrSeeker seeker;
-        
         //s
         [Header("Proportional Navigation"), Min(0f), SerializeField] private float filterTime = 0.05f;
-        
         private Vector3 _losRate;
-
+        [Header("Dependencies"), SerializeField] private IrSeeker seeker;
         internal IrSeeker Seeker => seeker;
 
         protected override void UpdateSensor()
         {
             Vector3 previousIrSourceDirection = seeker.IrSourceDirection;
             seeker.Simulate();
-            
+
             Vector3 newLosRate = Vector3.Cross(previousIrSourceDirection, seeker.IrSourceDirection) / Time.deltaTime;
             _losRate = Vector3.Lerp(_losRate,
                                     newLosRate,

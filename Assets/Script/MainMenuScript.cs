@@ -8,7 +8,7 @@ namespace WarThunderClone
         [SerializeField] private HangarScript hangar;
 
         public void StartGame() => SceneManager.LoadScene("Level");
-        
+
         public void OpenHangar()
         {
             hangar.gameObject.SetActive(true);
