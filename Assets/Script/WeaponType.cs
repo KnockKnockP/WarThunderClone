@@ -6,6 +6,7 @@ namespace WarThunderClone
         M61A1,
         AIM_9L,
         Mk_82,
-        GSh_301
+        GSh_301,
+        R_73
     }
 }
