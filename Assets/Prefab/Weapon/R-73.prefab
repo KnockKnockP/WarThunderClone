@@ -2372,6 +2372,7 @@ MonoBehaviour:
   irBand: 1
   minimumIntensity: 0.0000056395515
   atmosphericExtinction: 0.1
+  trackingResponseTime: 0.05
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -7314,7 +7315,6 @@ MonoBehaviour:
   blastRadius: 20
   blastDamage: 247.27274
   explosionVisualScale: 10
-  filterTime: 0.05
   seeker: {fileID: 7555701907291765855}
 --- !u!1 &8705504473516190073
 GameObject:

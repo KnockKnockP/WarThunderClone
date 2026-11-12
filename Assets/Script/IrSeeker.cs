@@ -26,6 +26,10 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float postLaunchFov = 0.75f;
         private float ActiveFov => useFovGatingIrccm && missile.Launched ? postLaunchFov : fov;
 
+        //s
+        [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
+        private Vector3 _trackedDirection;
+
         //W/m^2
         private float IrSourceIntensity { get; set; }
         private Vector3 GimbalDirectionOffset { get; set; }
@@ -40,21 +44,26 @@ namespace WarThunderClone
                                                       Vector3 target,
                                                       float maximumAngle)
         {
-            float angle = Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
+            float angle = GetAngle(current, target);
             return angle > 0f ? Vector3.Slerp(current,
                                               target,
                                               Mathf.Min(1f, maximumAngle / angle)) : current;
         }
+
+        private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
 
         internal void Simulate()
         {
             //TODO: This code lacks background / seeker noise.
             GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
 
-            Vector3 previousDirection = IrSourceDirection;
-            UpdateSeeker();
-            UpdateAngularVelocity(previousDirection);
+            bool hadIrSource = HasIrSource;
             UpdatePrediction();
+            UpdateSeeker();
+            
+            UpdateTrack(hadIrSource);
+            UpdatePrediction();
+            
             UpdateGimbal();
 
             _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
@@ -68,9 +77,17 @@ namespace WarThunderClone
                                           foR * 0.5f * Mathf.Deg2Rad);
         }
 
+        private void UpdatePrediction()
+        {
+            float angularSpeed = IrSourceAngularVelocity.magnitude;
+            PredictedIrSourceDirection = angularSpeed > 0f ? Quaternion.AngleAxis(angularSpeed * Time.deltaTime * Mathf.Rad2Deg, IrSourceAngularVelocity / angularSpeed) * _trackedDirection : _trackedDirection;
+        }
+
         private void UpdateSeeker()
         {
-            float halfFov = ActiveFov * 0.5f, candidateIntensity = 0f;
+            float halfFov = ActiveFov * 0.5f * Mathf.Deg2Rad,
+                  candidateIntensity = 0f,
+                  candidateError = float.PositiveInfinity;
             IrSource candidate = null;
             Vector3 origin = _transform.position, direction = Vector3.zero;
             foreach (IrSource irSource in FindObjectsByType<IrSource>())
@@ -79,8 +96,12 @@ namespace WarThunderClone
                     continue;
 
                 Vector3 toSource = irSource.transform.position - origin;
-                float distanceSquared = toSource.sqrMagnitude, angle = Vector3.Angle(_transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized, toSource);
+                float distanceSquared = toSource.sqrMagnitude, angle = GetAngle(_transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized, toSource);
                 if (angle > halfFov || distanceSquared == 0f)
+                    continue;
+
+                float predictionError = HasIrSource ? GetAngle(PredictedIrSourceDirection, toSource) : 0f;
+                if (HasIrSource && predictionError > halfFov)
                     continue;
 
                 float intensity = irSource.GetCurrentIntensity(irBand, origin),
@@ -97,10 +118,13 @@ namespace WarThunderClone
                                     QueryTriggerInteraction.Ignore))
                     continue;
 
-                if (candidate == null || signal > candidateIntensity)
+                if (candidate == null ||
+                    predictionError < candidateError ||
+                    (predictionError == candidateError && signal > candidateIntensity))
                 {
                     candidate = irSource;
                     candidateIntensity = signal;
+                    candidateError = predictionError;
                     direction = toSource;
                 }
             }
@@ -110,24 +134,29 @@ namespace WarThunderClone
             IrSourceIntensity = HasIrSource ? candidateIntensity : 0f;
         }
 
-        private void UpdateAngularVelocity(Vector3 previousDirection)
+        private void UpdateTrack(bool hadIrSource)
         {
-            IrSourceAngularVelocity = Vector3.zero;
             if (!HasIrSource ||
-                previousDirection.sqrMagnitude == 0f ||
+                !hadIrSource ||
                 Time.deltaTime <= 0f)
+            {
+                _trackedDirection = IrSourceDirection;
+                IrSourceAngularVelocity = Vector3.zero;
                 return;
+            }
+            
+            float retention = trackingResponseTime > 0f ? Mathf.Exp(-Time.deltaTime / trackingResponseTime) : 0f,
+                  directionGain = 1f - retention * retention,
+                  rateGain = (1f - retention) * (1f - retention);
+            Vector3 axis = Vector3.Cross(PredictedIrSourceDirection, IrSourceDirection);
+            float sine = axis.magnitude, error = GetAngle(PredictedIrSourceDirection, IrSourceDirection);
 
-            Vector3 axis = Vector3.Cross(previousDirection, IrSourceDirection);
-            float sine = axis.magnitude, cosine = Vector3.Dot(previousDirection, IrSourceDirection);
+            _trackedDirection = Vector3.Slerp(PredictedIrSourceDirection,
+                                              IrSourceDirection,
+                                              directionGain);
             if (sine > 0f)
-                IrSourceAngularVelocity = axis / sine * (Mathf.Atan2(sine, cosine) / Time.deltaTime);
-        }
-
-        private void UpdatePrediction()
-        {
-            float angularSpeed = IrSourceAngularVelocity.magnitude;
-            PredictedIrSourceDirection = angularSpeed > 0f ? Quaternion.AngleAxis(angularSpeed * Time.deltaTime * Mathf.Rad2Deg, IrSourceAngularVelocity / angularSpeed) * IrSourceDirection : IrSourceDirection;
+                IrSourceAngularVelocity += axis / sine * (error * rateGain / Time.deltaTime);
+            IrSourceAngularVelocity = Vector3.ProjectOnPlane(IrSourceAngularVelocity, _trackedDirection);
         }
 
         private void UpdateGimbal()

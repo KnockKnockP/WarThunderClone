@@ -171,9 +171,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: R-73
       objectReference: {fileID: 0}
+    - target: {fileID: 7833890979166959215, guid: 1cdfd53ff82ad8f478389aac6bedb225, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7022704308680814164, guid: 1cdfd53ff82ad8f478389aac6bedb225, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1412298738}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1cdfd53ff82ad8f478389aac6bedb225, type: 3}
 --- !u!1001 &234413296
@@ -265,6 +272,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
+--- !u!4 &311234981 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7022704308680814164, guid: 1cdfd53ff82ad8f478389aac6bedb225, type: 3}
+  m_PrefabInstance: {fileID: 121011934}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &938615091
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -327,17 +339,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 4375176181501779110, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1412298738}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
---- !u!4 &938615092 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4375176181501779110, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
-  m_PrefabInstance: {fileID: 938615091}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1233012866
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,7 +570,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 938615092}
+  m_Father: {fileID: 311234981}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1412298739
 MonoBehaviour:
