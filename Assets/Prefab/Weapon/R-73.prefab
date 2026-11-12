@@ -2365,6 +2365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSeeker
   _transform: {fileID: 424474857400763141}
+  missile: {fileID: 6831399715961091325}
   fov: 5
   foR: 150
   gimbalSpeed: 60
@@ -2374,6 +2375,8 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
+  useFovGatingIrccm: 1
+  postLaunchFov: 0.75
   debugDistance: 10
   drawInGameView: 1
   debugLineWidth: 0.05

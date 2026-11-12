@@ -22,7 +22,7 @@ namespace WarThunderClone
 
         private float _launchTime;
         private bool _detonated;
-        private bool Launched { get; set; }
+        internal bool Launched { get; private set; }
 
         private void OnCollisionEnter(Collision _) => Detonate();
 
@@ -57,7 +57,7 @@ namespace WarThunderClone
                                                                     proximityFuzeLayer,
                                                                     QueryTriggerInteraction.Ignore))
                 {
-                    if (collider.transform.IsChildOf(transform) || collider.transform.IsChildOf(Owner))
+                    if (collider.transform.IsChildOf(transform) || (Owner != null && collider.transform.IsChildOf(Owner)))
                         continue;
 
                     Detonate();

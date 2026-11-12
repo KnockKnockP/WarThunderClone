@@ -188,10 +188,10 @@ MonoBehaviour:
   maximumTurnRate: 2.0943952
   maximumSideslip: 0.2617994
   fullControlSpeed: 150
-  minimumG: -30
   maximumG: 30
   maximumYawG: 30
   rollRate: 0
+  minimumG: -30
   maximumThrust: 0
   thrustLapse: 0
 --- !u!114 &4609885156113632589
@@ -206,8 +206,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57a62f878cc000e4aa5c619b24326f59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RocketMotor
-  thrust: 11832
   burnTime: 5.23
+  thrust: 11832
 --- !u!114 &1785201590994045384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228,6 +228,7 @@ MonoBehaviour:
   smokeTrail: {fileID: 4161484550494981191}
   rigidbody: {fileID: 2655812242521441873}
   guidanceDelay: 0.5
+  pnValue: 3
   proximityFuzeDelay: 0.5
   proximityFuzeRadius: 9
   proximityFuzeLayer:
@@ -237,9 +238,8 @@ MonoBehaviour:
   blastRadius: 20
   blastDamage: 200
   explosionVisualScale: 10
-  pnValue: 3
-  seeker: {fileID: 3433986652127234422}
   filterTime: 0.05
+  seeker: {fileID: 3433986652127234422}
 --- !u!1 &1844261478968544678
 GameObject:
   m_ObjectHideFlags: 0
@@ -5003,6 +5003,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSeeker
   _transform: {fileID: 6696175628736900971}
+  missile: {fileID: 1785201590994045384}
   fov: 3.5
   foR: 80
   gimbalSpeed: 20
