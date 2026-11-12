@@ -67,6 +67,9 @@ namespace WarThunderClone
 
         private static void SetEmission(ParticleSystem particles, bool emitting)
         {
+            if (particles == null)
+                return;
+            
             if (emitting)
                 particles.Play(true);
             else

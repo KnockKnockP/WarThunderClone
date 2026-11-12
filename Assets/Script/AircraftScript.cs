@@ -29,6 +29,7 @@ namespace WarThunderClone
         
         //m/s
         internal float Speed { get; private set; }
+        internal float Mach => Atmosphere.GetMachNumber(Speed, Altitude);
         //m
         internal float Altitude { get; private set; }
         internal float AoA { get; private set; }
