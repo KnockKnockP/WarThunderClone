@@ -17,6 +17,21 @@ namespace WarThunderClone
 
         private void LateUpdate() => SynchronizeAttachedBodies();
 
+        internal void SynchronizeAttachedBodies()
+        {
+            foreach (PylonAttachment attachment in _attachments)
+            {
+                WeaponScript weapon = attachment.Weapon;
+                if (weapon == null)
+                    continue;
+
+                weapon.transform.SetLocalPositionAndRotation(attachment.LocalPosition, attachment.LocalRotation);
+                attachment.Body.position = weapon.transform.position;
+                attachment.Body.rotation = weapon.transform.rotation;
+                attachment.Body.PublishTransform();
+            }
+        }
+
         internal void SetLoadout(WeaponScript prefab, int index) => slots[index].Prefab = prefab;
 
         internal void Initialize(Rigidbody aircraft, Transform owner = null)
@@ -52,21 +67,6 @@ namespace WarThunderClone
             foreach (PylonAttachment attachment in _attachments)
                 if (attachment.Weapon != null)
                     ProjectileCollisions.IgnoreOwner(attachment.Weapon.transform, attachment.Weapon.Owner);
-        }
-
-        internal void SynchronizeAttachedBodies()
-        {
-            foreach (PylonAttachment attachment in _attachments)
-            {
-                WeaponScript weapon = attachment.Weapon;
-                if (weapon == null)
-                    continue;
-
-                weapon.transform.SetLocalPositionAndRotation(attachment.LocalPosition, attachment.LocalRotation);
-                attachment.Body.position = weapon.transform.position;
-                attachment.Body.rotation = weapon.transform.rotation;
-                attachment.Body.PublishTransform();
-            }
         }
 
         internal void GetWeaponTypes(List<WeaponType> weaponTypes)

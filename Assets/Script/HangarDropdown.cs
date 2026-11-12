@@ -12,8 +12,6 @@ namespace WarThunderClone
         private WeaponType[] _options;
         private Action<WeaponType> _onChanged;
 
-        private void OnValueChanged(int index) => _onChanged?.Invoke(_options[index]);
-
         internal void Initialize(string text,
                                  WeaponType[] options,
                                  WeaponType selection,
@@ -34,5 +32,7 @@ namespace WarThunderClone
             dropdown.value = Mathf.Max(0, Array.IndexOf(_options, selection));
             dropdown.onValueChanged.AddListener(OnValueChanged);
         }
+
+        private void OnValueChanged(int index) => _onChanged?.Invoke(_options[index]);
     }
 }

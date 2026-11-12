@@ -4,11 +4,6 @@ namespace WarThunderClone
 {
     internal static class Ballistics
     {
-        private static Vector3 GetAcceleration(Vector3 position,
-                                               Vector3 velocity,
-                                               float dragAreaPerMass = 0f) => Physics.gravity + GetDragAcceleration(position,
-                                                                                                                    velocity,
-                                                                                                                    dragAreaPerMass);
 
         internal static Vector3 GetDragAcceleration(Vector3 position,
                                                     Vector3 velocity,
@@ -75,5 +70,10 @@ namespace WarThunderClone
 
             return false;
         }
+        private static Vector3 GetAcceleration(Vector3 position,
+                                               Vector3 velocity,
+                                               float dragAreaPerMass = 0f) => Physics.gravity + GetDragAcceleration(position,
+                                                                                                                    velocity,
+                                                                                                                    dragAreaPerMass);
     }
 }

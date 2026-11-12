@@ -95,18 +95,6 @@ namespace WarThunderClone
                 EndGame("You Win");
         }
 
-        private void UpdateAircraftSwitchInput()
-        {
-            if (Input.GetKeyDown(KeyCode.Alpha1))
-                RequestAircraftSwitch(AircraftType.F_14);
-            else if (Input.GetKeyDown(KeyCode.Alpha2))
-                RequestAircraftSwitch(AircraftType.MiG_29);
-            else if (Input.GetKeyDown(KeyCode.Alpha3))
-                RequestAircraftSwitch(AircraftType.F_16);
-            else if (Input.GetKeyDown(KeyCode.Alpha4))
-                RequestAircraftSwitch(AircraftType.F_15);
-        }
-
         private void SpawnPlayerAircraft()
         {
             _playerRoot = new GameObject("Player").transform;
@@ -146,6 +134,37 @@ namespace WarThunderClone
             _aircraftCamera.Initialize(_spawnedPlayer.transform);
         }
 
+        private void SpawnArea(CombatArea area)
+        {
+            Bounds bounds = area.Bounds.bounds;
+            area.Bounds.enabled = false;
+
+            Vector3 targetPosition = GetRandomPoint(bounds);
+            if (TryGetGround(targetPosition,
+                             bounds,
+                             out Vector3 targetGround))
+            {
+                targetPosition = targetGround;
+                _spawnedTargets.Add(Instantiate(area.TargetPrefab,
+                                                targetPosition,
+                                                Quaternion.identity));
+            }
+
+            int count = Random.Range(area.MinDummyAaaCount, area.MaxDummyAaaCount + 1);
+            for (int i = 0; i < count; ++i)
+            {
+                Vector3 position = Vector3.Lerp(GetRandomPoint(bounds),
+                                                targetPosition,
+                                                area.DummyAaaTargetBias);
+                if (TryGetGround(position,
+                                 bounds,
+                                 out Vector3 ground))
+                    Instantiate(dummyAaaPrefab,
+                                ground,
+                                Quaternion.identity);
+            }
+        }
+
         private void SwitchAircraft(AircraftType aircraftType)
         {
             AircraftScript next = _aircraft[aircraftType];
@@ -182,12 +201,6 @@ namespace WarThunderClone
             _aircraftCamera.SetTarget(next.transform);
         }
 
-        private void RequestAircraftSwitch(AircraftType aircraft)
-        {
-            if (!_gameEnded && _aircraft.ContainsKey(aircraft))
-                _requestedAircraft = aircraft;
-        }
-
         private void RefreshPlayerWeaponCollisions()
         {
             _spawnedAircraft.RefreshWeaponCollisions();
@@ -196,6 +209,24 @@ namespace WarThunderClone
             Collider[] aircraftColliders = _spawnedPlayer.GetComponentsInChildren<Collider>();
             foreach (Transform projectile in _playerProjectiles)
                 ProjectileCollisions.IgnoreOwner(projectile, aircraftColliders);
+        }
+
+        private void UpdateAircraftSwitchInput()
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1))
+                RequestAircraftSwitch(AircraftType.F_14);
+            else if (Input.GetKeyDown(KeyCode.Alpha2))
+                RequestAircraftSwitch(AircraftType.MiG_29);
+            else if (Input.GetKeyDown(KeyCode.Alpha3))
+                RequestAircraftSwitch(AircraftType.F_16);
+            else if (Input.GetKeyDown(KeyCode.Alpha4))
+                RequestAircraftSwitch(AircraftType.F_15);
+        }
+
+        private void RequestAircraftSwitch(AircraftType aircraft)
+        {
+            if (!_gameEnded && _aircraft.ContainsKey(aircraft))
+                _requestedAircraft = aircraft;
         }
 
         private void EndGame(string message)
@@ -208,37 +239,6 @@ namespace WarThunderClone
             _aircraftCamera.enabled = false;
             cursorManager.State = CursorState.UI;
             Time.timeScale = 0f;
-        }
-
-        private void SpawnArea(CombatArea area)
-        {
-            Bounds bounds = area.Bounds.bounds;
-            area.Bounds.enabled = false;
-
-            Vector3 targetPosition = GetRandomPoint(bounds);
-            if (TryGetGround(targetPosition,
-                             bounds,
-                             out Vector3 targetGround))
-            {
-                targetPosition = targetGround;
-                _spawnedTargets.Add(Instantiate(area.TargetPrefab,
-                                                targetPosition,
-                                                Quaternion.identity));
-            }
-
-            int count = Random.Range(area.MinDummyAaaCount, area.MaxDummyAaaCount + 1);
-            for (int i = 0; i < count; ++i)
-            {
-                Vector3 position = Vector3.Lerp(GetRandomPoint(bounds),
-                                                targetPosition,
-                                                area.DummyAaaTargetBias);
-                if (TryGetGround(position,
-                                 bounds,
-                                 out Vector3 ground))
-                    Instantiate(dummyAaaPrefab,
-                                ground,
-                                Quaternion.identity);
-            }
         }
 
         internal void RegisterProjectile(Transform projectile, Transform owner)

@@ -67,6 +67,17 @@ namespace WarThunderClone
         private void OnDestroy() => DestroyDebugCircles();
 
 #endif
+        internal void Simulate()
+        {
+            //TODO: This code lacks background / seeker noise.
+            GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
+
+            UpdateSeeker();
+            UpdateGimbal();
+
+            _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+        }
+
         private Vector3 GetLocalGimbalDirection()
         {
             Vector3 direction = _worldSeekerDirection.sqrMagnitude > 0f ? Quaternion.Inverse(_transform.rotation) * _worldSeekerDirection : (Vector3.forward + GimbalDirectionOffset).normalized;
@@ -133,12 +144,22 @@ namespace WarThunderClone
         }
 
 #if UNITY_EDITOR
-        private void GetDebugCircle(bool seeker, out Vector3 center, out Vector3 normal, out float radius)
+        private void DestroyDebugCircles()
         {
-            float distance = Mathf.Max(0.1f, debugDistance), angle = seeker ? fov : foR;
-            normal = seeker ? _transform.rotation * GetLocalGimbalDirection() : _transform.forward;
-            center = _transform.position + normal * distance;
-            radius = distance * Mathf.Tan(Mathf.Clamp(angle * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
+            if (_debugCircles != null)
+                foreach (LineRenderer line in _debugCircles)
+                    if (line != null)
+                    {
+                        if (Application.isPlaying) Destroy(line.gameObject);
+                        else DestroyImmediate(line.gameObject);
+                    }
+            _debugCircles = null;
+            if (_debugMaterial != null)
+            {
+                if (Application.isPlaying) Destroy(_debugMaterial);
+                else DestroyImmediate(_debugMaterial);
+            }
+            _debugMaterial = null;
         }
 
         private void CreateDebugCircles()
@@ -183,34 +204,14 @@ namespace WarThunderClone
             }
         }
 
-        private void DestroyDebugCircles()
+        private void GetDebugCircle(bool seeker, out Vector3 center, out Vector3 normal, out float radius)
         {
-            if (_debugCircles != null)
-                foreach (LineRenderer line in _debugCircles)
-                    if (line != null)
-                    {
-                        if (Application.isPlaying) Destroy(line.gameObject);
-                        else DestroyImmediate(line.gameObject);
-                    }
-            _debugCircles = null;
-            if (_debugMaterial != null)
-            {
-                if (Application.isPlaying) Destroy(_debugMaterial);
-                else DestroyImmediate(_debugMaterial);
-            }
-            _debugMaterial = null;
+            float distance = Mathf.Max(0.1f, debugDistance), angle = seeker ? fov : foR;
+            normal = seeker ? _transform.rotation * GetLocalGimbalDirection() : _transform.forward;
+            center = _transform.position + normal * distance;
+            radius = distance * Mathf.Tan(Mathf.Clamp(angle * 0.5f, 0f, 89f) * Mathf.Deg2Rad);
         }
 
 #endif
-        internal void Simulate()
-        {
-            //TODO: This code lacks background / seeker noise.
-            GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
-
-            UpdateSeeker();
-            UpdateGimbal();
-
-            _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
-        }
     }
 }

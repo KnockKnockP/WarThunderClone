@@ -46,6 +46,8 @@ namespace WarThunderClone
             }
         }
 
+        protected virtual bool TryConsumeAmmo() => true;
+
         private void FireShot()
         {
             Bullet bullet = Instantiate(bulletPrefab,
@@ -55,8 +57,6 @@ namespace WarThunderClone
                               damage,
                               Owner != null ? Owner : transform);
         }
-
-        protected virtual bool TryConsumeAmmo() => true;
 
         internal override void FireWeaponStart()
         {

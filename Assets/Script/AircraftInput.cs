@@ -71,6 +71,8 @@ namespace WarThunderClone
 
         private void UpdateThrottle() => SetThrottle(Throttle + Input.mouseScrollDelta.y * 0.1f);
 
+        internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
+
         private void UpdateWeapons()
         {
             if (Input.GetKeyDown(KeyCode.Tab))
@@ -85,8 +87,6 @@ namespace WarThunderClone
             if (Input.GetKeyDown(KeyCode.LeftShift))
                 _weaponCommands.Enqueue(WeaponCommand.DispenseFlare);
         }
-
-        internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
 
         internal void ClearWeaponCommands() => _weaponCommands.Clear();
     }

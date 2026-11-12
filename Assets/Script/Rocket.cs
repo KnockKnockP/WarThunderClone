@@ -75,10 +75,10 @@ namespace WarThunderClone
             SetEmission(smokeTrail, burning);
         }
 
-        private void IgniteMotor() => rocketMotor.Ignite();
-
         protected virtual void UpdateFlightControls() => aeroBody.Throttle = aeroBody.PitchG = aeroBody.YawG = aeroBody.RollRate = 0f;
 
         internal override void FireWeaponStart() => IgniteMotor();
+
+        private void IgniteMotor() => rocketMotor.Ignite();
     }
 }

@@ -67,20 +67,28 @@ namespace WarThunderClone
                 Destroy(_hud.gameObject);
         }
 
-        private int GetAmmo(WeaponType weaponType)
+        internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null, Transform owner = null)
         {
-            int ammo = 0;
+            if (_loadoutInitialized)
+                return;
+
+            if (loadout != null)
+                ConfigureLoadout(loadout);
+
+            Transform weaponOwner = owner != null ? owner : transform;
             foreach (WeaponScript weapon in weapons)
-                if (weapon != null && weapon.Weapon == weaponType)
-                    ammo += weapon.Ammo;
+                weapon.Owner = weaponOwner;
 
-            if (pylons != null)
-                foreach (Pylon pylon in pylons)
-                    if (pylon != null)
-                        ammo += pylon.GetAmmo(weaponType);
+            foreach (Pylon pylon in pylons)
+                pylon.Initialize(rigidbody, weaponOwner);
 
-            return Math.Min(ammo, int.MaxValue);
+            UpdateWeaponTypes();
+            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
+
+            _loadoutInitialized = true;
         }
+
+        protected virtual void ConfigureLoadout(AircraftLoadoutDefinition loadout) {}
 
         private void UpdateWeaponTypes()
         {
@@ -99,34 +107,7 @@ namespace WarThunderClone
                         pylon.GetWeaponTypes(_weaponTypes);
         }
 
-        private WeaponScript GetNextWeapon(out Pylon sourcePylon)
-        {
-            sourcePylon = null;
-            if (SelectedWeapon == WeaponType.None)
-                return null;
-
-            foreach (WeaponScript weapon in weapons)
-                if (weapon != null &&
-                    weapon.Weapon == SelectedWeapon &&
-                    weapon.Ammo > 0)
-                    return weapon;
-
-            foreach (Pylon pylon in pylons)
-            {
-                WeaponScript weapon = pylon.GetNextWeapon(SelectedWeapon);
-                if (weapon == null)
-                    continue;
-
-                sourcePylon = pylon;
-                return weapon;
-            }
-
-            return null;
-        }
-
         private void UpdateTelemetryUI(float throttle) => _telemetry.SetData(this, throttle);
-
-        protected virtual void ConfigureLoadout(AircraftLoadoutDefinition loadout) {}
 
         protected void ResetTelemetry()
         {
@@ -178,27 +159,6 @@ namespace WarThunderClone
             ResetTelemetry();
         }
 
-        internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null, Transform owner = null)
-        {
-            if (_loadoutInitialized)
-                return;
-
-            if (loadout != null)
-                ConfigureLoadout(loadout);
-
-            Transform weaponOwner = owner != null ? owner : transform;
-            foreach (WeaponScript weapon in weapons)
-                weapon.Owner = weaponOwner;
-
-            foreach (Pylon pylon in pylons)
-                pylon.Initialize(rigidbody, weaponOwner);
-
-            UpdateWeaponTypes();
-            SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
-
-            _loadoutInitialized = true;
-        }
-
         internal void RefreshWeaponCollisions()
         {
             foreach (Pylon pylon in pylons)
@@ -213,7 +173,41 @@ namespace WarThunderClone
             SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[(_weaponTypes.IndexOf(SelectedWeapon) + 1) % _weaponTypes.Count] : WeaponType.None;
         }
 
+        internal virtual void FireWeaponStop()
+        {
+            WeaponScript weapon = _firingWeapon;
+            _firingWeapon = null;
+
+            if (weapon != null)
+                weapon.FireWeaponStop();
+        }
+
         internal WeaponScript GetNextWeapon() => GetNextWeapon(out _);
+
+        private WeaponScript GetNextWeapon(out Pylon sourcePylon)
+        {
+            sourcePylon = null;
+            if (SelectedWeapon == WeaponType.None)
+                return null;
+
+            foreach (WeaponScript weapon in weapons)
+                if (weapon != null &&
+                    weapon.Weapon == SelectedWeapon &&
+                    weapon.Ammo > 0)
+                    return weapon;
+
+            foreach (Pylon pylon in pylons)
+            {
+                WeaponScript weapon = pylon.GetNextWeapon(SelectedWeapon);
+                if (weapon == null)
+                    continue;
+
+                sourcePylon = pylon;
+                return weapon;
+            }
+
+            return null;
+        }
 
         internal Vector3 GetPointVelocity(Vector3 position) => rigidbody.GetPointVelocity(position);
 
@@ -253,15 +247,6 @@ namespace WarThunderClone
             weapon.FireWeaponStart();
         }
 
-        internal virtual void FireWeaponStop()
-        {
-            WeaponScript weapon = _firingWeapon;
-            _firingWeapon = null;
-
-            if (weapon != null)
-                weapon.FireWeaponStop();
-        }
-
         internal void InstantiateUI()
         {
             if (_telemetry == null)
@@ -288,6 +273,21 @@ namespace WarThunderClone
                 _telemetry.gameObject.SetActive(false);
                 _hud.gameObject.SetActive(false);
             }
+        }
+
+        private int GetAmmo(WeaponType weaponType)
+        {
+            int ammo = 0;
+            foreach (WeaponScript weapon in weapons)
+                if (weapon != null && weapon.Weapon == weaponType)
+                    ammo += weapon.Ammo;
+
+            if (pylons != null)
+                foreach (Pylon pylon in pylons)
+                    if (pylon != null)
+                        ammo += pylon.GetAmmo(weaponType);
+
+            return Math.Min(ammo, int.MaxValue);
         }
     }
 }

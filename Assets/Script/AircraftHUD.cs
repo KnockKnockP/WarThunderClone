@@ -28,6 +28,15 @@ namespace WarThunderClone
             _canvas = hud.GetComponentInParent<Canvas>();
         }
 
+        protected void UpdateGunPipper()
+        {
+            pipperImage.sprite = pipperSprite;
+            if (Gun.TryGetImpactPoint(out Vector3 impactPoint))
+                SetPipperPosition(impactPoint);
+            else
+                pipper.gameObject.SetActive(false);
+        }
+
         protected bool SetPipperPosition(Vector3 worldPoint)
         {
             Vector3 screenPoint = _camera.WorldToScreenPoint(worldPoint);
@@ -42,15 +51,6 @@ namespace WarThunderClone
                                                                     out Vector2 position);
             pipper.anchoredPosition = position;
             return true;
-        }
-
-        protected void UpdateGunPipper()
-        {
-            pipperImage.sprite = pipperSprite;
-            if (Gun.TryGetImpactPoint(out Vector3 impactPoint))
-                SetPipperPosition(impactPoint);
-            else
-                pipper.gameObject.SetActive(false);
         }
     }
 }
