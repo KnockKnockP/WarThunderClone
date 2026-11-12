@@ -538,6 +538,9 @@ MonoBehaviour:
   rudders:
   - {fileID: 8702129863892506377}
   - {fileID: 3750538718988940166}
+  engineSources:
+  - {fileID: 2432497749350282224}
+  - {fileID: 6186616154109594572}
   initialSpeed: 200
 --- !u!114 &8100000000000000003
 MonoBehaviour:

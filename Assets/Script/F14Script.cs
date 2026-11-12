@@ -10,6 +10,8 @@ namespace WarThunderClone
         [SerializeField] private Transform leftSpoiler, rightSpoiler;
         [SerializeField] private Transform[] rudders;
 
+        [Header("Infrared"), SerializeField] private IrSource[] engineSources;
+
         //m/s
         [Header("Initial State"), Min(0f), SerializeField] private float initialSpeed = 200f;
 
@@ -84,6 +86,9 @@ namespace WarThunderClone
         private void LateUpdate()
         {
             UpdateUI(aircraftInput.Throttle);
+
+            foreach (IrSource source in engineSources)
+                source.Level = aircraftInput.Throttle;
             
             Vector3 command = aircraftInput.Stick;
             Animate(0,
