@@ -7,18 +7,23 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField]
         private AeroBody aeroBody;
 
-        [Header("Visuals"), SerializeField] private Transform leftStabilator, rightStabilator;
-        private Quaternion _leftNeutralRotation, _rightNeutralRotation;
-        private float _leftDeflection, _rightDeflection;
+        [Header("Visuals"), SerializeField] private Transform leftAileron;
+        [SerializeField] private Transform rightAileron,
+                                           leftElevator,
+                                           rightElevator,
+                                           leftRudder,
+                                           rightRudder;
+        private Transform[] _pivots;
+        private Quaternion[] _neutralRotations;
+        private readonly float[] _deflections;
 
-        [SerializeField] private IrSource[] engineSources;
+        [Header("Infrared"), SerializeField] private IrSource[] engineSources;
 
         protected override void Awake()
         {
             base.Awake();
 
-            _leftNeutralRotation = leftStabilator.localRotation;
-            _rightNeutralRotation = rightStabilator.localRotation;
+            InitializeControlSurfaces();
         }
 
         protected override void Start()
@@ -42,6 +47,22 @@ namespace WarThunderClone
             UpdateEngineIrSources();
         }
 
+        private void InitializeControlSurfaces()
+        {
+            _pivots = new[]
+            {
+                leftElevator,
+                rightElevator,
+                leftRudder,
+                rightRudder,
+                leftAileron,
+                rightAileron
+            };
+            _neutralRotations = new Quaternion[_pivots.Length];
+            for (int i = 0; i < _pivots.Length; i++)
+                _neutralRotations[i] = _pivots[i].localRotation;
+        }
+
         private void UpdateFlightControls()
         {
             float mach = aeroBody.Mach;
@@ -59,15 +80,38 @@ namespace WarThunderClone
         private void AnimateControlSurfaces()
         {
             Vector3 command = aircraftInput.Stick;
-            _leftDeflection = Mathf.MoveTowards(_leftDeflection,
-                Mathf.Clamp(-command.x + command.z * 0.5f, -1f, 1f) * 25f,
-                120f * Time.deltaTime);
-            _rightDeflection = Mathf.MoveTowards(_rightDeflection,
-                Mathf.Clamp(-command.x - command.z * 0.5f, -1f, 1f) * 25f,
-                120f * Time.deltaTime);
-            leftStabilator.localRotation = _leftNeutralRotation * Quaternion.AngleAxis(_leftDeflection, Vector3.right);
-            rightStabilator.localRotation =
-                _rightNeutralRotation * Quaternion.AngleAxis(_rightDeflection, Vector3.right);
+            Animate(0,
+                    Mathf.Clamp(-command.x + command.z * 0.5f,
+                                -1f,
+                                1f) * 25f,
+                    Vector3.right);
+            Animate(1,
+                    Mathf.Clamp(-command.x - command.z * 0.5f,
+                                -1f,
+                                1f) * 25f,
+                    Vector3.right);
+            Animate(2,
+                    -command.y * 30f,
+                    Vector3.up);
+            Animate(3,
+                    -command.y * 30f,
+                    Vector3.up);
+            Animate(4,
+                    command.z * 20f,
+                    Vector3.right);
+            Animate(5,
+                    -command.z * 20f,
+                    Vector3.right);
+        }
+
+        private void Animate(int index,
+                             float target,
+                             Vector3 axis)
+        {
+            _deflections[index] = Mathf.MoveTowards(_deflections[index],
+                                                   target,
+                                                   120f * Time.deltaTime);
+            _pivots[index].localRotation = _neutralRotations[index] * Quaternion.AngleAxis(_deflections[index], axis);
         }
 
         private void UpdateEngineIrSources()

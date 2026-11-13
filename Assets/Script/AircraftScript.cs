@@ -29,11 +29,13 @@ namespace WarThunderClone
         private readonly List<WeaponType> _weaponTypes = new();
         private bool _loadoutInitialized;
         private WeaponScript _firingWeapon;
+        
         [Header("Pylons"), SerializeField] protected Pylon[] pylons;
         internal WeaponType SelectedWeapon { get; private set; }
         internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
 
         [Header("Countermeasures"), SerializeField] private Transform dispenser;
+        
         [Header("Flares"), SerializeField] private Flare flarePrefab;
         //m/s
         [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;

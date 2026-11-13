@@ -7,8 +7,63 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Canopy | neutral smoked glazing
+      name: MiG29_Airframe
+    second: {fileID: 2100000, guid: 4d74bb11c178441da25637d066b565de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Radome
+    second: {fileID: 2100000, guid: 8c1e97879ea34e62ad61858885e137c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Panel
+    second: {fileID: 2100000, guid: 36924e2b9736439781157c8482a8248f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Dark
+    second: {fileID: 2100000, guid: 0e5248cb42ae4b88a1f8682b79011bc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Steel
+    second: {fileID: 2100000, guid: 1d0b910c339143d3a3385c79cf8f193c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Exhaust
+    second: {fileID: 2100000, guid: fbbd77736b67419abedf6a05f344c54f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Canopy
     second: {fileID: 2100000, guid: ca5d176b6c87581793bf1359567785df, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Cockpit
+    second: {fileID: 2100000, guid: 7e72235c17db4ec5a4efd05012277086, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Seat
+    second: {fileID: 2100000, guid: cee48664fc7041feb1d8db0e749a7027, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Red
+    second: {fileID: 2100000, guid: 3073b3043a93466eb2d0010ab72ce73a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Ivory
+    second: {fileID: 2100000, guid: 95afad52323c4147882304523adb91d3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MiG29_Green
+    second: {fileID: 2100000, guid: ff388e97527d4efe8c5cb6e066c7f867, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -118,4 +173,4 @@ ModelImporter:
   additionalBone: 0
   userData: 
   assetBundleName: 
-  assetBundleVariant: 
+  assetBundleVariant: ""
