@@ -13,6 +13,12 @@ namespace WarThunderClone
         [SerializeField] private AircraftHUD hudPrefab;
         private AircraftTelemetry _telemetry;
         private AircraftHUD _hud;
+        
+        [Header("Control Surfaces"), SerializeField] private ControlSurface[] controlSurfaces;
+        //degrees/s
+        [Min(0f), SerializeField] private float controlSurfaceSpeed = 120f;
+        private Quaternion[] _neutralRotations;
+        private float[] _deflections;
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
         public float MaxHealth => maxHealth;
@@ -55,11 +61,19 @@ namespace WarThunderClone
         //m/s^2
         internal float SpeedChangeRate { get; private set; }
 
-        protected virtual void Awake() => CurrentHealth = MaxHealth;
+        protected virtual void Awake()
+        {
+            CurrentHealth = MaxHealth;
+            InitializeControlSurfaces();
+        }
 
         protected virtual void Start() => InitializeLoadout();
 
-        protected virtual void LateUpdate() => UpdateTelemetryUI(aircraftInput.Throttle);
+        protected virtual void LateUpdate()
+        {
+            UpdateTelemetryUI(aircraftInput.Throttle);
+            AnimateControlSurfaces();
+        }
 
         protected virtual void OnDestroy()
         {
@@ -67,6 +81,15 @@ namespace WarThunderClone
                 Destroy(_telemetry.gameObject);
             if (_hud != null)
                 Destroy(_hud.gameObject);
+        }
+
+        private void InitializeControlSurfaces()
+        {
+            _neutralRotations = new Quaternion[controlSurfaces.Length];
+            _deflections = new float[controlSurfaces.Length];
+            
+            for (int i = 0; i < controlSurfaces.Length; i++)
+                _neutralRotations[i] = controlSurfaces[i].Pivot.localRotation;
         }
 
         internal void InitializeLoadout(AircraftLoadoutDefinition loadout = null, Transform owner = null)
@@ -110,6 +133,23 @@ namespace WarThunderClone
         }
 
         private void UpdateTelemetryUI(float throttle) => _telemetry.SetData(this, throttle);
+
+        private void AnimateControlSurfaces()
+        {
+            Vector3 command = aircraftInput.Stick;
+            for (int i = 0; i < controlSurfaces.Length; i++)
+            {
+                ControlSurface surface = controlSurfaces[i];
+                float target = Mathf.Clamp(Vector3.Dot(command, surface.InputWeights),
+                                           surface.MinimumAngle,
+                                           surface.MaximumAngle);
+                
+                _deflections[i] = Mathf.MoveTowards(_deflections[i],
+                                                    target,
+                                                    controlSurfaceSpeed * Time.deltaTime);
+                surface.Pivot.localRotation = _neutralRotations[i] * Quaternion.AngleAxis(_deflections[i], Vector3.right);
+            }
+        }
 
         protected void ResetTelemetry()
         {

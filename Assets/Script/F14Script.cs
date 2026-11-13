@@ -6,23 +6,10 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] private AeroBody aeroBody;
 
-        [Header("Visuals"), SerializeField] private Transform leftElevator, rightElevator;
-        [SerializeField] private Transform leftSpoiler, rightSpoiler;
-        [SerializeField] private Transform[] rudders;
-        private Transform[] _pivots;
-        private Quaternion[] _neutralRotations;
-        private readonly float[] _deflections = new float[6];
-
         [Header("Infrared"), SerializeField] private IrSource[] engineSources;
 
         //m/s
         [Header("Initial State"), Min(0f), SerializeField] private float initialSpeed = 200f;
-
-        protected override void Awake()
-        {
-            base.Awake();
-            InitializeControlSurfaces();
-        }
 
         protected override void Start()
         {
@@ -45,23 +32,6 @@ namespace WarThunderClone
         {
             base.LateUpdate();
             UpdateEngineIrSources();
-            AnimateControlSurfaces();
-        }
-
-        private void InitializeControlSurfaces()
-        {
-            _pivots = new[]
-            {
-                leftSpoiler,
-                rightSpoiler,
-                leftElevator,
-                rightElevator,
-                rudders[0],
-                rudders[1]
-            };
-            _neutralRotations = new Quaternion[_pivots.Length];
-            for (int i = 0; i < _pivots.Length; ++i)
-                _neutralRotations[i] = _pivots[i].localRotation;
         }
 
         protected override void ConfigureLoadout(AircraftLoadoutDefinition loadout)
@@ -101,49 +71,6 @@ namespace WarThunderClone
         {
             foreach (IrSource source in engineSources)
                 source.Level = aircraftInput.Throttle;
-        }
-
-        private void AnimateControlSurfaces()
-        {
-            Vector3 command = aircraftInput.Stick;
-            Animate(0,
-                    Mathf.Max(0f, command.z) * 45f,
-                    new Vector3(1f,
-                                0f,
-                                0.2f).normalized);
-            Animate(1,
-                    Mathf.Max(0f, -command.z) * 45f,
-                    new Vector3(1f,
-                                0f,
-                                -0.2f).normalized);
-
-            Animate(2,
-                    Mathf.Clamp(-command.x + command.z * 0.5f,
-                                -1f,
-                                1f) * 25f,
-                    Vector3.right);
-            Animate(3,
-                    Mathf.Clamp(-command.x - command.z * 0.5f,
-                                -1f,
-                                1f) * 25f,
-                    Vector3.right);
-
-            Animate(4,
-                    -command.y * 30f,
-                    Vector3.up);
-            Animate(5,
-                    -command.y * 30f,
-                    Vector3.up);
-        }
-
-        private void Animate(int index,
-                             float target,
-                             Vector3 axis)
-        {
-            _deflections[index] = Mathf.MoveTowards(_deflections[index],
-                                                    target,
-                                                    120f * Time.deltaTime);
-            _pivots[index].localRotation = _neutralRotations[index] * Quaternion.AngleAxis(_deflections[index], axis);
         }
     }
 }
