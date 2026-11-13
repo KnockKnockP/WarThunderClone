@@ -1,5 +1,4 @@
 //4. AIM-9M
-11 + 1 && 19 - 1: MiG-29 Fake R-73 HUD
 19. MiG-29 HMS
 12. Radar, STT, RWS
 13. Generic Radar UI

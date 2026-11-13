@@ -12,11 +12,14 @@ namespace WarThunderClone
         [Header("Gun"), SerializeField] private GameObject ammoBox;
         [SerializeField] private Text ammoText;
 
+        [Header("Missile"), SerializeField] private GameObject weaponIndicator;
+        [SerializeField] private GameObject puskRazreshon;
+
         private void LateUpdate()
         {
             UpdateTelemetry();
             UpdateSpeedArrow();
-            UpdateGun();
+            UpdateWeaponMode();
         }
 
         private void UpdateTelemetry()
@@ -31,20 +34,36 @@ namespace WarThunderClone
             speedArrow.anchoredPosition = new Vector2(direction * speedLine.rect.width * 0.5f, speedArrow.anchoredPosition.y);
         }
 
-        private void UpdateGun()
+        private void UpdateWeaponMode()
         {
-            bool gunMode = Aircraft.SelectedWeapon == Gun.Weapon;
-            ammoBox.SetActive(gunMode);
-            if (!gunMode)
-            {
-                Pipper.gameObject.SetActive(false);
-                return;
-            }
+            ammoBox.SetActive(false);
+            weaponIndicator.SetActive(false);
+            puskRazreshon.SetActive(false);
+            
+            if (Aircraft.SelectedWeapon == Gun.Weapon)
+                UpdateGunMode();
+            else
+                UpdateMissileMode();
+        }
 
+        private void UpdateGunMode()
+        {
+            ammoBox.SetActive(true);
+            
             UpdateGunPipper();
             ammoText.text = Mathf.Clamp(Gun.AmmoCapacity > 0 ? Mathf.CeilToInt(Gun.Ammo * 4f / Gun.AmmoCapacity) : 0,
                                         0,
                                         4).ToString();
+        }
+
+        private void UpdateMissileMode()
+        {
+            weaponIndicator.SetActive(true);
+
+            IrMissile missile = Aircraft.GetNextWeapon() as IrMissile;
+            puskRazreshon.SetActive(missile != null &&
+                                    !missile.Launched &&
+                                    missile.Seeker.HasIrSource);
         }
     }
 }

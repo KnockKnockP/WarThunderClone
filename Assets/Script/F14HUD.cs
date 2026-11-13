@@ -9,35 +9,39 @@ namespace WarThunderClone
         [SerializeField] private RectTransform ccipLine;
         [SerializeField] private Sprite boresightSprite;
 
-        private void LateUpdate()
-        {
-            bool gunMode = Gun != null && Aircraft.SelectedWeapon == Gun.Weapon,
-                 sidewinderMode = Aircraft.SelectedWeapon == WeaponType.AIM_9L,
-                 ordnanceMode = Aircraft.SelectedWeapon == WeaponType.Mk_82;
-            ammoText.gameObject.SetActive(gunMode ||
-                                          sidewinderMode ||
-                                          ordnanceMode);
-            if (!ordnanceMode)
-                ccipLine.gameObject.SetActive(false);
+        private void LateUpdate() => UpdateWeaponMode();
 
-            if (gunMode)
-                UpdateGunDisplay();
-            else if (sidewinderMode)
-                UpdateSidewinderDisplay();
-            else if (ordnanceMode)
-                UpdateOrdnanceDisplay();
-            else
-                Pipper.gameObject.SetActive(false);
+        private void UpdateWeaponMode()
+        {
+            ammoText.gameObject.SetActive(false);
+            Pipper.gameObject.SetActive(false);
+            ccipLine.gameObject.SetActive(false);
+
+            if (Aircraft.SelectedWeapon == Gun.Weapon)
+                UpdateGunMode();
+            else switch (Aircraft.SelectedWeapon)
+            {
+                case WeaponType.AIM_9L:
+                    UpdateSidewinderMode();
+                    break;
+                
+                case WeaponType.Mk_82:
+                    UpdateOrdnanceMode();
+                    break;
+            }
         }
 
-        private void UpdateGunDisplay()
+        private void UpdateGunMode()
         {
+            ammoText.gameObject.SetActive(true);
             ammoText.text = $"G\n{Aircraft.Ammo / 100}";
+            
             UpdateGunPipper();
         }
 
-        private void UpdateSidewinderDisplay()
+        private void UpdateSidewinderMode()
         {
+            ammoText.gameObject.SetActive(true);
             ammoText.text = $"SW\n{Aircraft.Ammo}";
 
             IrMissile missile = Aircraft.GetNextWeapon() as IrMissile;
@@ -49,24 +53,17 @@ namespace WarThunderClone
             SetPipperPosition(HudCamera.transform.position + direction);
         }
 
-        private void UpdateOrdnanceDisplay()
+        private void UpdateOrdnanceMode()
         {
+            ammoText.gameObject.SetActive(true);
             ammoText.text = "ORD";
             PipperImage.sprite = PipperSprite;
 
             Bomb bomb = Aircraft.GetNextWeapon() as Bomb;
-            if (bomb != null && bomb.TryGetImpactPoint(Aircraft.GetPointVelocity(bomb.ReleasePosition), out Vector3 impactPoint))
-            {
-                if (SetPipperPosition(impactPoint))
-                    SetCcipLine(impactPoint);
-                else
-                    ccipLine.gameObject.SetActive(false);
-            }
-            else
-            {
-                Pipper.gameObject.SetActive(false);
-                ccipLine.gameObject.SetActive(false);
-            }
+            if (bomb != null &&
+                bomb.TryGetImpactPoint(Aircraft.GetPointVelocity(bomb.ReleasePosition), out Vector3 impactPoint) &&
+                SetPipperPosition(impactPoint))
+                SetCcipLine(impactPoint);
         }
 
         private void SetCcipLine(Vector3 impactPoint)

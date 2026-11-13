@@ -27,6 +27,20 @@ namespace WarThunderClone
             UpdateEngineIrSources();
         }
 
+        protected override void ConfigureLoadout(AircraftLoadoutDefinition loadout)
+        {
+            if (loadout is not Mig29AircraftLoadoutDefinition mig29Loadout)
+                return;
+
+            LoadoutManager manager = LoadoutManager.Instance;
+            pylons[0].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftOuterPylon), 0);
+            pylons[1].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftMiddlePylon), 0);
+            pylons[2].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftInnerPylon), 0);
+            pylons[3].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightInnerPylon), 0);
+            pylons[4].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightMiddlePylon), 0);
+            pylons[5].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightOuterPylon), 0);
+        }
+
         private void UpdateFlightControls()
         {
             float mach = aeroBody.Mach,
