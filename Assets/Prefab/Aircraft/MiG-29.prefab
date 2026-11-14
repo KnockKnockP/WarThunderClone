@@ -462,6 +462,7 @@ GameObject:
   - component: {fileID: 4738166375894383491}
   - component: {fileID: 8100000000000000300}
   - component: {fileID: 3296667147063075417}
+  - component: {fileID: 8100000000000000500}
   m_Layer: 6
   m_Name: MiG-29
   m_TagString: Untagged
@@ -742,6 +743,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
+--- !u!114 &8100000000000000500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130011872743867466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f2647e2d189435ca2fb14ca7e6a1d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
+  _rigidbody: {fileID: 8574492113341856093}
+  frontRcs: 5
+  rearRcs: 3
+  sideRcs: 10
+  topRcs: 25
+  bottomRcs: 30
 --- !u!1 &2210837712241295287
 GameObject:
   m_ObjectHideFlags: 0

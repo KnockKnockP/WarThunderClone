@@ -375,6 +375,7 @@ GameObject:
   - component: {fileID: 3209361142880452218}
   - component: {fileID: 8100000000000000003}
   - component: {fileID: 6515638541492425486}
+  - component: {fileID: 8100000000000000500}
   m_Layer: 6
   m_Name: F-14
   m_TagString: Untagged
@@ -607,6 +608,7 @@ MonoBehaviour:
   - {fileID: 6993136344864269752}
   - {fileID: 5995110820496145426}
   dispenser: {fileID: 8100000000000000022}
+  alternateDispenser: {fileID: 0}
   flarePrefab: {fileID: 8100000000000000031, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
   flareEjectionSpeed: 10
   flareCount: 30
@@ -648,6 +650,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
+--- !u!114 &8100000000000000500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600544458037731291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f2647e2d189435ca2fb14ca7e6a1d90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
+  _rigidbody: {fileID: 1342155733234267757}
+  frontRcs: 6
+  rearRcs: 5
+  sideRcs: 20
+  topRcs: 35
+  bottomRcs: 45
 --- !u!1 &1637503895988658283
 GameObject:
   m_ObjectHideFlags: 0
