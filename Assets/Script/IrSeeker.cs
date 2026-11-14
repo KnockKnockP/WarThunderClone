@@ -8,6 +8,8 @@ namespace WarThunderClone
 {
     internal sealed class IrSeeker : MonoBehaviour
     {
+        private const float FovNarrowingMargin = 0.9f;
+
         [Header("Dependencies"),  SerializeField] private Transform _transform = null;
         [SerializeField] private Missile missile = null;
 
@@ -24,7 +26,8 @@ namespace WarThunderClone
 
         [Header("IRCCM"), SerializeField] private bool useFovGatingIrccm = false;
         [Min(0f), SerializeField] private float postLaunchFov = 0.75f;
-        private float ActiveFov => useFovGatingIrccm && missile.Launched ? postLaunchFov : fov;
+        private bool _fovNarrowed;
+        private float ActiveFov => useFovGatingIrccm && missile.Launched && _fovNarrowed ? postLaunchFov : fov;
 
         //s
         [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
@@ -61,6 +64,7 @@ namespace WarThunderClone
             bool hadIrSource = HasIrSource;
             UpdatePrediction();
             UpdateSeeker();
+            TryNarrowFov(hadIrSource);
             
             UpdateTrack(hadIrSource);
             UpdatePrediction();
@@ -133,6 +137,24 @@ namespace WarThunderClone
             HasIrSource = candidate != null;
             IrSourceDirection = HasIrSource ? direction.normalized : Vector3.zero;
             IrSourceIntensity = HasIrSource ? candidateIntensity : 0f;
+        }
+
+        private void TryNarrowFov(bool hadIrSource)
+        {
+            if (_fovNarrowed ||
+                !useFovGatingIrccm ||
+                !missile.Launched ||
+                !hadIrSource ||
+                !HasIrSource)
+                return;
+            
+            float halfFov = postLaunchFov * 0.5f * Mathf.Deg2Rad * FovNarrowingMargin;
+            Vector3 seekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+            
+            if (GetAngle(seekerDirection, IrSourceDirection) > halfFov || GetAngle(PredictedIrSourceDirection, IrSourceDirection) > halfFov)
+                return;
+
+            _fovNarrowed = true;
         }
 
         private void UpdateTrack(bool hadIrSource)

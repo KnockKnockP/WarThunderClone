@@ -2372,12 +2372,12 @@ MonoBehaviour:
   irBand: 1
   minimumIntensity: 0.0000056395515
   atmosphericExtinction: 0.1
-  trackingResponseTime: 0.05
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
   useFovGatingIrccm: 1
   postLaunchFov: 0.75
+  trackingResponseTime: 0.05
   debugDistance: 10
   drawInGameView: 1
   debugLineWidth: 0.05
