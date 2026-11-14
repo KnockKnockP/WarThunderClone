@@ -1,4 +1,4 @@
-12. STT, RWS, Generic Radar UI
+12. STT
 13. AIM-7M
 14. F-14 STT HUD
 15. AIM-54C
@@ -19,8 +19,3 @@
 30. HVT model
 31. AAA model
 32. AI Patrol
-
-20 13.5
-40 18.5
-50 9.5
-50 11.3

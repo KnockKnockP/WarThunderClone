@@ -1805,6 +1805,77 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4375176181501779110}
   m_LocalEulerAnglesHint: {x: 135, y: 0, z: 0}
+--- !u!1 &8100000000000000600
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8100000000000000601}
+  - component: {fileID: 8100000000000000602}
+  m_Layer: 6
+  m_Name: Radar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8100000000000000601
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000600}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.03, z: 9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4375176181501779110}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8100000000000000602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 432ad4cf9de5de74683f0c0a390ebe5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Radar
+  _transform: {fileID: 8100000000000000601}
+  _rigidbody: {fileID: 1342155733234267757}
+  fov: 2.3
+  foR: 130
+  minimumElevation: -76
+  maximumElevation: 54
+  gimbalSpeed: 80
+  scanZones:
+  - {x: 20, y: 11.5}
+  - {x: 40, y: 6.3}
+  - {x: 80, y: 3.6}
+  - {x: 80, y: 11.5}
+  - {x: 130, y: 2.3}
+  - {x: 130, y: 11.5}
+  maximumRange: 370400
+  transmitPower: 10000
+  antennaGainDb: 37.4
+  wavelength: 0.03
+  systemLossDb: 11.72
+  noiseTemperature: 600
+  minimumSignalToNoiseRatioDb: 13
+  pulseDuration: 0.0000027
+  pulseCount: 1024
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 8
+  collectDiagnostics: 1
 --- !u!1 &8120727510028089214
 GameObject:
   m_ObjectHideFlags: 0
@@ -2053,84 +2124,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
---- !u!1 &8100000000000000600
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8100000000000000601}
-  - component: {fileID: 8100000000000000602}
-  m_Layer: 6
-  m_Name: Radar
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8100000000000000601
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8100000000000000600}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.03, z: 9}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4375176181501779110}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8100000000000000602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8100000000000000600}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 432ad4cf9de5de74683f0c0a390ebe5e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Radar
-  _transform: {fileID: 8100000000000000601}
-  _rigidbody: {fileID: 1342155733234267757}
-  fov: 2.3
-  foR: 130
-  minimumElevation: -76
-  maximumElevation: 54
-  gimbalSpeed: 80
-  scanRanges:
-  - {x: 80, y: 6.3}
-  - {x: 20, y: 2.3}
-  - {x: 20, y: 3.6}
-  - {x: 20, y: 6.3}
-  - {x: 20, y: 11.5}
-  - {x: 40, y: 2.3}
-  - {x: 40, y: 3.6}
-  - {x: 40, y: 6.3}
-  - {x: 40, y: 11.5}
-  - {x: 80, y: 2.3}
-  - {x: 80, y: 3.6}
-  - {x: 80, y: 11.5}
-  - {x: 130, y: 2.3}
-  - {x: 130, y: 3.6}
-  - {x: 130, y: 6.3}
-  - {x: 130, y: 11.5}
-  maximumRange: 370400
-  transmitPower: 10000
-  antennaGainDb: 37.4
-  wavelength: 0.03
-  systemLossDb: 11.72
-  noiseTemperature: 600
-  pulseDuration: 2.7e-06
-  pulseCount: 1024
-  minimumSignalToNoiseRatioDb: 13
-  blockingMask:
-    serializedVersion: 2
-    m_Bits: 8
-  collectDiagnostics: 1

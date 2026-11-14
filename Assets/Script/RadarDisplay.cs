@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace WarThunderClone
 {
@@ -15,8 +14,10 @@ namespace WarThunderClone
         [SerializeField] private RectTransform radarBrickPrefab = null;
         [SerializeField] private TMP_Text scanRangeText = null;
         private Radar _radar;
-        private readonly List<RectTransform> _radarBricks = new();
-        private readonly List<RadarReturn> _displayReturns = new();
+        private readonly List<RadarBlip> _blips = new();
+        private readonly Stack<RectTransform> _unusedBricks = new();
+        //s
+        private double _lastReturnTime = double.NegativeInfinity;
         private Vector2 _displayScanCenter;
         private int _displayScanIndex = -1;
 
@@ -34,31 +35,21 @@ namespace WarThunderClone
         {
             UpdateScanZone();
             UpdateControls();
-            UpdateReturns();
-            
-            int visible = 0;
-            foreach (RadarReturn radarReturn in _displayReturns)
-                if (TryGetBirckPosition(radarReturn, out Vector2 position))
-                {
-                    RectTransform brick = GetBrick(visible++);
-                    brick.anchoredPosition = position;
-                }
-
-            HideBricks(visible);
+            UpdateBlips();
         }
 
         private void OnDisable()
         {
-            _displayReturns.Clear();
-            HideBricks(0);
+            ClearBlips();
+            _lastReturnTime = double.NegativeInfinity;
         }
 
         internal void Initialize(AircraftScript aircraft)
         {
             _radar = aircraft.GetComponentInChildren<Radar>();
-            _displayReturns.Clear();
+            ClearBlips();
+            _lastReturnTime = double.NegativeInfinity;
             
-            HideBricks(0);
             UpdateScanZone();
             UpdateControls();
         }
@@ -82,28 +73,50 @@ namespace WarThunderClone
             scanZone.anchoredPosition = new Vector2(_radar.ScanCenter.x * angleScale, 0f);
         }
 
-        private void UpdateReturns()
+        private void UpdateBlips()
         {
             if (_displayScanIndex != _radar.ScanRangeIndex || _displayScanCenter != _radar.ScanCenter)
-                _displayReturns.Clear();
+                ClearBlips();
 
             _displayScanIndex = _radar.ScanRangeIndex;
             _displayScanCenter = _radar.ScanCenter;
 
-            double maximumAge = _radar.ScanCycleDuration + 1d;
-            for (int i = _displayReturns.Count - 1; i >= 0; i--)
-                if (Time.timeAsDouble - _displayReturns[i].Timestamp > maximumAge)
-                    _displayReturns.RemoveAt(i);
+            double now = Time.timeAsDouble, maximumAge = _radar.ScanCycleDuration + 1d;
+            for (int i = _blips.Count - 1; i >= 0; i--)
+            {
+                RadarBlip blip = _blips[i];
+                if (now - blip.Return.Timestamp > maximumAge)
+                {
+                    RemoveBrick(blip.Brick);
+                    _blips.RemoveAt(i);
+                    continue;
+                }
 
-            //foreach (RadarReturn radarReturn in _radar.Returns)
-            //    if (Time.timeAsDouble - radarReturn.Timestamp <= maximumAge && TryGetReturnPosition(radarReturn, out Vector2 position))
-            //        StoreReturn(radarReturn, position);
-            foreach (RadarReturn radarReturn in _radar.Returns)
-                if (TryGetBirckPosition(radarReturn, out Vector2 _))
-                    _displayReturns.Add(radarReturn);
+                bool visible = TryGetBrickPosition(blip.Return, out Vector2 position);
+                blip.Brick.gameObject.SetActive(visible);
+                if (visible)
+                    blip.Brick.anchoredPosition = position;
+            }
+
+            IReadOnlyList<RadarReturn> returns = _radar.Returns;
+            if (returns.Count == 0 || returns[0].Timestamp <= _lastReturnTime)
+                return;
+
+            _lastReturnTime = returns[0].Timestamp;
+            foreach (RadarReturn radarReturn in returns)
+                if (now - radarReturn.Timestamp <= maximumAge && TryGetBrickPosition(radarReturn, out Vector2 position))
+                {
+                    RectTransform brick = GetBrick();
+                    brick.anchoredPosition = position;
+                    _blips.Add(new RadarBlip
+                    {
+                        Return = radarReturn,
+                        Brick = brick
+                    });
+                }
         }
 
-        private bool TryGetBirckPosition(RadarReturn measurement, out Vector2 position)
+        private bool TryGetBrickPosition(RadarReturn measurement, out Vector2 position)
         {
             position = Vector2.zero;
             if (measurement.Range is < 0f or > DisplayRange)
@@ -125,20 +138,25 @@ namespace WarThunderClone
             return true;
         }
 
-        private RectTransform GetBrick(int index)
+        private RectTransform GetBrick()
         {
-            if (index == _radarBricks.Count)
-                _radarBricks.Add(Instantiate(radarBrickPrefab, radarBrickPrefab.parent));
-
-            RectTransform radarBrick = _radarBricks[index];
-            radarBrick.gameObject.SetActive(true);
-            return radarBrick;
+            RectTransform brick = _unusedBricks.Count > 0 ? _unusedBricks.Pop() : Instantiate(radarBrickPrefab, radarBrickPrefab.parent);
+            brick.gameObject.SetActive(true);
+            return brick;
         }
 
-        private void HideBricks(int first)
+        private void RemoveBrick(RectTransform brick)
         {
-            for (int i = first; i < _radarBricks.Count; i++)
-                _radarBricks[i].gameObject.SetActive(false);
+            brick.gameObject.SetActive(false);
+            _unusedBricks.Push(brick);
+        }
+
+        private void ClearBlips()
+        {
+            foreach (RadarBlip blip in _blips)
+                RemoveBrick(blip.Brick);
+
+            _blips.Clear();
         }
     }
 }

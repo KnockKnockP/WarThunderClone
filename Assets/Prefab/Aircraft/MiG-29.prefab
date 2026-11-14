@@ -1980,7 +1980,7 @@ MonoBehaviour:
   minimumElevation: -38
   maximumElevation: 60
   gimbalSpeed: 57
-  scanRanges:
+  scanZones:
   - {x: 20, y: 13.5}
   - {x: 40, y: 18.5}
   - {x: 50, y: 9.5}

@@ -324,7 +324,7 @@ namespace WarThunderClone
                 _hmd.Initialize(this);
             }
 
-            if (radarDisplayPrefab != null && _radarDisplay == null)
+            if (_radarDisplay == null)
             {
                 _radarDisplay = Instantiate(radarDisplayPrefab);
                 _radarDisplay.Initialize(this);

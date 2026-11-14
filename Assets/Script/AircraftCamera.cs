@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    [DefaultExecutionOrder(-100)]
     internal sealed class AircraftCamera : MonoBehaviour
     {
         private const float MaximumPitch = 89f;
