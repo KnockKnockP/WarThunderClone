@@ -6,7 +6,7 @@ namespace WarThunderClone
     internal sealed class Explosion : MonoBehaviour
     {
         [Min(0.1f), SerializeField] private float lifetime = 5f;
-        [SerializeField] private LayerMask damageLayers, blockingLayers;
+        [SerializeField] private LayerMask damageLayers = default, blockingLayers = default;
 
         private void Awake() => Destroy(gameObject, lifetime);
 

@@ -88,7 +88,7 @@ GameObject:
   - component: {fileID: 8653068254113037463}
   - component: {fileID: 1957500862831354112}
   m_Layer: 5
-  m_Name: MiG-29HMD
+  m_Name: MiG-29HMS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -4,15 +4,15 @@ namespace WarThunderClone
 {
     internal class Rocket : WeaponScript
     {
-        [Header("Dependencies"), SerializeField] protected AeroBody aeroBody;
+        [Header("Dependencies"), SerializeField] protected AeroBody aeroBody = null;
 
-        [SerializeField] private RocketMotor rocketMotor;
-        [Header("Infrared"), SerializeField] private IrSource motorIrSource;
+        [SerializeField] private RocketMotor rocketMotor = null;
+        [Header("Infrared"), SerializeField] private IrSource motorIrSource = null;
         protected float MotorThrust { get; private set; }
         internal override int Ammo => rocketMotor.Ignited ? 0 : 1;
 
-        [Header("Effects"), SerializeField] private ParticleSystem motorPlume;
-        [SerializeField] private ParticleSystem smokeTrail;
+        [Header("Effects"), SerializeField] private ParticleSystem motorPlume = null;
+        [SerializeField] private ParticleSystem smokeTrail = null;
         private bool _motorEffectsActive;
         private Transform _smokeOrigin;
 

@@ -15,5 +15,13 @@ namespace WarThunderClone
         [SerializeField] private float minimumAngle, maximumAngle;
         internal float MinimumAngle => minimumAngle;
         internal float MaximumAngle => maximumAngle;
+
+        internal ControlSurface(Transform pivot, Vector3 inputWeights, float minimumAngle, float maximumAngle)
+        {
+            this.pivot = pivot;
+            this.inputWeights = inputWeights;
+            this.minimumAngle = minimumAngle;
+            this.maximumAngle = maximumAngle;
+        }
     }
 }

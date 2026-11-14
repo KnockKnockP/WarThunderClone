@@ -573,6 +573,7 @@ MonoBehaviour:
   aircraftInput: {fileID: 6515638541492425486}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
   hudPrefab: {fileID: 8100000000000000103, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
+  hmdPrefab: {fileID: 0}
   controlSurfaces:
   - pivot: {fileID: 6555403177766602419}
     inputWeights: {x: 0, y: 0, z: 45}

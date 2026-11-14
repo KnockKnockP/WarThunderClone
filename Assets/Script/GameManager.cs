@@ -10,11 +10,11 @@ namespace WarThunderClone
 {
     internal sealed class GameManager : Singleton<GameManager>
     {
-        [Header("Dependencies"), SerializeField] private CursorManager cursorManager;
+        [Header("Dependencies"), SerializeField] private CursorManager cursorManager = null;
 
-        [Header("Player"), SerializeField] private GameObject playerAircraft;
-        [SerializeField] private Transform spawnPosition;
-        [SerializeField] private AircraftSlot[] additionalAircraft;
+        [Header("Player"), SerializeField] private GameObject playerAircraft = null;
+        [SerializeField] private Transform spawnPosition = null;
+        [SerializeField] private AircraftSlot[] additionalAircraft = null;
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
         private AircraftCamera _aircraftCamera;
@@ -23,12 +23,12 @@ namespace WarThunderClone
         private AircraftType? _requestedAircraft;
         internal Rigidbody PlayerRigidbody { get; private set; }
 
-        [Header("Area"), SerializeField] private GameObject dummyAaaPrefab;
-        [SerializeField] private CombatArea[] areas;
+        [Header("Area"), SerializeField] private GameObject dummyAaaPrefab = null;
+        [SerializeField] private CombatArea[] areas = null;
         private readonly List<TargetScript> _spawnedTargets = new();
 
-        [Header("Result UI"), SerializeField] private GameObject resultPanel;
-        [SerializeField] private Text resultText;
+        [Header("Result UI"), SerializeField] private GameObject resultPanel = null;
+        [SerializeField] private Text resultText = null;
         private bool _gameEnded;
 
         private readonly List<Transform> _playerProjectiles = new();

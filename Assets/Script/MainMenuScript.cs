@@ -5,7 +5,7 @@ namespace WarThunderClone
 {
     internal sealed class MainMenuScript : MonoBehaviour
     {
-        [SerializeField] private HangarScript hangar;
+        [SerializeField] private HangarScript hangar = null;
 
         public void StartGame() => SceneManager.LoadScene("Level");
 

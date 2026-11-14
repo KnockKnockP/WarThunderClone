@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal sealed class AircraftGun : Gun
     {
-        [Header("Dependencies"), SerializeField] private AircraftScript aircraft;
+        [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         protected override bool CanFire => base.CanFire &&
                                            aircraft.SelectedWeapon == Weapon &&
                                            Ammo > 0;

@@ -8,8 +8,8 @@ namespace WarThunderClone
 {
     internal sealed class IrSeeker : MonoBehaviour
     {
-        [Header("Dependencies"),  SerializeField] private Transform _transform;
-        [SerializeField] private Missile missile;
+        [Header("Dependencies"),  SerializeField] private Transform _transform = null;
+        [SerializeField] private Missile missile = null;
 
         //Degrees
         [Header("Seeker"), Min(0f), SerializeField] private float fov = 3.5f;
@@ -20,9 +20,9 @@ namespace WarThunderClone
 
         [Header("Atmospheric Transmission"), Min(0f), SerializeField] private float atmosphericExtinction = 0.1f;
 
-        [Header("Collision"), SerializeField] private LayerMask blockingMask;
+        [Header("Collision"), SerializeField] private LayerMask blockingMask = default;
 
-        [Header("IRCCM"), SerializeField] private bool useFovGatingIrccm;
+        [Header("IRCCM"), SerializeField] private bool useFovGatingIrccm = false;
         [Min(0f), SerializeField] private float postLaunchFov = 0.75f;
         private float ActiveFov => useFovGatingIrccm && missile.Launched ? postLaunchFov : fov;
 

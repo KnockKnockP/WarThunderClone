@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal class Missile : Rocket
     {
-        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
 
         //s
         [Header("Guidance"), Min(0f), SerializeField] private float guidanceDelay = 0.4f;
@@ -13,9 +13,9 @@ namespace WarThunderClone
         [Header("Proximity Fuze"), Min(0f), SerializeField] private float proximityFuzeDelay = 1.8f;
         //m
         [Min(0f), SerializeField] private float proximityFuzeRadius = 9f;
-        [SerializeField] private LayerMask proximityFuzeLayer;
+        [SerializeField] private LayerMask proximityFuzeLayer = default;
 
-        [Header("Explosion"), SerializeField] private Explosion explosionPrefab;
+        [Header("Explosion"), SerializeField] private Explosion explosionPrefab = null;
         [Min(0f), SerializeField] private float blastRadius = 20f,
                                                 blastDamage = 50f,
                                                 explosionVisualScale = 5f;

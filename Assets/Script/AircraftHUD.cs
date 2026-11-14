@@ -5,16 +5,16 @@ namespace WarThunderClone
 {
     internal abstract class AircraftHUD : MonoBehaviour
     {
-        [Header("Dependencies"), SerializeField] private RectTransform hud;
-        [SerializeField] private RectTransform pipper;
-        [SerializeField] private Image pipperImage;
+        [Header("Dependencies"), SerializeField] private RectTransform hud = null;
+        [SerializeField] private RectTransform pipper = null;
+        [SerializeField] private Image pipperImage = null;
         private Camera _camera;
         private Canvas _canvas;
         protected Camera HudCamera => _camera;
         protected RectTransform Pipper => pipper;
         protected Image PipperImage => pipperImage;
 
-        [Header("Symbols"), SerializeField] private Sprite pipperSprite;
+        [Header("Symbols"), SerializeField] private Sprite pipperSprite = null;
         protected Sprite PipperSprite => pipperSprite;
 
         protected AircraftScript Aircraft { get; private set; }

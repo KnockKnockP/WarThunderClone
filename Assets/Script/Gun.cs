@@ -5,10 +5,10 @@ namespace WarThunderClone
 {
     internal class Gun : WeaponScript
     {
-        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
-        [SerializeField] private Bullet bulletPrefab;
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
+        [SerializeField] private Bullet bulletPrefab = null;
         private Vector3 MuzzleVelocity => muzzlePoint.forward * muzzleSpeed + rigidbody.GetPointVelocity(muzzlePoint.position);
-        [SerializeField] private Transform muzzlePoint;
+        [SerializeField] private Transform muzzlePoint = null;
         internal Transform MuzzlePoint => muzzlePoint;
 
         [Header("Parameters"), Min(1f), SerializeField] private float roundsPerMinute = 600f;

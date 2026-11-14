@@ -5,9 +5,9 @@ namespace WarThunderClone
 {
     internal sealed class F14HUD : AircraftHUD
     {
-        [Header("F-14"), SerializeField] private TMP_Text ammoText;
-        [SerializeField] private RectTransform ccipLine;
-        [SerializeField] private Sprite boresightSprite;
+        [Header("F-14"), SerializeField] private TMP_Text ammoText = null;
+        [SerializeField] private RectTransform ccipLine = null;
+        [SerializeField] private Sprite boresightSprite = null;
 
         private void LateUpdate() => UpdateWeaponMode();
 

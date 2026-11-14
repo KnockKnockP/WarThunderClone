@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal sealed class AeroBody : MonoBehaviour
     {
-        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
 
         //m^2
         [Header("Aerodynamics"), Min(0f), SerializeField] private float referenceArea = 52.5f;

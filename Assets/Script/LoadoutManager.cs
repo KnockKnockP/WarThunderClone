@@ -5,8 +5,8 @@ namespace WarThunderClone
 {
     internal sealed class LoadoutManager : Singleton<LoadoutManager>
     {
-        [SerializeField] private AircraftLoadoutDefinition[] defaultLoadouts;
-        [SerializeField] private WeaponScript[] weaponPrefabs;
+        [SerializeField] private AircraftLoadoutDefinition[] defaultLoadouts = null;
+        [SerializeField] private WeaponScript[] weaponPrefabs = null;
         private readonly Dictionary<AircraftType, AircraftLoadoutDefinition> _loadouts = new();
 
         protected override void Awake()

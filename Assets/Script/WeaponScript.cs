@@ -6,7 +6,7 @@ namespace WarThunderClone
     {
         internal Transform Owner { get; set; }
         
-        [SerializeField] private WeaponType weaponType;
+        [SerializeField] private WeaponType weaponType = WeaponType.None;
         internal WeaponType Weapon => weaponType;
         
         internal abstract int Ammo { get; }

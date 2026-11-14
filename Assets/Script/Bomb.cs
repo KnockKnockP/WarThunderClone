@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal sealed class Bomb : WeaponScript
     {
-        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
 
         [Header("Ballistics"), Min(0f), SerializeField] private float referenceArea = 0.05856f;
         [Min(0f), SerializeField] private float dragCoefficient = 0.15f;
@@ -12,7 +12,7 @@ namespace WarThunderClone
         private float DragAreaPerMass => dragCoefficient * referenceArea / rigidbody.mass;
         internal Vector3 ReleasePosition => rigidbody.worldCenterOfMass;
 
-        [Header("Explosion"), SerializeField] private Explosion explosionPrefab;
+        [Header("Explosion"), SerializeField] private Explosion explosionPrefab = null;
         //m
         [Min(0f), SerializeField] private float blastRadius = 50f,
                                                 blastDamage = 300f,

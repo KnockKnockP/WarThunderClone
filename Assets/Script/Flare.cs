@@ -4,8 +4,8 @@ namespace WarThunderClone
 {
     internal sealed class Flare : MonoBehaviour
     {
-        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody;
-        [SerializeField] private ParticleSystem smokeTrail;
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
+        [SerializeField] private ParticleSystem smokeTrail = null;
         
         //s
         [Header("Flare"), Min(0.1f), SerializeField] private float burnTime = 4f;

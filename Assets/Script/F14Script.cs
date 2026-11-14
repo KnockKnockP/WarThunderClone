@@ -4,9 +4,9 @@ namespace WarThunderClone
 {
     internal sealed class F14Script : AircraftScript
     {
-        [Header("Dependencies"), SerializeField] private AeroBody aeroBody;
+        [Header("Dependencies"), SerializeField] private AeroBody aeroBody = null;
 
-        [Header("Infrared"), SerializeField] private IrSource[] engineSources;
+        [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
 
         //m/s
         [Header("Initial State"), Min(0f), SerializeField] private float initialSpeed = 200f;

@@ -5,7 +5,7 @@ namespace WarThunderClone
 {
     internal sealed class AircraftTelemetry : MonoBehaviour
     {
-        [SerializeField] private TMP_Text telemetryText;
+        [SerializeField] private TMP_Text telemetryText = null;
 
         internal void SetData(AircraftScript aircraftScript, float throttle) => telemetryText.text =
 $@"Speed: {UnitConvertor.MetresPerSecondToKnots(aircraftScript.Speed):0} kt

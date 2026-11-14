@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class Mig29Hmd : AircraftHmd
+    internal sealed class Mig29Hms : AircraftHmd
     {
-        [Header("R-73"), SerializeField] private Sprite prelockSprite;
-        [SerializeField] private Sprite postlockSprite;
+        [Header("HMS"), SerializeField] private Sprite prelockSprite = null;
+        [SerializeField] private Sprite postlockSprite = null;
         private IrSeeker _slavedSeeker;
         protected override bool CanActivate => Aircraft.SelectedWeapon == WeaponType.R_73 && Aircraft.GetNextWeapon() is R73Script;
 
@@ -17,6 +17,7 @@ namespace WarThunderClone
             {
                 if (_slavedSeeker != null)
                     _slavedSeeker.SlavedDirection = null;
+                
                 _slavedSeeker = seeker;
             }
 

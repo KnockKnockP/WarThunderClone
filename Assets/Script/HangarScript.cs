@@ -8,18 +8,18 @@ namespace WarThunderClone
 {
     internal sealed class HangarScript : MonoBehaviour
     {
-        [Header("Navigation"), SerializeField] private GameObject mainMenu;
+        [Header("Navigation"), SerializeField] private GameObject mainMenu = null;
 
-        [Header("Contents"), SerializeField] private Transform aircraftList;
-        [SerializeField] private RectTransform loadoutContent;
-        [SerializeField] private TMP_Text aircraftTitle;
+        [Header("Contents"), SerializeField] private Transform aircraftList = null;
+        [SerializeField] private RectTransform loadoutContent = null;
+        [SerializeField] private TMP_Text aircraftTitle = null;
         private readonly Dictionary<AircraftType, Button> _aircraftButtons = new();
         private AircraftType _selectedAircraft = AircraftType.F_14;
         private AircraftLoadoutDefinition _selectedLoadout;
 
-        [Header("UI Prefabs"), SerializeField] private Button aircraftButtonPrefab;
-        [SerializeField] private TMP_Text textPrefab;
-        [SerializeField] private HangarDropdown dropdownPrefab;
+        [Header("UI Prefabs"), SerializeField] private Button aircraftButtonPrefab = null;
+        [SerializeField] private TMP_Text textPrefab = null;
+        [SerializeField] private HangarDropdown dropdownPrefab = null;
 
         private void Awake()
         {

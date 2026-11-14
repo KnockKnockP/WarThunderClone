@@ -4,8 +4,7 @@ namespace WarThunderClone
 {
     internal sealed class Bullet : MonoBehaviour
     {
-        [Header("Dependencies"), SerializeField] private Collider collider;
-        [SerializeField] private Rigidbody rigidbody;
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
         private float _damage;
         
         //s

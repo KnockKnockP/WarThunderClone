@@ -6,17 +6,17 @@ namespace WarThunderClone
 {
     internal abstract class AircraftScript : MonoBehaviour, IHealth
     {
-        [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody;
-        [SerializeField] protected AircraftInput aircraftInput;
+        [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody = null;
+        [SerializeField] protected AircraftInput aircraftInput = null;
 
-        [SerializeField] private AircraftTelemetry telemetryPrefab;
-        [SerializeField] private AircraftHUD hudPrefab;
-        [SerializeField] private AircraftHmd hmdPrefab;
+        [SerializeField] private AircraftTelemetry telemetryPrefab = null;
+        [SerializeField] private AircraftHUD hudPrefab = null;
+        [SerializeField] private AircraftHmd hmdPrefab = null;
         private AircraftTelemetry _telemetry;
         private AircraftHUD _hud;
         private AircraftHmd _hmd;
         
-        [Header("Control Surfaces"), SerializeField] private ControlSurface[] controlSurfaces;
+        [Header("Control Surfaces"), SerializeField] private ControlSurface[] controlSurfaces = null;
         //degrees/s
         [Min(0f), SerializeField] private float controlSurfaceSpeed = 120f;
         private Quaternion[] _neutralRotations;
@@ -38,13 +38,13 @@ namespace WarThunderClone
         private bool _loadoutInitialized;
         private WeaponScript _firingWeapon;
         
-        [Header("Pylons"), SerializeField] protected Pylon[] pylons;
+        [Header("Pylons"), SerializeField] protected Pylon[] pylons = null;
         internal WeaponType SelectedWeapon { get; private set; }
         internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
 
-        [Header("Countermeasures"), SerializeField] private Transform dispenser;
+        [Header("Countermeasures"), SerializeField] private Transform dispenser = null;
         
-        [Header("Flares"), SerializeField] private Flare flarePrefab;
+        [Header("Flares"), SerializeField] private Flare flarePrefab = null;
         //m/s
         [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
         [Min(0), SerializeField] private int flareCount;

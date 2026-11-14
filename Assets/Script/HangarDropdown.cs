@@ -7,8 +7,8 @@ namespace WarThunderClone
 {
     internal sealed class HangarDropdown : MonoBehaviour
     {
-        [SerializeField] private TMP_Text label;
-        [SerializeField] private TMP_Dropdown dropdown;
+        [SerializeField] private TMP_Text label = null;
+        [SerializeField] private TMP_Dropdown dropdown = null;
         private WeaponType[] _options;
         private Action<WeaponType> _onChanged;
 

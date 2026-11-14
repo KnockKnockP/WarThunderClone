@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal class IrMissile : Missile
     {
-        [Header("Dependencies"), SerializeField] private IrSeeker seeker;
+        [Header("Dependencies"), SerializeField] private IrSeeker seeker = null;
         internal IrSeeker Seeker => seeker;
 
         protected override void UpdateSensor() => seeker.Simulate();

@@ -9,7 +9,7 @@ namespace WarThunderClone
 {
     internal sealed class Pylon : MonoBehaviour
     {
-        [SerializeField] private PylonSlot[] slots;
+        [SerializeField] private PylonSlot[] slots = null;
         private Rigidbody _aircraft;
         private readonly List<PylonAttachment> _attachments = new();
 

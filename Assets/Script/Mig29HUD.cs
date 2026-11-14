@@ -5,15 +5,15 @@ namespace WarThunderClone
 {
     internal sealed class Mig29HUD : AircraftHUD
     {
-        [Header("MiG-29"), SerializeField] private Text speedText;
-        [SerializeField] private Text altitudeText;
-        [SerializeField] private RectTransform speedLine, speedArrow;
+        [Header("MiG-29"), SerializeField] private Text speedText = null;
+        [SerializeField] private Text altitudeText = null;
+        [SerializeField] private RectTransform speedLine = null, speedArrow = null;
 
-        [Header("Gun"), SerializeField] private GameObject ammoBox;
-        [SerializeField] private Text ammoText;
+        [Header("Gun"), SerializeField] private GameObject ammoBox = null;
+        [SerializeField] private Text ammoText = null;
 
-        [Header("Missile"), SerializeField] private GameObject weaponIndicator;
-        [SerializeField] private GameObject puskRazreshon;
+        [Header("Missile"), SerializeField] private GameObject weaponIndicator = null;
+        [SerializeField] private GameObject puskRazreshon = null;
 
         private void LateUpdate()
         {

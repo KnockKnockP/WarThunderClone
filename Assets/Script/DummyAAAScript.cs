@@ -4,9 +4,9 @@ namespace WarThunderClone
 {
     internal sealed class DummyAAAScript : MonoBehaviour, IHealth
     {
-        [Header("Dependencies"), SerializeField] private Gun gun;
-        [SerializeField] private Transform pivot;
-        [SerializeField] private Rigidbody rigidbody;
+        [Header("Dependencies"), SerializeField] private Gun gun = null;
+        [SerializeField] private Transform pivot = null;
+        [SerializeField] private Rigidbody rigidbody = null;
 
         //s
         [Header("Burst"), SerializeField] private Vector2 fireInterval = new(1f, 1.5f);

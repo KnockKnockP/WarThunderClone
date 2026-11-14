@@ -4,9 +4,9 @@ namespace WarThunderClone
 {
     internal sealed class Mig29Script : AircraftScript
     {
-        [Header("Dependencies"), SerializeField] private AeroBody aeroBody;
+        [Header("Dependencies"), SerializeField] private AeroBody aeroBody = null;
 
-        [Header("Infrared"), SerializeField] private IrSource[] engineSources;
+        [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
 
         protected override void Start()
         {
