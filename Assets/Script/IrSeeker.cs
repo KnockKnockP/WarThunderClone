@@ -39,6 +39,7 @@ namespace WarThunderClone
         //radians/s
         internal Vector3 IrSourceAngularVelocity { get; private set; }
         internal Vector3 PredictedIrSourceDirection { get; private set; }
+        internal Vector3? SlavedDirection { private get; set; }
 
         private static Vector3 RotateDirectionTowards(Vector3 current,
                                                       Vector3 target,
@@ -161,9 +162,11 @@ namespace WarThunderClone
 
         private void UpdateGimbal()
         {
-            Vector3 toSource = HasIrSource ? Quaternion.Inverse(_transform.rotation) * PredictedIrSourceDirection : Vector3.forward, limitedGimbal = RotateDirectionTowards(Vector3.forward,
-                                                                                                                                                                            toSource,
-                                                                                                                                                                            foR * 0.5f * Mathf.Deg2Rad);
+            Vector3 direction = !missile.Launched && SlavedDirection.HasValue ? SlavedDirection.Value : HasIrSource ? PredictedIrSourceDirection : _transform.forward,
+                    toSource = Quaternion.Inverse(_transform.rotation) * direction,
+                    limitedGimbal = RotateDirectionTowards(Vector3.forward,
+                                                           toSource,
+                                                           foR * 0.5f * Mathf.Deg2Rad);
 
             GimbalDirectionOffset = RotateDirectionTowards((Vector3.forward + GimbalDirectionOffset).normalized,
                                                            limitedGimbal,

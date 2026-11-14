@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
+    [DefaultExecutionOrder(-100)]
     internal sealed class AircraftCamera : MonoBehaviour
     {
         private const float MaximumPitch = 89f;
@@ -16,7 +17,7 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float sensitivity = 3f;
         //degrees
         [Min(0f), SerializeField] private float centeredAngle = 20f;
-        private bool IsCentered => Vector3.Angle(transform.forward, _aircraft.forward) <= centeredAngle;
+        internal bool IsCentered => Vector3.Angle(transform.forward, _aircraft.forward) <= centeredAngle;
 
         private float _fieldOfView, _zoomFieldOfView;
 
