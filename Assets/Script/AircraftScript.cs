@@ -12,9 +12,11 @@ namespace WarThunderClone
         [SerializeField] private AircraftTelemetry telemetryPrefab = null;
         [SerializeField] private AircraftHUD hudPrefab = null;
         [SerializeField] private AircraftHmd hmdPrefab = null;
+        [SerializeField] private RadarDisplay radarDisplayPrefab = null;
         private AircraftTelemetry _telemetry;
         private AircraftHUD _hud;
         private AircraftHmd _hmd;
+        private RadarDisplay _radarDisplay;
         
         [Header("Control Surfaces"), SerializeField] private ControlSurface[] controlSurfaces = null;
         //degrees/s
@@ -89,6 +91,9 @@ namespace WarThunderClone
             
             if (_hmd != null)
                 Destroy(_hmd.gameObject);
+
+            if (_radarDisplay != null)
+                Destroy(_radarDisplay.gameObject);
         }
 
         private void InitializeControlSurfaces()
@@ -319,10 +324,18 @@ namespace WarThunderClone
                 _hmd.Initialize(this);
             }
 
+            if (radarDisplayPrefab != null && _radarDisplay == null)
+            {
+                _radarDisplay = Instantiate(radarDisplayPrefab);
+                _radarDisplay.Initialize(this);
+            }
+
             _telemetry.gameObject.SetActive(true);
             _hud.gameObject.SetActive(true);
             if (_hmd != null)
                 _hmd.gameObject.SetActive(true);
+            if (_radarDisplay != null)
+                _radarDisplay.gameObject.SetActive(true);
 
             UpdateTelemetryUI(aircraftInput.Throttle);
         }
@@ -337,6 +350,8 @@ namespace WarThunderClone
                 _hud.gameObject.SetActive(false);
                 if (_hmd != null)
                     _hmd.gameObject.SetActive(false);
+                if (_radarDisplay != null)
+                    _radarDisplay.gameObject.SetActive(false);
             }
         }
 

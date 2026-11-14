@@ -666,6 +666,7 @@ MonoBehaviour:
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
   hudPrefab: {fileID: 8100000000000000103, guid: df9e97cd19af46a789286af08f2db3f9, type: 3}
   hmdPrefab: {fileID: 1957500862831354112, guid: 878c7971b6fc5774cba5c35aa6bbabf5, type: 3}
+  radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
   controlSurfaces:
   - pivot: {fileID: 5356277264396728622}
     inputWeights: {x: -25, y: 0, z: 12.5}

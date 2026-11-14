@@ -1,18 +1,21 @@
-//4. AIM-9M
-12. Radar, STT, RWS
-13. Generic Radar UI
-14. AIM-7M
-15. F-14 STT HUD
+12. STT, RWS, Generic Radar UI
+13. AIM-7M
+14. F-14 STT HUD
+15. AIM-54C
 16. Generic RWR
-17. R-27ER
-18. MiG-29 STT HUD
-20. SAM
-21. F-16
-22. AGM-88 (HAS)
-23. F-15E
-24. F-15E STT
-25. F-15E Gun CCIP
-26. F-15E Bomb CCIP
-27. HVT model
-28. AAA model
-29. AI Patrol
+17. Radar Bands
+18. R-27ER
+19. MiG-29 STT HUD
+20. FAB-250
+21. FAB-500
+22. SA-6
+23. F-16
+24. AIM-9M
+25. AGM-88 (HAS)
+26. F-15E
+27. F-15E STT
+28. F-15E Gun CCIP
+29. F-15E Bomb CCIP
+30. HVT model
+31. AAA model
+32. AI Patrol

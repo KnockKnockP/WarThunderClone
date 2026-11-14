@@ -325,9 +325,9 @@ MonoBehaviour:
   wavelength: 0.03
   systemLossDb: 11.72
   noiseTemperature: 600
+  minimumSignalToNoiseRatioDb: 13
   pulseDuration: 0.0000027
   pulseCount: 1024
-  minimumSignalToNoiseRatioDb: 13
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

@@ -18,6 +18,11 @@ namespace WarThunderClone
         [SerializeField] private Vector2 gimbalAngles = Vector2.zero;
         private Vector2 _gimbalAngles;
         internal Vector3? SlavedDirection { private get; set; }
+        //degrees
+        internal float BeamWidth => fov;
+        internal float AzimuthFieldOfRegard => foR;
+        internal float AntennaAzimuth => _gimbalAngles.x;
+        internal Quaternion MountRotation => _transform.rotation;
         internal Quaternion AntennaRotation => _transform.rotation * RadarMath.GetGimbalRotation(_gimbalAngles);
 
         //m
