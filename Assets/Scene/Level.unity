@@ -1524,6 +1524,793 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 86299.14, y: 10000, z: 14581.958}
   m_Center: {x: -397.75, y: 5000, z: 7535.976}
+--- !u!1 &7100000000000000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7100000000000000001}
+  m_Layer: 0
+  m_Name: Radar Test Targets
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7100000000000000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7100000000000000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7100000000000000011}
+  - {fileID: 7100000000000000021}
+  - {fileID: 7100000000000000031}
+  - {fileID: 7100000000000000041}
+  - {fileID: 7100000000000000051}
+  - {fileID: 7100000000000000061}
+  - {fileID: 7100000000000000071}
+  - {fileID: 7100000000000000081}
+  - {fileID: 7100000000000000091}
+  - {fileID: 7100000000000000101}
+  - {fileID: 7100000000000000111}
+  - {fileID: 7100000000000000121}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &7100000000000000010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 01 (0.25 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4879.7693
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4748.6910
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -32721.8588
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 1.25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000011 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000010}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 02 (0.6 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3742.0456
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5251.3192
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -26077.0594
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 160
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000021 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000030
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 03 (1.5 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2265.9630
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4773.1101
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -17781.9241
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 220
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 7.5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000031 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000030}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000040
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 04 (3 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17497.3347
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5610.8342
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -13375.7274
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 15
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000041 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000040}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000050
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 05 (6 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -23845.0594
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5471.2303
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5521.9281
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 4.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 30
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000051 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000050}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000060
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 06 (10 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18808.2429
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4040.1176
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7993.2226
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 330
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 50
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000061 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000060}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000070
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 07 (20 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.0000
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5000.0000
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 21318.0000
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 220
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 100
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000071 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000080
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 08 (40 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -24714.9965
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6814.9867
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 32382.9379
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 160
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 280
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 160
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 200
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000081 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000080}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000090
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 09 (80 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 54471.0892
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2513.1899
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 34110.7774
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 240
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 320
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 400
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000091 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000090}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 10 (120 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -51636.8381
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6535.8398
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 53432.7679
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 96
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 360
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 480
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 600
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000101 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000100}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000110
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 11 (12 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -39304.5600
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8487.8237
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -12973.9123
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 260
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 9.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 60
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000111 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000110}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7100000000000000120
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7100000000000000001}
+    m_Modifications:
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_Name
+      value: Radar Target 12 (25 m2 front)
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 24211.3881
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2907.3058
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -26091.3969
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 220
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: frontRcs
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: rearRcs
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: sideRcs
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: topRcs
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: bottomRcs
+      value: 125
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+--- !u!4 &7100000000000000121 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+  m_PrefabInstance: {fileID: 7100000000000000120}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1538,3 +2325,4 @@ SceneRoots:
   - {fileID: 2000000001}
   - {fileID: 2000000041}
   - {fileID: 75603751}
+  - {fileID: 7100000000000000001}

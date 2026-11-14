@@ -19,3 +19,8 @@
 30. HVT model
 31. AAA model
 32. AI Patrol
+
+20 13.5
+40 18.5
+50 9.5
+50 11.3

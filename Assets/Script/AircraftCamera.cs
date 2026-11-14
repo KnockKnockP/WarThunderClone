@@ -53,7 +53,7 @@ namespace WarThunderClone
         {
             camera.fieldOfView = Input.GetMouseButton(1) ? _zoomFieldOfView : _fieldOfView;
 
-            UpdateOrbit(new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")));
+            UpdateOrbit(Input.GetKey(KeyCode.LeftAlt) ? Vector2.zero : new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")));
         }
 
         private void UpdateOrbit(Vector2 mouseDelta)

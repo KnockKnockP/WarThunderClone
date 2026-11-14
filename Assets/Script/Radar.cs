@@ -14,16 +14,34 @@ namespace WarThunderClone
         [Range(0f, 90f), SerializeField] private float maximumElevation = 54f;
         //degrees/s
         [Min(0f), SerializeField] private float gimbalSpeed = 80f;
-        //TODO: Remove this debug SF
-        [SerializeField] private Vector2 gimbalAngles = Vector2.zero;
         private Vector2 _gimbalAngles;
-        internal Vector3? SlavedDirection { private get; set; }
         //degrees
-        internal float BeamWidth => fov;
-        internal float AzimuthFieldOfRegard => foR;
+        internal float Fov => fov;
+        internal float FoR => foR;
         internal float AntennaAzimuth => _gimbalAngles.x;
         internal Quaternion MountRotation => _transform.rotation;
         internal Quaternion AntennaRotation => _transform.rotation * RadarMath.GetGimbalRotation(_gimbalAngles);
+        
+        [Header("Scan"), SerializeField] private Vector2[] scanZones =
+        {
+            new(20f, 11.5f),
+            new(40f, 6.3f),
+            new(80f, 3.6f),
+            new(80f, 11.5f),
+            new(130f, 2.3f),
+            new(130f, 11.5f)
+        };
+        private bool _shouldChangeScanBar;
+        private int _scanBar;
+        private float _scanDirection = -1f;
+        internal int ScanRangeIndex { get; private set; }
+        //degrees
+        internal Vector2 ScanCenter { get; private set; }
+        internal Vector2 ScanZone => scanZones[ScanRangeIndex];
+        private Vector2 ScanTravelBound => new(ScanZone.x - fov, ScanZone.y - fov);
+        private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (fov * 0.6f)) + 1 : 1;
+        //s
+        internal float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
 
         //m
         [Header("Range"), Min(0f), SerializeField] private float maximumRange = 370400f;
@@ -55,14 +73,16 @@ namespace WarThunderClone
         private readonly List<RadarDiagnostic> _diagnostics = new();
         internal IReadOnlyList<RadarReturn> Returns => _returns;
         internal IReadOnlyList<RadarDiagnostic> Diagnostics => _diagnostics;
-        
+
+        private void Awake() => SetScanCenter(ScanCenter);
+
         private void FixedUpdate() => Simulate();
 
         private void OnDisable()
         {
-            _returns.Clear();
             _diagnostics.Clear();
             _gimbalAngles = Vector2.zero;
+            ResetScan();
         }
 
         internal void Simulate()
@@ -78,25 +98,72 @@ namespace WarThunderClone
 
         private void UpdateGimbal()
         {
-            Vector2 target = ClampGimbalAngles(GetCommandedAngles());
+            Vector2 target = ClampGimbalAngles(GetScanTarget());
             _gimbalAngles = Vector2.MoveTowards(ClampGimbalAngles(_gimbalAngles),
                                                 target,
                                                 gimbalSpeed * Time.fixedDeltaTime);
+            if (_gimbalAngles == target)
+                AdvanceScan();
         }
 
-        private Vector2 GetCommandedAngles()
+        internal void CycleScanZone()
         {
-            if (!SlavedDirection.HasValue || SlavedDirection.Value.sqrMagnitude == 0f)
-                return gimbalAngles;
-
-            Vector3 direction = Quaternion.Inverse(_transform.rotation) * SlavedDirection.Value.normalized;
-            Vector2 angles = RadarMath.GetGimbalAngles(direction);
+            ScanRangeIndex = (ScanRangeIndex + 1) % scanZones.Length;
+            ScanCenter = ClampScanCenter(ScanCenter);
             
-            //TODO: Maybe not use e notation
-            if (direction.x * direction.x + direction.z * direction.z < 1e-12f)
-                angles.x = _gimbalAngles.x;
+            ResetScan();
+        }
 
-            return angles;
+        internal void CenterScan() => SetScanCenter(Vector2.zero);
+
+        internal void MoveScanCenter(Vector2 offset) => SetScanCenter(ScanCenter + offset);
+
+        private void SetScanCenter(Vector2 center)
+        {
+            center = ClampScanCenter(center);
+            if (ScanCenter == center)
+                return;
+
+            ScanCenter = center;
+            ResetScan();
+        }
+
+        private Vector2 ClampScanCenter(Vector2 center)
+        {
+            Vector2 halfRange = ScanZone * 0.5f;
+            float azimuth = Mathf.Clamp(center.x,
+                                        -foR * 0.5f + halfRange.x,
+                                        foR * 0.5f - halfRange.x), elevation = Mathf.Clamp(center.y,
+                                                                                           minimumElevation + halfRange.y,
+                                                                                           maximumElevation - halfRange.y);
+            return new Vector2(azimuth, elevation);
+        }
+
+        private void ResetScan()
+        {
+            _returns.Clear();
+            _shouldChangeScanBar = false;
+            _scanBar = 0;
+            _scanDirection = -1f;
+        }
+
+        private void AdvanceScan()
+        {
+            if (_shouldChangeScanBar && ScanBarCount > 1)
+                _scanBar = (_scanBar + 1) % ScanBarCount;
+            else
+                _scanDirection = -_scanDirection;
+
+            _shouldChangeScanBar = !_shouldChangeScanBar;
+        }
+
+        private Vector2 GetScanTarget()
+        {
+            Vector2 scanTravel = ScanTravelBound;
+            float elevation = ScanBarCount > 1 ? Mathf.Lerp(-scanTravel.y * 0.5f,
+                                                            scanTravel.y * 0.5f,
+                                                            (float)_scanBar / (ScanBarCount - 1)) : 0f;
+            return ScanCenter + new Vector2(_scanDirection * scanTravel.x * 0.5f, elevation);
         }
 
         private Vector2 ClampGimbalAngles(Vector2 angles) => new(Mathf.Clamp(angles.x,
@@ -161,7 +228,7 @@ namespace WarThunderClone
                 Source = source,
                 Return = radarReturn
             };
-            if (source.transform.IsChildOf(_transform))
+            if (source.transform.IsChildOf(_rigidbody.transform))
             {
                 radarDiagnostic.RejectionReason = RadarRejectionReason.OwnAircraft;
                 return radarDiagnostic;

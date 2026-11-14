@@ -44,7 +44,8 @@ namespace WarThunderClone
         private void Update()
         {
             UpdateInput();
-            UpdateThrottle();
+            if (!Input.GetKey(KeyCode.LeftAlt))
+                UpdateThrottle();
 
             UpdateWeapons();
         }
@@ -54,8 +55,8 @@ namespace WarThunderClone
         private void UpdateInput()
         {
             Vector3 keyboard;
-            keyboard.x = Input.GetAxisRaw("Vertical");
-            keyboard.z = -Input.GetAxisRaw("Horizontal");
+            keyboard.x = Input.GetAxisRaw("Aircraft Vertical");
+            keyboard.z = -Input.GetAxisRaw("Aircraft Horizontal");
 
             if (Input.GetKey(KeyCode.Q))
                 keyboard.y = -1f;
@@ -78,10 +79,10 @@ namespace WarThunderClone
             if (Input.GetKeyDown(KeyCode.Tab))
                 _weaponCommands.Enqueue(WeaponCommand.Cycle);
 
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) && !Input.GetKey(KeyCode.LeftAlt))
                 _weaponCommands.Enqueue(WeaponCommand.FireStart);
 
-            if (Input.GetMouseButtonUp(0))
+            if (Input.GetMouseButtonUp(0) || Input.GetKeyDown(KeyCode.LeftAlt))
                 _weaponCommands.Enqueue(WeaponCommand.FireStop);
 
             if (Input.GetKeyDown(KeyCode.LeftShift))

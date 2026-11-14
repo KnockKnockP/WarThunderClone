@@ -10,19 +10,28 @@ namespace WarThunderClone
 
     internal sealed class CursorManager : MonoBehaviour
     {
+        private CursorState _state;
         internal CursorState State
         {
             set
             {
-                Cursor.lockState = value switch
-                {
-                    CursorState.FreeLook => CursorLockMode.Locked,
-                    _ => CursorLockMode.None
-                };
-                Cursor.visible = value == CursorState.UI;
+                _state = value;
+                ApplyState(value);
             }
         }
 
+        private static void ApplyState(CursorState state)
+        {
+            Cursor.lockState = state switch
+            {
+                CursorState.FreeLook => CursorLockMode.Locked,
+                _ => CursorLockMode.None
+            };
+            Cursor.visible = state == CursorState.UI;
+        }
+
         private void Awake() => State = CursorState.FreeLook;
+
+        private void Update() => ApplyState(_state == CursorState.FreeLook && Input.GetKey(KeyCode.LeftAlt) ? CursorState.UI : _state);
     }
 }

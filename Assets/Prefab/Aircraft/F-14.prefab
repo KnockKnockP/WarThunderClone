@@ -2104,7 +2104,23 @@ MonoBehaviour:
   minimumElevation: -76
   maximumElevation: 54
   gimbalSpeed: 80
-  gimbalAngles: {x: 0, y: 0}
+  scanRanges:
+  - {x: 80, y: 6.3}
+  - {x: 20, y: 2.3}
+  - {x: 20, y: 3.6}
+  - {x: 20, y: 6.3}
+  - {x: 20, y: 11.5}
+  - {x: 40, y: 2.3}
+  - {x: 40, y: 3.6}
+  - {x: 40, y: 6.3}
+  - {x: 40, y: 11.5}
+  - {x: 80, y: 2.3}
+  - {x: 80, y: 3.6}
+  - {x: 80, y: 11.5}
+  - {x: 130, y: 2.3}
+  - {x: 130, y: 3.6}
+  - {x: 130, y: 6.3}
+  - {x: 130, y: 11.5}
   maximumRange: 370400
   transmitPower: 10000
   antennaGainDb: 37.4
