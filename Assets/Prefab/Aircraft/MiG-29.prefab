@@ -482,6 +482,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8100000000000000402}
+  - {fileID: 8100000000000000404}
   - {fileID: 8100000000000000302}
   - {fileID: 4577296042769795132}
   - {fileID: 1590599296119649085}
@@ -698,10 +700,11 @@ MonoBehaviour:
   - {fileID: 4036354102816402909}
   - {fileID: 6946037652217468923}
   - {fileID: 4632640824442178099}
-  dispenser: {fileID: 0}
-  flarePrefab: {fileID: 0}
-  flareEjectionSpeed: 10
-  flareCount: 0
+  dispenser: {fileID: 8100000000000000402}
+  alternateDispenser: {fileID: 8100000000000000404}
+  flarePrefab: {fileID: 8100000000000000031, guid: 5f6b5223f7564aa1bd582b14cfa41710, type: 3}
+  flareEjectionSpeed: 30
+  flareCount: 30
   aeroBody: {fileID: 8343755672676309469}
   engineSources:
   - {fileID: 1879899681527384587}
@@ -1843,6 +1846,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1346872986064290015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8100000000000000401
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8100000000000000402}
+  m_Layer: 6
+  m_Name: LeftDispenser
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8100000000000000402
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000401}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7567978, y: 0.2194982, z: 0.3134759, w: 0.5299155}
+  m_LocalPosition: {x: -1.47, y: 0.58, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1346872986064290015}
+  m_LocalEulerAnglesHint: {x: -110, y: 45, z: 0}
+--- !u!1 &8100000000000000403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8100000000000000404}
+  m_Layer: 6
+  m_Name: RightDispenser
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8100000000000000404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000403}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7567978, y: -0.2194982, z: -0.3134759, w: 0.5299155}
+  m_LocalPosition: {x: 1.47, y: 0.58, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1346872986064290015}
+  m_LocalEulerAnglesHint: {x: -110, y: -45, z: 0}
 --- !u!1 &8125280790023939835
 GameObject:
   m_ObjectHideFlags: 0

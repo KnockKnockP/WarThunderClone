@@ -43,6 +43,8 @@ namespace WarThunderClone
         internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
 
         [Header("Countermeasures"), SerializeField] private Transform dispenser = null;
+        [SerializeField] private Transform alternateDispenser = null;
+        private bool _useAlternateDispenser;
         
         [Header("Flares"), SerializeField] private Flare flarePrefab = null;
         //m/s
@@ -81,8 +83,10 @@ namespace WarThunderClone
         {
             if (_telemetry != null)
                 Destroy(_telemetry.gameObject);
+            
             if (_hud != null)
                 Destroy(_hud.gameObject);
+            
             if (_hmd != null)
                 Destroy(_hmd.gameObject);
         }
@@ -259,14 +263,19 @@ namespace WarThunderClone
 
         internal void DispenseFlare()
         {
-            if (flareCount <= 0)
+            if (flareCount <= 0 ||
+                flarePrefab == null ||
+                dispenser == null)
                 return;
 
+            Transform flareDispenser = _useAlternateDispenser && alternateDispenser != null ? alternateDispenser : dispenser;
             Flare flare = Instantiate(flarePrefab,
-                                      dispenser.position,
-                                      dispenser.rotation);
-            flare.Initialize(GetPointVelocity(dispenser.position) + dispenser.forward * flareEjectionSpeed);
+                                      flareDispenser.position,
+                                      flareDispenser.rotation);
+            flare.Initialize(GetPointVelocity(flareDispenser.position) + flareDispenser.forward * flareEjectionSpeed);
+            ProjectileCollisions.IgnoreOwner(flare.transform, transform);
 
+            _useAlternateDispenser = !_useAlternateDispenser;
             --flareCount;
         }
 
