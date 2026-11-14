@@ -14,8 +14,9 @@ namespace WarThunderClone
         [SerializeField] private Missile missile = null;
 
         //Degrees
-        [Header("Seeker"), Min(0f), SerializeField] private float fov = 3.5f;
-        [Min(0f), SerializeField] private float foR = 80f, gimbalSpeed = 20f;
+        [Header("Seeker"), Range(0.01f, 179f), SerializeField] private float fov = 3.5f;
+        [Range(0.01f, 179f), SerializeField] private float foR = 80f;
+        [Min(0f), SerializeField] private float gimbalSpeed = 20f;
         [SerializeField] private IrBand irBand = IrBand.Mwir;
         //W/m^2
         [Min(0f), SerializeField] private float minimumIntensity = 0.00000035f;
@@ -25,7 +26,7 @@ namespace WarThunderClone
         [Header("Collision"), SerializeField] private LayerMask blockingMask = default;
 
         [Header("IRCCM"), SerializeField] private bool useFovGatingIrccm = false;
-        [Min(0f), SerializeField] private float postLaunchFov = 0.75f;
+        [Range(0.01f, 179f), SerializeField] private float postLaunchFov = 0.75f;
         private bool _fovNarrowed;
         private float ActiveFov => useFovGatingIrccm && missile.Launched && _fovNarrowed ? postLaunchFov : fov;
 

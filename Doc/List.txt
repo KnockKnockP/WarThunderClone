@@ -1,5 +1,4 @@
 //4. AIM-9M
-19. MiG-29 HMS
 12. Radar, STT, RWS
 13. Generic Radar UI
 14. AIM-7M

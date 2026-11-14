@@ -1,3 +1,5 @@
+using System;
+
 namespace WarThunderClone
 {
     internal static class UnitConvertor
@@ -7,5 +9,11 @@ namespace WarThunderClone
         internal static float MetresPerSecondToKilometresPerHour(float metresPerSecond) => metresPerSecond * 3.6f;
 
         internal static float MetresToFeet(float metres) => metres * 3.28f;
+
+        internal static double FromDecibels(double decibels) => Math.Pow(10d, decibels / 10d);
+
+        internal static double ToDecibels(double ratio) => ratio > 0d ? 10d * Math.Log10(ratio) : double.NegativeInfinity;
+
+        internal static double ToDbm(double power) => ToDecibels(power / 0.001d);
     }
 }

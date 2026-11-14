@@ -8,7 +8,7 @@ namespace WarThunderClone
         private static readonly HashSet<RadarReflectionSource> Sources = new();
         internal static IReadOnlyCollection<RadarReflectionSource> ActiveSources => Sources;
 
-        [Header("Dependencies"), SerializeField] private Rigidbody _rigidbody;
+        [Header("Dependencies"), SerializeField] private Rigidbody _rigidbody = null;
         internal Vector3 Position => transform.position;
         internal Vector3 Velocity => _rigidbody != null ? _rigidbody.GetPointVelocity(Position) : Vector3.zero;
         
