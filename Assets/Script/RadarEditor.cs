@@ -7,37 +7,6 @@ namespace WarThunderClone
     [CustomEditor(typeof(Radar))]
     internal sealed class RadarEditor : Editor
     {
-        private bool _showDiagnostics = true;
-
-        private static string FormatPower(double power) => $"{power:E3} W ({UnitConvertor.ToDbm(power):F1} dBm)";
-
-        private static void DrawDiagnostic(RadarDiagnostic diagnostic)
-        {
-            RadarReturn measurement = diagnostic.Return;
-            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
-            {
-                using (new EditorGUI.DisabledScope(true))
-                    EditorGUILayout.ObjectField(diagnostic.Source, typeof(RadarReflectionSource), true);
-                EditorGUILayout.LabelField("Result", diagnostic.RejectionReason == RadarRejectionReason.None ? "Detected" : diagnostic.RejectionReason.ToString());
-                EditorGUILayout.LabelField("Range", $"{measurement.Range:F1} m");
-                if (diagnostic.RejectionReason == RadarRejectionReason.OwnAircraft ||
-                    diagnostic.RejectionReason == RadarRejectionReason.CoincidentPosition ||
-                    diagnostic.RejectionReason == RadarRejectionReason.OutOfRange)
-                    return;
-
-                EditorGUILayout.LabelField("Beam angle", $"{diagnostic.Angle:F2} degrees");
-                if (diagnostic.RejectionReason == RadarRejectionReason.OutsideBeam)
-                    return;
-
-                EditorGUILayout.LabelField("Directional RCS", $"{diagnostic.RadarCrossSection:F2} m^2");
-                EditorGUILayout.LabelField("Range rate", $"{measurement.RangeRate:F1} m/s (+ receding)");
-                EditorGUILayout.LabelField("Received power", FormatPower(measurement.ReceivedPower));
-                EditorGUILayout.LabelField("SNR", $"{UnitConvertor.ToDecibels(measurement.SignalToNoiseRatio):F1} dB");
-                EditorGUILayout.LabelField("Detection margin", $"{measurement.DetectionMarginDb:F1} dB");
-                EditorGUILayout.LabelField("Observation time", $"{measurement.Timestamp:F3} s");
-            }
-        }
-
         private static void DrawCone(Vector3 origin,
                                      Quaternion rotation,
                                      float fullAngle,
@@ -89,30 +58,6 @@ namespace WarThunderClone
                 }
         }
 
-        public override void OnInspectorGUI()
-        {
-            DrawDefaultInspector();
-            Radar radar = (Radar)target;
-            EditorGUILayout.Space();
-            EditorGUILayout.HelpBox("AWG-9 defaults and aircraft profiles include documented estimates and calibration. Pulse count models one observation; physics updates do not accumulate pulses.", MessageType.Info);
-            if (GUILayout.Button("Evaluate beam") && radar.isActiveAndEnabled)
-            {
-                radar.Simulate();
-                SceneView.RepaintAll();
-            }
-
-            EditorGUILayout.LabelField("Returns", radar.Returns.Count.ToString());
-            EditorGUILayout.LabelField("Matched-filter noise", FormatPower(radar.NoisePower));
-            _showDiagnostics = EditorGUILayout.Foldout(_showDiagnostics, "Source diagnostics");
-            if (!_showDiagnostics)
-                return;
-
-            foreach (RadarDiagnostic diagnostic in radar.Diagnostics)
-                DrawDiagnostic(diagnostic);
-        }
-
-        public override bool RequiresConstantRepaint() => Application.isPlaying;
-
         private void OnSceneGUI()
         {
             Radar radar = (Radar)target;
@@ -137,23 +82,6 @@ namespace WarThunderClone
                               minimumElevation,
                               maximumElevation,
                               range);
-
-            foreach (RadarDiagnostic diagnostic in radar.Diagnostics)
-            {
-                if (diagnostic.Source == null ||
-                    diagnostic.RejectionReason == RadarRejectionReason.OwnAircraft ||
-                    diagnostic.RejectionReason == RadarRejectionReason.CoincidentPosition)
-                    continue;
-
-                RadarReturn measurement = diagnostic.Return;
-                using (new Handles.DrawingScope(diagnostic.RejectionReason == RadarRejectionReason.None ? Color.green : Color.yellow))
-                {
-                    Handles.DrawDottedLine(measurement.AntennaPosition,
-                                           measurement.Position,
-                                           5f);
-                    Handles.Label(measurement.Position, $"{diagnostic.Source.name}: {diagnostic.RejectionReason}\n{measurement.Range * 0.001f:F2} km | {measurement.DetectionMarginDb:F1} dB margin");
-                }
-            }
         }
     }
 }

@@ -89,17 +89,11 @@ namespace WarThunderClone
         //s
         [Min(0.000000001f), SerializeField] private float pulseDuration = 0.0000027f;
         [Min(1), SerializeField] private int pulseCount = 1024;
-        //W
-        internal double NoisePower => RadarMath.GetNoisePower(noiseTemperature, pulseDuration);
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
-        //TODO: Remove diagnostics
-        [Header("Diagnostics"), SerializeField] private bool collectDiagnostics = true;
         private readonly List<RadarReturn> _returns = new();
-        private readonly List<RadarDiagnostic> _diagnostics = new();
         internal IReadOnlyList<RadarReturn> Returns => _returns;
-        internal IReadOnlyList<RadarDiagnostic> Diagnostics => _diagnostics;
 
         private void Awake() => SetScanCenter(ScanCenter);
 
@@ -107,7 +101,6 @@ namespace WarThunderClone
 
         private void OnDisable()
         {
-            _diagnostics.Clear();
             _gimbalAngles = Vector2.zero;
             BreakLock();
         }
@@ -115,7 +108,6 @@ namespace WarThunderClone
         internal void Simulate()
         {
             _returns.Clear();
-            _diagnostics.Clear();
             if (!isActiveAndEnabled)
                 return;
 
@@ -189,25 +181,26 @@ namespace WarThunderClone
             if (!IsWithinGimbalLimits(angles))
                 return false;
 
-            //TODO: Merge reusable code with BreakLock()
+            ResetLockState();
             _acquisitionReturn = radarReturn;
-            _acquisitionAligned = false;
-            _acquisitionElapsed = 0f;
             _acquisitionTimeLimit = acquisitionDuration + Vector2.Distance(_gimbalAngles, angles) / gimbalSpeed;
-            AcquiredReturn = null;
             Mode = RadarMode.Acquiring;
-            ResetScan();
             return true;
         }
 
         internal void BreakLock()
         {
-            //TODO: This is the code I was talking about above.
             Mode = RadarMode.Ltws;
+            ResetLockState();
+        }
+
+        private void ResetLockState()
+        {
             AcquiredReturn = null;
             _acquisitionReturn = default;
             _acquisitionAligned = false;
             _acquisitionElapsed = 0f;
+            _acquisitionTimeLimit = 0f;
             _trackVelocity = Vector3.zero;
             _trackElapsed = 0f;
             ResetScan();
@@ -369,104 +362,82 @@ namespace WarThunderClone
             double timestamp = Time.fixedTimeAsDouble,
                    antennaGain = UnitConvertor.FromDecibels(antennaGainDb),
                    systemLoss = UnitConvertor.FromDecibels(systemLossDb),
-                   noisePower = NoisePower;
+                   noisePower = RadarMath.GetNoisePower(noiseTemperature, pulseDuration);
 
             foreach (RadarReflectionSource source in RadarReflectionSource.ActiveSources)
             {
                 if (!source.isActiveAndEnabled)
                     continue;
 
-                RadarDiagnostic diagnostic = EvaluateSource(source,
-                                                            origin,
-                                                            rotation,
-                                                            velocity,
-                                                            timestamp,
-                                                            antennaGain,
-                                                            systemLoss,
-                                                            noisePower);
-                if (collectDiagnostics)
-                    _diagnostics.Add(diagnostic);
-                if (diagnostic.RejectionReason == RadarRejectionReason.None)
-                    _returns.Add(diagnostic.Return);
+                if (TryGetReturn(source,
+                                 origin,
+                                 rotation,
+                                 velocity,
+                                 timestamp,
+                                 antennaGain,
+                                 systemLoss,
+                                 noisePower,
+                                 out RadarReturn radarReturn))
+                    _returns.Add(radarReturn);
             }
         }
 
-        //TODO: When removing diagnostics, just make it return bool with (out RadarReturn)
-        private RadarDiagnostic EvaluateSource(RadarReflectionSource source,
-                                               Vector3 origin,
-                                               Quaternion rotation,
-                                               Vector3 velocity,
-                                               double timestamp,
-                                               double antennaGain,
-                                               double systemLoss,
-                                               double noisePower)
+        private bool TryGetReturn(RadarReflectionSource source,
+                                  Vector3 origin,
+                                  Quaternion rotation,
+                                  Vector3 velocity,
+                                  double timestamp,
+                                  double antennaGain,
+                                  double systemLoss,
+                                  double noisePower,
+                                  out RadarReturn radarReturn)
         {
+            radarReturn = default;
+            if (source.transform.IsChildOf(_rigidbody.transform))
+                return false;
+
             Vector3 toSource = source.Position - origin;
             float range = toSource.magnitude;
-            RadarReturn radarReturn = new()
+            if (range == 0f || range > maximumRange)
+                return false;
+
+            Vector3 direction = toSource / range;
+            float angle = Vector3.Angle(rotation * Vector3.forward, direction);
+            if (angle > fov * 0.5f)
+                return false;
+
+            double beamGain = RadarMath.GetBeamGain(angle, fov),
+                   receivedPower = RadarMath.GetReceivedPower(transmitPower,
+                                                              antennaGain * beamGain,
+                                                              wavelength,
+                                                              source.GetRadarCrossSection(origin),
+                                                              range,
+                                                              systemLoss),
+                   signalToNoiseRatio = RadarMath.GetSignalToNoiseRatio(receivedPower,
+                                                                       noisePower,
+                                                                       pulseCount),
+                   detectionMarginDb = UnitConvertor.ToDecibels(signalToNoiseRatio) - minimumSignalToNoiseRatioDb;
+            if (detectionMarginDb < 0d || Physics.Raycast(origin,
+                                                        direction,
+                                                        range,
+                                                        blockingMask,
+                                                        QueryTriggerInteraction.Ignore))
+                return false;
+
+            radarReturn = new RadarReturn
             {
                 Source = source,
                 Timestamp = timestamp,
                 AntennaPosition = origin,
                 AntennaRotation = rotation,
-                Direction = range > 0f ? toSource / range : Vector3.zero,
+                Direction = direction,
                 Range = range,
-                DetectionMarginDb = double.NegativeInfinity
+                RangeRate = Vector3.Dot(source.Velocity - velocity, direction),
+                ReceivedPower = receivedPower,
+                SignalToNoiseRatio = signalToNoiseRatio,
+                DetectionMarginDb = detectionMarginDb
             };
-            
-            RadarDiagnostic radarDiagnostic = new()
-            {
-                Source = source,
-                Return = radarReturn
-            };
-            if (source.transform.IsChildOf(_rigidbody.transform))
-            {
-                radarDiagnostic.RejectionReason = RadarRejectionReason.OwnAircraft;
-                return radarDiagnostic;
-            }
-            if (range == 0f)
-            {
-                radarDiagnostic.RejectionReason = RadarRejectionReason.CoincidentPosition;
-                return radarDiagnostic;
-            }
-            if (range > maximumRange)
-            {
-                radarDiagnostic.RejectionReason = RadarRejectionReason.OutOfRange;
-                return radarDiagnostic;
-            }
-
-            radarDiagnostic.Angle = Vector3.Angle(rotation * Vector3.forward, radarReturn.Direction);
-            if (radarDiagnostic.Angle > fov * 0.5f)
-            {
-                radarDiagnostic.RejectionReason = RadarRejectionReason.OutsideBeam;
-                return radarDiagnostic;
-            }
-
-            radarDiagnostic.RadarCrossSection = source.GetRadarCrossSection(origin);
-            
-            double beamGain = RadarMath.GetBeamGain(radarDiagnostic.Angle, fov);
-            radarReturn.RangeRate = Vector3.Dot(source.Velocity - velocity, radarReturn.Direction);
-            radarReturn.ReceivedPower = RadarMath.GetReceivedPower(transmitPower,
-                                                                   antennaGain * beamGain,
-                                                                   wavelength,
-                                                                   radarDiagnostic.RadarCrossSection,
-                                                                   range,
-                                                                   systemLoss);
-            radarReturn.SignalToNoiseRatio = RadarMath.GetSignalToNoiseRatio(radarReturn.ReceivedPower,
-                                                                             noisePower,
-                                                                             pulseCount);
-            radarReturn.DetectionMarginDb = UnitConvertor.ToDecibels(radarReturn.SignalToNoiseRatio) - minimumSignalToNoiseRatioDb;
-            radarDiagnostic.Return = radarReturn;
-            if (radarReturn.DetectionMarginDb < 0d)
-                radarDiagnostic.RejectionReason = RadarRejectionReason.WeakSignal;
-            else if (Physics.Raycast(origin,
-                                     radarReturn.Direction,
-                                     range,
-                                     blockingMask,
-                                     QueryTriggerInteraction.Ignore))
-                radarDiagnostic.RejectionReason = RadarRejectionReason.Obstructed;
-
-            return radarDiagnostic;
+            return true;
         }
     }
 }

@@ -331,7 +331,6 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
-  collectDiagnostics: 1
 --- !u!54 &380349322
 Rigidbody:
   m_ObjectHideFlags: 0

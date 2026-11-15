@@ -1881,7 +1881,6 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
-  collectDiagnostics: 1
 --- !u!1 &8120727510028089214
 GameObject:
   m_ObjectHideFlags: 0
