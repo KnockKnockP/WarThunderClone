@@ -17,3 +17,13 @@
 29. HVT model
 30. AAA model
 31. AI Patrol
+
+1. Put AircraftRadar into dependencies.
+2. Check proxy fuze.
+3. Put AIM-7M pylons.
+4. Try trial refactor of Radar components.
+
+5. Handle missing reception deliberately
+If illumination disappears or no echo passes the gates, the controller briefly predicts from its last track. It receives no hidden position updates.
+After its configured memory expires, guidance stops requesting target-following corrections. The missile continues flying under the existing flight simulation and can reacquire only according to the acquisition rules we choose.
+That memory setting belongs to the missile; it is independent of the aircraft’s STT memory.

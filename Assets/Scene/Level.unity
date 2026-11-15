@@ -376,8 +376,8 @@ MonoBehaviour:
   dummyAaaPrefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
   areas:
   - bounds: {fileID: 2057810560}
-    minDummyAaaCount: 5
-    maxDummyAaaCount: 10
+    minDummyAaaCount: 0
+    maxDummyAaaCount: 0
     targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}
     dummyAaaTargetBias: 0.7
   resultPanel: {fileID: 2000000000}
@@ -1590,6 +1590,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 01 (0.25 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4879.7693
@@ -1602,17 +1606,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -32721.8588
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 120
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 0.25
+      propertyPath: topRcs
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -1623,12 +1619,20 @@ PrefabInstance:
       value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 1
+      propertyPath: frontRcs
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 120
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1664,17 +1668,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -26077.0594
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 80
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 160
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 0.6
+      propertyPath: topRcs
+      value: 2.4
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -1685,12 +1681,20 @@ PrefabInstance:
       value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 2.4
+      propertyPath: frontRcs
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 160
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1714,6 +1718,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 03 (1.5 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2265.9630
@@ -1726,17 +1734,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -17781.9241
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 220
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 1.5
+      propertyPath: topRcs
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -1747,12 +1747,20 @@ PrefabInstance:
       value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 6
+      propertyPath: frontRcs
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 7.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 220
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1776,6 +1784,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 04 (3 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 17497.3347
@@ -1788,17 +1800,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -13375.7274
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 150
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 250
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 3
+      propertyPath: topRcs
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -1809,12 +1813,20 @@ PrefabInstance:
       value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 12
+      propertyPath: frontRcs
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 250
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1838,6 +1850,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 05 (6 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -23845.0594
@@ -1850,17 +1866,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -5521.9281
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 300
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 6
+      propertyPath: topRcs
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -1871,12 +1879,20 @@ PrefabInstance:
       value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 24
+      propertyPath: frontRcs
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 300
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1900,6 +1916,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 06 (10 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18808.2429
@@ -1912,17 +1932,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 7993.2226
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 200
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 330
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 10
+      propertyPath: topRcs
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -1933,12 +1945,20 @@ PrefabInstance:
       value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 40
+      propertyPath: frontRcs
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 330
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1962,6 +1982,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 07 (20 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.0000
@@ -1974,17 +1998,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 21318.0000
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 220
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 20
+      propertyPath: topRcs
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -1995,12 +2011,20 @@ PrefabInstance:
       value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 80
+      propertyPath: frontRcs
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 220
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2024,6 +2048,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 08 (40 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -24714.9965
@@ -2036,17 +2064,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 32382.9379
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 160
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 280
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 40
+      propertyPath: topRcs
+      value: 160
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -2057,12 +2077,20 @@ PrefabInstance:
       value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 160
+      propertyPath: frontRcs
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 160
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 280
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2086,6 +2114,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 09 (80 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 54471.0892
@@ -2098,17 +2130,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 34110.7774
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 130
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 250
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 80
+      propertyPath: topRcs
+      value: 320
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -2119,12 +2143,20 @@ PrefabInstance:
       value: 240
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 320
+      propertyPath: frontRcs
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 250
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2148,6 +2180,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 10 (120 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -51636.8381
@@ -2160,17 +2196,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 53432.7679
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 80
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 180
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 120
+      propertyPath: topRcs
+      value: 480
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -2181,12 +2209,20 @@ PrefabInstance:
       value: 360
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 480
+      propertyPath: frontRcs
+      value: 120
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 180
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2210,6 +2246,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 11 (12 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -39304.5600
@@ -2222,17 +2262,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -12973.9123
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 180
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 260
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 12
+      propertyPath: topRcs
+      value: 48
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -2243,12 +2275,20 @@ PrefabInstance:
       value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 48
+      propertyPath: frontRcs
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 260
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2272,6 +2312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Radar Target 12 (25 m2 front)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 24211.3881
@@ -2284,17 +2328,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -26091.3969
       objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.x
-      value: 120
-      objectReference: {fileID: 0}
-    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: speedRange.y
-      value: 220
-      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: frontRcs
-      value: 25
+      propertyPath: topRcs
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: rearRcs
@@ -2305,12 +2341,20 @@ PrefabInstance:
       value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
-      propertyPath: topRcs
-      value: 100
+      propertyPath: frontRcs
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
       propertyPath: bottomRcs
       value: 125
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.x
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 096cfb7755564ffb8e4cafcd166113e2, type: 3}
+      propertyPath: speedRange.y
+      value: 220
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -76,7 +76,11 @@ namespace WarThunderClone
 
         private void Awake() => SetScanCenter(ScanCenter);
 
-        private void OnEnable() => transmitter.Transmitting = true;
+        private void OnEnable()
+        {
+            transmitter.Transmitting = true;
+            transmitter.Illuminating = false;
+        }
 
         private void FixedUpdate() => Simulate();
 
@@ -183,6 +187,7 @@ namespace WarThunderClone
 
         private void ResetLockState()
         {
+            transmitter.Illuminating = false;
             AcquiredReturn = null;
             _acquisitionReturn = default;
             _acquisitionAligned = false;
@@ -205,6 +210,7 @@ namespace WarThunderClone
                 _trackVelocity = Vector3.zero;
                 _trackElapsed = 0f;
                 Mode = RadarMode.Stt;
+                transmitter.Illuminating = true;
             }
             else if (_acquisitionElapsed >= _acquisitionTimeLimit)
                 BreakLock();

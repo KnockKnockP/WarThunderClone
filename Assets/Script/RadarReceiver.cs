@@ -37,7 +37,10 @@ namespace WarThunderClone
         internal void Simulate(RadarTransmitter transmitter)
         {
             ClearReturns();
-            if (!isActiveAndEnabled || !transmitter.isActiveAndEnabled || !transmitter.Transmitting)
+            if (!isActiveAndEnabled ||
+                transmitter == null ||
+                !transmitter.isActiveAndEnabled ||
+                !transmitter.Transmitting)
                 return;
 
             Vector3 origin = transform.position, velocity = _rigidbody.GetPointVelocity(origin);

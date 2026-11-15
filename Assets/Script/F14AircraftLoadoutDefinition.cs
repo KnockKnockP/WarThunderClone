@@ -14,6 +14,7 @@ namespace WarThunderClone
         {
             WeaponType.None,
             WeaponType.AIM_9L,
+            WeaponType.AIM_7M,
             WeaponType.Mk_82
         };
 

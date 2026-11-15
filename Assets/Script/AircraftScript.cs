@@ -296,6 +296,9 @@ namespace WarThunderClone
             if (sourcePylon != null)
             {
                 FireWeaponStop();
+                if (weapon is RadarMissile radarMissile && !radarMissile.TryPrepareLaunch(GetComponentInChildren<AircraftRadar>()))
+                    return;
+
                 sourcePylon.TryRelease(weapon);
                 return;
             }

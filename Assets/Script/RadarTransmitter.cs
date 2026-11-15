@@ -13,6 +13,7 @@ namespace WarThunderClone
         //m
         [Min(0.0001f), SerializeField] private float wavelength = 0.03f;
         internal bool Transmitting { get; set; }
+        internal bool Illuminating { get; set; }
         internal Vector3 Position => transform.position;
         internal float TransmitPower => transmitPower;
         internal float Wavelength => wavelength;
