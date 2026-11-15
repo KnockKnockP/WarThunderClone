@@ -1985,6 +1985,12 @@ MonoBehaviour:
   - {x: 40, y: 18.5}
   - {x: 50, y: 9.5}
   - {x: 50, y: 11.3}
+  acquisitionAngle: 11
+  acquisitionRangeGate: 1000
+  acquisitionDuration: 3.5
+  trackingAngle: 3.5
+  trackingRangeGate: 250
+  trackMemoryTime: 3
   maximumRange: 100000
   transmitPower: 5000
   antennaGainDb: 32.16

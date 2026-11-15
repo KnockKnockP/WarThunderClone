@@ -43,6 +43,33 @@ namespace WarThunderClone
         //s
         internal float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
 
+        //degrees
+        [Header("Acquisition"), Range(0.01f, 179f), SerializeField] private float acquisitionAngle = 5f;
+        //m
+        [Min(0.01f), SerializeField] private float acquisitionRangeGate = 1000f,
+        //s
+                                                   acquisitionDuration = 1f;
+        private RadarReturn _acquisitionReturn;
+        private bool _acquisitionAligned;
+        //s
+        private float _acquisitionElapsed, _acquisitionTimeLimit;
+        private Vector2 AcquisitionTravel => Vector2.one * acquisitionAngle;
+        private int AcquisitionBarCount => Mathf.CeilToInt(AcquisitionTravel.y / (fov * 0.6f)) + 1;
+        internal RadarMode Mode { get; private set; }
+        internal RadarReturn? AcquiredReturn { get; private set; }
+
+        //degrees
+        [Header("Tracking"), Range(0.01f, 179f), SerializeField] private float trackingAngle = 2.3f;
+        //m
+        [Min(0.01f), SerializeField] private float trackingRangeGate = 100f;
+        //s
+        [Min(0f), SerializeField] private float trackMemoryTime = 5f;
+        //m/s
+        private Vector3 _trackVelocity;
+        //s
+        private float _trackElapsed;
+        private Vector3 PredictedTrackPosition => AcquiredReturn.Value.Position + _trackVelocity * _trackElapsed;
+
         //m
         [Header("Range"), Min(0f), SerializeField] private float maximumRange = 370400f;
 
@@ -82,7 +109,7 @@ namespace WarThunderClone
         {
             _diagnostics.Clear();
             _gimbalAngles = Vector2.zero;
-            ResetScan();
+            BreakLock();
         }
 
         internal void Simulate()
@@ -92,22 +119,177 @@ namespace WarThunderClone
             if (!isActiveAndEnabled)
                 return;
 
+            if (Mode == RadarMode.Stt)
+                _trackElapsed += Time.fixedDeltaTime;
+
             UpdateGimbal();
             UpdateReturns();
+            if (Mode == RadarMode.Acquiring)
+                UpdateAcquisition();
+            else if (Mode == RadarMode.Stt)
+                UpdateTracking();
         }
 
         private void UpdateGimbal()
         {
-            Vector2 target = ClampGimbalAngles(GetScanTarget());
+            if (Mode == RadarMode.Stt)
+            {
+                MoveGimbal(GetAnglesToPosition(PredictedTrackPosition));
+                return;
+            }
+
+            if (!MoveGimbal(GetScanAngles()))
+                return;
+
+            if (Mode == RadarMode.Ltws)
+                AdvanceScan(ScanBarCount);
+            else if (Mode == RadarMode.Acquiring)
+            {
+                if (_acquisitionAligned)
+                    AdvanceScan(AcquisitionBarCount);
+                else
+                {
+                    _acquisitionAligned = true;
+                    ResetScan();
+                }
+            }
+        }
+
+        private bool MoveGimbal(Vector2 angles)
+        {
+            Vector2 target = ClampGimbalAngles(angles);
             _gimbalAngles = Vector2.MoveTowards(ClampGimbalAngles(_gimbalAngles),
                                                 target,
                                                 gimbalSpeed * Time.fixedDeltaTime);
-            if (_gimbalAngles == target)
-                AdvanceScan();
+            return _gimbalAngles == target;
+        }
+
+        private Vector2 GetScanAngles()
+        {
+            if (Mode == RadarMode.Ltws)
+                return GetRasterTarget(ScanCenter,
+                                       ScanTravelBound,
+                                       ScanBarCount);
+            Vector2 center = GetAnglesToPosition(_acquisitionReturn.Position);
+            return _acquisitionAligned ? GetRasterTarget(center,
+                                                         AcquisitionTravel,
+                                                         AcquisitionBarCount) : center;
+        }
+
+        internal bool TryAcquire(RadarReturn radarReturn)
+        {
+            if (Mode != RadarMode.Ltws ||
+                !isActiveAndEnabled ||
+                gimbalSpeed <= 0f ||
+                radarReturn.Range <= 0f ||
+                Time.timeAsDouble - radarReturn.Timestamp > ScanCycleDuration + 1d)
+                return false;
+
+            Vector2 angles = GetAnglesToPosition(radarReturn.Position);
+            if (!IsWithinGimbalLimits(angles))
+                return false;
+
+            //TODO: Merge reusable code with BreakLock()
+            _acquisitionReturn = radarReturn;
+            _acquisitionAligned = false;
+            _acquisitionElapsed = 0f;
+            _acquisitionTimeLimit = acquisitionDuration + Vector2.Distance(_gimbalAngles, angles) / gimbalSpeed;
+            AcquiredReturn = null;
+            Mode = RadarMode.Acquiring;
+            ResetScan();
+            return true;
+        }
+
+        internal void BreakLock()
+        {
+            //TODO: This is the code I was talking about above.
+            Mode = RadarMode.Ltws;
+            AcquiredReturn = null;
+            _acquisitionReturn = default;
+            _acquisitionAligned = false;
+            _acquisitionElapsed = 0f;
+            _trackVelocity = Vector3.zero;
+            _trackElapsed = 0f;
+            ResetScan();
+        }
+
+        private void UpdateAcquisition()
+        {
+            _acquisitionElapsed += Time.fixedDeltaTime;
+            RadarReturn? radarReturn = GetBestReturn(_acquisitionReturn.Position,
+                                                     acquisitionAngle,
+                                                     acquisitionRangeGate);
+            if (radarReturn.HasValue)
+            {
+                AcquiredReturn = radarReturn;
+                _trackVelocity = Vector3.zero;
+                _trackElapsed = 0f;
+                Mode = RadarMode.Stt;
+            }
+            else if (_acquisitionElapsed >= _acquisitionTimeLimit)
+                BreakLock();
+        }
+
+        private void UpdateTracking()
+        {
+            RadarReturn? radarReturn = GetBestReturn(PredictedTrackPosition,
+                                                     trackingAngle,
+                                                     trackingRangeGate);
+            if (radarReturn.HasValue)
+            {
+                _trackVelocity = (radarReturn.Value.Position - AcquiredReturn.Value.Position) / _trackElapsed;
+                AcquiredReturn = radarReturn;
+                _trackElapsed = 0f;
+            }
+            else if (_trackElapsed >= trackMemoryTime)
+                BreakLock();
+        }
+
+        private RadarReturn? GetBestReturn(Vector3 position,
+                                           float angle,
+                                           float rangeGate)
+        {
+            float bestScore = float.PositiveInfinity;
+            RadarReturn? bestReturn = null;
+            foreach (RadarReturn radarReturn in _returns)
+            {
+                float score = GetReturnScore(radarReturn,
+                                             position,
+                                             angle,
+                                             rangeGate);
+                if (score >= bestScore)
+                    continue;
+
+                bestScore = score;
+                bestReturn = radarReturn;
+            }
+
+            return bestReturn;
+        }
+
+        private float GetReturnScore(RadarReturn radarReturn,
+                                     Vector3 position,
+                                     float fullAngle,
+                                     float rangeGate)
+        {
+            Vector3 toPosition = position - _transform.position;
+            float halfAngle = fullAngle * 0.5f,
+                  angle = Vector3.Angle(toPosition, radarReturn.Direction),
+                  rangeDifference = Mathf.Abs(radarReturn.Range - toPosition.magnitude);
+            if (angle > halfAngle ||
+                rangeDifference > rangeGate ||
+                !IsWithinGimbalLimits(GetAnglesToPosition(radarReturn.Position)))
+                return float.PositiveInfinity;
+
+            float angleRatio = angle / halfAngle, rangeRatio = rangeDifference / rangeGate;
+            return angleRatio * angleRatio + rangeRatio * rangeRatio;
         }
 
         internal void CycleScanZone()
         {
+            if (Mode != RadarMode.Ltws)
+                return;
+
             ScanRangeIndex = (ScanRangeIndex + 1) % scanZones.Length;
             ScanCenter = ClampScanCenter(ScanCenter);
             
@@ -120,6 +302,9 @@ namespace WarThunderClone
 
         private void SetScanCenter(Vector2 center)
         {
+            if (Mode != RadarMode.Ltws)
+                return;
+
             center = ClampScanCenter(center);
             if (ScanCenter == center)
                 return;
@@ -147,24 +332,29 @@ namespace WarThunderClone
             _scanDirection = -1f;
         }
 
-        private void AdvanceScan()
+        private void AdvanceScan(int barCount)
         {
-            if (_shouldChangeScanBar && ScanBarCount > 1)
-                _scanBar = (_scanBar + 1) % ScanBarCount;
+            if (_shouldChangeScanBar && barCount > 1)
+                _scanBar = (_scanBar + 1) % barCount;
             else
                 _scanDirection = -_scanDirection;
 
             _shouldChangeScanBar = !_shouldChangeScanBar;
         }
 
-        private Vector2 GetScanTarget()
+        private Vector2 GetRasterTarget(Vector2 center,
+                                       Vector2 travel,
+                                       int barCount)
         {
-            Vector2 scanTravel = ScanTravelBound;
-            float elevation = ScanBarCount > 1 ? Mathf.Lerp(-scanTravel.y * 0.5f,
-                                                            scanTravel.y * 0.5f,
-                                                            (float)_scanBar / (ScanBarCount - 1)) : 0f;
-            return ScanCenter + new Vector2(_scanDirection * scanTravel.x * 0.5f, elevation);
+            float elevation = barCount > 1 ? Mathf.Lerp(-travel.y * 0.5f,
+                                                       travel.y * 0.5f,
+                                                       (float)_scanBar / (barCount - 1)) : 0f;
+            return center + new Vector2(_scanDirection * travel.x * 0.5f, elevation);
         }
+
+        private Vector2 GetAnglesToPosition(Vector3 position) => RadarMath.GetGimbalAngles(Quaternion.Inverse(_transform.rotation) * (position - _transform.position));
+
+        private bool IsWithinGimbalLimits(Vector2 angles) => Mathf.Abs(angles.x) <= foR * 0.5f && angles.y >= minimumElevation && angles.y <= maximumElevation;
 
         private Vector2 ClampGimbalAngles(Vector2 angles) => new(Mathf.Clamp(angles.x,
                                                                              -foR * 0.5f,
@@ -215,6 +405,7 @@ namespace WarThunderClone
             float range = toSource.magnitude;
             RadarReturn radarReturn = new()
             {
+                Source = source,
                 Timestamp = timestamp,
                 AntennaPosition = origin,
                 AntennaRotation = rotation,

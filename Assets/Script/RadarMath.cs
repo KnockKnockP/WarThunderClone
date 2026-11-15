@@ -14,6 +14,12 @@ namespace WarThunderClone
 
         internal static Vector3 GetGimbalDirection(Vector2 angles) => GetGimbalRotation(angles) * Vector3.forward;
 
+        internal static Vector2 GetGimbalAngles(Vector3 direction)
+        {
+            float horizontal = new Vector2(direction.x, direction.z).magnitude;
+            return new Vector2(Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg, Mathf.Atan2(direction.y, horizontal) * Mathf.Rad2Deg);
+        }
+
         internal static double GetBeamGain(double angle, double fov) => fov > 0d ? Math.Exp(-4d * Math.Log(2d) * angle * angle / (fov * fov)) : 0d;
 
         internal static double GetReceivedPower(double transmitPower,

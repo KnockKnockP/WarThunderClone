@@ -4,6 +4,7 @@ namespace WarThunderClone
 {
     internal struct RadarReturn
     {
+        internal RadarReflectionSource Source { get; set; }
         //s
         internal double Timestamp { get; set; }
         //m

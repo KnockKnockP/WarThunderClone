@@ -1,4 +1,5 @@
 12. STT
+New Input System
 13. AIM-7M
 14. F-14 STT HUD
 15. AIM-54C
@@ -7,15 +8,14 @@
 18. R-27ER
 19. MiG-29 STT HUD
 20. FAB-250
-21. FAB-500
-22. SA-6
-23. F-16
-24. AIM-9M
-25. AGM-88 (HAS)
-26. F-15E
-27. F-15E STT
-28. F-15E Gun CCIP
-29. F-15E Bomb CCIP
-30. HVT model
-31. AAA model
-32. AI Patrol
+21. SA-6
+22. F-16
+23. AIM-9M
+24. AGM-88 (HAS)
+25. F-15E
+26. F-15E STT
+27. F-15E Gun CCIP
+28. F-15E Bomb CCIP
+29. HVT model
+30. AAA model
+31. AI Patrol

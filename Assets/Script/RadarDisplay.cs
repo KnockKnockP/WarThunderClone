@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace WarThunderClone
 {
@@ -13,6 +14,8 @@ namespace WarThunderClone
         [SerializeField] private RectTransform scanZone = null;
         [SerializeField] private RectTransform radarBrickPrefab = null;
         [SerializeField] private TMP_Text scanRangeText = null;
+        [SerializeField] private Button lockButton = null;
+        [SerializeField] private TMP_Text lockText = null;
         private Radar _radar;
         private readonly List<RadarBlip> _blips = new();
         private readonly Stack<RectTransform> _unusedBricks = new();
@@ -20,6 +23,7 @@ namespace WarThunderClone
         private double _lastReturnTime = double.NegativeInfinity;
         private Vector2 _displayScanCenter;
         private int _displayScanIndex = -1;
+        private RadarBlip? _selectedBlip;
 
         private void Update()
         {
@@ -34,8 +38,8 @@ namespace WarThunderClone
         private void LateUpdate()
         {
             UpdateScanZone();
-            UpdateControls();
             UpdateBlips();
+            UpdateControls();
         }
 
         private void OnDisable()
@@ -58,17 +62,63 @@ namespace WarThunderClone
 
         public void CenterScan() => _radar.CenterScan();
 
+        internal void SelectBrick(RectTransform brick)
+        {
+            if (_radar.Mode != RadarMode.Ltws)
+                return;
+            
+            foreach (RadarBlip blip in _blips)
+                if (blip.Brick == brick)
+                {
+                    ClearSelection();
+                    _selectedBlip = blip;
+                    UpdateControls();
+                    return;
+                }
+        }
+
+        private void ClearSelection()
+        {
+            _selectedBlip?.Brick.GetComponent<RadarBrick>().SetSelected(false);
+            _selectedBlip = null;
+        }
+
+        public void ToggleLock()
+        {
+            if (_radar.Mode == RadarMode.Acquiring)
+                return;
+
+            if (_radar.Mode == RadarMode.Stt)
+            {
+                _radar.BreakLock();
+                ClearSelection();
+            }
+            else if (_selectedBlip.HasValue && !_radar.TryAcquire(_selectedBlip.Value.Return))
+                ClearSelection();
+
+            UpdateControls();
+        }
+
         private void UpdateControls()
         {
             Vector2 range = _radar.ScanZone;
             scanRangeText.text = $"{range.x:0.#}° × {range.y:0.#}°";
+            
+            lockButton.interactable = _radar.Mode == RadarMode.Stt || (_radar.Mode == RadarMode.Ltws && _selectedBlip.HasValue);
+            lockText.text = _radar.Mode switch
+            {
+                RadarMode.Acquiring => "Acquiring",
+                RadarMode.Stt => "Break",
+                _ => "Lock"
+            };
         }
 
         private void UpdateScanZone()
         {
+            scanZone.gameObject.SetActive(_radar.Mode == RadarMode.Ltws);
+            
             Rect area = bScope.rect;
             float angleScale = area.width / _radar.FoR;
-            
             scanZone.sizeDelta = new Vector2(_radar.ScanZone.x * angleScale, 0f);
             scanZone.anchoredPosition = new Vector2(_radar.ScanCenter.x * angleScale, 0f);
         }
@@ -141,12 +191,17 @@ namespace WarThunderClone
         private RectTransform GetBrick()
         {
             RectTransform brick = _unusedBricks.Count > 0 ? _unusedBricks.Pop() : Instantiate(radarBrickPrefab, radarBrickPrefab.parent);
+            brick.GetComponent<RadarBrick>().Initialize(this);
+            brick.SetAsLastSibling();
             brick.gameObject.SetActive(true);
             return brick;
         }
 
         private void RemoveBrick(RectTransform brick)
         {
+            if (_selectedBlip.HasValue && _selectedBlip.Value.Brick == brick)
+                ClearSelection();
+
             brick.gameObject.SetActive(false);
             _unusedBricks.Push(brick);
         }
