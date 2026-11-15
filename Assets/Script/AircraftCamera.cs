@@ -50,14 +50,13 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
-            camera.fieldOfView = Input.GetMouseButton(1) ? _zoomFieldOfView : _fieldOfView;
-
-            UpdateOrbit(Input.GetKey(KeyCode.LeftAlt) ? Vector2.zero : new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")));
+            camera.fieldOfView = GameInput.Zoom.IsPressed() ? _zoomFieldOfView : _fieldOfView;
+            UpdateOrbit(GameInput.UIInteraction.IsPressed() ? Vector2.zero : GameInput.Look.ReadValue<Vector2>());
         }
 
         private void UpdateOrbit(Vector2 mouseDelta)
         {
-            float mouseSensitivity = sensitivity * (Input.GetMouseButton(1) ? 0.5f : 1f);
+            float mouseSensitivity = sensitivity * (GameInput.Zoom.IsPressed() ? 0.5f : 1f);
             _yaw += mouseDelta.x * mouseSensitivity;
             _pitch = Mathf.Clamp(_pitch - mouseDelta.y * mouseSensitivity,
                                  -MaximumPitch,

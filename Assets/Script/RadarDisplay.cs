@@ -27,9 +27,7 @@ namespace WarThunderClone
 
         private void Update()
         {
-            float horizontal = (Input.GetKey(KeyCode.RightArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f),
-                  vertical = (Input.GetKey(KeyCode.UpArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.DownArrow) ? 1f : 0f);
-            Vector2 input = new(horizontal, vertical);
+            Vector2 input = GameInput.RadarSlew.ReadValue<Vector2>();
             
             if (input != Vector2.zero)
                 _radar.MoveScanCenter(Vector2.ClampMagnitude(input, 1f) * (Time.deltaTime * 40f));

@@ -44,7 +44,7 @@ namespace WarThunderClone
         private void Update()
         {
             UpdateInput();
-            if (!Input.GetKey(KeyCode.LeftAlt))
+            if (!GameInput.UIInteraction.IsPressed())
                 UpdateThrottle();
 
             UpdateWeapons();
@@ -54,38 +54,30 @@ namespace WarThunderClone
 
         private void UpdateInput()
         {
-            Vector3 keyboard;
-            keyboard.x = Input.GetAxisRaw("Aircraft Vertical");
-            keyboard.z = -Input.GetAxisRaw("Aircraft Horizontal");
-
-            if (Input.GetKey(KeyCode.Q))
-                keyboard.y = -1f;
-            else if (Input.GetKey(KeyCode.E))
-                keyboard.y = 1f;
-            else
-                keyboard.y = 0f;
-
-            Stick = new Vector3(Smooth(Stick.x, keyboard.x),
-                                Smooth(Stick.y, keyboard.y),
-                                Smooth(Stick.z, keyboard.z));
+            Vector3 input = new(GameInput.Pitch.ReadValue<float>(),
+                                GameInput.Yaw.ReadValue<float>(),
+                                GameInput.Roll.ReadValue<float>());
+            Stick = new Vector3(Smooth(Stick.x, input.x),
+                                Smooth(Stick.y, input.y),
+                                Smooth(Stick.z, input.z));
         }
 
-        private void UpdateThrottle() => SetThrottle(Throttle + Input.mouseScrollDelta.y * 0.1f);
+        private void UpdateThrottle() => SetThrottle(Throttle + GameInput.Throttle.ReadValue<float>() * 0.1f);
 
         internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
 
         private void UpdateWeapons()
         {
-            if (Input.GetKeyDown(KeyCode.Tab))
+            if (GameInput.CycleWeapon.WasPressedThisFrame())
                 _weaponCommands.Enqueue(WeaponCommand.Cycle);
 
-            if (Input.GetMouseButtonDown(0) && !Input.GetKey(KeyCode.LeftAlt))
+            if (GameInput.Fire.WasPressedThisFrame() && !GameInput.UIInteraction.IsPressed())
                 _weaponCommands.Enqueue(WeaponCommand.FireStart);
 
-            if (Input.GetMouseButtonUp(0) || Input.GetKeyDown(KeyCode.LeftAlt))
+            if (GameInput.Fire.WasReleasedThisFrame() || GameInput.UIInteraction.WasPressedThisFrame())
                 _weaponCommands.Enqueue(WeaponCommand.FireStop);
 
-            if (Input.GetKeyDown(KeyCode.LeftShift))
+            if (GameInput.DispenseFlare.WasPressedThisFrame())
                 _weaponCommands.Enqueue(WeaponCommand.DispenseFlare);
         }
 

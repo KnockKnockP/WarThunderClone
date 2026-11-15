@@ -213,13 +213,13 @@ namespace WarThunderClone
 
         private void UpdateAircraftSwitchInput()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1))
+            if (GameInput.Aircraft1.WasPressedThisFrame())
                 RequestAircraftSwitch(AircraftType.F_14);
-            else if (Input.GetKeyDown(KeyCode.Alpha2))
+            else if (GameInput.Aircraft2.WasPressedThisFrame())
                 RequestAircraftSwitch(AircraftType.MiG_29);
-            else if (Input.GetKeyDown(KeyCode.Alpha3))
+            else if (GameInput.Aircraft3.WasPressedThisFrame())
                 RequestAircraftSwitch(AircraftType.F_16);
-            else if (Input.GetKeyDown(KeyCode.Alpha4))
+            else if (GameInput.Aircraft4.WasPressedThisFrame())
                 RequestAircraftSwitch(AircraftType.F_15);
         }
 

@@ -32,6 +32,6 @@ namespace WarThunderClone
 
         private void Awake() => State = CursorState.FreeLook;
 
-        private void Update() => ApplyState(_state == CursorState.FreeLook && Input.GetKey(KeyCode.LeftAlt) ? CursorState.UI : _state);
+        private void Update() => ApplyState(_state == CursorState.FreeLook && GameInput.UIInteraction.IsPressed() ? CursorState.UI : _state);
     }
 }

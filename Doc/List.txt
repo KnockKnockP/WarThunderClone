@@ -1,5 +1,3 @@
-12. STT
-New Input System
 13. AIM-7M
 14. F-14 STT HUD
 15. AIM-54C
