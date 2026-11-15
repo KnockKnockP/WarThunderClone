@@ -16,7 +16,7 @@ namespace WarThunderClone
         [SerializeField] private TMP_Text scanRangeText = null;
         [SerializeField] private Button lockButton = null;
         [SerializeField] private TMP_Text lockText = null;
-        private Radar _radar;
+        private AircraftRadar _radar;
         private readonly List<RadarBlip> _blips = new();
         private readonly Stack<RectTransform> _unusedBricks = new();
         //s
@@ -48,7 +48,7 @@ namespace WarThunderClone
 
         internal void Initialize(AircraftScript aircraft)
         {
-            _radar = aircraft.GetComponentInChildren<Radar>();
+            _radar = aircraft.GetComponentInChildren<AircraftRadar>();
             ClearBlips();
             _lastReturnTime = double.NegativeInfinity;
             

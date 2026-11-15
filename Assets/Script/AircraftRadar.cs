@@ -3,20 +3,22 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class Radar : MonoBehaviour
+    internal sealed class AircraftRadar : MonoBehaviour
     {
         [Header("Dependencies"), SerializeField] private Transform _transform = null;
-        [SerializeField] private Rigidbody _rigidbody = null;
+        [SerializeField] private RadarTransmitter transmitter = null;
+        [SerializeField] private RadarReceiver receiver = null;
+        internal RadarTransmitter Transmitter => transmitter;
+        internal RadarReceiver Receiver => receiver;
         
-        [Header("Antenna"), Range(0.01f, 179f), SerializeField] private float fov = 2.3f;
-        [Range(0f, 179f), SerializeField] private float foR = 130f;
+        [Header("Antenna"), Range(0f, 179f), SerializeField] private float foR = 130f;
         [Range(-90f, 0f), SerializeField] private float minimumElevation = -76f;
         [Range(0f, 90f), SerializeField] private float maximumElevation = 54f;
         //degrees/s
         [Min(0f), SerializeField] private float gimbalSpeed = 80f;
         private Vector2 _gimbalAngles;
         //degrees
-        internal float Fov => fov;
+        internal float Fov => receiver.Fov;
         internal float FoR => foR;
         internal float AntennaAzimuth => _gimbalAngles.x;
         internal Quaternion MountRotation => _transform.rotation;
@@ -38,8 +40,8 @@ namespace WarThunderClone
         //degrees
         internal Vector2 ScanCenter { get; private set; }
         internal Vector2 ScanZone => scanZones[ScanRangeIndex];
-        private Vector2 ScanTravelBound => new(ScanZone.x - fov, ScanZone.y - fov);
-        private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (fov * 0.6f)) + 1 : 1;
+        private Vector2 ScanTravelBound => new(ScanZone.x - Fov, ScanZone.y - Fov);
+        private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * 0.6f)) + 1 : 1;
         //s
         internal float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
 
@@ -54,7 +56,7 @@ namespace WarThunderClone
         //s
         private float _acquisitionElapsed, _acquisitionTimeLimit;
         private Vector2 AcquisitionTravel => Vector2.one * acquisitionAngle;
-        private int AcquisitionBarCount => Mathf.CeilToInt(AcquisitionTravel.y / (fov * 0.6f)) + 1;
+        private int AcquisitionBarCount => Mathf.CeilToInt(AcquisitionTravel.y / (Fov * 0.6f)) + 1;
         internal RadarMode Mode { get; private set; }
         internal RadarReturn? AcquiredReturn { get; private set; }
 
@@ -70,52 +72,36 @@ namespace WarThunderClone
         private float _trackElapsed;
         private Vector3 PredictedTrackPosition => AcquiredReturn.Value.Position + _trackVelocity * _trackElapsed;
 
-        //m
-        [Header("Range"), Min(0f), SerializeField] private float maximumRange = 370400f;
-
-        //W
-        [Header("Transmitter"), Min(0f), SerializeField] private float transmitPower = 10000f;
-        //dBi
-        [SerializeField] private float antennaGainDb = 37.4f;
-        //m
-        [Min(0.0001f), SerializeField] private float wavelength = 0.03f;
-        //dB
-        [Min(0f), SerializeField] private float systemLossDb = 11.72f;
-
-        //K
-        [Header("Receiver"), Min(0.01f), SerializeField] private float noiseTemperature = 600f;
-        //dB
-        [SerializeField] private float minimumSignalToNoiseRatioDb = 13f;
-        //s
-        [Min(0.000000001f), SerializeField] private float pulseDuration = 0.0000027f;
-        [Min(1), SerializeField] private int pulseCount = 1024;
-
-        [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
-
-        private readonly List<RadarReturn> _returns = new();
-        internal IReadOnlyList<RadarReturn> Returns => _returns;
+        internal IReadOnlyList<RadarReturn> Returns => receiver.Returns;
 
         private void Awake() => SetScanCenter(ScanCenter);
+
+        private void OnEnable() => transmitter.Transmitting = true;
 
         private void FixedUpdate() => Simulate();
 
         private void OnDisable()
         {
+            transmitter.Transmitting = false;
             _gimbalAngles = Vector2.zero;
+            receiver.transform.rotation = AntennaRotation;
             BreakLock();
         }
 
         internal void Simulate()
         {
-            _returns.Clear();
             if (!isActiveAndEnabled)
+            {
+                receiver.ClearReturns();
                 return;
+            }
 
             if (Mode == RadarMode.Stt)
                 _trackElapsed += Time.fixedDeltaTime;
 
             UpdateGimbal();
-            UpdateReturns();
+            receiver.Simulate(transmitter);
+            
             if (Mode == RadarMode.Acquiring)
                 UpdateAcquisition();
             else if (Mode == RadarMode.Stt)
@@ -153,6 +139,7 @@ namespace WarThunderClone
             _gimbalAngles = Vector2.MoveTowards(ClampGimbalAngles(_gimbalAngles),
                                                 target,
                                                 gimbalSpeed * Time.fixedDeltaTime);
+            receiver.transform.rotation = AntennaRotation;
             return _gimbalAngles == target;
         }
 
@@ -244,7 +231,7 @@ namespace WarThunderClone
         {
             float bestScore = float.PositiveInfinity;
             RadarReturn? bestReturn = null;
-            foreach (RadarReturn radarReturn in _returns)
+            foreach (RadarReturn radarReturn in receiver.Returns)
             {
                 float score = GetReturnScore(radarReturn,
                                              position,
@@ -319,7 +306,7 @@ namespace WarThunderClone
 
         private void ResetScan()
         {
-            _returns.Clear();
+            receiver.ClearReturns();
             _shouldChangeScanBar = false;
             _scanBar = 0;
             _scanDirection = -1f;
@@ -354,90 +341,5 @@ namespace WarThunderClone
                                                                              foR * 0.5f), Mathf.Clamp(angles.y,
                                                                                                       minimumElevation,
                                                                                                       maximumElevation));
-
-        private void UpdateReturns()
-        {
-            Vector3 origin = _transform.position, velocity = _rigidbody.GetPointVelocity(origin);
-            Quaternion rotation = AntennaRotation;
-            double timestamp = Time.fixedTimeAsDouble,
-                   antennaGain = UnitConvertor.FromDecibels(antennaGainDb),
-                   systemLoss = UnitConvertor.FromDecibels(systemLossDb),
-                   noisePower = RadarMath.GetNoisePower(noiseTemperature, pulseDuration);
-
-            foreach (RadarReflectionSource source in RadarReflectionSource.ActiveSources)
-            {
-                if (!source.isActiveAndEnabled)
-                    continue;
-
-                if (TryGetReturn(source,
-                                 origin,
-                                 rotation,
-                                 velocity,
-                                 timestamp,
-                                 antennaGain,
-                                 systemLoss,
-                                 noisePower,
-                                 out RadarReturn radarReturn))
-                    _returns.Add(radarReturn);
-            }
-        }
-
-        private bool TryGetReturn(RadarReflectionSource source,
-                                  Vector3 origin,
-                                  Quaternion rotation,
-                                  Vector3 velocity,
-                                  double timestamp,
-                                  double antennaGain,
-                                  double systemLoss,
-                                  double noisePower,
-                                  out RadarReturn radarReturn)
-        {
-            radarReturn = default;
-            if (source.transform.IsChildOf(_rigidbody.transform))
-                return false;
-
-            Vector3 toSource = source.Position - origin;
-            float range = toSource.magnitude;
-            if (range == 0f || range > maximumRange)
-                return false;
-
-            Vector3 direction = toSource / range;
-            float angle = Vector3.Angle(rotation * Vector3.forward, direction);
-            if (angle > fov * 0.5f)
-                return false;
-
-            double beamGain = RadarMath.GetBeamGain(angle, fov),
-                   receivedPower = RadarMath.GetReceivedPower(transmitPower,
-                                                              antennaGain * beamGain,
-                                                              wavelength,
-                                                              source.GetRadarCrossSection(origin),
-                                                              range,
-                                                              systemLoss),
-                   signalToNoiseRatio = RadarMath.GetSignalToNoiseRatio(receivedPower,
-                                                                       noisePower,
-                                                                       pulseCount),
-                   detectionMarginDb = UnitConvertor.ToDecibels(signalToNoiseRatio) - minimumSignalToNoiseRatioDb;
-            if (detectionMarginDb < 0d || Physics.Raycast(origin,
-                                                        direction,
-                                                        range,
-                                                        blockingMask,
-                                                        QueryTriggerInteraction.Ignore))
-                return false;
-
-            radarReturn = new RadarReturn
-            {
-                Source = source,
-                Timestamp = timestamp,
-                AntennaPosition = origin,
-                AntennaRotation = rotation,
-                Direction = direction,
-                Range = range,
-                RangeRate = Vector3.Dot(source.Velocity - velocity, direction),
-                ReceivedPower = receivedPower,
-                SignalToNoiseRatio = signalToNoiseRatio,
-                DetectionMarginDb = detectionMarginDb
-            };
-            return true;
-        }
     }
 }

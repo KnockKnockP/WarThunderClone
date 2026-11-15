@@ -23,27 +23,31 @@ namespace WarThunderClone
         internal static double GetBeamGain(double angle, double fov) => fov > 0d ? Math.Exp(-4d * Math.Log(2d) * angle * angle / (fov * fov)) : 0d;
 
         internal static double GetReceivedPower(double transmitPower,
-                                                double antennaGain,
+                                                double transmitGain,
+                                                double receiveGain,
                                                 double wavelength,
                                                 double rcs,
-                                                double range,
+                                                double transmitRange,
+                                                double receiveRange,
                                                 double loss)
         {
             if (transmitPower <= 0d ||
-                antennaGain <= 0d ||
+                transmitGain <= 0d ||
+                receiveGain <= 0d ||
                 wavelength <= 0d ||
                 rcs <= 0d ||
-                range <= 0d ||
+                transmitRange <= 0d ||
+                receiveRange <= 0d ||
                 loss < 1d)
                 return 0d;
             
             const double fourPi = 4d * Math.PI;
-            double rangeSquared = range * range;
+            double transmitRangeSquared = transmitRange * transmitRange, receiveRangeSquared = receiveRange * receiveRange;
             return transmitPower *
-                   antennaGain * antennaGain *
+                   transmitGain * receiveGain *
                    wavelength * wavelength *
                    rcs / (fourPi * fourPi * fourPi *
-                          rangeSquared * rangeSquared *
+                          transmitRangeSquared * receiveRangeSquared *
                           loss);
         }
 

@@ -30,8 +30,11 @@ namespace WarThunderClone
 
         internal WeaponScript GetWeaponPrefab(WeaponType weaponType)
         {
+            if (weaponType == WeaponType.None)
+                return null;
+
             foreach (WeaponScript prefab in weaponPrefabs)
-                if (prefab.Weapon == weaponType)
+                if (prefab != null && prefab.Weapon == weaponType)
                     return prefab;
 
             return null;

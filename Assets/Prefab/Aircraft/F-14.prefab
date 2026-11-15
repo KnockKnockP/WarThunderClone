@@ -1834,7 +1834,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.03, z: 9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8100000000000000611}
   m_Father: {fileID: 4375176181501779110}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8100000000000000602
@@ -1848,10 +1849,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 432ad4cf9de5de74683f0c0a390ebe5e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Radar
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftRadar
   _transform: {fileID: 8100000000000000601}
-  _rigidbody: {fileID: 1342155733234267757}
-  fov: 2.3
+  transmitter: {fileID: 8100000000000000612}
+  receiver: {fileID: 8100000000000000613}
   foR: 130
   minimumElevation: -76
   maximumElevation: 54
@@ -1869,10 +1870,71 @@ MonoBehaviour:
   trackingAngle: 2.3
   trackingRangeGate: 100
   trackMemoryTime: 5
-  maximumRange: 370400
-  transmitPower: 10000
+--- !u!1 &8100000000000000610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8100000000000000611}
+  - component: {fileID: 8100000000000000612}
+  - component: {fileID: 8100000000000000613}
+  m_Layer: 6
+  m_Name: Antenna
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8100000000000000611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000610}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8100000000000000601}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8100000000000000612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1604eed5427418fa861197df6d43662, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarTransmitter
+  fov: 2.3
   antennaGainDb: 37.4
+  transmitPower: 10000
   wavelength: 0.03
+--- !u!114 &8100000000000000613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8100000000000000610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63de1eb09b134f9fb630d179e649310e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
+  _rigidbody: {fileID: 1342155733234267757}
+  fov: 2.3
+  antennaGainDb: 37.4
+  maximumRange: 370400
   systemLossDb: 11.72
   noiseTemperature: 600
   minimumSignalToNoiseRatioDb: 13
