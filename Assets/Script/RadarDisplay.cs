@@ -157,7 +157,7 @@ namespace WarThunderClone
                 if (_dataLinkText.Length > 0)
                     _dataLinkText.Append('\n');
 
-                _dataLinkText.Append($"{link.Number}: {Mathf.CeilToInt(seconds)}");
+                _dataLinkText.Append($"{link.Number}: {Mathf.CeilToInt(seconds)}s");
             }
 
             dataLinkText.SetText(_dataLinkText);
