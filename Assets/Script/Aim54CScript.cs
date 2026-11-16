@@ -12,6 +12,7 @@ namespace WarThunderClone
         internal bool SeekerActive { get; private set; }
         internal bool Terminal { get; private set; }
         
+        private int _dataLinkGeneration;
         internal AircraftRadar LaunchRadar { get; private set; }
         internal RadarReturn? LaunchReturn { get; private set; }
 
@@ -29,15 +30,6 @@ namespace WarThunderClone
         protected override RadarTransmitter SeekerTransmitter => activeTransmitter;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
 
-        private void OnEnable()
-        {
-            return;
-            if (Launched &&
-                LaunchRadar != null &&
-                TargetReturn.HasValue)
-                LaunchRadar.RegisterMissile(this, TargetReturn.Value.Source);
-        }
-
         private void OnDisable()
         {
             if (activeTransmitter != null)
@@ -52,7 +44,10 @@ namespace WarThunderClone
         protected override void OnLaunched()
         {
             if (LaunchRadar != null && TargetReturn.HasValue)
+            {
+                _dataLinkGeneration = LaunchRadar.DataLinkGeneration;
                 LaunchRadar.RegisterMissile(this, TargetReturn.Value.Source);
+            }
         }
 
         protected override void UpdateSensor()
@@ -61,9 +56,7 @@ namespace WarThunderClone
             {
                 Vector3 position = PredictedTargetPosition;
                 TrySetSeekerCue(position);
-                if (Launched &&
-                    HasTargetMemory &&
-                    (position - transform.position).sqrMagnitude <= activeRange * activeRange)
+                if (Launched && (!HasTargetMemory || (position - transform.position).sqrMagnitude <= activeRange * activeRange))
                     SeekerActive = true;
             }
 
@@ -113,6 +106,7 @@ namespace WarThunderClone
                                                                           Launched &&
                                                                           !Terminal &&
                                                                           LaunchRadar == radar &&
+                                                                          _dataLinkGeneration == radar.DataLinkGeneration &&
                                                                           TargetReturn.HasValue;
 
         internal override bool TryReceiveDataLink(AircraftRadar radar, RadarReturn radarReturn)

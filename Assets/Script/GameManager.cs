@@ -178,6 +178,7 @@ namespace WarThunderClone
             _spawnedAircraft.FireWeaponStop();
             previousInput.ClearWeaponCommands();
 
+            _spawnedAircraft.Radar?.ClearMissileLinks();
             _spawnedAircraft.SetUIVisible(false);
             _spawnedPlayer.SetActive(false);
 

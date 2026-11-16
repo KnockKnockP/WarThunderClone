@@ -93,6 +93,7 @@ namespace WarThunderClone
 
         [Header("Datalink"), SerializeField] private LayerMask dataLinkBlockingMask = 0;
         private readonly List<RadarMissileLink> _missileLinks = new();
+        internal int DataLinkGeneration { get; private set; }
 
         private void Awake() => SetScanCenter(ScanCenter);
 
@@ -184,6 +185,12 @@ namespace WarThunderClone
             return _acquisitionAligned ? GetRasterTarget(center,
                                                          AcquisitionTravel,
                                                          AcquisitionBarCount) : center;
+        }
+
+        internal void ClearMissileLinks()
+        {
+            _missileLinks.Clear();
+            ++DataLinkGeneration;
         }
 
         internal void RegisterMissile(RadarMissile missile, RadarReflectionSource source)

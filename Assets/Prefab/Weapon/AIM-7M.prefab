@@ -365,6 +365,8 @@ MonoBehaviour:
   foR: 120
   gimbalSpeed: 20
   trackingResponseTime: 0.05
+  trackMemoryTime: 0.75
+  acquisitionTime: 3
 --- !u!1 &4379116453112569377
 GameObject:
   m_ObjectHideFlags: 0
