@@ -73,6 +73,8 @@ namespace WarThunderClone
 
         protected virtual void UpdateGuidance() {}
 
+        protected virtual void OnLaunched() {}
+
         protected void SetGuidanceAcceleration(Vector3 acceleration)
         {
             Vector3 velocity = aeroBody.Velocity;
@@ -98,6 +100,7 @@ namespace WarThunderClone
             rigidbody.isKinematic = false;
 
             base.FireWeaponStart();
+            OnLaunched();
         }
     }
 }

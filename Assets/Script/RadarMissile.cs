@@ -11,11 +11,11 @@ namespace WarThunderClone
         [Header("Seeker"), Range(0.01f, 179f), SerializeField] private float foR = 120f;
         //degrees/s
         [Min(0f), SerializeField] private float gimbalSpeed = 20f;
-        private Vector3 _worldSeekerDirection;
+        private bool _hasSeekerCue;
+        private Vector3 _seekerCueDirection, _worldSeekerDirection;
 
         //s
         [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
-        private bool _hasLaunchCue;
         private Vector3 _trackedDirection;
         protected RadarTransmitter Transmitter { get; private set; }
         protected virtual RadarTransmitter SeekerTransmitter => Transmitter;
@@ -23,6 +23,7 @@ namespace WarThunderClone
                                              SeekerTransmitter.isActiveAndEnabled &&
                                              SeekerTransmitter.Transmitting;
         internal bool HasRadarSource { get; private set; }
+        protected RadarReturn? TrackedReturn { get; private set; }
         internal Vector3 RadarSourceDirection { get; private set; }
         //radians/s
         internal Vector3 RadarSourceAngularVelocity { get; private set; }
@@ -31,6 +32,10 @@ namespace WarThunderClone
         private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
 
         internal abstract bool TryPrepareLaunch(AircraftRadar radar);
+
+        internal virtual bool CanReceiveDataLink(AircraftRadar radar) => false;
+
+        internal virtual bool TryReceiveDataLink(AircraftRadar radar, RadarReturn radarReturn) => false;
 
         protected bool TrySetLaunchCue(RadarTransmitter transmitter, RadarReturn radarReturn)
         {
@@ -45,16 +50,30 @@ namespace WarThunderClone
                 return false;
 
             Transmitter = transmitter;
-            _hasLaunchCue = true;
-            ClearTrack();
-            _trackedDirection = PredictedRadarSourceDirection = _worldSeekerDirection = direction;
+            _hasSeekerCue = true;
+            _seekerCueDirection = _worldSeekerDirection = direction;
+            ClearSeekerTrack();
             receiver.transform.rotation = Quaternion.LookRotation(direction, _transform.up);
+            return true;
+        }
+
+        protected bool TrySetSeekerCue(Vector3 position)
+        {
+            if (!isActiveAndEnabled)
+                return false;
+
+            Vector3 direction = (position - receiver.transform.position).normalized;
+            if (direction.sqrMagnitude == 0f)
+                return false;
+
+            _hasSeekerCue = true;
+            _seekerCueDirection = direction;
             return true;
         }
 
         protected override void UpdateSensor()
         {
-            if (!_hasLaunchCue)
+            if (!_hasSeekerCue)
             {
                 receiver.ClearReturns();
                 return;
@@ -63,6 +82,11 @@ namespace WarThunderClone
             if (!CanReceive)
             {
                 LoseTrack();
+                if (_hasSeekerCue)
+                {
+                    UpdatePrediction();
+                    UpdateGimbal();
+                }
                 return;
             }
 
@@ -81,6 +105,7 @@ namespace WarThunderClone
             }
 
             HasRadarSource = true;
+            TrackedReturn = radarReturn;
             RadarSourceDirection = radarReturn.Value.Direction;
             UpdateTrack(hadRadarSource);
             UpdatePrediction();
@@ -98,6 +123,9 @@ namespace WarThunderClone
             RadarReturn? bestReturn = null;
             foreach (RadarReturn radarReturn in receiver.Returns)
             {
+                if (!CanTrackReturn(radarReturn))
+                    continue;
+
                 float angle = Vector3.Angle(PredictedRadarSourceDirection, radarReturn.Direction);
                 if (angle > receiver.Fov * 0.5f || !IsWithinGimbalLimits(radarReturn.Direction))
                     continue;
@@ -114,8 +142,16 @@ namespace WarThunderClone
             return bestReturn;
         }
 
+        protected virtual bool CanTrackReturn(RadarReturn radarReturn) => true;
+
         private void UpdatePrediction()
         {
+            if (!HasRadarSource)
+            {
+                PredictedRadarSourceDirection = _seekerCueDirection;
+                return;
+            }
+
             float angularSpeed = RadarSourceAngularVelocity.magnitude;
             PredictedRadarSourceDirection = angularSpeed > 0f ? Quaternion.AngleAxis(angularSpeed * Time.fixedDeltaTime * Mathf.Rad2Deg, RadarSourceAngularVelocity / angularSpeed) * _trackedDirection : _trackedDirection;
         }
@@ -162,17 +198,20 @@ namespace WarThunderClone
 
         private bool IsWithinGimbalLimits(Vector3 direction) => direction.sqrMagnitude > 0f && Vector3.Angle(_transform.forward, direction) <= foR * 0.5f;
 
-        private void LoseTrack()
+        protected virtual void LoseTrack()
         {
-            _hasLaunchCue = false;
-            ClearTrack();
-            receiver.ClearReturns();
+            _hasSeekerCue = false;
+            _seekerCueDirection = Vector3.zero;
+            ClearSeekerTrack();
         }
 
-        private void ClearTrack()
+        protected void ClearSeekerTrack()
         {
             HasRadarSource = false;
-            _trackedDirection = RadarSourceDirection = RadarSourceAngularVelocity = PredictedRadarSourceDirection = Vector3.zero;
+            TrackedReturn = null;
+            _trackedDirection = RadarSourceDirection = RadarSourceAngularVelocity = Vector3.zero;
+            PredictedRadarSourceDirection = _hasSeekerCue ? _seekerCueDirection : Vector3.zero;
+            receiver.ClearReturns();
         }
     }
 }

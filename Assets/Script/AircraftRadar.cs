@@ -91,6 +91,9 @@ namespace WarThunderClone
         internal IReadOnlyList<RadarReturn> Returns => receiver.Returns;
         internal RadarReturn? SelectedReturn { get; private set; }
 
+        [Header("Datalink"), SerializeField] private LayerMask dataLinkBlockingMask = 0;
+        private readonly List<RadarMissileLink> _missileLinks = new();
+
         private void Awake() => SetScanCenter(ScanCenter);
 
         private void OnEnable()
@@ -110,6 +113,8 @@ namespace WarThunderClone
             ClearSelection();
         }
 
+        private void OnDestroy() => _missileLinks.Clear();
+
         internal void Simulate()
         {
             if (!isActiveAndEnabled)
@@ -126,6 +131,7 @@ namespace WarThunderClone
 
             UpdateGimbal();
             receiver.Simulate(transmitter);
+            UpdateMissileLinks();
             
             if (Mode == RadarMode.Acquiring)
                 UpdateAcquisition();
@@ -178,6 +184,59 @@ namespace WarThunderClone
             return _acquisitionAligned ? GetRasterTarget(center,
                                                          AcquisitionTravel,
                                                          AcquisitionBarCount) : center;
+        }
+
+        internal void RegisterMissile(RadarMissile missile, RadarReflectionSource source)
+        {
+            if (missile == null ||
+                source == null ||
+                !missile.CanReceiveDataLink(this))
+                return;
+
+            foreach (RadarMissileLink link in _missileLinks)
+                if (link.Missile == missile)
+                    return;
+
+            _missileLinks.Add(new RadarMissileLink(missile, source));
+        }
+
+        internal void UnregisterMissile(RadarMissile missile)
+        {
+            for (int i = _missileLinks.Count - 1; i >= 0; i--)
+                if (_missileLinks[i].Missile == missile)
+                    _missileLinks.RemoveAt(i);
+        }
+
+        internal bool CanSendDataLink(RadarMissile missile) => missile != null &&
+                                                               isActiveAndEnabled &&
+                                                               transmitter.isActiveAndEnabled &&
+                                                               transmitter.Transmitting &&
+                                                               !Physics.Linecast(transmitter.Position,
+                                                                                 missile.transform.position,
+                                                                                 dataLinkBlockingMask,
+                                                                                 QueryTriggerInteraction.Ignore);
+
+        private void UpdateMissileLinks()
+        {
+            for (int i = _missileLinks.Count - 1; i >= 0; i--)
+            {
+                RadarMissileLink link = _missileLinks[i];
+                if (link.Missile == null ||
+                    link.Source == null ||
+                    !link.Missile.CanReceiveDataLink(this))
+                {
+                    _missileLinks.RemoveAt(i);
+                    continue;
+                }
+
+                RadarReturn? latest = null;
+                foreach (RadarReturn radarReturn in receiver.Returns)
+                    if (radarReturn.Source == link.Source && (!latest.HasValue || radarReturn.Timestamp > latest.Value.Timestamp))
+                        latest = radarReturn;
+
+                if (latest.HasValue)
+                    link.Missile.TryReceiveDataLink(this, latest.Value);
+            }
         }
 
         internal bool TrySelectReturn(RadarReturn radarReturn)

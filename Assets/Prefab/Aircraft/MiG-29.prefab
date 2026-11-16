@@ -2001,6 +2001,9 @@ MonoBehaviour:
   trackingAngle: 3.5
   trackingRangeGate: 250
   trackMemoryTime: 3
+  dataLinkBlockingMask:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &8100000000000000610
 GameObject:
   m_ObjectHideFlags: 0

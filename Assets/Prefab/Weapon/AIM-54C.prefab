@@ -7429,3 +7429,5 @@ MonoBehaviour:
   gimbalSpeed: 20
   trackingResponseTime: 0.05
   activeTransmitter: {fileID: 8100000000000000052}
+  activeRange: 18520
+  targetMemoryTime: 20
