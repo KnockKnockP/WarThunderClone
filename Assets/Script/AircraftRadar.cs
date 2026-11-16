@@ -59,6 +59,7 @@ namespace WarThunderClone
         private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * 0.6f)) + 1 : 1;
         //s
         internal float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
+        internal double ReturnLifetime => ScanCycleDuration + 1d;
 
         //degrees
         [Header("Acquisition"), Range(0.01f, 179f), SerializeField] private float acquisitionAngle = 5f;
@@ -88,6 +89,7 @@ namespace WarThunderClone
         private Vector3 PredictedTrackPosition => AcquiredReturn.Value.Position + _trackVelocity * _trackElapsed;
 
         internal IReadOnlyList<RadarReturn> Returns => receiver.Returns;
+        internal RadarReturn? SelectedReturn { get; private set; }
 
         private void Awake() => SetScanCenter(ScanCenter);
 
@@ -105,6 +107,7 @@ namespace WarThunderClone
             _gimbalAngles = Vector2.zero;
             receiver.transform.rotation = AntennaRotation;
             BreakLock();
+            ClearSelection();
         }
 
         internal void Simulate()
@@ -114,6 +117,9 @@ namespace WarThunderClone
                 receiver.ClearReturns();
                 return;
             }
+
+            if (SelectedReturn.HasValue && !IsReturnValid(SelectedReturn.Value))
+                ClearSelection();
 
             if (Mode == RadarMode.Stt)
                 _trackElapsed += Time.fixedDeltaTime;
@@ -174,13 +180,52 @@ namespace WarThunderClone
                                                          AcquisitionBarCount) : center;
         }
 
+        internal bool TrySelectReturn(RadarReturn radarReturn)
+        {
+            if (!isActiveAndEnabled ||
+                Mode != RadarMode.Ltws ||
+                !IsReturnValid(radarReturn))
+                return false;
+
+            SelectedReturn = radarReturn;
+            return true;
+        }
+
+        internal void ClearSelection() => SelectedReturn = null;
+
+        internal bool TryGetSelectedReturn(out RadarReturn radarReturn)
+        {
+            radarReturn = default;
+            if (!isActiveAndEnabled || !SelectedReturn.HasValue)
+                return false;
+
+            if (!IsReturnValid(SelectedReturn.Value))
+            {
+                ClearSelection();
+                return false;
+            }
+
+            radarReturn = SelectedReturn.Value;
+            foreach (RadarReturn current in receiver.Returns)
+                if (current.Source == radarReturn.Source &&
+                    current.Timestamp > radarReturn.Timestamp &&
+                    IsReturnValid(current))
+                    radarReturn = current;
+
+            return true;
+        }
+
+        private bool IsReturnValid(RadarReturn radarReturn) => radarReturn.Source != null &&
+                                                               radarReturn.Range > 0f &&
+                                                               Time.timeAsDouble - radarReturn.Timestamp <= ReturnLifetime;
+
         internal bool TryAcquire(RadarReturn radarReturn)
         {
             if (Mode != RadarMode.Ltws ||
                 !isActiveAndEnabled ||
                 gimbalSpeed <= 0f ||
                 radarReturn.Range <= 0f ||
-                Time.timeAsDouble - radarReturn.Timestamp > ScanCycleDuration + 1d)
+                Time.timeAsDouble - radarReturn.Timestamp > ReturnLifetime)
                 return false;
 
             Vector2 angles = GetAnglesToPosition(radarReturn.Position);

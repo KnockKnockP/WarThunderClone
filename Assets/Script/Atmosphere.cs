@@ -35,6 +35,14 @@ namespace WarThunderClone
             return pressure / (GasConstant * temperature * 1.225f);
         }
 
+        internal static float GetPressure(float altitudeMetres)
+        {
+            GetState(altitudeMetres,
+                     out _,
+                     out float pressure);
+            return pressure;
+        }
+
         private static void GetState(float altitudeMetres,
                                      out float temperature,
                                      out float pressure)

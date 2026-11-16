@@ -18,9 +18,10 @@ namespace WarThunderClone
         private bool _hasLaunchCue;
         private Vector3 _trackedDirection;
         protected RadarTransmitter Transmitter { get; private set; }
-        protected virtual bool CanReceive => Transmitter != null &&
-                                             Transmitter.isActiveAndEnabled &&
-                                             Transmitter.Transmitting;
+        protected virtual RadarTransmitter SeekerTransmitter => Transmitter;
+        protected virtual bool CanReceive => SeekerTransmitter != null &&
+                                             SeekerTransmitter.isActiveAndEnabled &&
+                                             SeekerTransmitter.Transmitting;
         internal bool HasRadarSource { get; private set; }
         internal Vector3 RadarSourceDirection { get; private set; }
         //radians/s
@@ -68,7 +69,7 @@ namespace WarThunderClone
             bool hadRadarSource = HasRadarSource;
             UpdatePrediction();
             UpdateGimbal();
-            receiver.Simulate(Transmitter);
+            receiver.Simulate(SeekerTransmitter);
 
             RadarReturn? radarReturn = GetBestReturn();
             if (!radarReturn.HasValue)
