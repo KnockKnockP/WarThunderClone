@@ -13,6 +13,7 @@ namespace WarThunderClone
         internal bool Terminal { get; private set; }
         
         private int _dataLinkGeneration;
+        private double _nextDataLinkTime;
         internal AircraftRadar LaunchRadar { get; private set; }
         internal RadarReturn? LaunchReturn { get; private set; }
 
@@ -111,14 +112,17 @@ namespace WarThunderClone
 
         internal override bool TryReceiveDataLink(AircraftRadar radar, RadarReturn radarReturn)
         {
-            if (!CanReceiveDataLink(radar))
+            if (!CanReceiveDataLink(radar) || Time.timeAsDouble < _nextDataLinkTime)
                 return false;
 
             double age = Time.timeAsDouble - radarReturn.Timestamp;
-            return age >= 0d &&
-                   age <= radar.ReturnLifetime &&
-                   radar.CanSendDataLink(this) &&
-                   TryUpdateTargetReturn(radarReturn);
+            if (!(age >= 0d && age <= radar.ReturnLifetime) ||
+                !radar.CanSendDataLink(this) ||
+                !TryUpdateTargetReturn(radarReturn))
+                return false;
+
+            _nextDataLinkTime = Time.timeAsDouble + radar.DataLinkInterval;
+            return true;
         }
 
         internal bool TryUpdateTargetReturn(RadarReturn radarReturn)
@@ -146,7 +150,7 @@ namespace WarThunderClone
                 !radar.isActiveAndEnabled ||
                 !radar.Transmitter.isActiveAndEnabled ||
                 !radar.Transmitter.Transmitting ||
-                !radar.TryGetSelectedReturn(out RadarReturn launchReturn))
+                !radar.TryGetLaunchReturn(out RadarReturn launchReturn))
                 return false;
 
             if (!TrySetLaunchCue(radar.Transmitter, launchReturn))

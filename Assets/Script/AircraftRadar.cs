@@ -92,6 +92,9 @@ namespace WarThunderClone
         internal RadarReturn? SelectedReturn { get; private set; }
 
         [Header("Datalink"), SerializeField] private LayerMask dataLinkBlockingMask = 0;
+        //s
+        [Min(0f), SerializeField] private float dataLinkInterval = 0.2f;
+        internal float DataLinkInterval => dataLinkInterval;
         private readonly List<RadarMissileLink> _missileLinks = new();
         internal int DataLinkGeneration { get; private set; }
 
@@ -271,14 +274,34 @@ namespace WarThunderClone
                 return false;
             }
 
-            radarReturn = SelectedReturn.Value;
+            radarReturn = GetLatestReturn(SelectedReturn.Value);
+            return true;
+        }
+
+        internal bool TryGetLaunchReturn(out RadarReturn radarReturn)
+        {
+            if (Mode != RadarMode.Stt)
+                return TryGetSelectedReturn(out radarReturn);
+
+            radarReturn = default;
+            if (!isActiveAndEnabled ||
+                !AcquiredReturn.HasValue ||
+                !IsReturnValid(AcquiredReturn.Value))
+                return false;
+
+            radarReturn = GetLatestReturn(AcquiredReturn.Value);
+            return true;
+        }
+
+        private RadarReturn GetLatestReturn(RadarReturn radarReturn)
+        {
             foreach (RadarReturn current in receiver.Returns)
                 if (current.Source == radarReturn.Source &&
                     current.Timestamp > radarReturn.Timestamp &&
                     IsReturnValid(current))
                     radarReturn = current;
 
-            return true;
+            return radarReturn;
         }
 
         private bool IsReturnValid(RadarReturn radarReturn) => radarReturn.Source != null &&
