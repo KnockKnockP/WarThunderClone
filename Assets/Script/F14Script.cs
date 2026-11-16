@@ -50,8 +50,6 @@ namespace WarThunderClone
             f14Loadout.ValidateLoadout();
             pylons[0].SetLoadout(manager.GetWeaponPrefab(f14Loadout.LeftOuterPylonSide), 0);
             pylons[1].SetLoadout(manager.GetWeaponPrefab(f14Loadout.RightOuterPylonSide), 0);
-            //pylons[0].SetLoadout(null, 2);
-            //pylons[1].SetLoadout(null, 2);
 
             WeaponScript mk82 = manager.GetWeaponPrefab(WeaponType.Mk_82);
             if (f14Loadout.LeftOuterPylonBottom == WeaponType.Mk_82)

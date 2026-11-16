@@ -17,9 +17,6 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
-            //if (_canvas == null)
-            //    return;
-
             ((RectTransform)dropdown.transform).GetWorldCorners(_corners);
             float below = _canvas.InverseTransformPoint(_corners[0]).y - _canvas.rect.yMin, above = _canvas.rect.yMax - _canvas.InverseTransformPoint(_corners[1]).y;
             dropdown.template.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Min(_listHeight, Mathf.Max(below, above)));
@@ -50,8 +47,6 @@ namespace WarThunderClone
             dropdown.template.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _listHeight);
 
             _canvas = (RectTransform)dropdown.GetComponentInParent<Canvas>(true).rootCanvas.transform;
-            //Canvas canvas = dropdown.GetComponentInParent<Canvas>(true);
-            //_canvas = canvas != null ? (RectTransform)canvas.rootCanvas.transform : null;
         }
 
         private void OnValueChanged(int index) => _onChanged?.Invoke(_options[index]);

@@ -71,6 +71,7 @@ MonoBehaviour:
   ammoText: {fileID: 8100000000000000113}
   ccipLine: {fileID: 8100000000000000131}
   boresightSprite: {fileID: -9143551331688508419, guid: 381db22ec656d9f49b315c62fd641da6, type: 3}
+  sttSprite: {fileID: 21300000, guid: b9da511960b17824d9e5e7a00b23dca9, type: 3}
   pipperSprite: {fileID: -9143551331688508419, guid: a1eee18869a8f37459f94b7d4080dc75, type: 3}
 --- !u!1 &8100000000000000110
 GameObject:

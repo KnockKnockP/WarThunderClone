@@ -7,7 +7,7 @@ namespace WarThunderClone
     {
         [Header("F-14"), SerializeField] private TMP_Text ammoText = null;
         [SerializeField] private RectTransform ccipLine = null;
-        [SerializeField] private Sprite boresightSprite = null;
+        [SerializeField] private Sprite boresightSprite = null, sttSprite = null;
 
         private void LateUpdate() => UpdateWeaponMode();
 
@@ -23,6 +23,10 @@ namespace WarThunderClone
             {
                 case WeaponType.AIM_9L:
                     UpdateSidewinderMode();
+                    break;
+
+                case WeaponType.AIM_7M:
+                    UpdateSparrowMode();
                     break;
                 
                 case WeaponType.Mk_82:
@@ -51,6 +55,21 @@ namespace WarThunderClone
 
             Vector3 direction = hasIrSource ? seeker.IrSourceDirection : Aircraft.transform.forward;
             SetPipperPosition(HudCamera.transform.position + direction);
+        }
+
+        private void UpdateSparrowMode()
+        {
+            ammoText.gameObject.SetActive(true);
+            ammoText.text = $"SP\n{Aircraft.Ammo}";
+
+            AircraftRadar radar = Aircraft.Radar;
+            if (radar == null ||
+                radar.Mode != RadarMode.Stt ||
+                !radar.AcquiredReturn.HasValue)
+                return;
+
+            PipperImage.sprite = sttSprite;
+            SetPipperPosition(radar.AcquiredReturn.Value.Position);
         }
 
         private void UpdateOrdnanceMode()
