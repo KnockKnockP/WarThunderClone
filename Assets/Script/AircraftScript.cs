@@ -19,6 +19,9 @@ namespace WarThunderClone
         private AircraftHUD _hud;
         private AircraftHmd _hmd;
         private RadarDisplay _radarDisplay;
+
+        [Header("Units"), SerializeField] private PreferredUnit preferredUnit = PreferredUnit.Imperial;
+        internal PreferredUnit PreferredUnit => preferredUnit;
         
         [Header("Control Surfaces"), SerializeField] private ControlSurface[] controlSurfaces = null;
         //degrees/s

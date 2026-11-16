@@ -7,15 +7,15 @@ namespace WarThunderClone
 {
     internal sealed class RadarDisplay : MonoBehaviour
     {
-        //m
-        private const float DisplayRange = 200000f;
-
         [Header("Dependencies"), SerializeField] private RectTransform bScope = null;
-        [SerializeField] private RectTransform scanZone = null;
-        [SerializeField] private RectTransform radarBrickPrefab = null;
-        [SerializeField] private TMP_Text scanRangeText = null;
-        [SerializeField] private Button lockButton = null;
-        [SerializeField] private TMP_Text lockText = null;
+        [SerializeField] private RectTransform scanZone = null, radarBrickPrefab = null;
+        [SerializeField] private TMP_Text scanRangeText = null,
+                                          displayRangeText = null,
+                                          lockText = null;
+        [SerializeField] private Button decreaseRangeButton = null,
+                                        increaseRangeButton = null,
+                                        lockButton = null;
+        private AircraftScript _aircraft;
         private AircraftRadar _radar;
         private readonly List<RadarBlip> _blips = new();
         private readonly Stack<RectTransform> _unusedBricks = new();
@@ -48,7 +48,8 @@ namespace WarThunderClone
 
         internal void Initialize(AircraftScript aircraft)
         {
-            _radar = aircraft.GetComponentInChildren<AircraftRadar>();
+            _aircraft = aircraft;
+            _radar = aircraft.Radar;
             ClearBlips();
             _lastReturnTime = double.NegativeInfinity;
             
@@ -59,6 +60,17 @@ namespace WarThunderClone
         public void CycleScanZone() => _radar.CycleScanZone();
 
         public void CenterScan() => _radar.CenterScan();
+
+        public void DecreaseDisplayRange() => ChangeDisplayRange(-1);
+
+        public void IncreaseDisplayRange() => ChangeDisplayRange(1);
+
+        private void ChangeDisplayRange(int direction)
+        {
+            _radar.ChangeDisplayRange(direction);
+            UpdateBlips();
+            UpdateControls();
+        }
 
         internal void SelectBrick(RectTransform brick)
         {
@@ -101,6 +113,9 @@ namespace WarThunderClone
         {
             Vector2 range = _radar.ScanZone;
             scanRangeText.text = $"{range.x:0.#}° × {range.y:0.#}°";
+            displayRangeText.text = _aircraft.PreferredUnit == PreferredUnit.Metric ? $"{UnitConvertor.MetresToKilometres(_radar.DisplayRange):0.#} km" : $"{UnitConvertor.MetresToNauticalMiles(_radar.DisplayRange):0.#} nmi";
+            decreaseRangeButton.interactable = _radar.CanDecreaseDisplayRange;
+            increaseRangeButton.interactable = _radar.CanIncreaseDisplayRange;
             
             lockButton.interactable = _radar.Mode == RadarMode.Stt || (_radar.Mode == RadarMode.Ltws && _selectedBlip.HasValue);
             lockText.text = _radar.Mode switch
@@ -144,6 +159,8 @@ namespace WarThunderClone
                 blip.Brick.gameObject.SetActive(visible);
                 if (visible)
                     blip.Brick.anchoredPosition = position;
+                else if (_selectedBlip.HasValue && _selectedBlip.Value.Brick == blip.Brick)
+                    ClearSelection();
             }
 
             IReadOnlyList<RadarReturn> returns = _radar.Returns;
@@ -152,22 +169,28 @@ namespace WarThunderClone
 
             _lastReturnTime = returns[0].Timestamp;
             foreach (RadarReturn radarReturn in returns)
-                if (now - radarReturn.Timestamp <= maximumAge && TryGetBrickPosition(radarReturn, out Vector2 position))
-                {
-                    RectTransform brick = GetBrick();
+            {
+                if (now - radarReturn.Timestamp > maximumAge)
+                    continue;
+
+                RectTransform brick = GetBrick();
+                bool visible = TryGetBrickPosition(radarReturn, out Vector2 position);
+                brick.gameObject.SetActive(visible);
+                if (visible)
                     brick.anchoredPosition = position;
-                    _blips.Add(new RadarBlip
-                    {
-                        Return = radarReturn,
-                        Brick = brick
-                    });
-                }
+                
+                _blips.Add(new RadarBlip
+                {
+                    Return = radarReturn,
+                    Brick = brick
+                });
+            }
         }
 
         private bool TryGetBrickPosition(RadarReturn measurement, out Vector2 position)
         {
             position = Vector2.zero;
-            if (measurement.Range is < 0f or > DisplayRange)
+            if (measurement.Range < 0f || measurement.Range > _radar.DisplayRange)
                 return false;
 
             Vector3 direction = Quaternion.Inverse(_radar.MountRotation) * measurement.Direction;
@@ -182,7 +205,7 @@ namespace WarThunderClone
                                               azimuth / _radar.FoR + 0.5f),
                                    Mathf.Lerp(area.yMin + halfHeight,
                                               area.yMax - halfHeight,
-                                              measurement.Range / DisplayRange));
+                                              measurement.Range / _radar.DisplayRange));
             return true;
         }
 

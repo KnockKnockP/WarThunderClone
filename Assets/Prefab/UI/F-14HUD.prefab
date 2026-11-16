@@ -49,30 +49,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
---- !u!114 &8100000000000000103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9144179646269512298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8206189ed414fdaa391e1f94db204ab, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14HUD
-  hud: {fileID: 8100000000000000101}
-  pipper: {fileID: 8100000000000000121}
-  pipperImage: {fileID: 8201705454012895340}
-  ammoText: {fileID: 8100000000000000113}
-  ccipLine: {fileID: 8100000000000000131}
-  boresightSprite: {fileID: -9143551331688508419, guid: 381db22ec656d9f49b315c62fd641da6, type: 3}
-  sttSprite: {fileID: 21300000, guid: b9da511960b17824d9e5e7a00b23dca9, type: 3}
-  pipperSprite: {fileID: -9143551331688508419, guid: a1eee18869a8f37459f94b7d4080dc75, type: 3}
 --- !u!1 &8100000000000000110
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,7 +108,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 0.4, g: 1, b: 0.65, a: 1}
@@ -247,7 +227,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 167.459, y: 167.459}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8100000000000000122
 CanvasRenderer:
@@ -267,7 +247,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -342,7 +322,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -435,7 +415,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
@@ -448,3 +428,23 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
+--- !u!114 &8100000000000000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9144179646269512298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8206189ed414fdaa391e1f94db204ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14HUD
+  hud: {fileID: 8100000000000000101}
+  pipper: {fileID: 8100000000000000121}
+  pipperImage: {fileID: 8201705454012895340}
+  pipperSprite: {fileID: -9143551331688508419, guid: a1eee18869a8f37459f94b7d4080dc75, type: 3}
+  ammoText: {fileID: 8100000000000000113}
+  ccipLine: {fileID: 8100000000000000131}
+  boresightSprite: {fileID: -9143551331688508419, guid: 381db22ec656d9f49b315c62fd641da6, type: 3}
+  sttSprite: {fileID: 21300000, guid: b9da511960b17824d9e5e7a00b23dca9, type: 3}

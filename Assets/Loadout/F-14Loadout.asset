@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 830d1153d52f49eb9935dbff1a512946, type: 3}
   m_Name: F-14Loadout
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14AircraftLoadoutDefinition
-  leftOuterPylonSide: 0
+  leftOuterPylonSide: 2
   leftOuterPylonBottom: 6
-  rightOuterPylonSide: 0
-  rightOuterPylonBottom: 6
-  bellyStation3: 0
-  bellyStation4: 0
-  bellyStation5: 0
-  bellyStation6: 0
+  rightOuterPylonSide: 2
+  rightOuterPylonBottom: 3
+  bellyStation3: 6
+  bellyStation4: 6
+  bellyStation5: 6
+  bellyStation6: 6

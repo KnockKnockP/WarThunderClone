@@ -668,6 +668,7 @@ MonoBehaviour:
   hudPrefab: {fileID: 8100000000000000103, guid: df9e97cd19af46a789286af08f2db3f9, type: 3}
   hmdPrefab: {fileID: 1957500862831354112, guid: 878c7971b6fc5774cba5c35aa6bbabf5, type: 3}
   radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
+  preferredUnit: 0
   controlSurfaces:
   - pivot: {fileID: 5356277264396728622}
     inputWeights: {x: -25, y: 0, z: 12.5}
@@ -1987,6 +1988,13 @@ MonoBehaviour:
   - {x: 40, y: 18.5}
   - {x: 50, y: 9.5}
   - {x: 50, y: 11.3}
+  displayRanges:
+  - 10000
+  - 25000
+  - 50000
+  - 100000
+  - 150000
+  displayRangeIndex: 3
   acquisitionAngle: 11
   acquisitionRangeGate: 1000
   acquisitionDuration: 3.5

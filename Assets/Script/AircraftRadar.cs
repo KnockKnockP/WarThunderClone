@@ -33,6 +33,21 @@ namespace WarThunderClone
             new(130f, 2.3f),
             new(130f, 11.5f)
         };
+        //m
+        [Min(1f), SerializeField] private float[] displayRanges =
+        {
+            9260f,
+            18520f,
+            37040f,
+            92600f,
+            185200f,
+            370400f
+        };
+        [Min(0), SerializeField] private int displayRangeIndex = 4;
+        internal float DisplayRange => displayRanges[displayRangeIndex];
+        internal bool CanDecreaseDisplayRange => displayRangeIndex > 0;
+        internal bool CanIncreaseDisplayRange => displayRangeIndex < displayRanges.Length - 1;
+
         private bool _shouldChangeScanBar;
         private int _scanBar;
         private float _scanDirection = -1f;
@@ -270,6 +285,10 @@ namespace WarThunderClone
             float angleRatio = angle / halfAngle, rangeRatio = rangeDifference / rangeGate;
             return angleRatio * angleRatio + rangeRatio * rangeRatio;
         }
+
+        internal void ChangeDisplayRange(int delta) => displayRangeIndex = Mathf.Clamp(displayRangeIndex + delta,
+                                                                                       0,
+                                                                                       displayRanges.Length - 1);
 
         internal void CycleScanZone()
         {
