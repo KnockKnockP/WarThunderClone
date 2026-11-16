@@ -8,9 +8,13 @@ namespace WarThunderClone
     internal sealed class RadarDisplay : MonoBehaviour
     {
         [Header("Dependencies"), SerializeField] private RectTransform bScope = null;
-        [SerializeField] private RectTransform scanZone = null, radarBrickPrefab = null;
+        [SerializeField] private RectTransform scanZone = null,
+                                               radarBrickPrefab = null,
+                                               elevationIndicator = null;
         [SerializeField] private TMP_Text scanRangeText = null,
                                           displayRangeText = null,
+                                          modeText = null,
+                                          sttText = null,
                                           lockText = null;
         [SerializeField] private Button decreaseRangeButton = null,
                                         increaseRangeButton = null,
@@ -116,6 +120,13 @@ namespace WarThunderClone
             displayRangeText.text = _aircraft.PreferredUnit == PreferredUnit.Metric ? $"{UnitConvertor.MetresToKilometres(_radar.DisplayRange):0.#} km" : $"{UnitConvertor.MetresToNauticalMiles(_radar.DisplayRange):0.#} nmi";
             decreaseRangeButton.interactable = _radar.CanDecreaseDisplayRange;
             increaseRangeButton.interactable = _radar.CanIncreaseDisplayRange;
+
+            modeText.text = _radar.Mode switch
+            {
+                RadarMode.Acquiring => "ACQ",
+                RadarMode.Stt => "STT",
+                _ => "LTWS"
+            };
             
             lockButton.interactable = _radar.Mode == RadarMode.Stt || (_radar.Mode == RadarMode.Ltws && _selectedBlip.HasValue);
             lockText.text = _radar.Mode switch
@@ -124,6 +135,24 @@ namespace WarThunderClone
                 RadarMode.Stt => "Break",
                 _ => "Lock"
             };
+
+            UpdateSttTelemetry();
+        }
+
+        private void UpdateSttTelemetry()
+        {
+            bool tracking = _radar.Mode == RadarMode.Stt && _radar.AcquiredReturn.HasValue;
+            sttText.gameObject.SetActive(tracking);
+            if (!tracking)
+                return;
+
+            RadarReturn target = _radar.AcquiredReturn.Value;
+            float closureRate = -target.RangeRate;
+            sttText.text = _aircraft.PreferredUnit == PreferredUnit.Metric ? $"{UnitConvertor.MetresToKilometres(target.Range):0} km\n" +
+                                                                             $"{target.Position.y:0} m\n" +
+                                                                             $"{UnitConvertor.MetresPerSecondToKilometresPerHour(closureRate):+0;-0;0} km/h" : $"{UnitConvertor.MetresToNauticalMiles(target.Range):0} nmi\n" +
+                                                                                                                                                               $"{UnitConvertor.MetresToFeet(target.Position.y):0} ft\n" +
+                                                                                                                                                               $"{UnitConvertor.MetresPerSecondToKnots(closureRate):+0;-0;0} kt";
         }
 
         private void UpdateScanZone()
@@ -134,6 +163,17 @@ namespace WarThunderClone
             float angleScale = area.width / _radar.FoR;
             scanZone.sizeDelta = new Vector2(_radar.ScanZone.x * angleScale, 0f);
             scanZone.anchoredPosition = new Vector2(_radar.ScanCenter.x * angleScale, 0f);
+            
+            UpdateElevationIndicator();
+        }
+
+        private void UpdateElevationIndicator()
+        {
+            Rect area = bScope.rect;
+            float height = Mathf.Lerp(area.yMin,
+                                      area.yMax,
+                                      _radar.ScanCenter.y / 180f + 0.5f);
+            elevationIndicator.anchoredPosition = new Vector2(elevationIndicator.anchoredPosition.x, bScope.anchoredPosition.y + height);
         }
 
         private void UpdateBlips()

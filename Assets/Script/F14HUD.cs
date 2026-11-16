@@ -69,7 +69,21 @@ namespace WarThunderClone
                 return;
 
             PipperImage.sprite = sttSprite;
-            SetPipperPosition(radar.AcquiredReturn.Value.Position);
+            if (SetPipperPosition(radar.AcquiredReturn.Value.Position))
+                ClampSttPipper();
+        }
+
+        private void ClampSttPipper()
+        {
+            Rect area = ((RectTransform)Pipper.parent).rect;
+            Vector2 position = Pipper.anchoredPosition;
+            position.x = Mathf.Clamp(position.x,
+                                     area.xMin,
+                                     area.xMax);
+            position.y = Mathf.Clamp(position.y,
+                                     area.yMin,
+                                     area.yMax);
+            Pipper.anchoredPosition = position;
         }
 
         private void UpdateOrdnanceMode()

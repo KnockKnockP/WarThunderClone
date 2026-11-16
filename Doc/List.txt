@@ -1,5 +1,4 @@
 MANDATORY:
-14. F-14 STT HUD
 15. AIM-54C
 16. Generic RWR
 17. Radar Bands
