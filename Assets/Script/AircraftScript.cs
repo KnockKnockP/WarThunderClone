@@ -8,6 +8,7 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody = null;
         [SerializeField] protected AircraftInput aircraftInput = null;
+        [SerializeField] private AircraftRadar aircraftRadar = null;
 
         [SerializeField] private AircraftTelemetry telemetryPrefab = null;
         [SerializeField] private AircraftHUD hudPrefab = null;
@@ -296,7 +297,7 @@ namespace WarThunderClone
             if (sourcePylon != null)
             {
                 FireWeaponStop();
-                if (weapon is RadarMissile radarMissile && !radarMissile.TryPrepareLaunch(GetComponentInChildren<AircraftRadar>()))
+                if (weapon is RadarMissile radarMissile && !radarMissile.TryPrepareLaunch(aircraftRadar))
                     return;
 
                 sourcePylon.TryRelease(weapon);

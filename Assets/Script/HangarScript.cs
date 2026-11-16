@@ -37,13 +37,6 @@ namespace WarThunderClone
 
         private void SelectAircraft(AircraftType aircraft)
         {
-            for (int i = loadoutContent.childCount - 1; i >= 0; --i)
-            {
-                GameObject row = loadoutContent.GetChild(i).gameObject;
-                row.SetActive(false);
-                Destroy(row);
-            }
-
             _selectedAircraft = aircraft;
 
             aircraftTitle.text = aircraft.ToString();
@@ -51,6 +44,18 @@ namespace WarThunderClone
                 entry.Value.interactable = entry.Key != aircraft;
 
             _selectedLoadout = LoadoutManager.Instance.GetLoadout(aircraft);
+            RefreshLoadoutUI();
+        }
+
+        internal void RefreshLoadoutUI()
+        {
+            for (int i = loadoutContent.childCount - 1; i >= 0; --i)
+            {
+                GameObject row = loadoutContent.GetChild(i).gameObject;
+                row.SetActive(false);
+                Destroy(row);
+            }
+
             if (_selectedLoadout != null)
                 _selectedLoadout.BuildUI(this);
         }

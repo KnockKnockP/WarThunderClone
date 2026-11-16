@@ -1987,6 +1987,7 @@ MonoBehaviour:
   - {fileID: 5771410034545000938, guid: 4940658642ac9c24c957b0645d6c555b, type: 3}
   - {fileID: 6831399715961091325, guid: 1cdfd53ff82ad8f478389aac6bedb225, type: 3}
   - {fileID: 3734373937612892069, guid: 792913980b14461887da9928aa2927b8, type: 3}
+  - {fileID: 603111248288692712, guid: 57d8beab68723d241ac094650939b8ad, type: 3}
 --- !u!224 &2138416990
 RectTransform:
   m_ObjectHideFlags: 0

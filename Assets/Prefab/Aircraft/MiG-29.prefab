@@ -663,6 +663,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29Script
   rigidbody: {fileID: 8574492113341856093}
   aircraftInput: {fileID: 3296667147063075417}
+  aircraftRadar: {fileID: 8100000000000000602}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
   hudPrefab: {fileID: 8100000000000000103, guid: df9e97cd19af46a789286af08f2db3f9, type: 3}
   hmdPrefab: {fileID: 1957500862831354112, guid: 878c7971b6fc5774cba5c35aa6bbabf5, type: 3}

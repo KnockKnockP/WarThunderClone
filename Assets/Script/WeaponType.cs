@@ -8,6 +8,7 @@ namespace WarThunderClone
         Mk_82,
         GSh_301,
         R_73,
-        AIM_7M
+        AIM_7M,
+        AIM_54C
     }
 }

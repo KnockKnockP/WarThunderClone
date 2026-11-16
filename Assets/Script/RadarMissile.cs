@@ -18,7 +18,9 @@ namespace WarThunderClone
         private bool _hasLaunchCue;
         private Vector3 _trackedDirection;
         protected RadarTransmitter Transmitter { get; private set; }
-        protected virtual bool CanReceive => Transmitter != null && Transmitter.isActiveAndEnabled && Transmitter.Transmitting;
+        protected virtual bool CanReceive => Transmitter != null &&
+                                             Transmitter.isActiveAndEnabled &&
+                                             Transmitter.Transmitting;
         internal bool HasRadarSource { get; private set; }
         internal Vector3 RadarSourceDirection { get; private set; }
         //radians/s
@@ -31,7 +33,10 @@ namespace WarThunderClone
 
         protected bool TrySetLaunchCue(RadarTransmitter transmitter, RadarReturn radarReturn)
         {
-            if (Launched || !isActiveAndEnabled || !receiver.isActiveAndEnabled || radarReturn.Range <= 0f)
+            if (Launched ||
+                !isActiveAndEnabled ||
+                !receiver.isActiveAndEnabled ||
+                radarReturn.Range <= 0f)
                 return false;
 
             Vector3 direction = (radarReturn.Position - receiver.transform.position).normalized;
@@ -41,9 +46,7 @@ namespace WarThunderClone
             Transmitter = transmitter;
             _hasLaunchCue = true;
             ClearTrack();
-            _trackedDirection = direction;
-            PredictedRadarSourceDirection = direction;
-            _worldSeekerDirection = direction;
+            _trackedDirection = PredictedRadarSourceDirection = _worldSeekerDirection = direction;
             receiver.transform.rotation = Quaternion.LookRotation(direction, _transform.up);
             return true;
         }
@@ -72,6 +75,7 @@ namespace WarThunderClone
             {
                 if (hadRadarSource)
                     LoseTrack();
+                
                 return;
             }
 
@@ -96,7 +100,10 @@ namespace WarThunderClone
                 float angle = Vector3.Angle(PredictedRadarSourceDirection, radarReturn.Direction);
                 if (angle > receiver.Fov * 0.5f || !IsWithinGimbalLimits(radarReturn.Direction))
                     continue;
-                if (angle > bestAngle || (angle == bestAngle && bestReturn.HasValue && radarReturn.ReceivedPower <= bestReturn.Value.ReceivedPower))
+                
+                if (angle > bestAngle || (angle == bestAngle &&
+                                          bestReturn.HasValue &&
+                                          radarReturn.ReceivedPower <= bestReturn.Value.ReceivedPower))
                     continue;
 
                 bestAngle = angle;
@@ -164,10 +171,7 @@ namespace WarThunderClone
         private void ClearTrack()
         {
             HasRadarSource = false;
-            RadarSourceDirection = Vector3.zero;
-            RadarSourceAngularVelocity = Vector3.zero;
-            PredictedRadarSourceDirection = Vector3.zero;
-            _trackedDirection = Vector3.zero;
+            _trackedDirection = RadarSourceDirection = RadarSourceAngularVelocity = PredictedRadarSourceDirection = Vector3.zero;
         }
     }
 }

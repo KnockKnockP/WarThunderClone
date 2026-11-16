@@ -1,4 +1,4 @@
-13. AIM-7M
+MANDATORY:
 14. F-14 STT HUD
 15. AIM-54C
 16. Generic RWR
@@ -18,11 +18,17 @@
 30. AAA model
 31. AI Patrol
 
-1. Put AircraftRadar into dependencies.
-2. Check proxy fuze.
-3. Put AIM-7M pylons.
-4. Try trial refactor of Radar components.
+OPTIONAL:
+1. F-16 LTWS HUD
+2. F-16 STT HUD
+3. F-16 HMD
+4. F-15E AIM-7M
+5. F-15E LTWS HUD
+6. F-15E STT HUD
+7. F-15E HMD
 
+NOTES:
+4. Try trial refactor of Radar components.
 5. Handle missing reception deliberately
 If illumination disappears or no echo passes the gates, the controller briefly predicts from its last track. It receives no hidden position updates.
 After its configured memory expires, guidance stops requesting target-following corrections. The missile continues flying under the existing flight simulation and can reacquire only according to the acquisition rules we choose.
