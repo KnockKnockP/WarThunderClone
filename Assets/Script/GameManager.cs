@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -168,7 +166,7 @@ namespace WarThunderClone
         private void SwitchAircraft(AircraftType aircraftType)
         {
             AircraftScript next = _aircraft[aircraftType];
-            if (next == null || next == _spawnedAircraft)
+            if (next == _spawnedAircraft)
                 return;
 
             FlightState flightState = _spawnedAircraft.CaptureFlightState();
@@ -226,7 +224,7 @@ namespace WarThunderClone
 
         private void RequestAircraftSwitch(AircraftType aircraft)
         {
-            if (!_gameEnded && _aircraft.ContainsKey(aircraft))
+            if (_aircraft.ContainsKey(aircraft))
                 _requestedAircraft = aircraft;
         }
 

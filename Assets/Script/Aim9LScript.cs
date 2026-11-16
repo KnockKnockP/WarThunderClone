@@ -1,7 +1,6 @@
-using UnityEngine;
-
 #if UNITY_EDITOR
 using UnityEditor;
+using UnityEngine;
 #endif
 
 namespace WarThunderClone
@@ -12,7 +11,6 @@ namespace WarThunderClone
     [CustomEditor(typeof(Aim9LScript))]
     internal sealed class Aim9LScriptEditor : Editor
     {
-#if UNITY_EDITOR
         public override void OnInspectorGUI()
         {
             DrawDefaultInspector();
@@ -20,7 +18,6 @@ namespace WarThunderClone
             if (GUILayout.Button("Launch"))
                 ((Aim9LScript)target).Launch();
         }
-#endif
     }
 #endif
 }

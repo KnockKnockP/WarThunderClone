@@ -49,6 +49,6 @@ namespace WarThunderClone
             _canvas = (RectTransform)dropdown.GetComponentInParent<Canvas>(true).rootCanvas.transform;
         }
 
-        private void OnValueChanged(int index) => _onChanged?.Invoke(_options[index]);
+        private void OnValueChanged(int index) => _onChanged(_options[index]);
     }
 }

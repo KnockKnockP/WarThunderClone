@@ -29,7 +29,7 @@ namespace WarThunderClone
 
         private void Awake() => UpdateMotorIrSource();
 
-        protected virtual void FixedUpdate()
+        private void FixedUpdate()
         {
             MotorThrust = rocketMotor.Simulate();
             UpdateMotorIrSource();

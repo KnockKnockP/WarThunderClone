@@ -30,15 +30,13 @@ namespace WarThunderClone
         [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
         private Vector3 _trackedDirection;
 
-        //W/m^2
-        private float IrSourceIntensity { get; set; }
         private Vector3 GimbalDirectionOffset { get; set; }
         private Vector3 _worldSeekerDirection;
+        private Vector3 PredictedIrSourceDirection { get; set; }
         internal bool HasIrSource { get; private set; }
         internal Vector3 IrSourceDirection { get; private set; }
         //radians/s
         internal Vector3 IrSourceAngularVelocity { get; private set; }
-        internal Vector3 PredictedIrSourceDirection { get; private set; }
         internal Vector3? SlavedDirection { private get; set; }
 
         private static Vector3 RotateDirectionTowards(Vector3 current,
@@ -133,7 +131,6 @@ namespace WarThunderClone
 
             HasIrSource = candidate != null;
             IrSourceDirection = HasIrSource ? direction.normalized : Vector3.zero;
-            IrSourceIntensity = HasIrSource ? candidateIntensity : 0f;
         }
 
         private void TryNarrowFov(bool hadIrSource)
@@ -156,9 +153,7 @@ namespace WarThunderClone
 
         private void UpdateTrack(bool hadIrSource)
         {
-            if (!HasIrSource ||
-                !hadIrSource ||
-                Time.deltaTime <= 0f)
+            if (!HasIrSource || !hadIrSource)
             {
                 _trackedDirection = IrSourceDirection;
                 IrSourceAngularVelocity = Vector3.zero;

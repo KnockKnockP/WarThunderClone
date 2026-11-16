@@ -12,7 +12,7 @@ namespace WarThunderClone
         protected AircraftScript Aircraft { get; private set; }
         protected virtual bool CanActivate { get; }
 
-        protected void LateUpdate()
+        private void LateUpdate()
         {
             bool active = !_camera.IsCentered && CanActivate;
             
@@ -20,7 +20,7 @@ namespace WarThunderClone
             UpdateDisplay(active);
         }
 
-        protected void OnDisable()
+        private void OnDisable()
         {
             reticle.gameObject.SetActive(false);
             UpdateDisplay(false);

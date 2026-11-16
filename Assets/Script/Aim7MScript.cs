@@ -10,10 +10,10 @@ namespace WarThunderClone
         private Vector3 _targetVelocity;
         private double _acquisitionDeadline;
         private bool _hasAcquiredTrack;
-        private double TrackAge => _lastReturn.HasValue ? System.Math.Max(0d, Time.timeAsDouble - _lastReturn.Value.Timestamp) : double.PositiveInfinity;
+        private double TrackAge => System.Math.Max(0d, Time.timeAsDouble - _lastReturn.Value.Timestamp);
         private Vector3 PredictedTargetPosition => _lastReturn.Value.Position + _targetVelocity * (float)System.Math.Min(TrackAge, trackMemoryTime);
-        internal bool GuidanceLost { get; private set; }
-        internal bool HasTrackMemory => !GuidanceLost && _hasAcquiredTrack && TrackAge <= trackMemoryTime;
+        private bool GuidanceLost { get; set; }
+        private bool HasTrackMemory => !GuidanceLost && _hasAcquiredTrack && TrackAge <= trackMemoryTime;
 
         protected override bool CanReceive => base.CanReceive && Transmitter.Illuminating;
 
@@ -39,7 +39,7 @@ namespace WarThunderClone
 
             base.UpdateSensor();
 
-            if (HasRadarSource && TrackedReturn.HasValue)
+            if (HasRadarSource)
             {
                 RadarReturn radarReturn = TrackedReturn.Value;
                 double elapsed = radarReturn.Timestamp - _lastReturn.Value.Timestamp;
@@ -72,7 +72,7 @@ namespace WarThunderClone
             SetGuidanceAcceleration(Vector3.Cross(angularVelocity, aeroBody.Velocity) * pnValue);
         }
 
-        protected override bool CanTrackReturn(RadarReturn radarReturn) => _lastReturn.HasValue && radarReturn.Source == _lastReturn.Value.Source;
+        protected override bool CanTrackReturn(RadarReturn radarReturn) => radarReturn.Source == _lastReturn.Value.Source;
 
         protected override void LoseTrack() => ClearSeekerTrack();
 
@@ -84,8 +84,7 @@ namespace WarThunderClone
 
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {
-            if (radar == null ||
-                !radar.isActiveAndEnabled ||
+            if (!radar.isActiveAndEnabled ||
                 radar.Mode != RadarMode.Stt ||
                 !radar.AcquiredReturn.HasValue ||
                 !radar.Transmitter.isActiveAndEnabled ||

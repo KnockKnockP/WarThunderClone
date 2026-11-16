@@ -231,7 +231,7 @@ namespace WarThunderClone
         private bool TryGetBrickPosition(RadarReturn measurement, out Vector2 position)
         {
             position = Vector2.zero;
-            if (measurement.Range < 0f || measurement.Range > _radar.DisplayRange)
+            if (measurement.Range > _radar.DisplayRange)
                 return false;
 
             Vector3 direction = Quaternion.Inverse(_radar.MountRotation) * measurement.Direction;

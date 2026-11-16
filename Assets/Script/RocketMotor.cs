@@ -45,7 +45,7 @@ namespace WarThunderClone
 
         internal float Simulate()
         {
-            if (!Ignited || Time.deltaTime <= 0f)
+            if (!Ignited)
                 return 0f;
 
             float delayTime = Mathf.Min(_remainingIgnitionDelay, Time.deltaTime), availableTime = Time.deltaTime - delayTime;
@@ -62,7 +62,7 @@ namespace WarThunderClone
 
         private void ConsumeFuel(float currentBurnTime, float currentSustainTime)
         {
-            if (rigidbody == null || (fuelMass <= 0f && sustainFuelMass <= 0f))
+            if (fuelMass <= 0f && sustainFuelMass <= 0f)
                 return;
 
             float consumedFuel = GetConsumedFuel(fuelMass,

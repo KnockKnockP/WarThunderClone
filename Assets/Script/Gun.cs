@@ -28,7 +28,7 @@ namespace WarThunderClone
 
         private void FireShots(bool includeEnd)
         {
-            double interval = 60d / Mathf.Max(1f, roundsPerMinute);
+            double interval = 60d / roundsPerMinute;
             while (IsFiring && (_nextShootTime < Time.fixedTimeAsDouble || (includeEnd && _nextShootTime == Time.fixedTimeAsDouble)))
             {
                 if (!CanFire || !TryConsumeAmmo())

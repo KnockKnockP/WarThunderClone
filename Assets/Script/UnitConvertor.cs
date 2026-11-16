@@ -17,7 +17,5 @@ namespace WarThunderClone
         internal static double FromDecibels(double decibels) => Math.Pow(10d, decibels / 10d);
 
         internal static double ToDecibels(double ratio) => ratio > 0d ? 10d * Math.Log10(ratio) : double.NegativeInfinity;
-
-        internal static double ToDbm(double power) => ToDecibels(power / 0.001d);
     }
 }

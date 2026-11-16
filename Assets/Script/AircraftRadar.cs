@@ -9,7 +9,6 @@ namespace WarThunderClone
         [SerializeField] private RadarTransmitter transmitter = null;
         [SerializeField] private RadarReceiver receiver = null;
         internal RadarTransmitter Transmitter => transmitter;
-        internal RadarReceiver Receiver => receiver;
         
         [Header("Antenna"), Range(0f, 179f), SerializeField] private float foR = 130f;
         [Range(-90f, 0f), SerializeField] private float minimumElevation = -76f;
@@ -18,11 +17,10 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float gimbalSpeed = 80f;
         private Vector2 _gimbalAngles;
         //degrees
-        internal float Fov => receiver.Fov;
+        private float Fov => receiver.Fov;
+        private Quaternion AntennaRotation => _transform.rotation * RadarMath.GetGimbalRotation(_gimbalAngles);
         internal float FoR => foR;
-        internal float AntennaAzimuth => _gimbalAngles.x;
         internal Quaternion MountRotation => _transform.rotation;
-        internal Quaternion AntennaRotation => _transform.rotation * RadarMath.GetGimbalRotation(_gimbalAngles);
         
         [Header("Scan"), SerializeField] private Vector2[] scanZones =
         {
@@ -58,7 +56,7 @@ namespace WarThunderClone
         private Vector2 ScanTravelBound => new(ScanZone.x - Fov, ScanZone.y - Fov);
         private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * 0.6f)) + 1 : 1;
         //s
-        internal float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
+        private float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
         internal double ReturnLifetime => ScanCycleDuration + 1d;
 
         //degrees
@@ -119,14 +117,8 @@ namespace WarThunderClone
 
         private void OnDestroy() => _missileLinks.Clear();
 
-        internal void Simulate()
+        private void Simulate()
         {
-            if (!isActiveAndEnabled)
-            {
-                receiver.ClearReturns();
-                return;
-            }
-
             if (SelectedReturn.HasValue && !IsReturnValid(SelectedReturn.Value))
                 ClearSelection();
 
@@ -198,9 +190,7 @@ namespace WarThunderClone
 
         internal void RegisterMissile(RadarMissile missile, RadarReflectionSource source)
         {
-            if (missile == null ||
-                source == null ||
-                !missile.CanReceiveDataLink(this))
+            if (!missile.CanReceiveDataLink(this))
                 return;
 
             foreach (RadarMissileLink link in _missileLinks)
@@ -217,8 +207,7 @@ namespace WarThunderClone
                     _missileLinks.RemoveAt(i);
         }
 
-        internal bool CanSendDataLink(RadarMissile missile) => missile != null &&
-                                                               isActiveAndEnabled &&
+        internal bool CanSendDataLink(RadarMissile missile) => isActiveAndEnabled &&
                                                                transmitter.isActiveAndEnabled &&
                                                                transmitter.Transmitting &&
                                                                !Physics.Linecast(transmitter.Position,
@@ -305,7 +294,6 @@ namespace WarThunderClone
         }
 
         private bool IsReturnValid(RadarReturn radarReturn) => radarReturn.Source != null &&
-                                                               radarReturn.Range > 0f &&
                                                                Time.timeAsDouble - radarReturn.Timestamp <= ReturnLifetime;
 
         internal bool TryAcquire(RadarReturn radarReturn)
@@ -313,7 +301,6 @@ namespace WarThunderClone
             if (Mode != RadarMode.Ltws ||
                 !isActiveAndEnabled ||
                 gimbalSpeed <= 0f ||
-                radarReturn.Range <= 0f ||
                 Time.timeAsDouble - radarReturn.Timestamp > ReturnLifetime)
                 return false;
 

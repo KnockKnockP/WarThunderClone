@@ -8,33 +8,31 @@ namespace WarThunderClone
         [Header("ARH"), SerializeField] private RadarTransmitter activeTransmitter = null;
         //m
         [Min(0f), SerializeField] private float activeRange = 18520f;
-        internal RadarTransmitter ActiveTransmitter => activeTransmitter;
-        internal bool SeekerActive { get; private set; }
-        internal bool Terminal { get; private set; }
+        private bool SeekerActive { get; set; }
+        private bool Terminal { get; set; }
         
         private int _dataLinkGeneration;
         private double _nextDataLinkTime;
-        internal AircraftRadar LaunchRadar { get; private set; }
-        internal RadarReturn? LaunchReturn { get; private set; }
+        private AircraftRadar LaunchRadar { get; set; }
+        private RadarReturn? LaunchReturn { get; set; }
 
         //s
         [Header("Midcourse"), Min(0f), SerializeField] private float targetMemoryTime = 20f;
-        private double TargetAge => TargetReturn.HasValue ? Math.Max(0d, Time.timeAsDouble - TargetReturn.Value.Timestamp) : double.PositiveInfinity;
-        internal RadarReturn? TargetReturn { get; private set; }
-        internal bool HasTargetMemory => TargetReturn.HasValue && TargetAge <= targetMemoryTime;
-        internal bool HasTargetVelocity { get; private set; }
+        private double TargetAge => Math.Max(0d, Time.timeAsDouble - TargetReturn.Value.Timestamp);
+        private RadarReturn? TargetReturn { get; set; }
+        private bool HasTargetMemory => TargetReturn.HasValue && TargetAge <= targetMemoryTime;
+        private bool HasTargetVelocity { get; set; }
         //m/s
-        internal Vector3 TargetVelocity { get; private set; }
+        private Vector3 TargetVelocity { get; set; }
         //m
-        internal Vector3 PredictedTargetPosition => TargetReturn.HasValue ? TargetReturn.Value.Position + TargetVelocity * (float)Math.Min(TargetAge, targetMemoryTime) : transform.position;
+        private Vector3 PredictedTargetPosition => TargetReturn.Value.Position + TargetVelocity * (float)Math.Min(TargetAge, targetMemoryTime);
 
         protected override RadarTransmitter SeekerTransmitter => activeTransmitter;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
 
         private void OnDisable()
         {
-            if (activeTransmitter != null)
-                activeTransmitter.Transmitting = activeTransmitter.Illuminating = false;
+            activeTransmitter.Transmitting = activeTransmitter.Illuminating = false;
             
             if (LaunchRadar != null)
                 LaunchRadar.UnregisterMissile(this);
@@ -44,7 +42,7 @@ namespace WarThunderClone
 
         protected override void OnLaunched()
         {
-            if (LaunchRadar != null && TargetReturn.HasValue)
+            if (LaunchRadar != null)
             {
                 _dataLinkGeneration = LaunchRadar.DataLinkGeneration;
                 LaunchRadar.RegisterMissile(this, TargetReturn.Value.Source);
@@ -66,7 +64,7 @@ namespace WarThunderClone
 
             base.UpdateSensor();
 
-            if (!HasRadarSource || !TrackedReturn.HasValue)
+            if (!HasRadarSource)
                 return;
 
             TryUpdateTargetReturn(TrackedReturn.Value);
@@ -81,7 +79,7 @@ namespace WarThunderClone
 
         protected override void UpdateGuidance()
         {
-            if (Terminal && HasRadarSource)
+            if (HasRadarSource)
             {
                 base.UpdateGuidance();
                 return;
@@ -98,12 +96,11 @@ namespace WarThunderClone
             SetGuidanceAcceleration(Vector3.Cross(angularVelocity, aeroBody.Velocity) * pnValue);
         }
 
-        protected override bool CanTrackReturn(RadarReturn radarReturn) => TargetReturn.HasValue && radarReturn.Source == TargetReturn.Value.Source;
+        protected override bool CanTrackReturn(RadarReturn radarReturn) => radarReturn.Source == TargetReturn.Value.Source;
 
         protected override void LoseTrack() => ClearSeekerTrack();
 
-        internal override bool CanReceiveDataLink(AircraftRadar radar) => radar != null &&
-                                                                          isActiveAndEnabled &&
+        internal override bool CanReceiveDataLink(AircraftRadar radar) => isActiveAndEnabled &&
                                                                           Launched &&
                                                                           !Terminal &&
                                                                           LaunchRadar == radar &&
@@ -125,13 +122,9 @@ namespace WarThunderClone
             return true;
         }
 
-        internal bool TryUpdateTargetReturn(RadarReturn radarReturn)
+        private bool TryUpdateTargetReturn(RadarReturn radarReturn)
         {
-            if (!Launched ||
-                !TargetReturn.HasValue ||
-                radarReturn.Source == null ||
-                radarReturn.Source != TargetReturn.Value.Source ||
-                radarReturn.Range <= 0f ||
+            if (radarReturn.Source != TargetReturn.Value.Source ||
                 !(radarReturn.Timestamp > TargetReturn.Value.Timestamp))
                 return false;
 
@@ -144,10 +137,7 @@ namespace WarThunderClone
 
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {
-            if (activeTransmitter == null ||
-                !activeTransmitter.isActiveAndEnabled ||
-                radar == null ||
-                !radar.isActiveAndEnabled ||
+            if (!activeTransmitter.isActiveAndEnabled ||
                 !radar.Transmitter.isActiveAndEnabled ||
                 !radar.Transmitter.Transmitting ||
                 !radar.TryGetLaunchReturn(out RadarReturn launchReturn))

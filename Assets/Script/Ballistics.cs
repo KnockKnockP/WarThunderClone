@@ -25,9 +25,6 @@ namespace WarThunderClone
                                               out Vector3 impactPoint)
         {
             impactPoint = default;
-            if (maximumTime <= 0f || Time.fixedDeltaTime <= 0f)
-                return false;
-
             for (float elapsed = 0f; elapsed < maximumTime;)
             {
                 float step = Mathf.Min(Time.fixedDeltaTime, maximumTime - elapsed);
@@ -54,7 +51,7 @@ namespace WarThunderClone
                 RaycastHit closest = default;
                 foreach (RaycastHit hit in hits)
                 {
-                    if ((ignore != null && hit.collider.transform.IsChildOf(ignore)) || (hasHit && hit.distance >= closest.distance))
+                    if (hit.collider.transform.IsChildOf(ignore) || (hasHit && hit.distance >= closest.distance))
                         continue;
 
                     closest = hit;
@@ -72,7 +69,7 @@ namespace WarThunderClone
         }
         private static Vector3 GetAcceleration(Vector3 position,
                                                Vector3 velocity,
-                                               float dragAreaPerMass = 0f) => Physics.gravity + GetDragAcceleration(position,
+                                               float dragAreaPerMass) => Physics.gravity + GetDragAcceleration(position,
                                                                                                                     velocity,
                                                                                                                     dragAreaPerMass);
     }

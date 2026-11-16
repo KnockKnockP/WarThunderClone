@@ -116,7 +116,7 @@ namespace WarThunderClone
                                                                          roll * authority);
         }
 
-        internal Vector3 GetThrustAcceleration(float externalThrust = 0f)
+        internal Vector3 GetThrustAcceleration(float externalThrust)
         {
             float densityRatio = DensityRatio, thrust = Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse) + externalThrust;
             return rigidbody.rotation * Vector3.forward * (thrust / rigidbody.mass);

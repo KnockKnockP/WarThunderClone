@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -57,7 +56,6 @@ namespace WarThunderClone
         //m/s
         [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
         [Min(0), SerializeField] private int flareCount;
-        private int FlareCount => flareCount;
 
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
@@ -72,7 +70,7 @@ namespace WarThunderClone
         //m/s^2
         internal float SpeedChangeRate { get; private set; }
 
-        protected virtual void Awake()
+        private void Awake()
         {
             CurrentHealth = MaxHealth;
             InitializeControlSurfaces();
@@ -86,7 +84,7 @@ namespace WarThunderClone
             AnimateControlSurfaces();
         }
 
-        protected virtual void OnDestroy()
+        private void OnDestroy()
         {
             if (_telemetry != null)
                 Destroy(_telemetry.gameObject);
@@ -144,10 +142,8 @@ namespace WarThunderClone
                     !_weaponTypes.Contains(weapon.Weapon))
                     _weaponTypes.Add(weapon.Weapon);
 
-            if (pylons != null)
-                foreach (Pylon pylon in pylons)
-                    if (pylon != null)
-                        pylon.GetWeaponTypes(_weaponTypes);
+            foreach (Pylon pylon in pylons)
+                pylon.GetWeaponTypes(_weaponTypes);
         }
 
         private void UpdateTelemetryUI(float throttle) => _telemetry.SetData(this, throttle);
@@ -233,7 +229,7 @@ namespace WarThunderClone
             SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[(_weaponTypes.IndexOf(SelectedWeapon) + 1) % _weaponTypes.Count] : WeaponType.None;
         }
 
-        internal virtual void FireWeaponStop()
+        internal void FireWeaponStop()
         {
             WeaponScript weapon = _firingWeapon;
             _firingWeapon = null;
@@ -289,7 +285,7 @@ namespace WarThunderClone
             --flareCount;
         }
 
-        internal virtual void FireWeaponStart()
+        internal void FireWeaponStart()
         {
             WeaponScript weapon = GetNextWeapon(out Pylon sourcePylon);
             if (weapon == null)
@@ -342,8 +338,7 @@ namespace WarThunderClone
             _hud.gameObject.SetActive(true);
             if (_hmd != null)
                 _hmd.gameObject.SetActive(true);
-            if (_radarDisplay != null)
-                _radarDisplay.gameObject.SetActive(true);
+            _radarDisplay.gameObject.SetActive(true);
 
             UpdateTelemetryUI(aircraftInput.Throttle);
         }
@@ -370,12 +365,10 @@ namespace WarThunderClone
                 if (weapon != null && weapon.Weapon == weaponType)
                     ammo += weapon.Ammo;
 
-            if (pylons != null)
-                foreach (Pylon pylon in pylons)
-                    if (pylon != null)
-                        ammo += pylon.GetAmmo(weaponType);
+            foreach (Pylon pylon in pylons)
+                ammo += pylon.GetAmmo(weaponType);
 
-            return Math.Min(ammo, int.MaxValue);
+            return ammo;
         }
     }
 }

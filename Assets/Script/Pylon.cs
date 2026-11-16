@@ -34,7 +34,7 @@ namespace WarThunderClone
 
         internal void SetLoadout(WeaponScript prefab, int index) => slots[index].Prefab = prefab;
 
-        internal void Initialize(Rigidbody aircraft, Transform owner = null)
+        internal void Initialize(Rigidbody aircraft, Transform owner)
         {
             _aircraft = aircraft;
 
@@ -57,7 +57,7 @@ namespace WarThunderClone
                 body.interpolation = RigidbodyInterpolation.None;
                 body.isKinematic = true;
 
-                weaponScript.Owner = owner != null ? owner : _aircraft.transform;
+                weaponScript.Owner = owner;
                 ProjectileCollisions.IgnoreOwner(weaponScript.transform, weaponScript.Owner);
             }
         }
@@ -140,7 +140,6 @@ namespace WarThunderClone
     [CustomEditor(typeof(Pylon))]
     internal sealed class PylonEditor : Editor
     {
-#if UNITY_EDITOR
         private WeaponType _weaponType = WeaponType.AIM_9L;
 
         public override void OnInspectorGUI()
@@ -156,7 +155,6 @@ namespace WarThunderClone
                     pylon.TryRelease(pylon.GetNextWeapon(_weaponType));
                 }
         }
-#endif
     }
 #endif
 }

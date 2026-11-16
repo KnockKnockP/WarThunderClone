@@ -5,7 +5,7 @@ namespace WarThunderClone
 {
     internal sealed class UiBorder : MaskableGraphic
     {
-        [SerializeField] internal float thickness = 2f;
+        [SerializeField] private float thickness = 2f;
 
         private static void AddQuad(VertexHelper vertices,
                                     Rect area,

@@ -15,7 +15,6 @@ namespace WarThunderClone
 
         //m
         [Header("Range"), Min(0f), SerializeField] private float maximumRange = 370400f;
-        internal float MaximumRange => maximumRange;
 
         //dB
         [Header("Receiver"), Min(0f), SerializeField] private float systemLossDb = 11.72f;
@@ -51,16 +50,16 @@ namespace WarThunderClone
                    noisePower = RadarMath.GetNoisePower(noiseTemperature, pulseDuration);
 
             foreach (RadarReflectionSource source in RadarReflectionSource.ActiveSources)
-                if (source.isActiveAndEnabled && TryGetReturn(source,
-                                                              transmitter,
-                                                              origin,
-                                                              rotation,
-                                                              velocity,
-                                                              timestamp,
-                                                              antennaGain,
-                                                              systemLoss,
-                                                              noisePower,
-                                                              out RadarReturn radarReturn))
+                if (TryGetReturn(source,
+                                 transmitter,
+                                 origin,
+                                 rotation,
+                                 velocity,
+                                 timestamp,
+                                 antennaGain,
+                                 systemLoss,
+                                 noisePower,
+                                 out RadarReturn radarReturn))
                     _returns.Add(radarReturn);
         }
 

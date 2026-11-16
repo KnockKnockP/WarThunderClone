@@ -67,7 +67,6 @@ namespace WarThunderClone
                                   WeaponType selection,
                                   Action<WeaponType> onChanged)
         {
-            AircraftLoadoutDefinition loadout = _selectedLoadout;
             Instantiate(dropdownPrefab, loadoutContent).Initialize(text,
                                                                    options,
                                                                    selection,

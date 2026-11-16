@@ -17,7 +17,7 @@ namespace WarThunderClone
             Instance = (T)this;
         }
 
-        protected virtual void OnDestroy()
+        private void OnDestroy()
         {
             if (Instance == this)
                 Instance = null;

@@ -17,17 +17,17 @@ namespace WarThunderClone
         //s
         [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
         private Vector3 _trackedDirection;
+        private Vector3 RadarSourceDirection { get; set; }
+        //radians/s
+        private Vector3 RadarSourceAngularVelocity { get; set; }
+        private Vector3 PredictedRadarSourceDirection { get; set; }
         protected RadarTransmitter Transmitter { get; private set; }
         protected virtual RadarTransmitter SeekerTransmitter => Transmitter;
         protected virtual bool CanReceive => SeekerTransmitter != null &&
                                              SeekerTransmitter.isActiveAndEnabled &&
                                              SeekerTransmitter.Transmitting;
-        internal bool HasRadarSource { get; private set; }
+        protected bool HasRadarSource { get; private set; }
         protected RadarReturn? TrackedReturn { get; private set; }
-        internal Vector3 RadarSourceDirection { get; private set; }
-        //radians/s
-        internal Vector3 RadarSourceAngularVelocity { get; private set; }
-        internal Vector3 PredictedRadarSourceDirection { get; private set; }
 
         private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
 
@@ -41,8 +41,7 @@ namespace WarThunderClone
         {
             if (Launched ||
                 !isActiveAndEnabled ||
-                !receiver.isActiveAndEnabled ||
-                radarReturn.Range <= 0f)
+                !receiver.isActiveAndEnabled)
                 return false;
 
             Vector3 direction = (radarReturn.Position - receiver.transform.position).normalized;
@@ -111,11 +110,7 @@ namespace WarThunderClone
             UpdatePrediction();
         }
 
-        protected override void UpdateGuidance()
-        {
-            if (HasRadarSource)
-                SetGuidanceAcceleration(Vector3.Cross(RadarSourceAngularVelocity, aeroBody.Velocity) * pnValue);
-        }
+        protected override void UpdateGuidance() => SetGuidanceAcceleration(Vector3.Cross(RadarSourceAngularVelocity, aeroBody.Velocity) * pnValue);
 
         private RadarReturn? GetBestReturn()
         {
@@ -131,7 +126,6 @@ namespace WarThunderClone
                     continue;
                 
                 if (angle > bestAngle || (angle == bestAngle &&
-                                          bestReturn.HasValue &&
                                           radarReturn.ReceivedPower <= bestReturn.Value.ReceivedPower))
                     continue;
 
@@ -142,7 +136,7 @@ namespace WarThunderClone
             return bestReturn;
         }
 
-        protected virtual bool CanTrackReturn(RadarReturn radarReturn) => true;
+        protected abstract bool CanTrackReturn(RadarReturn radarReturn);
 
         private void UpdatePrediction()
         {
@@ -158,7 +152,7 @@ namespace WarThunderClone
 
         private void UpdateTrack(bool hadRadarSource)
         {
-            if (!hadRadarSource || Time.fixedDeltaTime <= 0f)
+            if (!hadRadarSource)
             {
                 _trackedDirection = RadarSourceDirection;
                 RadarSourceAngularVelocity = Vector3.zero;

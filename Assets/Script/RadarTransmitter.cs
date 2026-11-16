@@ -20,9 +20,6 @@ namespace WarThunderClone
 
         internal double GetAntennaGain(Vector3 position)
         {
-            if (!isActiveAndEnabled || !Transmitting)
-                return 0d;
-
             Vector3 toPosition = position - Position;
             if (toPosition.sqrMagnitude == 0f)
                 return 0d;
