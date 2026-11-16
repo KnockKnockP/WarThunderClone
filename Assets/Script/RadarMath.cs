@@ -8,21 +8,20 @@ namespace WarThunderClone
         //J/K
         private const double BoltzmannConstant = 1.380649e-23;
 
-        // IEEE radar bands, in Hz; each upper boundary belongs to the next band.
         internal static RadarBand GetFrequencyBand(double frequency) => frequency switch
         {
-            >= 3e6 and < 30e6 => RadarBand.Hf,
-            >= 30e6 and < 300e6 => RadarBand.Vhf,
-            >= 300e6 and < 1e9 => RadarBand.Uhf,
-            >= 1e9 and < 2e9 => RadarBand.L,
-            >= 2e9 and < 4e9 => RadarBand.S,
-            >= 4e9 and < 8e9 => RadarBand.C,
-            >= 8e9 and < 12e9 => RadarBand.X,
-            >= 12e9 and < 18e9 => RadarBand.Ku,
-            >= 18e9 and < 27e9 => RadarBand.K,
-            >= 27e9 and < 40e9 => RadarBand.Ka,
-            >= 40e9 and < 75e9 => RadarBand.V,
-            >= 75e9 and < 110e9 => RadarBand.W,
+            >= 3_000_000d and < 30_000_000d => RadarBand.Hf,
+            >= 30_000_000d and < 300_000_000d => RadarBand.Vhf,
+            >= 300_000_000d and < 1_000_000_000d => RadarBand.Uhf,
+            >= 1_000_000_000d and < 2_000_000_000d => RadarBand.L,
+            >= 2_000_000_000d and < 4_000_000_000d => RadarBand.S,
+            >= 4_000_000_000d and < 8_000_000_000d => RadarBand.C,
+            >= 8_000_000_000d and < 12_000_000_000d => RadarBand.X,
+            >= 12_000_000_000d and < 18_000_000_000d => RadarBand.Ku,
+            >= 18_000_000_000d and < 27_000_000_000d => RadarBand.K,
+            >= 27_000_000_000d and < 40_000_000_000d => RadarBand.Ka,
+            >= 40_000_000_000d and < 75_000_000_000d => RadarBand.V,
+            >= 75_000_000_000d and < 110_000_000_000d => RadarBand.W,
             _ => RadarBand.Unknown
         };
 

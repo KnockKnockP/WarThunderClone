@@ -463,6 +463,7 @@ GameObject:
   - component: {fileID: 8100000000000000300}
   - component: {fileID: 3296667147063075417}
   - component: {fileID: 8100000000000000500}
+  - component: {fileID: 8345912764201190002}
   m_Layer: 6
   m_Name: MiG-29
   m_TagString: Untagged
@@ -664,6 +665,7 @@ MonoBehaviour:
   rigidbody: {fileID: 8574492113341856093}
   aircraftInput: {fileID: 3296667147063075417}
   aircraftRadar: {fileID: 8100000000000000602}
+  rwrReceiver: {fileID: 8345912764201190002}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
   hudPrefab: {fileID: 8100000000000000103, guid: df9e97cd19af46a789286af08f2db3f9, type: 3}
   hmdPrefab: {fileID: 1957500862831354112, guid: 878c7971b6fc5774cba5c35aa6bbabf5, type: 3}
@@ -2313,3 +2315,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.6, y: 0.45, z: 3.3}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8345912764201190002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130011872743867466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bb70540cac642539d151eb6b974e579, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  coverage:
+    azimuthCenter: 0
+    azimuthWidth: 360
+    elevationLimit: 30

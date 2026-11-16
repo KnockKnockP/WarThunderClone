@@ -9,6 +9,8 @@ namespace WarThunderClone
         [SerializeField] protected AircraftInput aircraftInput = null;
         [SerializeField] private AircraftRadar aircraftRadar = null;
         internal AircraftRadar Radar => aircraftRadar;
+        [SerializeField] private RwrReceiver rwrReceiver = null;
+        internal RwrReceiver Rwr => rwrReceiver;
 
         [SerializeField] private AircraftTelemetry telemetryPrefab = null;
         [SerializeField] private AircraftHUD hudPrefab = null;

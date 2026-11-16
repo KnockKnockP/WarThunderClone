@@ -376,6 +376,7 @@ GameObject:
   - component: {fileID: 8100000000000000003}
   - component: {fileID: 6515638541492425486}
   - component: {fileID: 8100000000000000500}
+  - component: {fileID: 8345912764201190001}
   m_Layer: 6
   m_Name: F-14
   m_TagString: Untagged
@@ -578,6 +579,7 @@ MonoBehaviour:
   rigidbody: {fileID: 1342155733234267757}
   aircraftInput: {fileID: 6515638541492425486}
   aircraftRadar: {fileID: 8100000000000000602}
+  rwrReceiver: {fileID: 8345912764201190001}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
   hudPrefab: {fileID: 8100000000000000103, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
   hmdPrefab: {fileID: 0}
@@ -2665,3 +2667,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
+--- !u!114 &8345912764201190001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600544458037731291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95eb3ea4b98f44fcadc9c397543aad85, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  coverage:
+    azimuthCenter: 0
+    azimuthWidth: 360
+    elevationLimit: 60
