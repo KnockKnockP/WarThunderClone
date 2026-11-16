@@ -32,7 +32,7 @@ namespace WarThunderClone
 
         protected override void OnDisable()
         {
-            activeTransmitter.Transmitting = activeTransmitter.Illuminating = false;
+            activeTransmitter.State = RadarEmissionState.Off;
             base.OnDisable();
         }
 
@@ -43,10 +43,10 @@ namespace WarThunderClone
                 (!HasTargetMemory || (PredictedTargetPosition - transform.position).sqrMagnitude <= activeRange * activeRange))
                 SeekerActive = true;
 
-            activeTransmitter.Transmitting = Launched && SeekerActive;
-            activeTransmitter.Illuminating = false;
+            UpdateEmissionState();
 
             base.UpdateSensor();
+            UpdateEmissionState();
 
             if (HasRadarSource && !Terminal)
             {
@@ -54,6 +54,8 @@ namespace WarThunderClone
                 EndDataLink();
             }
         }
+
+        private void UpdateEmissionState() => activeTransmitter.State = Launched && SeekerActive ? HasRadarSource ? RadarEmissionState.Track : RadarEmissionState.Search : RadarEmissionState.Off;
 
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {

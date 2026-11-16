@@ -2264,6 +2264,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1604eed5427418fa861197df6d43662, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarTransmitter
+  family: 1
   fov: 2.3
   antennaGainDb: 37.4
   transmitPower: 10000

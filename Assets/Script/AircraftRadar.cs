@@ -100,17 +100,13 @@ namespace WarThunderClone
 
         private void Awake() => SetScanCenter(ScanCenter);
 
-        private void OnEnable()
-        {
-            transmitter.Transmitting = true;
-            transmitter.Illuminating = false;
-        }
+        private void OnEnable() => transmitter.State = RadarEmissionState.Search;
 
         private void FixedUpdate() => Simulate();
 
         private void OnDisable()
         {
-            transmitter.Transmitting = false;
+            transmitter.State = RadarEmissionState.Off;
             _gimbalAngles = Vector2.zero;
             receiver.transform.rotation = AntennaRotation;
             BreakLock();
@@ -212,8 +208,7 @@ namespace WarThunderClone
         }
 
         internal bool CanSendDataLink(RadarMissile missile) => isActiveAndEnabled &&
-                                                               transmitter.isActiveAndEnabled &&
-                                                               transmitter.Transmitting &&
+                                                               transmitter.IsEmitting &&
                                                                !Physics.Linecast(transmitter.Position,
                                                                                  missile.transform.position,
                                                                                  dataLinkBlockingMask,
@@ -327,7 +322,9 @@ namespace WarThunderClone
 
         private void ResetLockState()
         {
-            transmitter.Illuminating = false;
+            if (transmitter.State != RadarEmissionState.Off)
+                transmitter.State = RadarEmissionState.Search;
+            
             AcquiredReturn = null;
             _acquisitionReturn = default;
             _acquisitionAligned = false;
@@ -350,7 +347,7 @@ namespace WarThunderClone
                 _trackVelocity = Vector3.zero;
                 _trackElapsed = 0f;
                 Mode = RadarMode.Stt;
-                transmitter.Illuminating = true;
+                transmitter.State = RadarEmissionState.Illuminate;
             }
             else if (_acquisitionElapsed >= _acquisitionTimeLimit)
                 BreakLock();

@@ -38,8 +38,7 @@ namespace WarThunderClone
             ClearReturns();
             if (!isActiveAndEnabled ||
                 transmitter == null ||
-                !transmitter.isActiveAndEnabled ||
-                !transmitter.Transmitting)
+                !transmitter.IsEmitting)
                 return;
 
             Vector3 origin = transform.position, velocity = _rigidbody.GetPointVelocity(origin);

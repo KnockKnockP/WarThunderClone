@@ -15,7 +15,7 @@ namespace WarThunderClone
         private bool GuidanceLost { get; set; }
         private bool HasTrackMemory => !GuidanceLost && _hasAcquiredTrack && TrackAge <= trackMemoryTime;
 
-        protected override bool CanReceive => base.CanReceive && Transmitter.Illuminating;
+        protected override bool CanReceive => base.CanReceive && Transmitter.IsIlluminating;
 
         private void OnDisable() => ClearSeekerTrack();
 
@@ -87,9 +87,7 @@ namespace WarThunderClone
             if (!radar.isActiveAndEnabled ||
                 radar.Mode != RadarMode.Stt ||
                 !radar.AcquiredReturn.HasValue ||
-                !radar.Transmitter.isActiveAndEnabled ||
-                !radar.Transmitter.Transmitting ||
-                !radar.Transmitter.Illuminating)
+                !radar.Transmitter.IsIlluminating)
                 return false;
 
             RadarReturn launchReturn = radar.AcquiredReturn.Value;

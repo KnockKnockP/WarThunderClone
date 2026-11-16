@@ -119,9 +119,7 @@ namespace WarThunderClone
 
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {
-            if (!radar.Transmitter.isActiveAndEnabled ||
-                !radar.Transmitter.Transmitting ||
-                !radar.TryGetLaunchReturn(out RadarReturn launchReturn))
+            if (!radar.Transmitter.IsEmitting || !radar.TryGetLaunchReturn(out RadarReturn launchReturn))
                 return false;
 
             if (!TrySetLaunchCue(radar.Transmitter, launchReturn))

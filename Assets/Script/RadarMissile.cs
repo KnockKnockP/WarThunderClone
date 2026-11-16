@@ -24,8 +24,7 @@ namespace WarThunderClone
         protected RadarTransmitter Transmitter { get; private set; }
         protected virtual RadarTransmitter SeekerTransmitter => Transmitter;
         protected virtual bool CanReceive => SeekerTransmitter != null &&
-                                             SeekerTransmitter.isActiveAndEnabled &&
-                                             SeekerTransmitter.Transmitting;
+                                             SeekerTransmitter.IsEmitting;
         protected bool HasRadarSource { get; private set; }
         protected RadarReturn? TrackedReturn { get; private set; }
         //s
