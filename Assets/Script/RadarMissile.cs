@@ -28,6 +28,8 @@ namespace WarThunderClone
                                              SeekerTransmitter.Transmitting;
         protected bool HasRadarSource { get; private set; }
         protected RadarReturn? TrackedReturn { get; private set; }
+        //s
+        internal virtual float TimeToPitbull => float.PositiveInfinity;
 
         private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
 

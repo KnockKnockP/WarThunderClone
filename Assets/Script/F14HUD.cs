@@ -26,7 +26,11 @@ namespace WarThunderClone
                     break;
 
                 case WeaponType.AIM_7M:
-                    UpdateSparrowMode();
+                    UpdateRadarMissileMode("SP");
+                    break;
+
+                case WeaponType.AIM_54C:
+                    UpdateRadarMissileMode("PH");
                     break;
                 
                 case WeaponType.Mk_82:
@@ -57,10 +61,10 @@ namespace WarThunderClone
             SetPipperPosition(HudCamera.transform.position + direction);
         }
 
-        private void UpdateSparrowMode()
+        private void UpdateRadarMissileMode(string label)
         {
             ammoText.gameObject.SetActive(true);
-            ammoText.text = $"SP\n{Aircraft.Ammo}";
+            ammoText.text = $"{label}\n{Aircraft.Ammo}";
 
             AircraftRadar radar = Aircraft.Radar;
             if (radar == null ||

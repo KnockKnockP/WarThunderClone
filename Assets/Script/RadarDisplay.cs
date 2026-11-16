@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,13 +16,15 @@ namespace WarThunderClone
                                           displayRangeText = null,
                                           modeText = null,
                                           sttText = null,
-                                          lockText = null;
+                                          lockText = null,
+                                          dataLinkText = null;
         [SerializeField] private Button decreaseRangeButton = null,
                                         increaseRangeButton = null,
                                         lockButton = null;
         private AircraftScript _aircraft;
         private AircraftRadar _radar;
         private readonly List<RadarBrick> _bricks = new();
+        private readonly StringBuilder _dataLinkText = new();
         //s
         private double _lastReturnTime = double.NegativeInfinity;
         private Vector2 _displayScanCenter;
@@ -47,6 +50,8 @@ namespace WarThunderClone
         {
             ClearBricks();
             _lastReturnTime = double.NegativeInfinity;
+            dataLinkText.text = string.Empty;
+            dataLinkText.gameObject.SetActive(false);
         }
 
         internal void Initialize(AircraftScript aircraft)
@@ -137,6 +142,26 @@ namespace WarThunderClone
             };
 
             UpdateSttTelemetry();
+            UpdateDataLinkTelemetry();
+        }
+
+        private void UpdateDataLinkTelemetry()
+        {
+            _dataLinkText.Clear();
+            foreach (RadarMissileLink link in _radar.MissileLinks)
+            {
+                float seconds = link.Missile.TimeToPitbull;
+                if (float.IsPositiveInfinity(seconds))
+                    continue;
+                
+                if (_dataLinkText.Length > 0)
+                    _dataLinkText.Append('\n');
+
+                _dataLinkText.Append($"{link.Number}: {Mathf.CeilToInt(seconds)}");
+            }
+
+            dataLinkText.SetText(_dataLinkText);
+            dataLinkText.gameObject.SetActive(_dataLinkText.Length > 0);
         }
 
         private void UpdateSttTelemetry()

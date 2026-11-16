@@ -94,7 +94,9 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float dataLinkInterval = 0.2f;
         internal float DataLinkInterval => dataLinkInterval;
         private readonly List<RadarMissileLink> _missileLinks = new();
+        private int _missileNumber;
         internal int DataLinkGeneration { get; private set; }
+        internal IReadOnlyList<RadarMissileLink> MissileLinks => _missileLinks;
 
         private void Awake() => SetScanCenter(ScanCenter);
 
@@ -197,7 +199,9 @@ namespace WarThunderClone
                 if (link.Missile == missile)
                     return;
 
-            _missileLinks.Add(new RadarMissileLink(missile, source));
+            _missileLinks.Add(new RadarMissileLink(missile,
+                                                   source,
+                                                   ++_missileNumber));
         }
 
         internal void UnregisterMissile(RadarMissile missile)

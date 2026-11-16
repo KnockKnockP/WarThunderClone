@@ -30,6 +30,25 @@ namespace WarThunderClone
         protected override RadarTransmitter SeekerTransmitter => activeTransmitter;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
 
+        internal override float TimeToPitbull
+        {
+            get
+            {
+                if (SeekerActive)
+                    return 0f;
+
+                Vector3 offset = PredictedTargetPosition - transform.position;
+                float range = offset.magnitude;
+                if (range <= activeRange)
+                    return 0f;
+
+                float closingSpeed = Vector3.Dot(aeroBody.Velocity - TargetVelocity, offset / range),
+                      timeToRange = closingSpeed > 0f ? (range - activeRange) / closingSpeed : float.PositiveInfinity,
+                      memoryRemaining = (float)Math.Max(0d, targetMemoryTime - TargetAge);
+                return Mathf.Min(timeToRange, memoryRemaining);
+            }
+        }
+
         private void OnDisable()
         {
             activeTransmitter.Transmitting = activeTransmitter.Illuminating = false;
