@@ -54,3 +54,4 @@ MonoBehaviour:
   antennaGainDb: 0
   minimumReceivedPowerDbm: -60
   contactMemoryTime: 5
+  threatLibrary: {fileID: 0}

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65eafc2c6270dd540a29d85c9a09d9c9, type: 3}
+  m_Name: SPO-15LM
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RwrThreatLibrary
+  emitters:
+  - family: 1
+    code: 'F'
+    domain: 0
+    detectTracking: 1
+    warnOnActiveSeeker: 0
+  - family: 2
+    code: 'F'
+    domain: 0
+    detectTracking: 1
+    warnOnActiveSeeker: 0
+  - family: 3
+    code: 'F'
+    domain: 0
+    detectTracking: 1
+    warnOnActiveSeeker: 0

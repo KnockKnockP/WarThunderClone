@@ -2,9 +2,9 @@ namespace WarThunderClone
 {
     internal enum RadarFamily
     {
-        Unknown = 0,
-        AnAwg9 = 1,
-        N019 = 2,
-        Aim54Seeker = 3
+        Unknown,
+        AN_AWG_9,
+        N019,
+        WGU_11_B
     }
 }

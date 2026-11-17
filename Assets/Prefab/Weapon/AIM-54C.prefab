@@ -4730,7 +4730,7 @@ GameObject:
   - component: {fileID: 1217587818581387920}
   - component: {fileID: 8100000000000000052}
   m_Layer: 0
-  m_Name: Antenna
+  m_Name: WGU-11/B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

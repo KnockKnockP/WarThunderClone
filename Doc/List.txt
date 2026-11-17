@@ -1,6 +1,7 @@
 F-14 RWR
 AI Patrol
 Chaff
+F-14 Chaff
 Notching
 
 MiG-29 Chaff

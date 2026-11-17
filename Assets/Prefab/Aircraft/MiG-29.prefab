@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4211792905933999938}
   m_Layer: 6
-  m_Name: Left Aileron Hinge
+  m_Name: LeftAileronHinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -411,7 +411,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 2467084155453087936}
@@ -484,15 +484,13 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8100000000000000601}
-  - {fileID: 8100000000000000402}
-  - {fileID: 8100000000000000404}
-  - {fileID: 8100000000000000302}
   - {fileID: 4577296042769795132}
   - {fileID: 1590599296119649085}
   - {fileID: 4560496088316553427}
-  - {fileID: 7627568556337284862}
-  - {fileID: 6209271884376462397}
+  - {fileID: 6902519895442990683}
+  - {fileID: 8345148314513624305}
+  - {fileID: 8100000000000000302}
+  - {fileID: 8100000000000000601}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &2635407787374127271
@@ -553,7 +551,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43c57906ace14f745902e5e273297d41, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 8574492113341856093}
   referenceArea: 38
@@ -660,7 +658,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c14d2a8b4943467397a202007963dfc9, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29Script
   rigidbody: {fileID: 8574492113341856093}
   aircraftInput: {fileID: 3296667147063075417}
@@ -726,7 +724,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b2f4627e6f844ac9e6068e682ac8e97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftGun
   weaponType: 4
   rigidbody: {fileID: 8574492113341856093}
@@ -747,7 +745,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
 --- !u!114 &8100000000000000500
 MonoBehaviour:
@@ -759,7 +757,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f2647e2d189435ca2fb14ca7e6a1d90, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
   _rigidbody: {fileID: 8574492113341856093}
   rwrReceiver: {fileID: 8345912764201190002}
@@ -768,6 +766,27 @@ MonoBehaviour:
   sideRcs: 10
   topRcs: 25
   bottomRcs: 30
+--- !u!114 &8345912764201190002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2130011872743867466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bb70540cac642539d151eb6b974e579, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  coverage:
+    azimuthCenter: 0
+    azimuthWidth: 360
+    elevationLimit: 30
+  frequencyRangeGHz: {x: 4.45, y: 10.354}
+  threatLibrary: {fileID: 11400000, guid: 4e3bc8a7a0f1460785998122619c77e0, type: 2}
+  antennaGainDb: 0
+  minimumReceivedPowerDbm: -60
+  contactMemoryTime: 8
 --- !u!1 &2210837712241295287
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,7 +830,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 6595579768788892156}
@@ -857,7 +876,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5356277264396728622}
   m_Layer: 6
-  m_Name: Left Elevator Hinge
+  m_Name: LeftElevatorHinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -990,7 +1009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5047546658221939111}
   m_Layer: 6
-  m_Name: Left Rudder Hinge
+  m_Name: LeftRudderHinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1012,6 +1031,59 @@ Transform:
   - {fileID: 6129402400076803550}
   m_Father: {fileID: 4577296042769795132}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3516422598274784107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8854342945371703993}
+  - component: {fileID: 5546938708214709738}
+  m_Layer: 6
+  m_Name: NoseCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8854342945371703993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3516422598274784107}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.12, z: 2.99}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4560496088316553427}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5546938708214709738
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3516422598274784107}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.4050694, y: 1.9654446, z: 7.456896}
+  m_Center: {x: -0.0146689415, y: 0.26341474, z: 0.75993633}
 --- !u!1 &3961491379079792533
 GameObject:
   m_ObjectHideFlags: 0
@@ -1156,8 +1228,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 11.36, y: 0.55, z: 5.2}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 11.36, y: 1.4953172, z: 5.2}
+  m_Center: {x: 0, y: -0.2200805, z: 0}
 --- !u!1 &4742147239813591933
 GameObject:
   m_ObjectHideFlags: 0
@@ -1291,7 +1363,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 997087615957089645}
@@ -1306,7 +1378,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7909887677153654417}
   m_Layer: 6
-  m_Name: Right Rudder Hinge
+  m_Name: RightRudderHinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1338,7 +1410,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1590599296119649085}
   m_Layer: 6
-  m_Name: Pylons
+  m_Name: Pylon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1461,7 +1533,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 5399766937345934577}
@@ -1476,7 +1548,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4560496088316553427}
   m_Layer: 6
-  m_Name: Colliders
+  m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1495,10 +1567,44 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8854342945371703993}
   - {fileID: 938600921890310611}
   - {fileID: 1621591920338731228}
   - {fileID: 7827399598458886303}
   - {fileID: 6155610531743838957}
+  m_Father: {fileID: 1346872986064290015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6765618474160216523
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6902519895442990683}
+  m_Layer: 6
+  m_Name: Dispenser
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6902519895442990683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6765618474160216523}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8100000000000000402}
+  - {fileID: 8100000000000000404}
   m_Father: {fileID: 1346872986064290015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6943207351513667067
@@ -1544,7 +1650,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 2272081294885368615}
@@ -1559,7 +1665,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4148077882355787662}
   m_Layer: 6
-  m_Name: Right Elevator Hinge
+  m_Name: RightElevatorHinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1606,12 +1712,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7467271045991686863}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
   m_LocalPosition: {x: 0.88, y: -0.1, z: -7.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1346872986064290015}
+  m_Father: {fileID: 8345148314513624305}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1856022937957404778
 MonoBehaviour:
@@ -1623,7 +1729,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
   swir:
     minimum: 88
@@ -1640,6 +1746,39 @@ MonoBehaviour:
     maximum: 1154
     frontMinimumMultiplier: 0.1
     aspectExponent: 1
+--- !u!1 &7609042281427226330
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8345148314513624305}
+  m_Layer: 6
+  m_Name: IrSource
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8345148314513624305
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7609042281427226330}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7627568556337284862}
+  - {fileID: 6209271884376462397}
+  m_Father: {fileID: 1346872986064290015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7612155446058391886
 GameObject:
   m_ObjectHideFlags: 0
@@ -1805,7 +1944,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 7642753931772053384}
@@ -1851,7 +1990,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8100000000000000302}
   m_Layer: 6
-  m_Name: GSh-301 Muzzle
+  m_Name: MuzzlePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1896,12 +2035,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8100000000000000401}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7567978, y: 0.2194982, z: 0.3134759, w: 0.5299155}
+  m_LocalRotation: {x: -0.75679785, y: 0.21949822, z: 0.31347594, w: 0.5299156}
   m_LocalPosition: {x: -1.47, y: 0.58, z: -3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 0.99999976, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1346872986064290015}
+  m_Father: {fileID: 6902519895442990683}
   m_LocalEulerAnglesHint: {x: -110, y: 45, z: 0}
 --- !u!1 &8100000000000000403
 GameObject:
@@ -1927,12 +2066,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8100000000000000403}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7567978, y: -0.2194982, z: -0.3134759, w: 0.5299155}
+  m_LocalRotation: {x: -0.75679785, y: -0.21949822, z: -0.31347594, w: 0.5299156}
   m_LocalPosition: {x: 1.47, y: 0.58, z: -3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 0.99999976, z: 0.9999999}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1346872986064290015}
+  m_Father: {fileID: 6902519895442990683}
   m_LocalEulerAnglesHint: {x: -110, y: -45, z: 0}
 --- !u!1 &8100000000000000600
 GameObject:
@@ -1945,7 +2084,7 @@ GameObject:
   - component: {fileID: 8100000000000000601}
   - component: {fileID: 8100000000000000602}
   m_Layer: 6
-  m_Name: Radar
+  m_Name: N019
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1977,7 +2116,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 432ad4cf9de5de74683f0c0a390ebe5e, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftRadar
   _transform: {fileID: 8100000000000000601}
   transmitter: {fileID: 8100000000000000612}
@@ -2007,6 +2146,7 @@ MonoBehaviour:
   dataLinkBlockingMask:
     serializedVersion: 2
     m_Bits: 8
+  dataLinkInterval: 0.2
 --- !u!1 &8100000000000000610
 GameObject:
   m_ObjectHideFlags: 0
@@ -2050,7 +2190,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1604eed5427418fa861197df6d43662, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarTransmitter
   family: 2
   fov: 3.5
@@ -2070,7 +2210,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63de1eb09b134f9fb630d179e649310e, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
   _rigidbody: {fileID: 8574492113341856093}
   fov: 3.5
@@ -2109,12 +2249,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8125280790023939835}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
   m_LocalPosition: {x: -0.88, y: -0.1, z: -7.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1346872986064290015}
+  m_Father: {fileID: 8345148314513624305}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1879899681527384587
 MonoBehaviour:
@@ -2126,7 +2266,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
   swir:
     minimum: 88
@@ -2153,7 +2293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1121982959226914273}
   m_Layer: 6
-  m_Name: Right Aileron Hinge
+  m_Name: RightAileronHinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2319,23 +2459,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.6, y: 0.45, z: 3.3}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8345912764201190002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2130011872743867466}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bb70540cac642539d151eb6b974e579, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  coverage:
-    azimuthCenter: 0
-    azimuthWidth: 360
-    elevationLimit: 30
-  frequencyRangeGHz: {x: 4.45, y: 10.354}
-  antennaGainDb: 0
-  minimumReceivedPowerDbm: -60
-  contactMemoryTime: 8

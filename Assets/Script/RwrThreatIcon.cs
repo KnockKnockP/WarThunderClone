@@ -35,8 +35,8 @@ namespace WarThunderClone
 
         private void UpdateAppearance()
         {
-            symbol.enabled = symbology == WesternRwrSymbology.DomainSymbols;
-            symbol.sprite = (domain == RwrThreatDomain.Airborne ? airborneSprites : groundSprites)[(int)state];
+            symbol.enabled = symbology == WesternRwrSymbology.DomainSymbols && domain != RwrThreatDomain.Unknown;
+            symbol.sprite = domain == RwrThreatDomain.Unknown ? null : (domain == RwrThreatDomain.Airborne ? airborneSprites : groundSprites)[(int)state];
             threatText.text = emitterCode;
             
             UpdateFlash();

@@ -12,6 +12,8 @@ namespace WarThunderClone
         //GHz
         [Header("Frequency"), SerializeField] private Vector2 frequencyRangeGHz = new(0.5f, 20f);
 
+        [Header("Identification"), SerializeField] private RwrThreatLibrary threatLibrary = null;
+
         //dBi
         [Header("Reception"), SerializeField] private float antennaGainDb = 0f;
         //dBm
@@ -55,7 +57,10 @@ namespace WarThunderClone
                 _contacts.Add(transmitter, contact);
             }
 
-            contact.Update(new Vector2(bearing, elevation), power);
+            RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Family, transmitter.State) : RwrThreatAssessment.Unknown;
+            contact.Update(new Vector2(bearing, elevation),
+                           power,
+                           assessment);
         }
 
         internal bool TryGetDirection(Vector3 emitterPosition,
@@ -81,7 +86,7 @@ namespace WarThunderClone
         {
             _expiredEmitters.Clear();
             foreach (KeyValuePair<RadarTransmitter, RwrContact> entry in _contacts)
-                if (entry.Key == null || Time.fixedTimeAsDouble - entry.Value.LastReceptionTime > contactMemoryTime)
+                if (Time.fixedTimeAsDouble - entry.Value.LastReceptionTime > contactMemoryTime)
                     _expiredEmitters.Add(entry.Key);
 
             foreach (RadarTransmitter emitter in _expiredEmitters)

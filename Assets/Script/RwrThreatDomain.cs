@@ -3,6 +3,7 @@ namespace WarThunderClone
     internal enum RwrThreatDomain
     {
         Airborne,
-        Ground
+        Ground,
+        Unknown
     }
 }

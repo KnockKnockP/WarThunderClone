@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4732553283892693490, guid: 60097fd0680caed48898fddf075280de, type: 3}
+      propertyPath: threatLibrary
+      value:
+      objectReference: {fileID: 11400000, guid: b150f55565814112a9a06447c3eab661, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

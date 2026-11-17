@@ -7,7 +7,7 @@ namespace WarThunderClone
         //m/s
         private const double SpeedOfLight = 299792458d;
 
-        [Header("Identification"), SerializeField] private RadarFamily family = RadarFamily.AnAwg9;
+        [Header("Identification"), SerializeField] private RadarFamily family = RadarFamily.AN_AWG_9;
         internal RadarFamily Family => family;
 
         //degrees
