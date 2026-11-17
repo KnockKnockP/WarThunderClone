@@ -627,13 +627,9 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14Script
   rigidbody: {fileID: 1342155733234267757}
-  aircraftInput: {fileID: 6515638541492425486}
+  controls: {fileID: 6515638541492425486}
   aircraftRadar: {fileID: 8100000000000000602}
   rwrReceiver: {fileID: 345602816214971691}
-  telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
-  hudPrefab: {fileID: 8100000000000000103, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
-  hmdPrefab: {fileID: 0}
-  radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
   preferredUnit: 1
   controlSurfaces:
   - pivot: {fileID: 6555403177766602419}
@@ -680,7 +676,6 @@ MonoBehaviour:
   engineSources:
   - {fileID: 2432497749350282224}
   - {fileID: 6186616154109594572}
-  initialSpeed: 200
 --- !u!114 &8100000000000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -711,9 +706,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1600544458037731291}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
+  m_Script: {fileID: 11500000, guid: b4f3e8929fa448deae8a792f556a718b, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftControls
 --- !u!114 &8100000000000000500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -726,7 +721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f2647e2d189435ca2fb14ca7e6a1d90, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
-  iff: 1
+  iff: 0
   _rigidbody: {fileID: 1342155733234267757}
   rwrReceiver: {fileID: 345602816214971691}
   frontRcs: 6

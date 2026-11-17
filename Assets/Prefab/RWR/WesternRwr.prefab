@@ -48,7 +48,6 @@ MonoBehaviour:
     azimuthCenter: 0
     azimuthWidth: 360
     elevationLimit: 60
-  displayPrefab: {fileID: 2970859116721079449, guid: c2ed897d1c2c10c4fb9db076dffa9af1, type: 3}
   symbology: 1
   frequencyRangeGHz: {x: 0.5, y: 20}
   antennaGainDb: 0

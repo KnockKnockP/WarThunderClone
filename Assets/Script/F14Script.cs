@@ -8,24 +8,11 @@ namespace WarThunderClone
 
         [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
 
-        //m/s
-        [Header("Initial State"), Min(0f), SerializeField] private float initialSpeed = 200f;
-        
         private static void ConfigureBellyPylon(Pylon pylon, WeaponType selection)
         {
             WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
             pylon.SetLoadout(selection == WeaponType.AIM_7M ? prefab : null, 0);
             pylon.SetLoadout(selection == WeaponType.AIM_54C ? prefab : null, 1);
-        }
-
-        protected override void Start()
-        {
-            base.Start();
-
-            rigidbody.linearVelocity = rigidbody.rotation * Vector3.forward * initialSpeed;
-            rigidbody.angularVelocity = Vector3.zero;
-
-            ResetTelemetry();
         }
 
         private void FixedUpdate()
@@ -73,17 +60,17 @@ namespace WarThunderClone
 
         private void UpdateFlightControls()
         {
-            float pull = -aircraftInput.Stick.x;
+            float pull = -controls.Stick.x;
             aeroBody.PitchG = pull >= 0f ? pull * (aeroBody.MaximumG - 1f) + 1f : pull * (1f - aeroBody.MinimumG) + 1f;
-            aeroBody.YawG = aircraftInput.Stick.y * aeroBody.MaximumYawG;
-            aeroBody.RollRate = aircraftInput.Stick.z * aeroBody.MaximumRollRate;
-            aeroBody.Throttle = aircraftInput.Throttle;
+            aeroBody.YawG = controls.Stick.y * aeroBody.MaximumYawG;
+            aeroBody.RollRate = controls.Stick.z * aeroBody.MaximumRollRate;
+            aeroBody.Throttle = controls.Throttle;
         }
 
         private void UpdateEngineIrSources()
         {
             foreach (IrSource source in engineSources)
-                source.Level = aircraftInput.Throttle;
+                source.Level = controls.Throttle;
         }
     }
 }

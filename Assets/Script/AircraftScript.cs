@@ -6,21 +6,12 @@ namespace WarThunderClone
     internal abstract class AircraftScript : MonoBehaviour, IHealth
     {
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody = null;
-        [SerializeField] protected AircraftInput aircraftInput = null;
+        [SerializeField] protected AircraftControls controls = null;
+        internal AircraftControls Controls => controls;
         [SerializeField] private AircraftRadar aircraftRadar = null;
         internal AircraftRadar Radar => aircraftRadar;
         [SerializeField] private RwrReceiver rwrReceiver = null;
         internal RwrReceiver Rwr => rwrReceiver;
-
-        [SerializeField] private AircraftTelemetry telemetryPrefab = null;
-        [SerializeField] private AircraftHUD hudPrefab = null;
-        [SerializeField] private AircraftHmd hmdPrefab = null;
-        [SerializeField] private RadarDisplay radarDisplayPrefab = null;
-        private AircraftTelemetry _telemetry;
-        private AircraftHUD _hud;
-        private AircraftHmd _hmd;
-        private RadarDisplay _radarDisplay;
-        private WesternRwrDisplay _rwrDisplay;
 
         [Header("Units"), SerializeField] private PreferredUnit preferredUnit = PreferredUnit.Imperial;
         internal PreferredUnit PreferredUnit => preferredUnit;
@@ -60,6 +51,7 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
         [Min(0), SerializeField] private int flareCount;
 
+        private FlightState? _pendingFlightState;
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
         //m/s
@@ -79,31 +71,20 @@ namespace WarThunderClone
             InitializeControlSurfaces();
         }
 
-        protected virtual void Start() => InitializeLoadout();
-
-        protected virtual void LateUpdate()
+        private void OnEnable()
         {
-            UpdateTelemetryUI(aircraftInput.Throttle);
-            AnimateControlSurfaces();
+            if (_pendingFlightState.HasValue)
+                ApplyFlightState(_pendingFlightState.Value);
         }
 
-        private void OnDestroy()
+        protected virtual void Start()
         {
-            if (_telemetry != null)
-                Destroy(_telemetry.gameObject);
-            
-            if (_hud != null)
-                Destroy(_hud.gameObject);
-            
-            if (_hmd != null)
-                Destroy(_hmd.gameObject);
-
-            if (_radarDisplay != null)
-                Destroy(_radarDisplay.gameObject);
-
-            if (_rwrDisplay != null)
-                Destroy(_rwrDisplay.gameObject);
+            InitializeLoadout();
+            RefreshWeaponCollisions();
+            ResetTelemetry();
         }
+
+        protected virtual void LateUpdate() => AnimateControlSurfaces();
 
         private void InitializeControlSurfaces()
         {
@@ -120,7 +101,11 @@ namespace WarThunderClone
                 return;
 
             if (loadout != null)
-                ConfigureLoadout(loadout);
+            {
+                AircraftLoadoutDefinition aircraftLoadout = Instantiate(loadout);
+                ConfigureLoadout(aircraftLoadout);
+                Destroy(aircraftLoadout);
+            }
 
             Transform weaponOwner = owner != null ? owner : transform;
             foreach (WeaponScript weapon in weapons)
@@ -152,11 +137,9 @@ namespace WarThunderClone
                 pylon.GetWeaponTypes(_weaponTypes);
         }
 
-        private void UpdateTelemetryUI(float throttle) => _telemetry.SetData(this, throttle);
-
         private void AnimateControlSurfaces()
         {
-            Vector3 command = aircraftInput.Stick;
+            Vector3 command = controls.Stick;
             for (int i = 0; i < controlSurfaces.Length; i++)
             {
                 ControlSurface surface = controlSurfaces[i];
@@ -196,17 +179,28 @@ namespace WarThunderClone
             _previousVelocity = velocity;
         }
 
-        internal FlightState CaptureFlightState() => new()
+        internal FlightState CaptureFlightState() => _pendingFlightState ?? new()
         {
             Position = rigidbody.position,
             Rotation = rigidbody.rotation,
             Velocity = rigidbody.linearVelocity,
             AngularVelocity = rigidbody.angularVelocity,
-            Throttle = aircraftInput.Throttle
+            Throttle = controls.Throttle,
+            Stick = controls.Stick
         };
 
         internal void ApplyFlightState(FlightState state)
         {
+            transform.SetPositionAndRotation(state.Position, state.Rotation);
+            controls.SetThrottle(state.Throttle);
+            controls.Stick = state.Stick;
+            if (!gameObject.activeInHierarchy)
+            {
+                _pendingFlightState = state;
+                return;
+            }
+
+            _pendingFlightState = null;
             rigidbody.position = state.Position;
             rigidbody.rotation = state.Rotation;
             rigidbody.linearVelocity = state.Velocity;
@@ -215,8 +209,6 @@ namespace WarThunderClone
 
             foreach (Pylon pylon in pylons)
                 pylon.SynchronizeAttachedBodies();
-
-            aircraftInput.SetThrottle(state.Throttle);
 
             ResetTelemetry();
         }
@@ -315,65 +307,6 @@ namespace WarThunderClone
 
             _firingWeapon = weapon;
             weapon.FireWeaponStart();
-        }
-
-        internal void InstantiateUI()
-        {
-            if (_telemetry == null)
-                _telemetry = Instantiate(telemetryPrefab);
-
-            if (_hud == null)
-            {
-                _hud = Instantiate(hudPrefab);
-                _hud.Initialize(this);
-            }
-
-            if (hmdPrefab != null && _hmd == null)
-            {
-                _hmd = Instantiate(hmdPrefab);
-                _hmd.Initialize(this);
-            }
-
-            if (_radarDisplay == null)
-            {
-                _radarDisplay = Instantiate(radarDisplayPrefab);
-                _radarDisplay.Initialize(this);
-            }
-
-            if (_rwrDisplay == null && rwrReceiver is WesternRwr westernRwr)
-                _rwrDisplay = westernRwr.CreateDisplay();
-
-            _telemetry.gameObject.SetActive(true);
-            _hud.gameObject.SetActive(true);
-            
-            if (_hmd != null)
-                _hmd.gameObject.SetActive(true);
-            
-            _radarDisplay.gameObject.SetActive(true);
-            
-            if (_rwrDisplay != null)
-                _rwrDisplay.gameObject.SetActive(true);
-
-            UpdateTelemetryUI(aircraftInput.Throttle);
-        }
-
-        internal void SetUIVisible(bool visible)
-        {
-            if (visible)
-                InstantiateUI();
-            else
-            {
-                _telemetry.gameObject.SetActive(false);
-                _hud.gameObject.SetActive(false);
-                
-                if (_hmd != null)
-                    _hmd.gameObject.SetActive(false);
-                
-                _radarDisplay.gameObject.SetActive(false);
-                
-                if (_rwrDisplay != null)
-                    _rwrDisplay.gameObject.SetActive(false);
-            }
         }
 
         private int GetAmmo(WeaponType weaponType)

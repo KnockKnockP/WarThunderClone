@@ -13,6 +13,8 @@ namespace WarThunderClone
         [Header("Player"), SerializeField] private GameObject playerAircraft = null;
         [SerializeField] private Transform spawnPosition = null;
         [SerializeField] private AircraftSlot[] additionalAircraft = null;
+        //m/s
+        [Min(0f), SerializeField] private float initialSpeed = 200f;
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
         private AircraftCamera _aircraftCamera;
@@ -65,7 +67,7 @@ namespace WarThunderClone
             SpawnAdditionalAircraft();
 
             _spawnedAircraft.InitializeLoadout(manager.GetLoadout(AircraftType.F_14), _playerRoot);
-            _spawnedAircraft.InstantiateUI();
+            _spawnedPlayer.GetComponent<AircraftPlayerUi>().SetVisible(true);
             InitializeCamera();
 
             foreach (CombatArea area in areas)
@@ -104,6 +106,13 @@ namespace WarThunderClone
             _spawnedAircraft = _spawnedPlayer.GetComponent<AircraftScript>();
             _spawnedPlayer.GetComponent<RadarReflectionSource>().Iff = Iff.Blufor;
             PlayerRigidbody = _spawnedPlayer.GetComponent<Rigidbody>();
+            _spawnedAircraft.ApplyFlightState(new FlightState
+            {
+                Position = spawnPosition.position,
+                Rotation = spawnPosition.rotation,
+                Velocity = spawnPosition.forward * initialSpeed,
+                Throttle = 1f
+            });
             _aircraft.Add(AircraftType.F_14, _spawnedAircraft);
         }
 
@@ -173,13 +182,10 @@ namespace WarThunderClone
 
             FlightState flightState = _spawnedAircraft.CaptureFlightState();
             AircraftInput previousInput = _spawnedPlayer.GetComponent<AircraftInput>();
-            Vector3 stick = previousInput.Stick;
-
             _spawnedAircraft.FireWeaponStop();
             previousInput.ClearWeaponCommands();
 
             _spawnedAircraft.Radar?.ClearMissileLinks();
-            _spawnedAircraft.SetUIVisible(false);
             _spawnedPlayer.SetActive(false);
 
             next.gameObject.SetActive(true);
@@ -188,7 +194,6 @@ namespace WarThunderClone
 
             AircraftInput input = next.GetComponent<AircraftInput>();
             input.ClearWeaponCommands();
-            input.Stick = stick;
 
             _spawnedAircraft = next;
             _spawnedPlayer = next.gameObject;
@@ -198,7 +203,7 @@ namespace WarThunderClone
 
             RefreshPlayerWeaponCollisions();
 
-            next.SetUIVisible(true);
+            next.GetComponent<AircraftPlayerUi>().SetVisible(true);
             _aircraftCamera.SetTarget(next.transform);
         }
 

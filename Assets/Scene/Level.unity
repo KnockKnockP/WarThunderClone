@@ -364,11 +364,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.GameManager
   cursorManager: {fileID: 168458127}
-  playerAircraft: {fileID: 1600544458037731291, guid: 3115dd340bdc9ae4c836f4ae6820b435, type: 3}
+  playerAircraft: {fileID: 8108080380831437270, guid: 9486d7dc039813f4bb690fae57cb6e26, type: 3}
+  initialSpeed: 200
   spawnPosition: {fileID: 1933455818}
   additionalAircraft:
   - aircraft: 1
-    prefab: {fileID: 4738166375894383491, guid: d3becd65810843d459073dc28b8928cd, type: 3}
+    prefab: {fileID: 5257881686834560468, guid: 035fc135e656a864eb0d3afca2ddcfdd, type: 3}
   - aircraft: 2
     prefab: {fileID: 0}
   - aircraft: 3

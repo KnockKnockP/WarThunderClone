@@ -5,16 +5,12 @@ namespace WarThunderClone
 {
     internal sealed class AircraftInput : MonoBehaviour
     {
-        private AircraftScript _aircraft;
-
-        internal Vector3 Stick { get; set; }
-        internal float Throttle { get; private set; } = 1f;
+        [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
+        [SerializeField] private AircraftControls controls = null;
 
         private readonly Queue<WeaponCommand> _weaponCommands = new();
 
         private static float Smooth(float current, float target) => Mathf.MoveTowards(current, target, (target == 0f ? 4f : 2f) * Time.deltaTime);
-
-        private void Awake() => _aircraft = GetComponent<AircraftScript>();
 
         private void FixedUpdate()
         {
@@ -23,19 +19,19 @@ namespace WarThunderClone
                 switch (_weaponCommands.Dequeue())
                 {
                     case WeaponCommand.Cycle:
-                        _aircraft.CycleWeapon();
+                        aircraft.CycleWeapon();
                         break;
 
                     case WeaponCommand.FireStart:
-                        _aircraft.FireWeaponStart();
+                        aircraft.FireWeaponStart();
                         break;
 
                     case WeaponCommand.FireStop:
-                        _aircraft.FireWeaponStop();
+                        aircraft.FireWeaponStop();
                         break;
 
                     case WeaponCommand.DispenseFlare:
-                        _aircraft.DispenseFlare();
+                        aircraft.DispenseFlare();
                         break;
                 }
             }
@@ -57,14 +53,12 @@ namespace WarThunderClone
             Vector3 input = new(GameInput.Pitch.ReadValue<float>(),
                                 GameInput.Yaw.ReadValue<float>(),
                                 GameInput.Roll.ReadValue<float>());
-            Stick = new Vector3(Smooth(Stick.x, input.x),
-                                Smooth(Stick.y, input.y),
-                                Smooth(Stick.z, input.z));
+            controls.Stick = new Vector3(Smooth(controls.Stick.x, input.x),
+                                         Smooth(controls.Stick.y, input.y),
+                                         Smooth(controls.Stick.z, input.z));
         }
 
-        private void UpdateThrottle() => SetThrottle(Throttle + GameInput.Throttle.ReadValue<float>() * 0.1f);
-
-        internal void SetThrottle(float throttle) => Throttle = Mathf.Clamp01(throttle);
+        private void UpdateThrottle() => controls.SetThrottle(controls.Throttle + GameInput.Throttle.ReadValue<float>() * 0.1f);
 
         private void UpdateWeapons()
         {
