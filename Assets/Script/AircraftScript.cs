@@ -20,6 +20,7 @@ namespace WarThunderClone
         private AircraftHUD _hud;
         private AircraftHmd _hmd;
         private RadarDisplay _radarDisplay;
+        private WesternRwrDisplay _rwrDisplay;
 
         [Header("Units"), SerializeField] private PreferredUnit preferredUnit = PreferredUnit.Imperial;
         internal PreferredUnit PreferredUnit => preferredUnit;
@@ -99,6 +100,9 @@ namespace WarThunderClone
 
             if (_radarDisplay != null)
                 Destroy(_radarDisplay.gameObject);
+
+            if (_rwrDisplay != null)
+                Destroy(_rwrDisplay.gameObject);
         }
 
         private void InitializeControlSurfaces()
@@ -336,11 +340,19 @@ namespace WarThunderClone
                 _radarDisplay.Initialize(this);
             }
 
+            if (_rwrDisplay == null && rwrReceiver is WesternRwr westernRwr)
+                _rwrDisplay = westernRwr.CreateDisplay();
+
             _telemetry.gameObject.SetActive(true);
             _hud.gameObject.SetActive(true);
+            
             if (_hmd != null)
                 _hmd.gameObject.SetActive(true);
+            
             _radarDisplay.gameObject.SetActive(true);
+            
+            if (_rwrDisplay != null)
+                _rwrDisplay.gameObject.SetActive(true);
 
             UpdateTelemetryUI(aircraftInput.Throttle);
         }
@@ -353,10 +365,14 @@ namespace WarThunderClone
             {
                 _telemetry.gameObject.SetActive(false);
                 _hud.gameObject.SetActive(false);
+                
                 if (_hmd != null)
                     _hmd.gameObject.SetActive(false);
-                if (_radarDisplay != null)
-                    _radarDisplay.gameObject.SetActive(false);
+                
+                _radarDisplay.gameObject.SetActive(false);
+                
+                if (_rwrDisplay != null)
+                    _rwrDisplay.gameObject.SetActive(false);
             }
         }
 

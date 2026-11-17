@@ -10,7 +10,7 @@ namespace WarThunderClone
         internal WesternRwrDisplay CreateDisplay()
         {
             WesternRwrDisplay display = Instantiate(displayPrefab);
-            display.Initialize(symbology);
+            display.Initialize(this, symbology);
             return display;
         }
     }

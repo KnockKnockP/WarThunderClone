@@ -461,3 +461,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.WesternRwrDisplay
   threatRoot: {fileID: 5612082758869791086}
   threatPrefab: {fileID: 4872532638834245090, guid: 9db9fdb269b99d046bcdc1ae3b5e9e36, type: 3}
+  threatRadius: 0.75
