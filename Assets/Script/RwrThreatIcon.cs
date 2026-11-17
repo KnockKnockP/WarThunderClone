@@ -14,6 +14,7 @@ namespace WarThunderClone
         [Header("Symbols"), SerializeField] private Sprite[] airborneSprites = null, groundSprites = null;
 
         [Header("Presentation"), SerializeField] private string emitterCode = "?";
+        [SerializeField] private WesternRwrSymbology symbology = WesternRwrSymbology.DomainSymbols;
         [SerializeField] private RwrThreatDomain domain;
         [SerializeField] private RwrThreatState state;
         //Hz
@@ -34,12 +35,20 @@ namespace WarThunderClone
 
         private void UpdateAppearance()
         {
+            symbol.enabled = symbology == WesternRwrSymbology.DomainSymbols;
             symbol.sprite = (domain == RwrThreatDomain.Airborne ? airborneSprites : groundSprites)[(int)state];
             threatText.text = emitterCode;
+            
             UpdateFlash();
         }
 
         private void UpdateFlash() => visibility.alpha = state == RwrThreatState.Launch && Mathf.Repeat(Time.time * launchFlashRate, 1f) >= 0.5f ? dimmedAlpha : 1f;
+
+        internal void SetSymbology(WesternRwrSymbology threatSymbology)
+        {
+            symbology = threatSymbology;
+            UpdateAppearance();
+        }
 
         internal void SetThreat(string code,
                                 RwrThreatDomain threatDomain,
@@ -54,7 +63,7 @@ namespace WarThunderClone
         internal void SetBearing(float bearing, float normalizedRadius)
         {
             Rect area = ((RectTransform)_transform.parent).rect;
-            float angle = bearing * Mathf.Deg2Rad, radius = Mathf.Min(area.width, area.height) * 0.5f * normalizedRadius;
+            float angle = bearing * Mathf.Deg2Rad, radius = area.width * 0.5f * normalizedRadius;
             _transform.anchoredPosition = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * radius;
         }
     }

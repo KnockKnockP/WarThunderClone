@@ -2,13 +2,10 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    [DisallowMultipleComponent]
     internal abstract class RwrReceiver : MonoBehaviour
     {
         protected abstract RwrCoverage Coverage { get; }
-
-        //Bearing is clockwise from the nose, [0, 360). Elevation is positive above the aircraft.
-        //This tests receiver coverage only; illumination, signal strength and obstruction are separate reception tests.
+        
         internal bool TryGetDirection(Vector3 emitterPosition,
                                       out float bearing,
                                       out float elevation)
