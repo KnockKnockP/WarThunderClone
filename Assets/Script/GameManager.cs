@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,6 +9,9 @@ namespace WarThunderClone
 {
     internal sealed class GameManager : Singleton<GameManager>
     {
+        //5000ft and 30000ft, in metres
+        private const float MinimumAircraftAltitude = 1524f, MaximumAircraftAltitude = 9144f;
+
         [Header("Dependencies"), SerializeField] private CursorManager cursorManager = null;
 
         [Header("Player"), SerializeField] private GameObject playerAircraft = null;
@@ -25,6 +29,7 @@ namespace WarThunderClone
 
         [Header("Area"), SerializeField] private GameObject dummyAaaPrefab = null;
         [SerializeField] private CombatArea[] areas = null;
+        [SerializeField] private AircraftSlot[] enemyAircraft = Array.Empty<AircraftSlot>();
         private readonly List<TargetScript> _spawnedTargets = new();
 
         [Header("Result UI"), SerializeField] private GameObject resultPanel = null;
@@ -95,6 +100,19 @@ namespace WarThunderClone
                 EndGame("You Win");
         }
 
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected()
+        {
+            if (areas == null)
+                return;
+
+            Gizmos.color = Color.yellow;
+            foreach (CombatArea area in areas)
+                if (area != null)
+                    Gizmos.DrawWireCube(area.Bounds.center, area.Bounds.size);
+        }
+#endif
+
         private void SpawnPlayerAircraft()
         {
             _playerRoot = new GameObject("Player").transform;
@@ -145,8 +163,7 @@ namespace WarThunderClone
 
         private void SpawnArea(CombatArea area)
         {
-            Bounds bounds = area.Bounds.bounds;
-            area.Bounds.enabled = false;
+            Bounds bounds = area.Bounds;
 
             Vector3 targetPosition = GetRandomPoint(bounds);
             if (TryGetGround(targetPosition,
@@ -171,6 +188,50 @@ namespace WarThunderClone
                     Instantiate(dummyAaaPrefab,
                                 ground,
                                 Quaternion.identity);
+            }
+
+            SpawnAircraft(area);
+        }
+
+        private void SpawnAircraft(CombatArea area)
+        {
+            int count = Random.Range(area.MinAircraftCount, area.MaxAircraftCount + 1);
+            if (count == 0)
+                return;
+
+            Bounds bounds = area.Bounds;
+            float minimumAltitude = Mathf.Max(bounds.min.y, MinimumAircraftAltitude), maximumAltitude = Mathf.Min(bounds.max.y, MaximumAircraftAltitude);
+            if (minimumAltitude > maximumAltitude)
+                return;
+
+            List<AircraftScript> prefabs = new();
+            foreach (AircraftSlot slot in enemyAircraft)
+                if (slot.Prefab != null && area.AllowsAircraft(slot.Aircraft))
+                    prefabs.Add(slot.Prefab);
+            if (prefabs.Count == 0)
+                return;
+
+            Transform aircraftRoot = new GameObject(area.name + " Aircraft").transform;
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 position = new(Random.Range(bounds.min.x, bounds.max.x),
+                                       Random.Range(minimumAltitude, maximumAltitude),
+                                       Random.Range(bounds.min.z, bounds.max.z));
+                Quaternion rotation = Quaternion.Euler(0f,
+                                                       Random.Range(0f, 360f),
+                                                       0f);
+                AircraftScript aircraft = Instantiate(prefabs[Random.Range(0, prefabs.Count)],
+                                                      position,
+                                                      rotation,
+                                                      aircraftRoot);
+                aircraft.GetComponent<RadarReflectionSource>().Iff = Iff.Redfor;
+                aircraft.ApplyFlightState(new FlightState
+                {
+                    Position = position,
+                    Rotation = rotation,
+                    Velocity = rotation * Vector3.forward * initialSpeed,
+                    Throttle = 1f
+                });
             }
         }
 

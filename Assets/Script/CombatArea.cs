@@ -1,15 +1,24 @@
-using System;
 using UnityEngine;
 
 namespace WarThunderClone
 {
-    [Serializable]
-    internal sealed class CombatArea
+    [CreateAssetMenu(fileName = "CombatArea", menuName = "WarThunderClone/Combat Area")]
+    internal sealed class CombatArea : ScriptableObject
     {
-        [SerializeField] private BoxCollider bounds = null;
-        internal BoxCollider Bounds => bounds;
+        [Header("Area"), SerializeField] private Bounds bounds = new(new Vector3(0f,
+                                                                                 5000f,
+                                                                                 0f),
+                                                                  new Vector3(50000f,
+                                                                              10000f,
+                                                                              50000f));
+        internal Bounds Bounds => bounds;
+
+        [Header("Aircraft"), Min(0), SerializeField] private int minAircraftCount = 0, maxAircraftCount = 0;
+        internal int MinAircraftCount => minAircraftCount;
+        internal int MaxAircraftCount => maxAircraftCount;
+        [SerializeField] private AircraftTypeMask aircraftTypes = AircraftTypeMask.F_14 | AircraftTypeMask.MiG_29;
         
-        [Min(0), SerializeField] private int minDummyAaaCount = 0, maxDummyAaaCount = 0;
+        [Header("Ground"), Min(0), SerializeField] private int minDummyAaaCount = 0, maxDummyAaaCount = 0;
         internal int MinDummyAaaCount => minDummyAaaCount;
         internal int MaxDummyAaaCount => maxDummyAaaCount;
         
@@ -18,5 +27,13 @@ namespace WarThunderClone
         
         [Range(0f, 1f), SerializeField] private float dummyAaaTargetBias = 0f;
         internal float DummyAaaTargetBias => dummyAaaTargetBias;
+
+        private void OnValidate()
+        {
+            maxAircraftCount = Mathf.Max(minAircraftCount, maxAircraftCount);
+            maxDummyAaaCount = Mathf.Max(minDummyAaaCount, maxDummyAaaCount);
+        }
+
+        internal bool AllowsAircraft(AircraftType aircraft) => (aircraftTypes & (AircraftTypeMask)(1 << (int)aircraft)) != 0;
     }
 }
