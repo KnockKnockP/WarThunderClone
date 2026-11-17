@@ -63,5 +63,46 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2130011872743867466, guid: d3becd65810843d459073dc28b8928cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7072692179560189745}
   m_SourcePrefab: {fileID: 100100000, guid: d3becd65810843d459073dc28b8928cd, type: 3}
+--- !u!1 &3792358285272945418 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2130011872743867466, guid: d3becd65810843d459073dc28b8928cd, type: 3}
+  m_PrefabInstance: {fileID: 2967444752929609536}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7072692179560189745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3792358285272945418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1910d6b7f03d4f9ea57f40f8e6ef372f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiController
+  aircraft: {fileID: 7561300167519186115}
+  rigidbody: {fileID: 6904242950404206109}
+  arrivalRadius: 250
+  steeringResponse: 0.75
+  fullRollAngle: 45
+--- !u!54 &6904242950404206109 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 8574492113341856093, guid: d3becd65810843d459073dc28b8928cd, type: 3}
+  m_PrefabInstance: {fileID: 2967444752929609536}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7561300167519186115 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4738166375894383491, guid: d3becd65810843d459073dc28b8928cd, type: 3}
+  m_PrefabInstance: {fileID: 2967444752929609536}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3792358285272945418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c14d2a8b4943467397a202007963dfc9, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29Script

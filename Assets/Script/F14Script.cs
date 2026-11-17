@@ -4,8 +4,6 @@ namespace WarThunderClone
 {
     internal sealed class F14Script : AircraftScript
     {
-        [Header("Dependencies"), SerializeField] private AeroBody aeroBody = null;
-
         [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
 
         private static void ConfigureBellyPylon(Pylon pylon, WeaponType selection)
@@ -61,7 +59,7 @@ namespace WarThunderClone
         private void UpdateFlightControls()
         {
             float pull = -controls.Stick.x;
-            aeroBody.PitchG = pull >= 0f ? pull * (aeroBody.MaximumG - 1f) + 1f : pull * (1f - aeroBody.MinimumG) + 1f;
+            aeroBody.PitchG = pull >= 0f ? pull * (MaximumG - 1f) + 1f : pull * (1f - MinimumG) + 1f;
             aeroBody.YawG = controls.Stick.y * aeroBody.MaximumYawG;
             aeroBody.RollRate = controls.Stick.z * aeroBody.MaximumRollRate;
             aeroBody.Throttle = controls.Throttle;

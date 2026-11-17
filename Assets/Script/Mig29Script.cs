@@ -4,7 +4,8 @@ namespace WarThunderClone
 {
     internal sealed class Mig29Script : AircraftScript
     {
-        [Header("Dependencies"), SerializeField] private AeroBody aeroBody = null;
+        internal override float MinimumG => Mathf.Max(aeroBody.MinimumG, aeroBody.Mach > 0.85f ? -1.5f : -2.5f);
+        internal override float MaximumG => Mathf.Min(aeroBody.MaximumG, aeroBody.Mach > 0.85f ? 7f : 9f);
 
         [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
 
@@ -37,12 +38,9 @@ namespace WarThunderClone
 
         private void UpdateFlightControls()
         {
-            float mach = aeroBody.Mach,
-                  maximumG = Mathf.Min(aeroBody.MaximumG, mach > 0.85f ? 7f : 9f),
-                  minimumG = Mathf.Max(aeroBody.MinimumG, mach > 0.85f ? -1.5f : -2.5f),
-                  pull = -controls.Stick.x;
+            float pull = -controls.Stick.x;
             
-            aeroBody.PitchG = pull >= 0f ? pull * (maximumG - 1f) + 1f : pull * (1f - minimumG) + 1f;
+            aeroBody.PitchG = pull >= 0f ? pull * (MaximumG - 1f) + 1f : pull * (1f - MinimumG) + 1f;
             aeroBody.YawG = controls.Stick.y * aeroBody.MaximumYawG;
             aeroBody.RollRate = controls.Stick.z * aeroBody.MaximumRollRate;
             aeroBody.Throttle = controls.Throttle;

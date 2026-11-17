@@ -6,6 +6,9 @@ namespace WarThunderClone
     internal abstract class AircraftScript : MonoBehaviour, IHealth
     {
         [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody = null;
+        [SerializeField] protected AeroBody aeroBody = null;
+        internal virtual float MinimumG => aeroBody.MinimumG;
+        internal virtual float MaximumG => aeroBody.MaximumG;
         [SerializeField] protected AircraftControls controls = null;
         internal AircraftControls Controls => controls;
         [SerializeField] private AircraftRadar aircraftRadar = null;
