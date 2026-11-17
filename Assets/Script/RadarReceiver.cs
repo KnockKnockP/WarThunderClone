@@ -6,6 +6,7 @@ namespace WarThunderClone
     internal sealed class RadarReceiver : MonoBehaviour
     {
         [Header("Dependencies"), SerializeField] private Rigidbody _rigidbody = null;
+        internal Transform Owner => _rigidbody.transform;
 
         //degrees
         [Header("Antenna"), Range(0.01f, 179f), SerializeField] private float fov = 2.3f;
@@ -89,8 +90,7 @@ namespace WarThunderClone
             if (angle > fov * 0.5f)
                 return false;
 
-            double transmitGain = transmitter.GetAntennaGain(position);
-            if (transmitGain <= 0d)
+            if (!transmitter.TryIlluminate(position, out double transmitGain))
                 return false;
 
             Vector3 transmitterPosition = transmitter.Position, toIlluminatedSource = position - transmitterPosition;
@@ -113,12 +113,6 @@ namespace WarThunderClone
                                                           range,
                                                           blockingMask,
                                                           QueryTriggerInteraction.Ignore))
-                return false;
-            if (transmitterPosition != origin && Physics.Raycast(transmitterPosition,
-                                                                 toIlluminatedSource / transmitRange,
-                                                                 transmitRange,
-                                                                 blockingMask,
-                                                                 QueryTriggerInteraction.Ignore))
                 return false;
 
             radarReturn = new RadarReturn

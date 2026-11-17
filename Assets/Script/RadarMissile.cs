@@ -23,6 +23,7 @@ namespace WarThunderClone
         private Vector3 PredictedRadarSourceDirection { get; set; }
         protected RadarTransmitter Transmitter { get; private set; }
         protected virtual RadarTransmitter SeekerTransmitter => Transmitter;
+        protected virtual bool OwnsSeekerTransmitter => false;
         protected virtual bool CanReceive => SeekerTransmitter != null &&
                                              SeekerTransmitter.IsEmitting;
         protected bool HasRadarSource { get; private set; }
@@ -93,6 +94,8 @@ namespace WarThunderClone
             bool hadRadarSource = HasRadarSource;
             UpdatePrediction();
             UpdateGimbal();
+            if (OwnsSeekerTransmitter)
+                SeekerTransmitter.SimulateIllumination(receiver.Owner);
             receiver.Simulate(SeekerTransmitter);
 
             RadarReturn? radarReturn = GetBestReturn();

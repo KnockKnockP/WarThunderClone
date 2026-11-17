@@ -4792,6 +4792,9 @@ MonoBehaviour:
   antennaGainDb: 24.0282822
   transmitPower: 100
   wavelength: 0.03
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &7487978963144163646
 GameObject:
   m_ObjectHideFlags: 0

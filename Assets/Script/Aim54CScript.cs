@@ -11,6 +11,7 @@ namespace WarThunderClone
         private bool Terminal { get; set; }
 
         protected override RadarTransmitter SeekerTransmitter => activeTransmitter;
+        protected override bool OwnsSeekerTransmitter => true;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
 
         internal override float TimeToPitbull

@@ -124,6 +124,7 @@ namespace WarThunderClone
                 _trackElapsed += Time.fixedDeltaTime;
 
             UpdateGimbal();
+            transmitter.SimulateIllumination(receiver.Owner);
             receiver.Simulate(transmitter);
             UpdateMissileLinks();
             

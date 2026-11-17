@@ -677,6 +677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
   _rigidbody: {fileID: 1342155733234267757}
+  rwrReceiver: {fileID: 345602816214971691}
   frontRcs: 6
   rearRcs: 5
   sideRcs: 20
@@ -2271,6 +2272,9 @@ MonoBehaviour:
   antennaGainDb: 37.4
   transmitPower: 10000
   wavelength: 0.03
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!114 &8100000000000000613
 MonoBehaviour:
   m_ObjectHideFlags: 0

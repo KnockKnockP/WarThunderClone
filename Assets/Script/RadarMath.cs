@@ -57,6 +57,16 @@ namespace WarThunderClone
                           loss);
         }
 
+        internal static double GetDirectReceivedPower(double transmitPower,
+                                                      double transmitGain,
+                                                      double receiveGain,
+                                                      double wavelength,
+                                                      double range)
+        {
+            double propagation = wavelength / (4d * Math.PI * range);
+            return transmitPower * transmitGain * receiveGain * propagation * propagation;
+        }
+
         internal static double GetNoisePower(double noiseTemperature, double pulseDuration) => BoltzmannConstant * noiseTemperature / pulseDuration;
 
         internal static double GetSignalToNoiseRatio(double receivedPower,

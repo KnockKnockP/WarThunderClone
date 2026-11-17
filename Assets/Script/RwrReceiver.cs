@@ -1,11 +1,63 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace WarThunderClone
 {
     internal abstract class RwrReceiver : MonoBehaviour
     {
-        protected abstract RwrCoverage Coverage { get; }
-        
+        [Header("Coverage"), SerializeField] private RwrCoverage coverage = new(0f,
+                                                                                360f,
+                                                                                60f);
+
+        //GHz
+        [Header("Frequency"), SerializeField] private Vector2 frequencyRangeGHz = new(0.5f, 20f);
+
+        //dBi
+        [Header("Reception"), SerializeField] private float antennaGainDb = 0f;
+        //dBm
+        [SerializeField] private float minimumReceivedPowerDbm = -60f;
+        //s
+        [Min(0f), SerializeField] private float contactMemoryTime = 5f;
+        private readonly Dictionary<RadarTransmitter, RwrContact> _contacts = new();
+        private readonly List<RadarTransmitter> _expiredEmitters = new();
+        internal IReadOnlyCollection<RwrContact> Contacts => _contacts.Values;
+
+        private void FixedUpdate() => ExpireContacts();
+
+        private void OnDisable()
+        {
+            _contacts.Clear();
+            _expiredEmitters.Clear();
+        }
+
+        internal void ReceiveEmission(RadarTransmitter transmitter, double transmitGain)
+        {
+            if (!TryGetDirection(transmitter.Position,
+                                 out float bearing,
+                                 out float elevation))
+                return;
+
+            double frequencyGHz = transmitter.Frequency / 1_000_000_000d;
+            if (frequencyGHz < frequencyRangeGHz.x || frequencyGHz > frequencyRangeGHz.y)
+                return;
+
+            double power = RadarMath.GetDirectReceivedPower(transmitter.TransmitPower,
+                                                            transmitGain,
+                                                            UnitConvertor.FromDecibels(antennaGainDb),
+                                                            transmitter.Wavelength,
+                                                            Vector3.Distance(transmitter.Position, transform.position));
+            if (UnitConvertor.ToDecibels(power) + 30d < minimumReceivedPowerDbm)
+                return;
+
+            if (!_contacts.TryGetValue(transmitter, out RwrContact contact))
+            {
+                contact = new RwrContact(transmitter);
+                _contacts.Add(transmitter, contact);
+            }
+
+            contact.Update(new Vector2(bearing, elevation), power);
+        }
+
         internal bool TryGetDirection(Vector3 emitterPosition,
                                       out float bearing,
                                       out float elevation)
@@ -22,7 +74,18 @@ namespace WarThunderClone
             Vector2 angles = RadarMath.GetGimbalAngles(direction);
             bearing = Mathf.Repeat(angles.x, 360f);
             elevation = angles.y;
-            return Coverage.Contains(bearing, elevation);
+            return coverage.Contains(bearing, elevation);
+        }
+
+        private void ExpireContacts()
+        {
+            _expiredEmitters.Clear();
+            foreach (KeyValuePair<RadarTransmitter, RwrContact> entry in _contacts)
+                if (entry.Key == null || Time.fixedTimeAsDouble - entry.Value.LastReceptionTime > contactMemoryTime)
+                    _expiredEmitters.Add(entry.Key);
+
+            foreach (RadarTransmitter emitter in _expiredEmitters)
+                _contacts.Remove(emitter);
         }
     }
 }

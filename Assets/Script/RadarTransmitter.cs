@@ -28,6 +28,33 @@ namespace WarThunderClone
         internal float TransmitPower => transmitPower;
         internal float Wavelength => wavelength;
 
+        [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
+
+        internal void SimulateIllumination(Transform owner)
+        {
+            if (!IsEmitting)
+                return;
+
+            foreach (RadarReflectionSource source in RadarReflectionSource.ActiveSources)
+            {
+                RwrReceiver rwr = source.Rwr;
+                if (rwr == null || source.transform.IsChildOf(owner))
+                    continue;
+
+                if (TryIlluminate(rwr.transform.position, out double transmitGain))
+                    rwr.ReceiveEmission(this, transmitGain);
+            }
+        }
+
+        internal bool TryIlluminate(Vector3 position, out double transmitGain)
+        {
+            transmitGain = GetAntennaGain(position);
+            return IsEmitting && transmitGain > 0d && !Physics.Linecast(Position,
+                                                                        position,
+                                                                        blockingMask,
+                                                                        QueryTriggerInteraction.Ignore);
+        }
+
         internal double GetAntennaGain(Vector3 position)
         {
             Vector3 toPosition = position - Position;
