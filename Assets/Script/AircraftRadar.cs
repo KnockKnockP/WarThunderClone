@@ -9,6 +9,8 @@ namespace WarThunderClone
         [SerializeField] private RadarTransmitter transmitter = null;
         [SerializeField] private RadarReceiver receiver = null;
         internal RadarTransmitter Transmitter => transmitter;
+
+        [Header("IFF"), SerializeField] private Iff iffToScanFor = Iff.Redfor;
         
         [Header("Antenna"), Range(0f, 179f), SerializeField] private float foR = 130f;
         [Range(-90f, 0f), SerializeField] private float minimumElevation = -76f;
@@ -125,7 +127,7 @@ namespace WarThunderClone
 
             UpdateGimbal();
             transmitter.SimulateIllumination(receiver.Owner);
-            receiver.Simulate(transmitter);
+            receiver.Simulate(transmitter, iffToScanFor);
             UpdateMissileLinks();
             
             if (Mode == RadarMode.Acquiring)
@@ -294,6 +296,7 @@ namespace WarThunderClone
         }
 
         private bool IsReturnValid(RadarReturn radarReturn) => radarReturn.Source != null &&
+                                                               radarReturn.Source.MatchesIff(iffToScanFor) &&
                                                                Time.timeAsDouble - radarReturn.Timestamp <= ReturnLifetime;
 
         internal bool TryAcquire(RadarReturn radarReturn)
@@ -301,7 +304,7 @@ namespace WarThunderClone
             if (Mode != RadarMode.Ltws ||
                 !isActiveAndEnabled ||
                 gimbalSpeed <= 0f ||
-                Time.timeAsDouble - radarReturn.Timestamp > ReturnLifetime)
+                !IsReturnValid(radarReturn))
                 return false;
 
             Vector2 angles = GetAnglesToPosition(radarReturn.Position);

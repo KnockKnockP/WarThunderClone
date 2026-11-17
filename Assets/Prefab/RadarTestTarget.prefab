@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f2647e2d189435ca2fb14ca7e6a1d90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
+  iff: 2
   _rigidbody: {fileID: 540000}
   frontRcs: 6
   rearRcs: 5

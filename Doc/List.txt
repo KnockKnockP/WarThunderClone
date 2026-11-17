@@ -1,8 +1,9 @@
-F-14 RWR
 AI Patrol
 Chaff
 F-14 Chaff
 Notching
+
+Reload
 
 MiG-29 Chaff
 MiG-29 FAB-250

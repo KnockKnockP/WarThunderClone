@@ -13,6 +13,13 @@ namespace WarThunderClone
         internal RwrReceiver Rwr => rwrReceiver;
         internal Vector3 Position => transform.position;
         internal Vector3 Velocity => _rigidbody != null ? _rigidbody.GetPointVelocity(Position) : Vector3.zero;
+
+        [Header("IFF"), SerializeField] private Iff iff = Iff.Neutral;
+        internal Iff Iff
+        {
+            get => iff;
+            set => iff = value;
+        }
         
         //m^2
         [Header("RCS"), Min(0f), SerializeField] private float frontRcs = 6f;
@@ -24,6 +31,8 @@ namespace WarThunderClone
         private void OnEnable() => Sources.Add(this);
 
         private void OnDisable() => Sources.Remove(this);
+
+        internal bool MatchesIff(Iff iffToScanFor) => iff == Iff.Neutral || iff == iffToScanFor;
 
         internal float GetRadarCrossSection(Vector3 radarPosition)
         {

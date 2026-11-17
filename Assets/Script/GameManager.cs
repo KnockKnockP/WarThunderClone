@@ -102,6 +102,7 @@ namespace WarThunderClone
                                          spawnPosition.rotation,
                                          _playerRoot);
             _spawnedAircraft = _spawnedPlayer.GetComponent<AircraftScript>();
+            _spawnedPlayer.GetComponent<RadarReflectionSource>().Iff = Iff.Blufor;
             PlayerRigidbody = _spawnedPlayer.GetComponent<Rigidbody>();
             _aircraft.Add(AircraftType.F_14, _spawnedAircraft);
         }
@@ -117,6 +118,7 @@ namespace WarThunderClone
                     continue;
 
                 AircraftScript aircraft = Instantiate(slot.Prefab, aircraftBuffer);
+                aircraft.GetComponent<RadarReflectionSource>().Iff = Iff.Blufor;
                 _aircraft.Add(slot.Aircraft, aircraft);
 
                 aircraft.gameObject.SetActive(false);

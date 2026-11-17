@@ -34,7 +34,7 @@ namespace WarThunderClone
 
         private void OnDisable() => ClearReturns();
 
-        internal void Simulate(RadarTransmitter transmitter)
+        internal void Simulate(RadarTransmitter transmitter, Iff? iffToScanFor = null)
         {
             ClearReturns();
             if (!isActiveAndEnabled ||
@@ -50,6 +50,10 @@ namespace WarThunderClone
                    noisePower = RadarMath.GetNoisePower(noiseTemperature, pulseDuration);
 
             foreach (RadarReflectionSource source in RadarReflectionSource.ActiveSources)
+            {
+                if (iffToScanFor.HasValue && !source.MatchesIff(iffToScanFor.Value))
+                    continue;
+
                 if (TryGetReturn(source,
                                  transmitter,
                                  origin,
@@ -61,6 +65,7 @@ namespace WarThunderClone
                                  noisePower,
                                  out RadarReturn radarReturn))
                     _returns.Add(radarReturn);
+            }
         }
 
         internal void ClearReturns() => _returns.Clear();

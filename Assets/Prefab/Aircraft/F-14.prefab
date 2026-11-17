@@ -726,6 +726,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f2647e2d189435ca2fb14ca7e6a1d90, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
+  iff: 1
   _rigidbody: {fileID: 1342155733234267757}
   rwrReceiver: {fileID: 345602816214971691}
   frontRcs: 6
@@ -2997,6 +2998,7 @@ MonoBehaviour:
   _transform: {fileID: 8100000000000000601}
   transmitter: {fileID: 8100000000000000612}
   receiver: {fileID: 8100000000000000613}
+  iffToScanFor: 2
   foR: 130
   minimumElevation: -76
   maximumElevation: 54
