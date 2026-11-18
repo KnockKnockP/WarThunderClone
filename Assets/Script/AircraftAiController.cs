@@ -4,10 +4,6 @@ namespace WarThunderClone
 {
     internal sealed class AircraftAiController : MonoBehaviour
     {
-        //m (3 nmi)
-        private const float TurnRadius = 5556f;
-        private const int TurnSegments = 4;
-
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private Rigidbody rigidbody = null;
 
@@ -74,26 +70,22 @@ namespace WarThunderClone
 
         private void OnDisable() => ClearDestination();
 
-        internal void StartRacetrack(float legLength)
+        internal void StartPatrol(float legLength)
         {
+            Quaternion heading = rigidbody.rotation;
             Vector3 start = rigidbody.position,
-                    end = start + rigidbody.rotation * Vector3.forward * legLength,
-                    turnOffset = rigidbody.rotation * Vector3.right * TurnRadius,
-                    outboundTurnCenter = end + turnOffset,
-                    inboundTurnCenter = start + turnOffset;
+                    firstCorner = start + heading * Vector3.forward * legLength,
+                    side = heading * Vector3.right * legLength;
 
-            SetDestination(end);
-            _patrolWaypoints = new Vector3[2 * (TurnSegments + 1)];
-            _patrolWaypointIndex = 0;
-            _patrolWaypoints[0] = end;
-            _patrolWaypoints[TurnSegments + 1] = start + 2f * turnOffset;
-
-            for (int i = 1; i <= TurnSegments; i++)
+            SetDestination(firstCorner);
+            _patrolWaypoints = new[]
             {
-                Vector3 radius = Quaternion.AngleAxis(180f * i / TurnSegments, Vector3.up) * turnOffset;
-                _patrolWaypoints[i] = outboundTurnCenter - radius;
-                _patrolWaypoints[TurnSegments + 1 + i] = inboundTurnCenter + radius;
-            }
+                firstCorner,
+                firstCorner + side,
+                start + side,
+                start
+            };
+            _patrolWaypointIndex = 0;
         }
 
         internal void SetDestination(Vector3 position)

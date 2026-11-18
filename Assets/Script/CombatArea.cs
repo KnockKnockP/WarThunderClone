@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace WarThunderClone
 {
@@ -17,6 +20,8 @@ namespace WarThunderClone
         internal int MinAircraftCount => minAircraftCount;
         internal int MaxAircraftCount => maxAircraftCount;
         [SerializeField] private AircraftTypeMask aircraftTypes = AircraftTypeMask.F_14 | AircraftTypeMask.MiG_29;
+        [SerializeField] private AircraftToLoadout[] aiLoadouts = Array.Empty<AircraftToLoadout>();
+        internal IReadOnlyList<AircraftToLoadout> AILoadouts => aiLoadouts;
 
         [Header("Patrol"), Min(1f), SerializeField] private float minPatrolLegNmi = 4f, maxPatrolLegNmi = 8f;
         

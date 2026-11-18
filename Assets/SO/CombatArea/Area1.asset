@@ -13,11 +13,16 @@ MonoBehaviour:
   m_Name: Area1
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.CombatArea
   bounds:
-    m_Center: {x: -397.75, y: 5000.0, z: -14596.024}
-    m_Extent: {x: 43149.57, y: 5000.0, z: 7290.979}
+    m_Center: {x: -397.75, y: 5000, z: -14596.024}
+    m_Extent: {x: 43149.57, y: 5000, z: 7290.979}
   minAircraftCount: 1
   maxAircraftCount: 3
   aircraftTypes: 3
+  aiLoadouts:
+  - aircraft: 0
+    loadout: {fileID: 11400000, guid: f0145d560e074bc44836e7756ff9e05f, type: 2}
+  - aircraft: 0
+    loadout: {fileID: 11400000, guid: 69ef92bb8af043678847d4cac8373f2e, type: 2}
   minPatrolLegNmi: 4
   maxPatrolLegNmi: 8
   minDummyAaaCount: 0
