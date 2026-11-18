@@ -33,7 +33,8 @@ namespace WarThunderClone
         private Vector3 GimbalDirectionOffset { get; set; }
         private Vector3 _worldSeekerDirection;
         private Vector3 PredictedIrSourceDirection { get; set; }
-        internal bool HasIrSource { get; private set; }
+        private IrSource TrackedSource { get; set; }
+        internal bool HasIrSource => TrackedSource != null;
         internal Vector3 IrSourceDirection { get; private set; }
         //radians/s
         internal Vector3 IrSourceAngularVelocity { get; private set; }
@@ -50,6 +51,8 @@ namespace WarThunderClone
         }
 
         private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
+
+        internal bool IsTracking(Transform target) => HasIrSource && TrackedSource.isActiveAndEnabled && TrackedSource.transform.IsChildOf(target);
 
         internal void Simulate()
         {
@@ -129,7 +132,7 @@ namespace WarThunderClone
                 }
             }
 
-            HasIrSource = candidate != null;
+            TrackedSource = candidate;
             IrSourceDirection = HasIrSource ? direction.normalized : Vector3.zero;
         }
 

@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MJU-8AB
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
       propertyPath: m_LocalScale.x
       value: 10
@@ -333,7 +337,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.GameManager
   cursorManager: {fileID: 168458127}
   playerAircraft: {fileID: 8108080380831437270, guid: 9486d7dc039813f4bb690fae57cb6e26, type: 3}
-  initialSpeed: 200
   spawnPosition: {fileID: 1933455818}
   additionalAircraft:
   - aircraft: 1
@@ -342,6 +345,7 @@ MonoBehaviour:
     prefab: {fileID: 0}
   - aircraft: 3
     prefab: {fileID: 0}
+  initialSpeed: 200
   dummyAaaPrefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
   areas:
   - {fileID: 11400000, guid: 506b272cd26a4d27b569f42c6d17be08, type: 2}
@@ -1468,7 +1472,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7100000000000000001
 Transform:
   m_ObjectHideFlags: 0

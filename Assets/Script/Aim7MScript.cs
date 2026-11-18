@@ -16,6 +16,9 @@ namespace WarThunderClone
         private bool HasTrackMemory => !GuidanceLost && _hasAcquiredTrack && TrackAge <= trackMemoryTime;
 
         protected override bool CanReceive => base.CanReceive && Transmitter.IsIlluminating;
+        internal RadarReflectionSource IlluminationTarget => isActiveAndEnabled &&
+                                                             Launched &&
+                                                             !GuidanceLost ? _lastReturn?.Source : null;
 
         private void OnDisable() => ClearSeekerTrack();
 

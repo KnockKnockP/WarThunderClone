@@ -15,6 +15,10 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float employmentRangeNmi = 0f;
         internal float EmploymentRangeNmi => employmentRangeNmi;
 
+        //s
+        [Min(0f), SerializeField] private float postLaunchCooldownSeconds = 20f;
+        internal float PostLaunchCooldownSeconds => postLaunchCooldownSeconds;
+
         [SerializeField] private bool overrideRanges = false;
         internal bool OverrideRanges => overrideRanges;
     }

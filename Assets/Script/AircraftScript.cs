@@ -239,23 +239,25 @@ namespace WarThunderClone
                 weapon.FireWeaponStop();
         }
 
-        internal WeaponScript GetNextWeapon() => GetNextWeapon(out _);
+        internal WeaponScript GetNextWeapon() => GetNextWeapon(SelectedWeapon);
 
-        private WeaponScript GetNextWeapon(out Pylon sourcePylon)
+        internal WeaponScript GetNextWeapon(WeaponType weaponType) => GetNextWeapon(weaponType, out _);
+
+        private WeaponScript GetNextWeapon(WeaponType weaponType, out Pylon sourcePylon)
         {
             sourcePylon = null;
-            if (SelectedWeapon == WeaponType.None)
+            if (weaponType == WeaponType.None)
                 return null;
 
             foreach (WeaponScript weapon in weapons)
                 if (weapon != null &&
-                    weapon.Weapon == SelectedWeapon &&
+                    weapon.Weapon == weaponType &&
                     weapon.Ammo > 0)
                     return weapon;
 
             foreach (Pylon pylon in pylons)
             {
-                WeaponScript weapon = pylon.GetNextWeapon(SelectedWeapon);
+                WeaponScript weapon = pylon.GetNextWeapon(weaponType);
                 if (weapon == null)
                     continue;
 
@@ -286,30 +288,37 @@ namespace WarThunderClone
             --flareCount;
         }
 
-        internal void FireWeaponStart()
+        internal void FireWeaponStart() => TryFireWeapon(SelectedWeapon);
+
+        internal bool TryFireWeapon(WeaponType weaponType)
         {
-            WeaponScript weapon = GetNextWeapon(out Pylon sourcePylon);
+            WeaponScript weapon = GetNextWeapon(weaponType, out Pylon sourcePylon);
             if (weapon == null)
             {
                 FireWeaponStop();
-                return;
+                return false;
             }
 
             if (sourcePylon != null)
             {
                 FireWeaponStop();
                 if (weapon is RadarMissile radarMissile && !radarMissile.TryPrepareLaunch(aircraftRadar))
-                    return;
+                    return false;
 
-                sourcePylon.TryRelease(weapon);
-                return;
+                if (!sourcePylon.TryRelease(weapon))
+                    return false;
+
+                SelectedWeapon = weaponType;
+                return true;
             }
 
             if (_firingWeapon != weapon)
                 FireWeaponStop();
 
+            SelectedWeapon = weaponType;
             _firingWeapon = weapon;
             weapon.FireWeaponStart();
+            return true;
         }
 
         internal int GetAmmo(WeaponType weaponType)

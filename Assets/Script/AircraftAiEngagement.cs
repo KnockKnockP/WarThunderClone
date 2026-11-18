@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    [DefaultExecutionOrder(100)]
     internal sealed class AircraftAiEngagement : MonoBehaviour
     {
         //m
@@ -14,8 +13,40 @@ namespace WarThunderClone
         private WeaponEngagementCatalog _catalog;
         private readonly List<WeaponEngagementRanges> _availableRanges = new();
         private readonly Dictionary<RadarReflectionSource, AiTargetObservation> _observations = new();
+        private Aim7MScript _supportedMissile;
+        private Missile _lastLaunchedMissile;
+        private double _postLaunchCooldownUntil, _nextReleaseAttempt;
 
-        private void FixedUpdate() => controller.SetPursuitDestination(FindPursuitDestination());
+        private void FixedUpdate()
+        {
+            CollectObservations();
+            AircraftRadar radar = aircraft.Radar;
+            RadarReflectionSource supportedTarget = _supportedMissile != null ? _supportedMissile.IlluminationTarget : null;
+            if (supportedTarget != null &&
+                radar.AcquiredReturn?.Source == supportedTarget &&
+                radar.Transmitter.IsIlluminating)
+            {
+                controller.SetPursuitDestination(_observations.TryGetValue(supportedTarget, out AiTargetObservation supportObservation) ? supportObservation.Position : null);
+                return;
+            }
+
+            _supportedMissile = null;
+            _catalog.GetAvailableRanges(aircraft, _availableRanges);
+            if (!TryFindTarget(out RadarReflectionSource target, out AiTargetObservation observation))
+            {
+                controller.SetPursuitDestination(null);
+                if (radar.Mode == RadarMode.Stt)
+                    radar.BreakLock();
+                
+                return;
+            }
+
+            controller.SetPursuitDestination(observation.Position);
+            
+            double now = Time.fixedTimeAsDouble;
+            if (now >= _nextReleaseAttempt && (_lastLaunchedMissile == null || now >= _postLaunchCooldownUntil))
+                UpdateWeaponEmployment(target, observation);
+        }
 
         private void OnDisable() => controller.SetPursuitDestination(null);
 
@@ -25,31 +56,102 @@ namespace WarThunderClone
             enabled = true;
         }
 
-        private Vector3? FindPursuitDestination()
+        private bool TryFindTarget(out RadarReflectionSource target, out AiTargetObservation observation)
         {
-            _catalog.GetAvailableRanges(aircraft, _availableRanges);
-            if (_availableRanges.Count == 0)
-                return null;
-
-            float engagementRangeNmi = 0f;
-            foreach (WeaponEngagementRanges range in _availableRanges)
-                engagementRangeNmi = Mathf.Max(engagementRangeNmi, range.EngagementRangeNmi);
-
-            CollectObservations();
+            target = null;
+            observation = default;
+            
             Vector3 position = aircraft.transform.position;
-            Vector3? destination = null;
-            float rangeMetres = UnitConvertor.NauticalMilesToMetres(engagementRangeNmi), nearestDistanceSquared = rangeMetres * rangeMetres;
-            foreach (AiTargetObservation observation in _observations.Values)
+            float nearestDistanceNmi = float.PositiveInfinity;
+            foreach (KeyValuePair<RadarReflectionSource, AiTargetObservation> contact in _observations)
             {
-                float distanceSquared = (observation.Position - position).sqrMagnitude;
-                if (distanceSquared > nearestDistanceSquared)
+                float distanceNmi = UnitConvertor.MetresToNauticalMiles(Vector3.Distance(contact.Value.Position, position));
+                if (distanceNmi > nearestDistanceNmi || !CanEngage(contact.Key, distanceNmi))
                     continue;
 
-                nearestDistanceSquared = distanceSquared;
-                destination = observation.Position;
+                nearestDistanceNmi = distanceNmi;
+                target = contact.Key;
+                observation = contact.Value;
             }
 
-            return destination;
+            return target != null;
+        }
+
+        private bool CanEngage(RadarReflectionSource target, float distanceNmi)
+        {
+            foreach (WeaponEngagementRanges range in _availableRanges)
+                if (distanceNmi <= range.EngagementRangeNmi || (range.OverrideRanges &&
+                                                                distanceNmi <= range.EmploymentRangeNmi &&
+                                                                aircraft.GetNextWeapon(range.Weapon) is IrMissile missile &&
+                                                                missile.Seeker.IsTracking(target.transform)))
+                    return true;
+
+            return false;
+        }
+
+        private void UpdateWeaponEmployment(RadarReflectionSource target, AiTargetObservation observation)
+        {
+            float distanceNmi = UnitConvertor.MetresToNauticalMiles(Vector3.Distance(observation.Position, aircraft.transform.position));
+            (Aim7MScript Missile, float CooldownSeconds) sarh = default;
+            (DataLinkRadarMissile Missile, float CooldownSeconds) arh = default;
+            foreach (WeaponEngagementRanges range in _availableRanges)
+            {
+                if (distanceNmi > range.EmploymentRangeNmi)
+                    continue;
+
+                WeaponScript weapon = aircraft.GetNextWeapon(range.Weapon);
+                if (weapon is IrMissile missile)
+                {
+                    if ((range.OverrideRanges || distanceNmi <= range.EngagementRangeNmi) &&
+                        missile.Seeker.IsTracking(target.transform) &&
+                        TryRelease(missile, range.PostLaunchCooldownSeconds))
+                        return;
+                }
+                else if (distanceNmi <= range.EngagementRangeNmi)
+                {
+                    if (weapon is Aim7MScript sarhMissile)
+                        sarh = (sarhMissile, range.PostLaunchCooldownSeconds);
+                    else if (weapon is DataLinkRadarMissile arhMissile)
+                        arh = (arhMissile, range.PostLaunchCooldownSeconds);
+                }
+            }
+
+            AircraftRadar radar = aircraft.Radar;
+            if (radar.Mode == RadarMode.Stt)
+            {
+                if (sarh.Missile == null || radar.AcquiredReturn?.Source != target)
+                    radar.BreakLock();
+                else if (observation.RadarReturn.HasValue && TryRelease(sarh.Missile, sarh.CooldownSeconds))
+                    _supportedMissile = sarh.Missile;
+                return;
+            }
+
+            if (!observation.RadarReturn.HasValue || radar.Mode != RadarMode.Ltws)
+                return;
+
+            RadarReturn radarReturn = observation.RadarReturn.Value;
+            if (arh.Missile != null &&
+                radar.TrySelectReturn(radarReturn) &&
+                TryRelease(arh.Missile, arh.CooldownSeconds))
+                return;
+
+            if (sarh.Missile != null && radar.MissileLinks.Count == 0)
+                radar.TryAcquire(radarReturn);
+        }
+
+        private bool TryRelease(Missile missile, float cooldownSeconds)
+        {
+            double now = Time.fixedTimeAsDouble;
+            if (!aircraft.TryFireWeapon(missile.Weapon))
+            {
+                _nextReleaseAttempt = now + 1d;
+                return false;
+            }
+
+            _nextReleaseAttempt = now;
+            _lastLaunchedMissile = missile;
+            _postLaunchCooldownUntil = now + cooldownSeconds;
+            return true;
         }
 
         private void CollectObservations()
@@ -61,7 +163,9 @@ namespace WarThunderClone
                 foreach (RadarReturn radarReturn in radar.Returns)
                 {
                     RadarReflectionSource source = radarReturn.Source;
-                    if (source.isActiveAndEnabled && source.Iff == Iff.Blufor)
+                    if (source != null &&
+                        source.isActiveAndEnabled &&
+                        source.Iff == Iff.Blufor)
                         _observations[source] = new AiTargetObservation(radarReturn.Position, radarReturn);
                 }
 

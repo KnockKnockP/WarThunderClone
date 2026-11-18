@@ -92,11 +92,10 @@ namespace WarThunderClone
 
         internal void SetDestination(Vector3 position)
         {
-            _patrolWaypoints = null;
-            _pursuitDestination = null;
+            ClearDestination();
+            
             _destination = position;
             _hasDestination = true;
-            HasArrived = false;
         }
 
         internal void SetPursuitDestination(Vector3? position)

@@ -15,7 +15,7 @@ namespace WarThunderClone
             ranges.Clear();
             
             foreach (WeaponEngagementRanges entry in Weapons)
-                if (entry.EngagementRangeNmi > 0f &&
+                if ((entry.EngagementRangeNmi > 0f || entry.OverrideRanges) &&
                     entry.EmploymentRangeNmi > 0f &&
                     aircraft.GetAmmo(entry.Weapon) > 0)
                     ranges.Add(entry);
