@@ -198,24 +198,18 @@ namespace WarThunderClone
             int count = Random.Range(area.MinAircraftCount, area.MaxAircraftCount + 1);
             if (count == 0)
                 return;
-
-            Bounds bounds = area.Bounds;
-            float minimumAltitude = Mathf.Max(bounds.min.y, MinimumAircraftAltitude), maximumAltitude = Mathf.Min(bounds.max.y, MaximumAircraftAltitude);
-            if (minimumAltitude > maximumAltitude)
-                return;
-
+            
             List<AircraftScript> prefabs = new();
             foreach (AircraftSlot slot in enemyAircraft)
-                if (slot.Prefab != null && area.AllowsAircraft(slot.Aircraft))
+                if (area.AllowsAircraft(slot.Aircraft))
                     prefabs.Add(slot.Prefab);
-            if (prefabs.Count == 0)
-                return;
 
             Transform aircraftRoot = new GameObject(area.name + " Aircraft").transform;
+            Bounds bounds = area.Bounds;
             for (int i = 0; i < count; i++)
             {
                 Vector3 position = new(Random.Range(bounds.min.x, bounds.max.x),
-                                       Random.Range(minimumAltitude, maximumAltitude),
+                                       Random.Range(MinimumAircraftAltitude, MaximumAircraftAltitude),
                                        Random.Range(bounds.min.z, bounds.max.z));
                 Quaternion rotation = Quaternion.Euler(0f,
                                                        Random.Range(0f, 360f),

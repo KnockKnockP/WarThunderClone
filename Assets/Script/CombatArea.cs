@@ -8,9 +8,9 @@ namespace WarThunderClone
         [Header("Area"), SerializeField] private Bounds bounds = new(new Vector3(0f,
                                                                                  5000f,
                                                                                  0f),
-                                                                  new Vector3(50000f,
-                                                                              10000f,
-                                                                              50000f));
+                                                                 new Vector3(50000f,
+                                                                             10000f,
+                                                                             50000f));
         internal Bounds Bounds => bounds;
 
         [Header("Aircraft"), Min(0), SerializeField] private int minAircraftCount = 0, maxAircraftCount = 0;
@@ -27,13 +27,7 @@ namespace WarThunderClone
         
         [Range(0f, 1f), SerializeField] private float dummyAaaTargetBias = 0f;
         internal float DummyAaaTargetBias => dummyAaaTargetBias;
-
-        private void OnValidate()
-        {
-            maxAircraftCount = Mathf.Max(minAircraftCount, maxAircraftCount);
-            maxDummyAaaCount = Mathf.Max(minDummyAaaCount, maxDummyAaaCount);
-        }
-
+        
         internal bool AllowsAircraft(AircraftType aircraft) => (aircraftTypes & (AircraftTypeMask)(1 << (int)aircraft)) != 0;
     }
 }
