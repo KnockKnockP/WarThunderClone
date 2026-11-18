@@ -234,6 +234,7 @@ namespace WarThunderClone
                     Throttle = 1f
                 });
                 aircraft.GetComponent<AircraftAiController>().StartPatrol(area.GetRandomPatrolLegLength());
+                aircraft.GetComponent<AircraftAiEngagement>().Initialize(WeaponEngagements);
             }
         }
 

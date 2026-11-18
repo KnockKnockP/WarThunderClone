@@ -3,16 +3,58 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
+    [DefaultExecutionOrder(100)]
     internal sealed class AircraftAiEngagement : MonoBehaviour
     {
         //m
         private const float ProximityRange = 9260f;
 
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
+        [SerializeField] private AircraftAiController controller = null;
+        private WeaponEngagementCatalog _catalog;
+        private readonly List<WeaponEngagementRanges> _availableRanges = new();
+        private readonly Dictionary<RadarReflectionSource, AiTargetObservation> _observations = new();
 
-        internal void CollectObservations(Dictionary<RadarReflectionSource, AiTargetObservation> observations)
+        private void FixedUpdate() => controller.SetPursuitDestination(FindPursuitDestination());
+
+        private void OnDisable() => controller.SetPursuitDestination(null);
+
+        internal void Initialize(WeaponEngagementCatalog catalog)
         {
-            observations.Clear();
+            _catalog = catalog;
+            enabled = true;
+        }
+
+        private Vector3? FindPursuitDestination()
+        {
+            _catalog.GetAvailableRanges(aircraft, _availableRanges);
+            if (_availableRanges.Count == 0)
+                return null;
+
+            float engagementRangeNmi = 0f;
+            foreach (WeaponEngagementRanges range in _availableRanges)
+                engagementRangeNmi = Mathf.Max(engagementRangeNmi, range.EngagementRangeNmi);
+
+            CollectObservations();
+            Vector3 position = aircraft.transform.position;
+            Vector3? destination = null;
+            float rangeMetres = UnitConvertor.NauticalMilesToMetres(engagementRangeNmi), nearestDistanceSquared = rangeMetres * rangeMetres;
+            foreach (AiTargetObservation observation in _observations.Values)
+            {
+                float distanceSquared = (observation.Position - position).sqrMagnitude;
+                if (distanceSquared > nearestDistanceSquared)
+                    continue;
+
+                nearestDistanceSquared = distanceSquared;
+                destination = observation.Position;
+            }
+
+            return destination;
+        }
+
+        private void CollectObservations()
+        {
+            _observations.Clear();
 
             AircraftRadar radar = aircraft.Radar;
             if (radar.isActiveAndEnabled)
@@ -20,7 +62,7 @@ namespace WarThunderClone
                 {
                     RadarReflectionSource source = radarReturn.Source;
                     if (source.isActiveAndEnabled && source.Iff == Iff.Blufor)
-                        observations[source] = new AiTargetObservation(radarReturn.Position, radarReturn);
+                        _observations[source] = new AiTargetObservation(radarReturn.Position, radarReturn);
                 }
 
             Vector3 position = aircraft.transform.position;
@@ -33,8 +75,8 @@ namespace WarThunderClone
                 if ((sourcePosition - position).sqrMagnitude > ProximityRange * ProximityRange)
                     continue;
 
-                observations.TryGetValue(source, out AiTargetObservation observation);
-                observations[source] = new AiTargetObservation(sourcePosition, observation.RadarReturn);
+                _observations.TryGetValue(source, out AiTargetObservation observation);
+                _observations[source] = new AiTargetObservation(sourcePosition, observation.RadarReturn);
             }
         }
     }

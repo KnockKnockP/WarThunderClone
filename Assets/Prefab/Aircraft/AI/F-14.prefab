@@ -116,9 +116,10 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4296772500772768849}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0efcf2a898c94609a54ac98d0cf57814, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiEngagement
   aircraft: {fileID: 80648706472406512}
+  controller: {fileID: 4637431937359332095}

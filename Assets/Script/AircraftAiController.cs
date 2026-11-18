@@ -14,18 +14,20 @@ namespace WarThunderClone
         //degrees
         [Min(1f), SerializeField] private float fullRollAngle = 45f;
         private Vector3 _destination;
-        internal bool HasDestination { get; private set; }
-        internal bool HasArrived { get; private set; }
+        private bool _hasDestination;
+        private Vector3? _pursuitDestination;
         private Vector3[] _patrolWaypoints;
         private int _patrolWaypointIndex;
+        internal bool HasDestination => _hasDestination || _pursuitDestination.HasValue;
+        internal bool HasArrived { get; private set; }
 
         private void FixedUpdate()
         {
             if (!HasDestination)
                 return;
 
-            Vector3 toDestination = _destination - rigidbody.position;
-            if (toDestination.sqrMagnitude <= arrivalRadius * arrivalRadius)
+            Vector3 toDestination = (_pursuitDestination ?? _destination) - rigidbody.position;
+            if (!_pursuitDestination.HasValue && toDestination.sqrMagnitude <= arrivalRadius * arrivalRadius)
             {
                 if (_patrolWaypoints == null)
                 {
@@ -91,15 +93,23 @@ namespace WarThunderClone
         internal void SetDestination(Vector3 position)
         {
             _patrolWaypoints = null;
+            _pursuitDestination = null;
             _destination = position;
-            HasDestination = true;
+            _hasDestination = true;
             HasArrived = false;
+        }
+
+        internal void SetPursuitDestination(Vector3? position)
+        {
+            _pursuitDestination = position;
+            HasArrived = HasArrived && !position.HasValue;
         }
 
         internal void ClearDestination()
         {
             _patrolWaypoints = null;
-            HasDestination = false;
+            _pursuitDestination = null;
+            _hasDestination = false;
             HasArrived = false;
             aircraft.Controls.Stick = Vector3.zero;
         }
