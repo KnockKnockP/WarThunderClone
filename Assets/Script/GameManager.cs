@@ -226,6 +226,7 @@ namespace WarThunderClone
                     Velocity = rotation * Vector3.forward * initialSpeed,
                     Throttle = 1f
                 });
+                aircraft.GetComponent<AircraftAiController>().StartRacetrack(area.GetRandomPatrolLegLength());
             }
         }
 

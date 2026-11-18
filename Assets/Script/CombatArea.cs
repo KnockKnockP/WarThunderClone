@@ -17,6 +17,8 @@ namespace WarThunderClone
         internal int MinAircraftCount => minAircraftCount;
         internal int MaxAircraftCount => maxAircraftCount;
         [SerializeField] private AircraftTypeMask aircraftTypes = AircraftTypeMask.F_14 | AircraftTypeMask.MiG_29;
+
+        [Header("Patrol"), Min(1f), SerializeField] private float minPatrolLegNmi = 4f, maxPatrolLegNmi = 8f;
         
         [Header("Ground"), Min(0), SerializeField] private int minDummyAaaCount = 0, maxDummyAaaCount = 0;
         internal int MinDummyAaaCount => minDummyAaaCount;
@@ -27,7 +29,9 @@ namespace WarThunderClone
         
         [Range(0f, 1f), SerializeField] private float dummyAaaTargetBias = 0f;
         internal float DummyAaaTargetBias => dummyAaaTargetBias;
-        
+
         internal bool AllowsAircraft(AircraftType aircraft) => (aircraftTypes & (AircraftTypeMask)(1 << (int)aircraft)) != 0;
+
+        internal float GetRandomPatrolLegLength() => UnitConvertor.NauticalMilesToMetres(Random.Range(minPatrolLegNmi, maxPatrolLegNmi));
     }
 }

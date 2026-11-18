@@ -14,6 +14,8 @@ namespace WarThunderClone
 
         internal static float MetresToNauticalMiles(float metres) => metres / 1852f;
 
+        internal static float NauticalMilesToMetres(float nauticalMiles) => nauticalMiles * 1852f;
+
         internal static double FromDecibels(double decibels) => Math.Pow(10d, decibels / 10d);
 
         internal static double ToDecibels(double ratio) => ratio > 0d ? 10d * Math.Log10(ratio) : double.NegativeInfinity;

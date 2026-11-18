@@ -206,8 +206,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57a62f878cc000e4aa5c619b24326f59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RocketMotor
+  rigidbody: {fileID: 0}
   burnTime: 5.23
+  sustainTime: 0
+  ignitionDelay: 0
   thrust: 11832
+  sustainThrust: 0
+  nozzleExitArea: 0
+  referencePressure: 101325
+  fuelMass: 0
+  sustainFuelMass: 0
 --- !u!114 &1785201590994045384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5009,13 +5017,12 @@ MonoBehaviour:
   irBand: 1
   minimumIntensity: 0.00000035
   atmosphericExtinction: 0.1
-  trackingResponseTime: 0.05
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
-  debugDistance: 10
-  drawInGameView: 1
-  debugLineWidth: 0.05
+  useFovGatingIrccm: 0
+  postLaunchFov: 0.75
+  trackingResponseTime: 0.05
 --- !u!1 &7487978963144163646
 GameObject:
   m_ObjectHideFlags: 0
@@ -5272,7 +5279,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -5289,7 +5296,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 3
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:

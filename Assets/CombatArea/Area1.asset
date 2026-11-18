@@ -18,6 +18,8 @@ MonoBehaviour:
   minAircraftCount: 1
   maxAircraftCount: 3
   aircraftTypes: 3
+  minPatrolLegNmi: 4
+  maxPatrolLegNmi: 8
   minDummyAaaCount: 0
   maxDummyAaaCount: 0
   targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}

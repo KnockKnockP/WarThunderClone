@@ -4,6 +4,10 @@ namespace WarThunderClone
 {
     internal sealed class AircraftAiController : MonoBehaviour
     {
+        //m (3 nmi)
+        private const float TurnRadius = 5556f;
+        private const int TurnSegments = 4;
+
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private Rigidbody rigidbody = null;
 
@@ -16,6 +20,8 @@ namespace WarThunderClone
         private Vector3 _destination;
         internal bool HasDestination { get; private set; }
         internal bool HasArrived { get; private set; }
+        private Vector3[] _patrolWaypoints;
+        private int _patrolWaypointIndex;
 
         private void FixedUpdate()
         {
@@ -25,9 +31,16 @@ namespace WarThunderClone
             Vector3 toDestination = _destination - rigidbody.position;
             if (toDestination.sqrMagnitude <= arrivalRadius * arrivalRadius)
             {
-                ClearDestination();
-                HasArrived = true;
-                return;
+                if (_patrolWaypoints == null)
+                {
+                    ClearDestination();
+                    HasArrived = true;
+                    return;
+                }
+
+                _patrolWaypointIndex = (_patrolWaypointIndex + 1) % _patrolWaypoints.Length;
+                _destination = _patrolWaypoints[_patrolWaypointIndex];
+                toDestination = _destination - rigidbody.position;
             }
 
             Quaternion rotation = rigidbody.rotation;
@@ -61,8 +74,31 @@ namespace WarThunderClone
 
         private void OnDisable() => ClearDestination();
 
+        internal void StartRacetrack(float legLength)
+        {
+            Vector3 start = rigidbody.position,
+                    end = start + rigidbody.rotation * Vector3.forward * legLength,
+                    turnOffset = rigidbody.rotation * Vector3.right * TurnRadius,
+                    outboundTurnCenter = end + turnOffset,
+                    inboundTurnCenter = start + turnOffset;
+
+            SetDestination(end);
+            _patrolWaypoints = new Vector3[2 * (TurnSegments + 1)];
+            _patrolWaypointIndex = 0;
+            _patrolWaypoints[0] = end;
+            _patrolWaypoints[TurnSegments + 1] = start + 2f * turnOffset;
+
+            for (int i = 1; i <= TurnSegments; i++)
+            {
+                Vector3 radius = Quaternion.AngleAxis(180f * i / TurnSegments, Vector3.up) * turnOffset;
+                _patrolWaypoints[i] = outboundTurnCenter - radius;
+                _patrolWaypoints[TurnSegments + 1 + i] = inboundTurnCenter + radius;
+            }
+        }
+
         internal void SetDestination(Vector3 position)
         {
+            _patrolWaypoints = null;
             _destination = position;
             HasDestination = true;
             HasArrived = false;
@@ -70,6 +106,7 @@ namespace WarThunderClone
 
         internal void ClearDestination()
         {
+            _patrolWaypoints = null;
             HasDestination = false;
             HasArrived = false;
             aircraft.Controls.Stick = Vector3.zero;
