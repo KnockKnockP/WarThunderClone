@@ -22,6 +22,7 @@ namespace WarThunderClone
         protected Vector3 TargetVelocity { get; private set; }
         //m
         protected Vector3 PredictedTargetPosition => TargetReturn.Value.Position + TargetVelocity * (float)Math.Min(TargetAge, targetMemoryTime);
+        protected virtual Vector3 MidcourseAimPosition => PredictedTargetPosition;
 
         protected virtual void OnDisable()
         {
@@ -62,7 +63,7 @@ namespace WarThunderClone
             if (!HasTargetMemory)
                 return;
 
-            Vector3 offset = PredictedTargetPosition - transform.position;
+            Vector3 offset = MidcourseAimPosition - transform.position;
             if (offset.sqrMagnitude < 1f)
                 return;
 

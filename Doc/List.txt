@@ -2,7 +2,9 @@ Chaff
 F-14 Chaff
 Notching
 
+Flare/Chaff UI
 Reload
+Reload UI
 
 MiG-29 Chaff
 MiG-29 FAB-250

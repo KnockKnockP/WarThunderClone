@@ -20,6 +20,8 @@ namespace WarThunderClone
         [SerializeField] private AircraftSlot[] additionalAircraft = null;
         //m/s
         [Min(0f), SerializeField] private float initialSpeed = 200f;
+        //s
+        [Min(0f), SerializeField] private float manualSwitchCooldown = 5f;
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
         private AircraftCamera _aircraftCamera;
@@ -27,6 +29,7 @@ namespace WarThunderClone
         private readonly Dictionary<AircraftType, AircraftScript> _aircraft = new();
         private AircraftType _currentAircraftType = AircraftType.F_14;
         private AircraftType? _requestedAircraft;
+        private double _nextManualSwitchTime;
         internal Rigidbody PlayerRigidbody { get; private set; }
 
         [Header("Area"), SerializeField] private GameObject dummyAaaPrefab = null;
@@ -100,7 +103,8 @@ namespace WarThunderClone
 
             AircraftType aircraftType = _requestedAircraft.Value;
             _requestedAircraft = null;
-            SwitchAircraft(aircraftType);
+            if (TrySwitchAircraft(aircraftType))
+                _nextManualSwitchTime = Time.fixedTimeAsDouble + manualSwitchCooldown;
         }
 
         private void Update()
@@ -250,11 +254,12 @@ namespace WarThunderClone
             }
         }
 
-        private void SwitchAircraft(AircraftType aircraftType)
+        private bool TrySwitchAircraft(AircraftType aircraftType)
         {
-            AircraftScript next = _aircraft[aircraftType];
-            if (next == _spawnedAircraft || next.IsDestroyed)
-                return;
+            if (!_aircraft.TryGetValue(aircraftType, out AircraftScript next) ||
+                next == _spawnedAircraft ||
+                next.IsDestroyed)
+                return false;
 
             FlightState flightState = _spawnedAircraft.CaptureFlightState();
             AircraftInput previousInput = _spawnedPlayer.GetComponent<AircraftInput>();
@@ -282,6 +287,7 @@ namespace WarThunderClone
 
             next.GetComponent<AircraftPlayerUi>().SetVisible(true);
             _aircraftCamera.SetTarget(next.transform);
+            return true;
         }
 
         private void SwitchDestroyedAircraft()
@@ -290,11 +296,8 @@ namespace WarThunderClone
             for (int offset = 1; offset < AircraftOrder.Length; offset++)
             {
                 AircraftType type = AircraftOrder[(currentIndex + offset) % AircraftOrder.Length];
-                if (!_aircraft.TryGetValue(type, out AircraftScript aircraft) || aircraft.IsDestroyed)
-                    continue;
-
-                SwitchAircraft(type);
-                return;
+                if (TrySwitchAircraft(type))
+                    return;
             }
 
             EndGame("You Lose");
@@ -324,7 +327,9 @@ namespace WarThunderClone
 
         private void RequestAircraftSwitch(AircraftType aircraft)
         {
-            if (_aircraft.TryGetValue(aircraft, out AircraftScript available) && !available.IsDestroyed)
+            if (Time.timeAsDouble >= _nextManualSwitchTime &&
+                _aircraft.TryGetValue(aircraft, out AircraftScript available) &&
+                !available.IsDestroyed)
                 _requestedAircraft = aircraft;
         }
 

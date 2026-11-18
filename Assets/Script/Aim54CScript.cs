@@ -10,9 +10,30 @@ namespace WarThunderClone
         private bool SeekerActive { get; set; }
         private bool Terminal { get; set; }
 
+        //m
+        [Header("Loft"), Min(0f), SerializeField] private float loftHeight = 18288f, fullLoftRange = 55560f;
+
         protected override RadarTransmitter SeekerTransmitter => activeTransmitter;
         protected override bool OwnsSeekerTransmitter => true;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
+
+        protected override Vector3 MidcourseAimPosition
+        {
+            get
+            {
+                Vector3 position = PredictedTargetPosition;
+                if (SeekerActive)
+                    return position;
+
+                float blend = Mathf.InverseLerp(activeRange,
+                                                fullLoftRange,
+                                                Vector3.Distance(position, transform.position));
+                position.y += Mathf.SmoothStep(0f,
+                                               loftHeight,
+                                               blend);
+                return position;
+            }
+        }
 
         internal override float TimeToPitbull
         {
