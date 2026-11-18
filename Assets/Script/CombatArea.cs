@@ -37,6 +37,18 @@ namespace WarThunderClone
 
         internal bool AllowsAircraft(AircraftType aircraft) => (aircraftTypes & (AircraftTypeMask)(1 << (int)aircraft)) != 0;
 
+        internal AircraftLoadoutDefinition GetAiLoadout(AircraftType aircraft)
+        {
+            foreach (AircraftToLoadout entry in AILoadouts)
+            {
+                AircraftLoadoutDefinition loadout = entry.Loadout;
+                if (entry.Aircraft == aircraft && loadout.Aircraft == aircraft)
+                    return loadout;
+            }
+
+            return null;
+        }
+
         internal float GetRandomPatrolLegLength() => UnitConvertor.NauticalMilesToMetres(Random.Range(minPatrolLegNmi, maxPatrolLegNmi));
     }
 }

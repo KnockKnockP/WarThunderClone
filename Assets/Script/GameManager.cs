@@ -30,6 +30,8 @@ namespace WarThunderClone
         [Header("Area"), SerializeField] private GameObject dummyAaaPrefab = null;
         [SerializeField] private CombatArea[] areas = null;
         [SerializeField] private AircraftSlot[] enemyAircraft = Array.Empty<AircraftSlot>();
+        [SerializeField] private WeaponEngagementCatalog weaponEngagementCatalog = null;
+        internal WeaponEngagementCatalog WeaponEngagements => weaponEngagementCatalog;
         private readonly List<TargetScript> _spawnedTargets = new();
 
         [Header("Result UI"), SerializeField] private GameObject resultPanel = null;
@@ -199,12 +201,15 @@ namespace WarThunderClone
             if (count == 0)
                 return;
             
-            List<AircraftScript> prefabs = new();
+            List<AircraftSlot> candidates = new();
             foreach (AircraftSlot slot in enemyAircraft)
                 if (area.AllowsAircraft(slot.Aircraft))
-                    prefabs.Add(slot.Prefab);
+                    candidates.Add(slot);
 
-            Transform aircraftRoot = new GameObject(area.name + " Aircraft").transform;
+            if (candidates.Count == 0)
+                return;
+
+            Transform aircraftRoot = new GameObject($"{area.name} AI").transform;
             Bounds bounds = area.Bounds;
             for (int i = 0; i < count; i++)
             {
@@ -214,11 +219,13 @@ namespace WarThunderClone
                 Quaternion rotation = Quaternion.Euler(0f,
                                                        Random.Range(0f, 360f),
                                                        0f);
-                AircraftScript aircraft = Instantiate(prefabs[Random.Range(0, prefabs.Count)],
+                AircraftSlot slot = candidates[Random.Range(0, candidates.Count)];
+                AircraftScript aircraft = Instantiate(slot.Prefab,
                                                       position,
                                                       rotation,
                                                       aircraftRoot);
                 aircraft.GetComponent<RadarReflectionSource>().Iff = Iff.Redfor;
+                aircraft.InitializeLoadout(area.GetAiLoadout(slot.Aircraft));
                 aircraft.ApplyFlightState(new FlightState
                 {
                     Position = position,

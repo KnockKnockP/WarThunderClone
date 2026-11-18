@@ -9,5 +9,16 @@ namespace WarThunderClone
     {
         [SerializeField] private WeaponEngagementRanges[] weapons = Array.Empty<WeaponEngagementRanges>();
         internal IReadOnlyList<WeaponEngagementRanges> Weapons => weapons;
+
+        internal void GetAvailableRanges(AircraftScript aircraft, List<WeaponEngagementRanges> ranges)
+        {
+            ranges.Clear();
+            
+            foreach (WeaponEngagementRanges entry in Weapons)
+                if (entry.EngagementRangeNmi > 0f &&
+                    entry.EmploymentRangeNmi > 0f &&
+                    aircraft.GetAmmo(entry.Weapon) > 0)
+                    ranges.Add(entry);
+        }
     }
 }

@@ -350,6 +350,7 @@ MonoBehaviour:
     prefab: {fileID: 80648706472406512, guid: e4ad7f07813dc7242a2ba24c9f267922, type: 3}
   - aircraft: 1
     prefab: {fileID: 7561300167519186115, guid: 4026db4309b11e443b061bb5f97f1b42, type: 3}
+  weaponEngagementCatalog: {fileID: 11400000, guid: 79afb540b2ca48cab51c3c05c754484b, type: 2}
   resultPanel: {fileID: 2000000000}
   resultText: {fileID: 2000000013}
 --- !u!114 &168458127

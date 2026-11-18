@@ -16,12 +16,16 @@ MonoBehaviour:
   - weapon: 2
     engagementRangeNmi: 5
     employmentRangeNmi: 2
+    overrideRanges: 1
   - weapon: 5
     engagementRangeNmi: 5
     employmentRangeNmi: 2
+    overrideRanges: 1
   - weapon: 6
     engagementRangeNmi: 30
     employmentRangeNmi: 15
+    overrideRanges: 0
   - weapon: 7
     engagementRangeNmi: 50
     employmentRangeNmi: 30
+    overrideRanges: 0

@@ -20,8 +20,8 @@ MonoBehaviour:
   aircraftTypes: 3
   aiLoadouts:
   - aircraft: 0
-    loadout: {fileID: 11400000, guid: f0145d560e074bc44836e7756ff9e05f, type: 2}
-  - aircraft: 0
+    loadout: {fileID: 11400000, guid: 362989a5af2668c41abf16e4bbd7401e, type: 2}
+  - aircraft: 1
     loadout: {fileID: 11400000, guid: 69ef92bb8af043678847d4cac8373f2e, type: 2}
   minPatrolLegNmi: 4
   maxPatrolLegNmi: 8

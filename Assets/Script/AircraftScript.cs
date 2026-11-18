@@ -312,7 +312,7 @@ namespace WarThunderClone
             weapon.FireWeaponStart();
         }
 
-        private int GetAmmo(WeaponType weaponType)
+        internal int GetAmmo(WeaponType weaponType)
         {
             int ammo = 0;
             foreach (WeaponScript weapon in weapons)
