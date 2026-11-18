@@ -67,6 +67,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1600544458037731291, guid: 3115dd340bdc9ae4c836f4ae6820b435, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4637431937359332095}
+    - targetCorrespondingSourceObject: {fileID: 1600544458037731291, guid: 3115dd340bdc9ae4c836f4ae6820b435, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4901972810541473320}
   m_SourcePrefab: {fileID: 100100000, guid: 3115dd340bdc9ae4c836f4ae6820b435, type: 3}
 --- !u!114 &80648706472406512 stripped
 MonoBehaviour:
@@ -106,3 +109,16 @@ Rigidbody:
   m_CorrespondingSourceObject: {fileID: 1342155733234267757, guid: 3115dd340bdc9ae4c836f4ae6820b435, type: 3}
   m_PrefabInstance: {fileID: 3285223536850195338}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4901972810541473320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4296772500772768849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0efcf2a898c94609a54ac98d0cf57814, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiEngagement
+  aircraft: {fileID: 80648706472406512}
