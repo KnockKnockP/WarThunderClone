@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace WarThunderClone
 {
@@ -13,7 +14,8 @@ namespace WarThunderClone
 
         [Header("Effects"), SerializeField] private ParticleSystem motorPlume = null;
         [SerializeField] private ParticleSystem smokeTrail = null;
-        [Min(0.1f), SerializeField] private float plumeSize = 1.8f, trailSize = 2.5f;
+        [FormerlySerializedAs("plumeSizeMultiplier"), Min(0.1f), SerializeField] private float plumeSize = 1.8f;
+        [FormerlySerializedAs("trailSizeMultiplier"), Min(0.1f), SerializeField] private float trailSize = 2.5f;
         private bool _motorEffectsActive;
         private Transform _smokeOrigin;
 
