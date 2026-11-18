@@ -11,8 +11,7 @@ namespace WarThunderClone
 
         [SerializeField] private string code;
         [SerializeField] private RwrThreatDomain domain;
-        [SerializeField] private bool detectTracking;
-        [SerializeField] private bool warnOnActiveSeeker;
+        [SerializeField] private bool detectTracking, warnOnActiveSeeker;
 
         internal RwrEmitterDefinition(RadarFamily family,
                                       string code,
@@ -31,6 +30,7 @@ namespace WarThunderClone
         {
             RwrThreatState state = emissionState switch
             {
+                RadarEmissionState.MissileIllumination when detectTracking => RwrThreatState.Launch,
                 RadarEmissionState.Search or RadarEmissionState.Track or RadarEmissionState.Illuminate when warnOnActiveSeeker => RwrThreatState.Launch,
                 RadarEmissionState.Track or RadarEmissionState.Illuminate when detectTracking => RwrThreatState.Track,
                 _ => RwrThreatState.Search

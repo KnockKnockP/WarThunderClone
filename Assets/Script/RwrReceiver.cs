@@ -32,7 +32,9 @@ namespace WarThunderClone
             _expiredEmitters.Clear();
         }
 
-        internal void ReceiveEmission(RadarTransmitter transmitter, double transmitGain)
+        internal void ReceiveEmission(RadarTransmitter transmitter,
+                                      double transmitGain,
+                                      bool supportsMissile = false)
         {
             if (!TryGetDirection(transmitter.Position,
                                  out float bearing,
@@ -57,9 +59,11 @@ namespace WarThunderClone
                 _contacts.Add(transmitter, contact);
             }
 
-            RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Family, transmitter.State) : RwrThreatAssessment.Unknown;
+            RadarEmissionState emissionState = supportsMissile ? RadarEmissionState.MissileIllumination : transmitter.State;
+            RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Family, emissionState) : RwrThreatAssessment.Unknown;
             contact.Update(new Vector2(bearing, elevation),
                            power,
+                           emissionState,
                            assessment);
         }
 

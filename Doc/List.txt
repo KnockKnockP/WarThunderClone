@@ -1,4 +1,3 @@
-AI Patrol
 Chaff
 F-14 Chaff
 Notching

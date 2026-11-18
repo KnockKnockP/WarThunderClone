@@ -13,6 +13,7 @@ namespace WarThunderClone
 
         [Header("Effects"), SerializeField] private ParticleSystem motorPlume = null;
         [SerializeField] private ParticleSystem smokeTrail = null;
+        [Min(0.1f), SerializeField] private float plumeSize = 1.8f, trailSize = 2.5f;
         private bool _motorEffectsActive;
         private Transform _smokeOrigin;
 
@@ -27,7 +28,21 @@ namespace WarThunderClone
                 particles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
 
-        private void Awake() => UpdateMotorIrSource();
+        private static void ScaleParticles(ParticleSystem particles, float multiplier)
+        {
+            if (particles == null)
+                return;
+
+            ParticleSystem.MainModule settings = particles.main;
+            settings.startSizeMultiplier *= multiplier;
+        }
+
+        private void Awake()
+        {
+            UpdateMotorIrSource();
+            ScaleParticles(motorPlume, plumeSize);
+            ScaleParticles(smokeTrail, trailSize);
+        }
 
         private void FixedUpdate()
         {

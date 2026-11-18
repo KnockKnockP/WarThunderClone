@@ -96,6 +96,7 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float dataLinkInterval = 0.2f;
         internal float DataLinkInterval => dataLinkInterval;
         private readonly List<RadarMissileLink> _missileLinks = new();
+        private readonly List<SemiActiveRadarMissile> _semiActiveMissiles = new();
         private int _missileNumber;
         internal int DataLinkGeneration { get; private set; }
         internal IReadOnlyList<RadarMissileLink> MissileLinks => _missileLinks;
@@ -108,6 +109,7 @@ namespace WarThunderClone
 
         private void OnDisable()
         {
+            _semiActiveMissiles.Clear();
             transmitter.State = RadarEmissionState.Off;
             _gimbalAngles = Vector2.zero;
             receiver.transform.rotation = AntennaRotation;
@@ -126,7 +128,7 @@ namespace WarThunderClone
                 _trackElapsed += Time.fixedDeltaTime;
 
             UpdateGimbal();
-            transmitter.SimulateIllumination(receiver.Owner);
+            transmitter.SimulateIllumination(receiver.Owner, GetSemiActiveLaunchTarget());
             receiver.Simulate(transmitter, iffToScanFor);
             UpdateMissileLinks();
             
@@ -201,6 +203,22 @@ namespace WarThunderClone
             _missileLinks.Add(new RadarMissileLink(missile,
                                                    source,
                                                    ++_missileNumber));
+        }
+
+        internal void AddSemiActiveMissile(SemiActiveRadarMissile missile) => _semiActiveMissiles.Add(missile);
+
+        private RadarReflectionSource GetSemiActiveLaunchTarget()
+        {
+            _semiActiveMissiles.RemoveAll(missile => missile == null || missile.IlluminationTarget == null);
+            if (Mode != RadarMode.Stt)
+                return null;
+
+            RadarReflectionSource target = AcquiredReturn.Value.Source;
+            foreach (SemiActiveRadarMissile missile in _semiActiveMissiles)
+                if (missile.IlluminationTarget == target)
+                    return target;
+
+            return null;
         }
 
         internal void UnregisterMissile(RadarMissile missile)

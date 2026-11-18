@@ -5,6 +5,7 @@ namespace WarThunderClone
         Off,
         Search,
         Track,
-        Illuminate
+        Illuminate,
+        MissileIllumination
     }
 }

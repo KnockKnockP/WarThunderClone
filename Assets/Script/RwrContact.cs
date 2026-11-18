@@ -17,11 +17,12 @@ namespace WarThunderClone
 
         internal void Update(Vector2 direction,
                              double receivedPower,
+                             RadarEmissionState emissionState,
                              RwrThreatAssessment assessment)
         {
             Family = Transmitter.Family;
             Band = Transmitter.Band;
-            EmissionState = Transmitter.State;
+            EmissionState = emissionState;
             Assessment = assessment;
             Direction = direction;
             ReceivedPower = receivedPower;

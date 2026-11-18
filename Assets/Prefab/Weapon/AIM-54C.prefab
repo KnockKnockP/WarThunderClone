@@ -4761,16 +4761,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63de1eb09b134f9fb630d179e649310e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
   _rigidbody: {fileID: 3812260510552490151}
   fov: 18
-  antennaGainDb: 20.506457
+  antennaGainDb: 20.506456
   maximumRange: 25000
-  systemLossDb: 2.89792308
+  systemLossDb: 2.897923
   noiseTemperature: 600
   minimumSignalToNoiseRatioDb: 13
-  pulseDuration: 2e-06
+  pulseDuration: 0.000002
   pulseCount: 4096
   blockingMask:
     serializedVersion: 2
@@ -4785,11 +4785,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1604eed5427418fa861197df6d43662, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarTransmitter
   family: 3
   fov: 12
-  antennaGainDb: 24.0282822
+  antennaGainDb: 24.028282
   transmitPower: 100
   wavelength: 0.03
   blockingMask:
@@ -4839,21 +4839,21 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
   swir:
     minimum: 0
-    maximum: 1968.57345
+    maximum: 1968.5735
     frontMinimumMultiplier: 0.02
     aspectExponent: 2
   mwir:
     minimum: 0
-    maximum: 428.983086
+    maximum: 428.9831
     frontMinimumMultiplier: 0.1
     aspectExponent: 1
   lwir:
     minimum: 0
-    maximum: 39.360212
+    maximum: 39.36021
     frontMinimumMultiplier: 0.3
     aspectExponent: 1
 --- !u!1 &7807181887414626126
@@ -7251,15 +7251,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43c57906ace14f745902e5e273297d41, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 3812260510552490151}
-  referenceArea: 0.114009183
-  liftSlope: 12.5428493
-  sideSlope: 12.5428493
-  maximumLiftCoefficient: 5.47285045
-  zeroLiftDrag: 0.356988788
-  inducedDrag: 0.0323132232
+  referenceArea: 0.11400919
+  liftSlope: 12.54285
+  sideSlope: 12.54285
+  maximumLiftCoefficient: 5.4728503
+  zeroLiftDrag: 0.3569888
+  inducedDrag: 0.032313224
   dragRise:
     serializedVersion: 2
     m_Curve:
@@ -7276,87 +7276,87 @@ MonoBehaviour:
       time: 0.6
       value: 1
       inSlope: 0
-      outSlope: 0.405405405
+      outSlope: 0.4054054
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 0.8
-      value: 1.08108108
-      inSlope: 0.405405405
-      outSlope: 8.37837838
+      value: 1.081081
+      inSlope: 0.4054054
+      outSlope: 8.378378
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1
-      value: 2.75675676
-      inSlope: 8.37837838
-      outSlope: -1.62162162
+      value: 2.7567568
+      inSlope: 8.378378
+      outSlope: -1.6216216
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1.2
-      value: 2.43243243
-      inSlope: -1.62162162
-      outSlope: -1.35135135
+      value: 2.4324324
+      inSlope: -1.6216216
+      outSlope: -1.3513514
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1.5
-      value: 2.02702703
-      inSlope: -1.35135135
-      outSlope: -0.810810811
+      value: 2.0270271
+      inSlope: -1.3513514
+      outSlope: -0.8108108
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 2
-      value: 1.62162162
-      inSlope: -0.810810811
-      outSlope: -0.324324324
+      value: 1.6216216
+      inSlope: -0.8108108
+      outSlope: -0.3243243
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 3
-      value: 1.2972973
-      inSlope: -0.324324324
-      outSlope: -0.135135135
+      value: 1.2972974
+      inSlope: -0.3243243
+      outSlope: -0.13513513
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 4
-      value: 1.16216216
-      inSlope: -0.135135135
-      outSlope: -0.0810810811
+      value: 1.1621622
+      inSlope: -0.13513513
+      outSlope: -0.08108108
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 5
-      value: 1.08108108
-      inSlope: -0.0810810811
-      outSlope: -0.027027027
+      value: 1.081081
+      inSlope: -0.08108108
+      outSlope: -0.027027028
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 6
-      value: 1.05405405
-      inSlope: -0.027027027
+      value: 1.054054
+      inSlope: -0.027027028
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
@@ -7366,8 +7366,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   response: 6
-  maximumTurnRate: 1.7511875
-  maximumSideslip: 0.436332313
+  maximumTurnRate: 1.7511874
+  maximumSideslip: 0.43633232
   fullControlSpeed: 150
   maximumG: 25
   maximumYawG: 25
@@ -7385,18 +7385,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57a62f878cc000e4aa5c619b24326f59, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RocketMotor
   rigidbody: {fileID: 3812260510552490151}
   burnTime: 27.8
   sustainTime: 0
+  ignitionDelay: 0.5
   thrust: 12981.21
   sustainThrust: 0
+  nozzleExitArea: 0.034119923
+  referencePressure: 101300
   fuelMass: 163.293
   sustainFuelMass: 0
-  ignitionDelay: 0.5
-  nozzleExitArea: 0.0341199245
-  referencePressure: 101300
 --- !u!114 &603111248288692712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7407,7 +7407,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7d446d52ea34b2189283eb9d35dc6a6, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Aim54CScript
   weaponType: 7
   aeroBody: {fileID: 9112334628592931190}
@@ -7415,6 +7415,8 @@ MonoBehaviour:
   motorIrSource: {fileID: 8100000000000000051}
   motorPlume: {fileID: 2114713123946040125}
   smokeTrail: {fileID: 4161484550494981191}
+  plumeSizeMultiplier: 1.8
+  trailSizeMultiplier: 2.5
   rigidbody: {fileID: 3812260510552490151}
   guidanceDelay: 2.5
   pnValue: 6
@@ -7425,13 +7427,13 @@ MonoBehaviour:
     m_Bits: 64
   explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
   blastRadius: 40
-  blastDamage: 400
+  blastDamage: 50
   explosionVisualScale: 18
   _transform: {fileID: 8729529400791495059}
   receiver: {fileID: 1217587818581387920}
   foR: 120
   gimbalSpeed: 20
   trackingResponseTime: 0.05
+  targetMemoryTime: 20
   activeTransmitter: {fileID: 8100000000000000052}
   activeRange: 18520
-  targetMemoryTime: 20

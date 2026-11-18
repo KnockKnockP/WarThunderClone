@@ -13,17 +13,22 @@ namespace WarThunderClone
         internal void Explode(Vector3 position,
                               float radius,
                               float damage,
-                              float visualScale)
+                              float visualScale,
+                              bool useDamageFalloff = true)
         {
             Explosion effect = Instantiate(this,
                                            position,
                                            Quaternion.identity);
             effect.transform.localScale = Vector3.one * visualScale;
 
-            effect.ApplyDamage(radius, damage);
+            effect.ApplyDamage(radius,
+                               damage,
+                               useDamageFalloff);
         }
 
-        private void ApplyDamage(float radius, float damage)
+        private void ApplyDamage(float radius,
+                                 float damage,
+                                 bool useDamageFalloff)
         {
             Vector3 origin = transform.position;
             Dictionary<IHealth, Vector3> targets = new();
@@ -51,8 +56,8 @@ namespace WarThunderClone
                                      QueryTriggerInteraction.Ignore) && hit.collider.GetComponentInParent<IHealth>() != target.Key)
                     continue;
 
-                float distance = Vector3.Distance(origin, target.Value);
-                target.Key.CurrentHealth -= damage * Mathf.Clamp01(1f - distance / radius);
+                float multiplier = useDamageFalloff ? Mathf.Clamp01(1f - Vector3.Distance(origin, target.Value) / radius) : 1f;
+                target.Key.CurrentHealth -= damage * multiplier;
             }
         }
     }

@@ -28,12 +28,24 @@ namespace WarThunderClone
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
         public float MaxHealth => maxHealth;
         private float _currentHealth;
+        internal bool IsDestroyed { get; private set; }
         public float CurrentHealth
         {
             get => _currentHealth;
-            set => _currentHealth = Mathf.Clamp(value,
-                                                0f,
-                                                MaxHealth);
+            set
+            {
+                if (IsDestroyed)
+                    return;
+
+                _currentHealth = Mathf.Clamp(value,
+                                             0f,
+                                             MaxHealth);
+                if (_currentHealth > 0f)
+                    return;
+
+                IsDestroyed = true;
+                FireWeaponStop();
+            }
         }
 
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
@@ -222,6 +234,14 @@ namespace WarThunderClone
                 pylon.RefreshOwnerCollisions();
         }
 
+        internal void DisableFlight()
+        {
+            controls.Stick = Vector3.zero;
+            controls.SetThrottle(0f);
+            aeroBody.Throttle = 0f;
+            enabled = false;
+        }
+
         internal void CycleWeapon()
         {
             FireWeaponStop();
@@ -292,6 +312,9 @@ namespace WarThunderClone
 
         internal bool TryFireWeapon(WeaponType weaponType)
         {
+            if (IsDestroyed)
+                return false;
+
             WeaponScript weapon = GetNextWeapon(weaponType, out Pylon sourcePylon);
             if (weapon == null)
             {

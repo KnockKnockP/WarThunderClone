@@ -30,7 +30,7 @@ namespace WarThunderClone
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
-        internal void SimulateIllumination(Transform owner)
+        internal void SimulateIllumination(Transform owner, RadarReflectionSource missileTarget = null)
         {
             if (!IsEmitting)
                 return;
@@ -42,7 +42,9 @@ namespace WarThunderClone
                     continue;
 
                 if (TryIlluminate(rwr.transform.position, out double transmitGain))
-                    rwr.ReceiveEmission(this, transmitGain);
+                    rwr.ReceiveEmission(this,
+                                        transmitGain,
+                                        source == missileTarget);
             }
         }
 

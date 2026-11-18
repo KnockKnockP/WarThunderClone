@@ -10,15 +10,22 @@ namespace WarThunderClone
 
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private AircraftAiController controller = null;
+        [SerializeField] private GameObject burningEffectPrefab = null;
         private WeaponEngagementCatalog _catalog;
         private readonly List<WeaponEngagementRanges> _availableRanges = new();
         private readonly Dictionary<RadarReflectionSource, AiTargetObservation> _observations = new();
-        private Aim7MScript _supportedMissile;
+        private SemiActiveRadarMissile _supportedMissile;
         private Missile _lastLaunchedMissile;
         private double _postLaunchCooldownUntil, _nextReleaseAttempt;
 
         private void FixedUpdate()
         {
+            if (aircraft.IsDestroyed)
+            {
+                CreateWreck();
+                return;
+            }
+
             CollectObservations();
             AircraftRadar radar = aircraft.Radar;
             RadarReflectionSource supportedTarget = _supportedMissile != null ? _supportedMissile.IlluminationTarget : null;
@@ -54,6 +61,21 @@ namespace WarThunderClone
         {
             _catalog = catalog;
             enabled = true;
+        }
+
+        private void CreateWreck()
+        {
+            controller.enabled = false;
+            aircraft.Radar.enabled = false;
+            aircraft.Rwr.enabled = false;
+            aircraft.GetComponent<RadarReflectionSource>().enabled = false;
+            foreach (IrSource source in aircraft.GetComponentsInChildren<IrSource>())
+                source.enabled = false;
+
+            aircraft.DisableFlight();
+            AircraftWreck wreck = aircraft.gameObject.AddComponent<AircraftWreck>();
+            wreck.Initialize(aircraft.GetComponent<Rigidbody>(), burningEffectPrefab);
+            enabled = false;
         }
 
         private bool TryFindTarget(out RadarReflectionSource target, out AiTargetObservation observation)
@@ -92,7 +114,7 @@ namespace WarThunderClone
         private void UpdateWeaponEmployment(RadarReflectionSource target, AiTargetObservation observation)
         {
             float distanceNmi = UnitConvertor.MetresToNauticalMiles(Vector3.Distance(observation.Position, aircraft.transform.position));
-            (Aim7MScript Missile, float CooldownSeconds) sarh = default;
+            (SemiActiveRadarMissile Missile, float CooldownSeconds) sarh = default;
             (DataLinkRadarMissile Missile, float CooldownSeconds) arh = default;
             foreach (WeaponEngagementRanges range in _availableRanges)
             {
@@ -109,7 +131,7 @@ namespace WarThunderClone
                 }
                 else if (distanceNmi <= range.EngagementRangeNmi)
                 {
-                    if (weapon is Aim7MScript sarhMissile)
+                    if (weapon is SemiActiveRadarMissile sarhMissile)
                         sarh = (sarhMissile, range.PostLaunchCooldownSeconds);
                     else if (weapon is DataLinkRadarMissile arhMissile)
                         arh = (arhMissile, range.PostLaunchCooldownSeconds);
