@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -6,7 +7,11 @@ namespace WarThunderClone
     internal sealed class AircraftAiEngagement : MonoBehaviour
     {
         //m
-        private const float ProximityRange = 9260f;
+        private const float ProximityRange = 9260f, DefenseDistance = 5000f;
+        //degrees
+        private const float EstablishedBearingTolerance = 5f;
+        //s
+        private const double ChaffInterval = 0.25d;
 
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private AircraftAiController controller = null;
@@ -18,6 +23,13 @@ namespace WarThunderClone
         private Missile _lastLaunchedMissile;
         private double _postLaunchCooldownUntil, _nextReleaseAttempt;
 
+        private readonly List<RwrContact> _launchWarnings = new();
+        private RwrContact _defenseContact;
+        private Vector3 _defenseDirection;
+        private double _defenseReceptionTime, _nextChaffTime;
+        private float _defenseBearing, _defenseAltitude;
+        private bool _notching, _chaffing;
+
         private void FixedUpdate()
         {
             if (aircraft.IsDestroyed)
@@ -25,6 +37,9 @@ namespace WarThunderClone
                 CreateWreck();
                 return;
             }
+
+            if (UpdateDefense())
+                return;
 
             CollectObservations();
             AircraftRadar radar = aircraft.Radar;
@@ -55,12 +70,72 @@ namespace WarThunderClone
                 UpdateWeaponEmployment(target, observation);
         }
 
-        private void OnDisable() => controller.SetPursuitDestination(null);
+        private void OnDisable()
+        {
+            _launchWarnings.Clear();
+            _defenseContact = null;
+            controller.SetPursuitDestination(null);
+        }
 
         internal void Initialize(WeaponEngagementCatalog catalog)
         {
             _catalog = catalog;
             enabled = true;
+        }
+
+        private bool UpdateDefense()
+        {
+            RwrReceiver rwr = aircraft.Rwr;
+            _launchWarnings.RemoveAll(contact => contact.Assessment.State != RwrThreatState.Launch || !rwr.Contacts.Contains(contact));
+            foreach (RwrContact contact in rwr.Contacts)
+                if (contact.Assessment.State == RwrThreatState.Launch && !_launchWarnings.Contains(contact))
+                    _launchWarnings.Add(contact);
+
+            if (_launchWarnings.Count == 0)
+            {
+                _defenseContact = null;
+                return false;
+            }
+
+            RwrContact warning = _launchWarnings[0];
+            bool newWarning = warning != _defenseContact;
+            if (newWarning)
+            {
+                _defenseContact = warning;
+                _notching = Random.value < 0.5f;
+                _chaffing = false;
+                _defenseAltitude = aircraft.transform.position.y;
+                _nextChaffTime = Time.fixedTimeAsDouble;
+                
+                float notchBearing = rwr.GetReportedBearing(warning.Direction.x) <= 180f ? 90f : 270f;
+                _defenseBearing = _notching ? notchBearing : 180f;
+                
+                aircraft.FireWeaponStop();
+                //aircraft.Radar.BreakLock();
+                //_supportedMissile = null;
+            }
+
+            if (newWarning || warning.LastReceptionTime != _defenseReceptionTime)
+            {
+                _defenseDirection = rwr.transform.TransformDirection(RadarMath.GetGimbalRotation(warning.Direction) * Vector3.forward);
+                _defenseReceptionTime = warning.LastReceptionTime;
+            }
+
+            float reportedBearing = rwr.GetReportedBearing(RadarMath.GetGimbalAngles(rwr.transform.InverseTransformDirection(_defenseDirection)).x),
+                  turn = Mathf.DeltaAngle(_defenseBearing, reportedBearing);
+            Vector3 heading = Quaternion.AngleAxis(turn, Vector3.up) * Vector3.ProjectOnPlane(aircraft.transform.forward, Vector3.up).normalized,
+                    destination = aircraft.transform.position + heading * DefenseDistance;
+            destination.y = _defenseAltitude;
+            controller.SetPursuitDestination(destination);
+
+            _chaffing |= _notching && Mathf.Abs(turn) <= EstablishedBearingTolerance;
+            if (_chaffing && Time.fixedTimeAsDouble >= _nextChaffTime)
+            {
+                aircraft.DispenseChaff();
+                _nextChaffTime = Time.fixedTimeAsDouble + ChaffInterval;
+            }
+
+            return true;
         }
 
         private void CreateWreck()

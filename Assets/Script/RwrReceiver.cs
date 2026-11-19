@@ -32,6 +32,8 @@ namespace WarThunderClone
             _expiredEmitters.Clear();
         }
 
+        internal virtual float GetReportedBearing(float bearing) => bearing;
+
         internal void ReceiveEmission(RadarTransmitter transmitter,
                                       double transmitGain,
                                       bool supportsMissile = false)
