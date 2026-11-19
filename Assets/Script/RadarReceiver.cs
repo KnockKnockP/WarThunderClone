@@ -27,6 +27,9 @@ namespace WarThunderClone
         [Min(0.000000001f), SerializeField] private float pulseDuration = 0.0000027f;
         [Min(1), SerializeField] private int pulseCount = 1024;
 
+        [Header("Ground Clutter"), SerializeField] private bool filterGroundClutter = false;
+        [Range(0f, 1f), SerializeField] private float groundClutterThreshold = 0.15f;
+
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
         private readonly List<RadarReturn> _returns = new();
@@ -120,6 +123,12 @@ namespace WarThunderClone
                                                           QueryTriggerInteraction.Ignore))
                 return false;
 
+            Vector3 sourceVelocity = source.Velocity;
+            if (filterGroundClutter &&
+                direction.y < 0f &&
+                Mathf.Abs(Vector3.Dot(sourceVelocity.normalized, direction)) < groundClutterThreshold)
+                return false;
+
             radarReturn = new RadarReturn
             {
                 Source = source,
@@ -128,7 +137,7 @@ namespace WarThunderClone
                 AntennaRotation = rotation,
                 Direction = direction,
                 Range = range,
-                RangeRate = Vector3.Dot(source.Velocity - velocity, direction),
+                RangeRate = Vector3.Dot(sourceVelocity - velocity, direction),
                 ReceivedPower = receivedPower,
                 SignalToNoiseRatio = signalToNoiseRatio,
                 DetectionMarginDb = detectionMarginDb

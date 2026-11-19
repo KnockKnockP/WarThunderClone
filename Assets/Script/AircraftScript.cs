@@ -99,6 +99,13 @@ namespace WarThunderClone
             ResetTelemetry();
         }
 
+        private void OnCollisionEnter(Collision collision)
+        {
+            GameManager manager = GameManager.Instance;
+            if (manager != null && collision.gameObject.layer == LayerMask.NameToLayer("World"))
+                manager.OnGroundCollision(this);
+        }
+
         protected virtual void LateUpdate() => AnimateControlSurfaces();
 
         private void InitializeControlSurfaces()

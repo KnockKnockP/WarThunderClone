@@ -115,7 +115,7 @@ namespace WarThunderClone
             UpdateAircraftSwitchInput();
             _spawnedTargets.RemoveAll(target => target == null);
             if (_spawnedTargets.Count == 0)
-                EndGame("You Win");
+                EndGame(GameEndReason.ObjectivesCompleted);
         }
 
 #if UNITY_EDITOR
@@ -300,7 +300,7 @@ namespace WarThunderClone
                     return;
             }
 
-            EndGame("You Lose");
+            EndGame(GameEndReason.AllAircraftLost);
         }
 
         private void RefreshPlayerWeaponCollisions()
@@ -333,16 +333,32 @@ namespace WarThunderClone
                 _requestedAircraft = aircraft;
         }
 
-        private void EndGame(string message)
+        private void EndGame(GameEndReason reason)
         {
             _gameEnded = true;
-            resultText.text = message;
+            
+            resultText.text = reason switch
+            {
+                GameEndReason.ObjectivesCompleted => "You Win",
+                GameEndReason.AllAircraftLost => "Shot Down",
+                GameEndReason.GroundCollision => "Earth Always Wins",
+                _ => resultText.text
+            };
             resultPanel.SetActive(true);
 
             _spawnedPlayer.GetComponent<AircraftInput>().enabled = false;
             _aircraftCamera.enabled = false;
             cursorManager.State = CursorState.UI;
             Time.timeScale = 0f;
+        }
+
+        internal void OnGroundCollision(AircraftScript aircraft)
+        {
+            if (_gameEnded || aircraft != _spawnedAircraft)
+                return;
+
+            aircraft.CurrentHealth = 0f;
+            EndGame(GameEndReason.GroundCollision);
         }
 
         internal void RegisterProjectile(Transform projectile, Transform owner)
