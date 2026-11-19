@@ -366,7 +366,7 @@ namespace WarThunderClone
                                                      acquisitionAngle,
                                                      acquisitionRangeGate,
                                                      receiver.Returns,
-                                                     _acquisitionReturn.Source);
+                                                     _acquisitionReturn.RangeRate);
             if (radarReturn.HasValue)
             {
                 AcquiredReturn = radarReturn;
@@ -387,7 +387,7 @@ namespace WarThunderClone
                                                      trackingAngle,
                                                      trackingRangeGate,
                                                      receiver.Returns,
-                                                     trackedSource);
+                                                     AcquiredReturn.Value.RangeRate);
             radarReturn ??= GetBestReturn(predictedPosition,
                                           trackingAngle,
                                           trackingRangeGate,
@@ -406,20 +406,23 @@ namespace WarThunderClone
                                            float angle,
                                            float rangeGate,
                                            IReadOnlyList<RadarReturn> returns,
-                                           RadarReflectionSource requiredSource = null)
+                                           float? previousRangeRate = null)
         {
+            float bestRangeRateDifference = float.PositiveInfinity;
             double bestPower = double.NegativeInfinity;
             RadarReturn? bestReturn = null;
             foreach (RadarReturn radarReturn in returns)
             {
-                if ((requiredSource is not null && radarReturn.Source != requiredSource) ||
-                    radarReturn.ReceivedPower <= bestPower ||
+                float rangeRateDifference = previousRangeRate.HasValue ? Mathf.Abs(radarReturn.RangeRate - previousRangeRate.Value) : 0f;
+                if (rangeRateDifference > bestRangeRateDifference ||
+                    (rangeRateDifference == bestRangeRateDifference && radarReturn.ReceivedPower <= bestPower) ||
                     !IsWithinTrackGate(radarReturn,
                                        position,
                                        angle,
                                        rangeGate))
                     continue;
 
+                bestRangeRateDifference = rangeRateDifference;
                 bestPower = radarReturn.ReceivedPower;
                 bestReturn = radarReturn;
             }
