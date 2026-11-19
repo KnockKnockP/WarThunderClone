@@ -12,6 +12,7 @@ namespace WarThunderClone
         internal static InputAction CycleWeapon { get; private set; }
         internal static InputAction Fire { get; private set; }
         internal static InputAction DispenseFlare { get; private set; }
+        internal static InputAction DispenseChaff { get; private set; }
 
         internal static InputAction Look { get; private set; }
         internal static InputAction Zoom { get; private set; }
@@ -34,6 +35,7 @@ namespace WarThunderClone
             CycleWeapon = actions.FindAction("Aircraft/CycleWeapon", true);
             Fire = actions.FindAction("Aircraft/Fire", true);
             DispenseFlare = actions.FindAction("Aircraft/DispenseFlare", true);
+            DispenseChaff = actions.FindAction("Aircraft/DispenseChaff", true);
 
             Look = actions.FindAction("Camera/Look", true);
             Zoom = actions.FindAction("Camera/Zoom", true);

@@ -66,6 +66,9 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
         [Min(0), SerializeField] private int flareCount;
 
+        [Header("Chaff"), SerializeField] private Chaff chaffPrefab = null;
+        [Min(0), SerializeField] private int chaffCount = 30;
+
         private FlightState? _pendingFlightState;
         private bool _hasPreviousVelocity;
         private Vector3 _previousVelocity;
@@ -299,20 +302,37 @@ namespace WarThunderClone
 
         internal void DispenseFlare()
         {
-            if (flareCount <= 0 ||
-                flarePrefab == null ||
-                dispenser == null)
+            if (flareCount <= 0)
                 return;
 
-            Transform flareDispenser = _useAlternateDispenser && alternateDispenser != null ? alternateDispenser : dispenser;
+            Transform flareDispenser = GetCountermeasureDispenser();
             Flare flare = Instantiate(flarePrefab,
                                       flareDispenser.position,
                                       flareDispenser.rotation);
             flare.Initialize(GetPointVelocity(flareDispenser.position) + flareDispenser.forward * flareEjectionSpeed);
             ProjectileCollisions.IgnoreOwner(flare.transform, transform);
 
-            _useAlternateDispenser = !_useAlternateDispenser;
             --flareCount;
+        }
+
+        internal void DispenseChaff()
+        {
+            if (chaffCount <= 0)
+                return;
+
+            Transform chaffDispenser = GetCountermeasureDispenser();
+            Chaff chaff = Instantiate(chaffPrefab,
+                                      chaffDispenser.position,
+                                      chaffDispenser.rotation);
+            chaff.Initialize(GetPointVelocity(chaffDispenser.position));
+            --chaffCount;
+        }
+
+        private Transform GetCountermeasureDispenser()
+        {
+            Transform next = _useAlternateDispenser && alternateDispenser != null ? alternateDispenser : dispenser;
+            _useAlternateDispenser = !_useAlternateDispenser;
+            return next;
         }
 
         internal void FireWeaponStart() => TryFireWeapon(SelectedWeapon);

@@ -75,6 +75,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "DispenseChaff",
+                    "type": "Button",
+                    "id": "abdb28cb-2876-48a7-99ee-79e027ea7314",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -262,6 +272,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "DispenseFlare",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "30888297-b0a8-49e3-b844-01a59f48fd60",
+                    "path": "<Keyboard>/leftCtrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "DispenseChaff",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -33,6 +33,10 @@ namespace WarThunderClone
                     case WeaponCommand.DispenseFlare:
                         aircraft.DispenseFlare();
                         break;
+
+                    case WeaponCommand.DispenseChaff:
+                        aircraft.DispenseChaff();
+                        break;
                 }
             }
         }
@@ -73,6 +77,9 @@ namespace WarThunderClone
 
             if (GameInput.DispenseFlare.WasPressedThisFrame())
                 _weaponCommands.Enqueue(WeaponCommand.DispenseFlare);
+
+            if (GameInput.DispenseChaff.WasPressedThisFrame())
+                _weaponCommands.Enqueue(WeaponCommand.DispenseChaff);
         }
 
         internal void ClearWeaponCommands() => _weaponCommands.Clear();

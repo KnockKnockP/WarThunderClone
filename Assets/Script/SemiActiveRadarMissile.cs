@@ -16,7 +16,9 @@ namespace WarThunderClone
         private bool GuidanceLost { get; set; }
         private bool HasTrackMemory => !GuidanceLost && _hasAcquiredTrack && TrackAge <= trackMemoryTime;
 
-        protected override bool CanReceive => base.CanReceive && Transmitter.IsIlluminating;
+        protected override bool CanReceive => base.CanReceive &&
+                                              Transmitter.IsIlluminating &&
+                                              _launchRadar.AcquiredReturn?.Source == _lastReturn?.Source;
         internal RadarReflectionSource IlluminationTarget => isActiveAndEnabled &&
                                                              Launched &&
                                                              !GuidanceLost ? _lastReturn?.Source : null;

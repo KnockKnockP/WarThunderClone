@@ -5,6 +5,7 @@ namespace WarThunderClone
         Cycle,
         FireStart,
         FireStop,
-        DispenseFlare
+        DispenseFlare,
+        DispenseChaff
     }
 }

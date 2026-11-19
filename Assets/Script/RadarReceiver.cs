@@ -32,12 +32,15 @@ namespace WarThunderClone
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
-        private readonly List<RadarReturn> _returns = new();
+        private readonly List<RadarReturn> _returns = new(), _pulseReturns = new();
         internal IReadOnlyList<RadarReturn> Returns => _returns;
+        internal IReadOnlyList<RadarReturn> PulseReturns => _pulseReturns;
 
         private void OnDisable() => ClearReturns();
 
-        internal void Simulate(RadarTransmitter transmitter, Iff? iffToScanFor = null)
+        internal void Simulate(RadarTransmitter transmitter,
+                               Iff? iffToScanFor = null,
+                               bool collectPulseReturns = false)
         {
             ClearReturns();
             if (!isActiveAndEnabled ||
@@ -57,21 +60,32 @@ namespace WarThunderClone
                 if (iffToScanFor.HasValue && !source.MatchesIff(iffToScanFor.Value))
                     continue;
 
-                if (TryGetReturn(source,
-                                 transmitter,
-                                 origin,
-                                 rotation,
-                                 velocity,
-                                 timestamp,
-                                 antennaGain,
-                                 systemLoss,
-                                 noisePower,
-                                 out RadarReturn radarReturn))
+                if (!TryGetReturn(source,
+                                  transmitter,
+                                  origin,
+                                  rotation,
+                                  velocity,
+                                  timestamp,
+                                  antennaGain,
+                                  systemLoss,
+                                  noisePower,
+                                  out RadarReturn radarReturn,
+                                  out bool filteredByGroundClutter))
+                    continue;
+
+                if (collectPulseReturns)
+                    _pulseReturns.Add(radarReturn);
+                
+                if (!filteredByGroundClutter)
                     _returns.Add(radarReturn);
             }
         }
 
-        internal void ClearReturns() => _returns.Clear();
+        internal void ClearReturns()
+        {
+            _returns.Clear();
+            _pulseReturns.Clear();
+        }
 
         private bool TryGetReturn(RadarReflectionSource source,
                                   RadarTransmitter transmitter,
@@ -82,9 +96,11 @@ namespace WarThunderClone
                                   double antennaGain,
                                   double systemLoss,
                                   double noisePower,
-                                  out RadarReturn radarReturn)
+                                  out RadarReturn radarReturn,
+                                  out bool filteredByGroundClutter)
         {
             radarReturn = default;
+            filteredByGroundClutter = false;
             if (source.transform.IsChildOf(_rigidbody.transform))
                 return false;
 
@@ -124,10 +140,7 @@ namespace WarThunderClone
                 return false;
 
             Vector3 sourceVelocity = source.Velocity;
-            if (filterGroundClutter &&
-                direction.y < 0f &&
-                Mathf.Abs(Vector3.Dot(sourceVelocity.normalized, direction)) < groundClutterThreshold)
-                return false;
+            filteredByGroundClutter = filterGroundClutter && Mathf.Abs(Vector3.Dot(sourceVelocity.normalized, direction)) < groundClutterThreshold;
 
             radarReturn = new RadarReturn
             {

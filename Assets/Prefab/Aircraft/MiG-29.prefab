@@ -706,6 +706,8 @@ MonoBehaviour:
   flarePrefab: {fileID: 8100000000000000031, guid: 5f6b5223f7564aa1bd582b14cfa41710, type: 3}
   flareEjectionSpeed: 30
   flareCount: 30
+  chaffPrefab: {fileID: 5180054050394499307, guid: 880d400e5486dac408d78be8251f414a, type: 3}
+  chaffCount: 30
   aeroBody: {fileID: 8343755672676309469}
   engineSources:
   - {fileID: 1879899681527384587}

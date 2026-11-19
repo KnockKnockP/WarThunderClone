@@ -1,7 +1,3 @@
-Chaff
-F-14 Chaff
-Notching
-
 Flare/Chaff UI
 Reload
 Reload UI

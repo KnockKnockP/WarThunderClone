@@ -129,7 +129,9 @@ namespace WarThunderClone
 
             UpdateGimbal();
             transmitter.SimulateIllumination(receiver.Owner, GetSemiActiveLaunchTarget());
-            receiver.Simulate(transmitter, iffToScanFor);
+            receiver.Simulate(transmitter,
+                              iffToScanFor,
+                              Mode == RadarMode.Stt);
             UpdateMissileLinks();
             
             if (Mode == RadarMode.Acquiring)
@@ -362,7 +364,9 @@ namespace WarThunderClone
             _acquisitionElapsed += Time.fixedDeltaTime;
             RadarReturn? radarReturn = GetBestReturn(_acquisitionReturn.Position,
                                                      acquisitionAngle,
-                                                     acquisitionRangeGate);
+                                                     acquisitionRangeGate,
+                                                     receiver.Returns,
+                                                     _acquisitionReturn.Source);
             if (radarReturn.HasValue)
             {
                 AcquiredReturn = radarReturn;
@@ -377,12 +381,20 @@ namespace WarThunderClone
 
         private void UpdateTracking()
         {
-            RadarReturn? radarReturn = GetBestReturn(PredictedTrackPosition,
+            RadarReflectionSource trackedSource = AcquiredReturn.Value.Source;
+            Vector3 predictedPosition = PredictedTrackPosition;
+            RadarReturn? radarReturn = GetBestReturn(predictedPosition,
                                                      trackingAngle,
-                                                     trackingRangeGate);
+                                                     trackingRangeGate,
+                                                     receiver.Returns,
+                                                     trackedSource);
+            radarReturn ??= GetBestReturn(predictedPosition,
+                                          trackingAngle,
+                                          trackingRangeGate,
+                                          receiver.PulseReturns);
             if (radarReturn.HasValue)
             {
-                _trackVelocity = (radarReturn.Value.Position - AcquiredReturn.Value.Position) / _trackElapsed;
+                _trackVelocity = radarReturn.Value.Source == trackedSource ? (radarReturn.Value.Position - AcquiredReturn.Value.Position) / _trackElapsed : radarReturn.Value.Source.Velocity;
                 AcquiredReturn = radarReturn;
                 _trackElapsed = 0f;
             }
@@ -392,42 +404,38 @@ namespace WarThunderClone
 
         private RadarReturn? GetBestReturn(Vector3 position,
                                            float angle,
-                                           float rangeGate)
+                                           float rangeGate,
+                                           IReadOnlyList<RadarReturn> returns,
+                                           RadarReflectionSource requiredSource = null)
         {
-            float bestScore = float.PositiveInfinity;
+            double bestPower = double.NegativeInfinity;
             RadarReturn? bestReturn = null;
-            foreach (RadarReturn radarReturn in receiver.Returns)
+            foreach (RadarReturn radarReturn in returns)
             {
-                float score = GetReturnScore(radarReturn,
-                                             position,
-                                             angle,
-                                             rangeGate);
-                if (score >= bestScore)
+                if ((requiredSource is not null && radarReturn.Source != requiredSource) ||
+                    radarReturn.ReceivedPower <= bestPower ||
+                    !IsWithinTrackGate(radarReturn,
+                                       position,
+                                       angle,
+                                       rangeGate))
                     continue;
 
-                bestScore = score;
+                bestPower = radarReturn.ReceivedPower;
                 bestReturn = radarReturn;
             }
 
             return bestReturn;
         }
 
-        private float GetReturnScore(RadarReturn radarReturn,
-                                     Vector3 position,
-                                     float fullAngle,
-                                     float rangeGate)
+        private bool IsWithinTrackGate(RadarReturn radarReturn,
+                                       Vector3 position,
+                                       float fullAngle,
+                                       float rangeGate)
         {
             Vector3 toPosition = position - _transform.position;
-            float halfAngle = fullAngle * 0.5f,
-                  angle = Vector3.Angle(toPosition, radarReturn.Direction),
-                  rangeDifference = Mathf.Abs(radarReturn.Range - toPosition.magnitude);
-            if (angle > halfAngle ||
-                rangeDifference > rangeGate ||
-                !IsWithinGimbalLimits(GetAnglesToPosition(radarReturn.Position)))
-                return float.PositiveInfinity;
-
-            float angleRatio = angle / halfAngle, rangeRatio = rangeDifference / rangeGate;
-            return angleRatio * angleRatio + rangeRatio * rangeRatio;
+            return Vector3.Angle(toPosition, radarReturn.Direction) <= fullAngle * 0.5f &&
+                   Mathf.Abs(radarReturn.Range - toPosition.magnitude) <= rangeGate &&
+                   IsWithinGimbalLimits(GetAnglesToPosition(radarReturn.Position));
         }
 
         internal void ChangeDisplayRange(int delta) => displayRangeIndex = Mathf.Clamp(displayRangeIndex + delta,
