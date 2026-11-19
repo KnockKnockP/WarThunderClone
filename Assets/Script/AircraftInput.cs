@@ -66,6 +66,9 @@ namespace WarThunderClone
 
         private void UpdateWeapons()
         {
+            if (GameInput.Reload.WasPressedThisFrame())
+                aircraft.Reload();
+
             if (GameInput.CycleWeapon.WasPressedThisFrame())
                 _weaponCommands.Enqueue(WeaponCommand.Cycle);
 

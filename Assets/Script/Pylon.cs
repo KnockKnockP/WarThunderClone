@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,7 +12,8 @@ namespace WarThunderClone
     {
         [SerializeField] private PylonSlot[] slots = null;
         private Rigidbody _aircraft;
-        private readonly List<PylonAttachment> _attachments = new();
+        private Transform _owner;
+        private PylonAttachment[] _attachments = Array.Empty<PylonAttachment>();
 
         private void FixedUpdate() => SynchronizeAttachedBodies();
 
@@ -37,29 +39,45 @@ namespace WarThunderClone
         internal void Initialize(Rigidbody aircraft, Transform owner)
         {
             _aircraft = aircraft;
+            _owner = owner;
+            _attachments = new PylonAttachment[slots.Length];
+            Reload();
+        }
 
-            foreach (PylonSlot slot in slots)
+        internal void Reload()
+        {
+            for (int i = 0; i < slots.Length; i++)
             {
-                if (slot.Prefab == null)
+                PylonSlot slot = slots[i];
+                if (_attachments[i].Weapon != null || slot.Prefab == null)
                     continue;
 
                 WeaponScript weaponScript = Instantiate(slot.Prefab, slot.Mount);
                 Rigidbody body = weaponScript.GetComponent<Rigidbody>();
-                _attachments.Add(new PylonAttachment
+                _attachments[i] = new PylonAttachment
                 {
                     Weapon = weaponScript,
                     Body = body,
                     LocalPosition = weaponScript.transform.localPosition,
                     LocalRotation = weaponScript.transform.localRotation,
                     Interpolation = body.interpolation
-                });
+                };
 
                 body.interpolation = RigidbodyInterpolation.None;
                 body.isKinematic = true;
 
-                weaponScript.Owner = owner;
-                ProjectileCollisions.IgnoreOwner(weaponScript.transform, weaponScript.Owner);
+                weaponScript.Owner = _owner;
+                ProjectileCollisions.IgnoreOwner(weaponScript.transform, _owner);
             }
+        }
+
+        internal bool HasAmmo()
+        {
+            foreach (PylonAttachment attachment in _attachments)
+                if (attachment.Weapon != null && attachment.Weapon.Ammo > 0)
+                    return true;
+
+            return false;
         }
 
         internal void RefreshOwnerCollisions()
@@ -114,7 +132,7 @@ namespace WarThunderClone
             if (weapon == null || weapon.Ammo <= 0)
                 return false;
 
-            int index = _attachments.FindIndex(attachment => attachment.Weapon == weapon);
+            int index = Array.FindIndex(_attachments, attachment => attachment.Weapon == weapon);
             if (index < 0)
                 return false;
 
@@ -124,7 +142,7 @@ namespace WarThunderClone
             PylonAttachment attachment = _attachments[index];
             Rigidbody rigidbody = attachment.Body;
             rigidbody.interpolation = attachment.Interpolation;
-            _attachments.RemoveAt(index);
+            _attachments[index] = default;
 
             rigidbody.isKinematic = false;
             rigidbody.linearVelocity = _aircraft.GetPointVelocity(rigidbody.worldCenterOfMass);

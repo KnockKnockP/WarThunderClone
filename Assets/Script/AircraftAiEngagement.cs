@@ -39,6 +39,8 @@ namespace WarThunderClone
                 return;
             }
 
+            aircraft.Reload(checkAmmo: true);
+
             if (UpdateDefense())
                 return;
 
@@ -112,8 +114,6 @@ namespace WarThunderClone
                 _defenseBearing = _notching ? notchBearing : 180f;
                 
                 aircraft.FireWeaponStop();
-                //aircraft.Radar.BreakLock();
-                //_supportedMissile = null;
             }
 
             if (newWarning || warning.LastReceptionTime != _defenseReceptionTime)

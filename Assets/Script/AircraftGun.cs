@@ -6,6 +6,7 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         protected override bool CanFire => base.CanFire &&
+                                           !aircraft.IsReloading &&
                                            aircraft.SelectedWeapon == Weapon &&
                                            Ammo > 0;
         [Header("Ammunition"), Min(0), SerializeField] private int ammo = 675;
@@ -13,6 +14,8 @@ namespace WarThunderClone
         internal int AmmoCapacity { get; private set; }
 
         private void Awake() => AmmoCapacity = ammo;
+
+        internal void Reload() => ammo = AmmoCapacity;
 
         protected override bool TryConsumeAmmo()
         {

@@ -9,6 +9,18 @@ namespace WarThunderClone
 
         [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
 
+        private static void ConfigureInnerPylon(Pylon pylon, WeaponType selection)
+        {
+            WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
+            if (selection == WeaponType.FAB_250)
+            {
+                pylon.SetLoadout(prefab, 1);
+                pylon.SetLoadout(prefab, 2);
+            }
+            else
+                pylon.SetLoadout(prefab, 0);
+        }
+
         private void FixedUpdate()
         {
             UpdateTelemetry();
@@ -30,8 +42,8 @@ namespace WarThunderClone
             LoadoutManager manager = LoadoutManager.Instance;
             pylons[0].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftOuterPylon), 0);
             pylons[1].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftMiddlePylon), 0);
-            pylons[2].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftInnerPylon), 0);
-            pylons[3].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightInnerPylon), 0);
+            ConfigureInnerPylon(pylons[2], mig29Loadout.LeftInnerPylon);
+            ConfigureInnerPylon(pylons[3], mig29Loadout.RightInnerPylon);
             pylons[4].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightMiddlePylon), 0);
             pylons[5].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightOuterPylon), 0);
         }

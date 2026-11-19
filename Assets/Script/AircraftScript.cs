@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -51,11 +52,16 @@ namespace WarThunderClone
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
         private readonly List<WeaponType> _weaponTypes = new();
         private bool _loadoutInitialized;
+        private bool _hasPylonLoadout;
         private WeaponScript _firingWeapon;
         
         [Header("Pylons"), SerializeField] protected Pylon[] pylons = null;
         internal WeaponType SelectedWeapon { get; private set; }
         internal int Ammo => SelectedWeapon != WeaponType.None ? GetAmmo(SelectedWeapon) : 0;
+
+        private float _reloadEndTime;
+        internal bool IsReloading => _reloadEndTime > 0f;
+        internal int ReloadSecondsRemaining => Mathf.CeilToInt(Mathf.Max(0f, _reloadEndTime - Time.time));
 
         [Header("Countermeasures"), SerializeField] private Transform dispenser = null;
         [SerializeField] private Transform alternateDispenser = null;
@@ -65,9 +71,13 @@ namespace WarThunderClone
         //m/s
         [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
         [Min(0), SerializeField] private int flareCount;
+        private int _flareCapacity;
+        internal int FlareCount => flareCount;
 
         [Header("Chaff"), SerializeField] private Chaff chaffPrefab = null;
         [Min(0), SerializeField] private int chaffCount = 30;
+        private int _chaffCapacity;
+        internal int ChaffCount => chaffCount;
 
         private FlightState? _pendingFlightState;
         private bool _hasPreviousVelocity;
@@ -86,6 +96,8 @@ namespace WarThunderClone
         private void Awake()
         {
             CurrentHealth = MaxHealth;
+            _flareCapacity = flareCount;
+            _chaffCapacity = chaffCount;
             InitializeControlSurfaces();
         }
 
@@ -93,6 +105,8 @@ namespace WarThunderClone
         {
             if (_pendingFlightState.HasValue)
                 ApplyFlightState(_pendingFlightState.Value);
+
+            UpdateReload();
         }
 
         protected virtual void Start()
@@ -108,6 +122,8 @@ namespace WarThunderClone
             if (manager != null && collision.gameObject.layer == LayerMask.NameToLayer("World"))
                 manager.OnGroundCollision(this);
         }
+
+        private void Update() => UpdateReload();
 
         protected virtual void LateUpdate() => AnimateControlSurfaces();
 
@@ -137,7 +153,10 @@ namespace WarThunderClone
                 weapon.Owner = weaponOwner;
 
             foreach (Pylon pylon in pylons)
+            {
                 pylon.Initialize(rigidbody, weaponOwner);
+                _hasPylonLoadout |= pylon.HasAmmo();
+            }
 
             UpdateWeaponTypes();
             SelectedWeapon = _weaponTypes.Count > 0 ? _weaponTypes[0] : WeaponType.None;
@@ -252,6 +271,51 @@ namespace WarThunderClone
             enabled = false;
         }
 
+        internal void Reload(bool checkAmmo = false)
+        {
+            if (IsDestroyed ||
+                IsReloading ||
+                (checkAmmo && !IsOutOfAmmo()))
+                return;
+
+            _reloadEndTime = Time.time + 60f;
+            FireWeaponStop();
+        }
+
+        private bool IsOutOfAmmo()
+        {
+            if (!_hasPylonLoadout)
+                return false;
+
+            foreach (Pylon pylon in pylons)
+                if (pylon.HasAmmo())
+                    return false;
+
+            return true;
+        }
+
+        private void UpdateReload()
+        {
+            if (!IsReloading || Time.time < _reloadEndTime)
+                return;
+
+            foreach (WeaponScript weapon in weapons)
+                if (weapon is AircraftGun gun)
+                    gun.Reload();
+
+            foreach (Pylon pylon in pylons)
+                pylon.Reload();
+
+            flareCount = _flareCapacity;
+            chaffCount = _chaffCapacity;
+            
+            UpdateWeaponTypes();
+            if (SelectedWeapon == WeaponType.None && _weaponTypes.Count > 0)
+                SelectedWeapon = _weaponTypes[0];
+
+            _reloadEndTime = 0f;
+        }
+
         internal void CycleWeapon()
         {
             FireWeaponStop();
@@ -302,7 +366,7 @@ namespace WarThunderClone
 
         internal void DispenseFlare()
         {
-            if (flareCount <= 0)
+            if (IsReloading || flareCount <= 0)
                 return;
 
             Transform flareDispenser = GetCountermeasureDispenser();
@@ -317,7 +381,7 @@ namespace WarThunderClone
 
         internal void DispenseChaff()
         {
-            if (chaffCount <= 0)
+            if (IsReloading || chaffCount <= 0)
                 return;
 
             Transform chaffDispenser = GetCountermeasureDispenser();
@@ -339,7 +403,7 @@ namespace WarThunderClone
 
         internal bool TryFireWeapon(WeaponType weaponType)
         {
-            if (IsDestroyed)
+            if (IsDestroyed || IsReloading)
                 return false;
 
             WeaponScript weapon = GetNextWeapon(weaponType, out Pylon sourcePylon);

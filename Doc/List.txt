@@ -1,9 +1,3 @@
-Flare/Chaff UI
-Reload
-Reload UI
-
-MiG-29 Chaff
-MiG-29 FAB-250
 MiG-29 STT HUD
 MiG-29 R-27ER
 MiG-29 RWR

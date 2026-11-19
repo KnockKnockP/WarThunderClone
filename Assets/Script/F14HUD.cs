@@ -94,12 +94,8 @@ namespace WarThunderClone
         {
             ammoText.gameObject.SetActive(true);
             ammoText.text = "ORD";
-            PipperImage.sprite = PipperSprite;
 
-            Bomb bomb = Aircraft.GetNextWeapon() as Bomb;
-            if (bomb != null &&
-                bomb.TryGetImpactPoint(Aircraft.GetPointVelocity(bomb.ReleasePosition), out Vector3 impactPoint) &&
-                SetPipperPosition(impactPoint))
+            if (UpdateBombPipper(out Vector3 impactPoint))
                 SetCcipLine(impactPoint);
         }
 

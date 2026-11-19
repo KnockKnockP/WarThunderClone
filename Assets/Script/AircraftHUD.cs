@@ -37,20 +37,39 @@ namespace WarThunderClone
                 pipper.gameObject.SetActive(false);
         }
 
+        protected bool UpdateBombPipper(out Vector3 impactPoint)
+        {
+            pipperImage.sprite = pipperSprite;
+            impactPoint = default;
+            return Aircraft.GetNextWeapon() is Bomb bomb &&
+                   bomb.TryGetImpactPoint(Aircraft.GetPointVelocity(bomb.ReleasePosition), out impactPoint) &&
+                   SetPipperPosition(impactPoint);
+        }
+
         protected bool SetPipperPosition(Vector3 worldPoint)
         {
-            Vector3 screenPoint = _camera.WorldToScreenPoint(worldPoint);
-            bool visible = screenPoint.z > 0f;
+            bool visible = TryProjectToHud(worldPoint, out Vector2 position);
             pipper.gameObject.SetActive(visible);
-            if (!visible)
-                return false;
+            if (visible)
+                pipper.anchoredPosition = position;
 
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(hud,
-                                                                    screenPoint,
-                                                                    _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera,
-                                                                    out Vector2 position);
-            pipper.anchoredPosition = position;
-            return true;
+            return visible;
+        }
+
+        protected bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
+        {
+            Vector3 screenPoint = _camera.WorldToScreenPoint(worldPoint);
+            if (screenPoint.z <= 0f)
+            {
+                position = default;
+                return false;
+            }
+
+            Camera canvasCamera = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera;
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(hud,
+                                                                           screenPoint,
+                                                                           canvasCamera,
+                                                                           out position);
         }
     }
 }
