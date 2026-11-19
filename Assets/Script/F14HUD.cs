@@ -101,11 +101,8 @@ namespace WarThunderClone
 
         private void SetCcipLine(Vector3 impactPoint)
         {
-            Vector3 screenUp = HudCamera.WorldToScreenPoint(impactPoint + Vector3.up) - HudCamera.WorldToScreenPoint(impactPoint);
             ccipLine.anchoredPosition = Pipper.anchoredPosition;
-            ccipLine.localRotation = Quaternion.Euler(0f,
-                                                      0f,
-                                                      Mathf.Atan2(screenUp.y, screenUp.x) * Mathf.Rad2Deg - 90f);
+            SetCcipLine(ccipLine, impactPoint);
             ccipLine.gameObject.SetActive(true);
         }
     }

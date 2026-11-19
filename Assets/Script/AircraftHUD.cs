@@ -56,7 +56,15 @@ namespace WarThunderClone
             return visible;
         }
 
-        protected bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
+        protected void SetCcipLine(RectTransform ccipLine, Vector3 worldPoint)
+        {
+            Vector3 screenUp = _camera.WorldToScreenPoint(worldPoint + Vector3.up) - _camera.WorldToScreenPoint(worldPoint);
+            ccipLine.localRotation = Quaternion.Euler(0f,
+                                                      0f,
+                                                      Mathf.Atan2(screenUp.y, screenUp.x) * Mathf.Rad2Deg - 90f);
+        }
+
+        private bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
         {
             Vector3 screenPoint = _camera.WorldToScreenPoint(worldPoint);
             if (screenPoint.z <= 0f)

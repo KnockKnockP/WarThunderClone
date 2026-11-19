@@ -77,22 +77,10 @@ namespace WarThunderClone
             weaponIndicator.gameObject.SetActive(true);
             weaponIndicator.text = "АБ";
 
-            if (!UpdateBombPipper(out _))
+            if (!UpdateBombPipper(out Vector3 impactPoint))
                 return;
 
-            Vector3 boresight = HudCamera.transform.position + Aircraft.transform.forward;
-            if (!TryProjectToHud(boresight, out Vector2 fixedCenter))
-                return;
-
-            Vector2 toCenter = fixedCenter - Pipper.anchoredPosition;
-            if (toCenter == Vector2.zero)
-                toCenter = Vector2.up;
-            else
-                toCenter -= (Vector2)ccipLine.localPosition;
-
-            ccipLine.localRotation = Quaternion.Euler(0f,
-                                                      0f,
-                                                      Vector2.SignedAngle(Vector2.up, toCenter));
+            SetCcipLine(ccipLine, impactPoint);
             ccipLine.gameObject.SetActive(true);
         }
     }
