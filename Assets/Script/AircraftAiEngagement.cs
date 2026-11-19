@@ -11,7 +11,7 @@ namespace WarThunderClone
         //degrees
         private const float EstablishedBearingTolerance = 5f;
         //s
-        private const double ChaffInterval = 0.25d;
+        private const float ChaffInterval = 0.25f;
 
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private AircraftAiController controller = null;
@@ -21,12 +21,13 @@ namespace WarThunderClone
         private readonly Dictionary<RadarReflectionSource, AiTargetObservation> _observations = new();
         private SemiActiveRadarMissile _supportedMissile;
         private Missile _lastLaunchedMissile;
-        private double _postLaunchCooldownUntil, _nextReleaseAttempt;
+        private float _postLaunchCooldownUntil, _nextReleaseAttempt;
 
         private readonly List<RwrContact> _launchWarnings = new();
         private RwrContact _defenseContact;
         private Vector3 _defenseDirection;
-        private double _defenseReceptionTime, _nextChaffTime;
+        private double _defenseReceptionTime;
+        private float _nextChaffTime;
         private float _defenseBearing, _defenseAltitude;
         private bool _notching, _chaffing;
 
@@ -65,7 +66,7 @@ namespace WarThunderClone
 
             controller.SetPursuitDestination(observation.Position);
             
-            double now = Time.fixedTimeAsDouble;
+            float now = Time.fixedTime;
             if (now >= _nextReleaseAttempt && (_lastLaunchedMissile == null || now >= _postLaunchCooldownUntil))
                 UpdateWeaponEmployment(target, observation);
         }
@@ -105,7 +106,7 @@ namespace WarThunderClone
                 _notching = Random.value < 0.5f;
                 _chaffing = false;
                 _defenseAltitude = aircraft.transform.position.y;
-                _nextChaffTime = Time.fixedTimeAsDouble;
+                _nextChaffTime = Time.fixedTime;
                 
                 float notchBearing = rwr.GetReportedBearing(warning.Direction.x) <= 180f ? 90f : 270f;
                 _defenseBearing = _notching ? notchBearing : 180f;
@@ -129,10 +130,10 @@ namespace WarThunderClone
             controller.SetPursuitDestination(destination);
 
             _chaffing |= _notching && Mathf.Abs(turn) <= EstablishedBearingTolerance;
-            if (_chaffing && Time.fixedTimeAsDouble >= _nextChaffTime)
+            if (_chaffing && Time.fixedTime >= _nextChaffTime)
             {
                 aircraft.DispenseChaff();
-                _nextChaffTime = Time.fixedTimeAsDouble + ChaffInterval;
+                _nextChaffTime = Time.fixedTime + ChaffInterval;
             }
 
             return true;
@@ -238,10 +239,10 @@ namespace WarThunderClone
 
         private bool TryRelease(Missile missile, float cooldownSeconds)
         {
-            double now = Time.fixedTimeAsDouble;
+            float now = Time.fixedTime;
             if (!aircraft.TryFireWeapon(missile.Weapon))
             {
-                _nextReleaseAttempt = now + 1d;
+                _nextReleaseAttempt = now + 1f;
                 return false;
             }
 

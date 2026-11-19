@@ -59,7 +59,7 @@ namespace WarThunderClone
         private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * 0.6f)) + 1 : 1;
         //s
         private float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
-        internal double ReturnLifetime => ScanCycleDuration + 1d;
+        internal float ReturnLifetime => ScanCycleDuration + 1f;
 
         //degrees
         [Header("Acquisition"), Range(0.01f, 179f), SerializeField] private float acquisitionAngle = 5f;

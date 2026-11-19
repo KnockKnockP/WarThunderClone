@@ -10,13 +10,13 @@ namespace WarThunderClone
         [Header("Movement"), SerializeField] private Vector2 speedRange = new(150f, 300f);
         //s
         [SerializeField] private Vector2 courseInterval = new(10f, 25f);
-        private double _nextCourseTime;
+        private float _nextCourseTime;
 
         private void Start() => ChangeCourse();
 
         private void FixedUpdate()
         {
-            if (Time.fixedTimeAsDouble >= _nextCourseTime)
+            if (Time.fixedTime >= _nextCourseTime)
                 ChangeCourse();
         }
 
@@ -26,7 +26,7 @@ namespace WarThunderClone
                                                   Random.Range(0f, 360f),
                                                   0f);
             rigidbody.linearVelocity = rigidbody.rotation * Vector3.forward * Random.Range(speedRange.x, speedRange.y);
-            _nextCourseTime = Time.fixedTimeAsDouble + Random.Range(courseInterval.x, courseInterval.y);
+            _nextCourseTime = Time.fixedTime + Random.Range(courseInterval.x, courseInterval.y);
         }
     }
 }

@@ -212,7 +212,8 @@ namespace WarThunderClone
             _displayScanIndex = _radar.ScanRangeIndex;
             _displayScanCenter = _radar.ScanCenter;
 
-            double now = Time.timeAsDouble, maximumAge = _radar.ReturnLifetime;
+            double now = Time.timeAsDouble;
+            float maximumAge = _radar.ReturnLifetime;
             for (int i = _bricks.Count - 1; i >= 0; i--)
             {
                 RadarBrick brick = _bricks[i];

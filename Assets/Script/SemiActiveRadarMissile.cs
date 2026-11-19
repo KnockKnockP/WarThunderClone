@@ -9,7 +9,7 @@ namespace WarThunderClone
         private RadarReturn? _lastReturn;
         private AircraftRadar _launchRadar;
         private Vector3 _targetVelocity;
-        private double _acquisitionDeadline;
+        private float _acquisitionDeadline;
         private bool _hasAcquiredTrack;
         private double TrackAge => System.Math.Max(0d, Time.timeAsDouble - _lastReturn.Value.Timestamp);
         private Vector3 PredictedTargetPosition => _lastReturn.Value.Position + _targetVelocity * (float)System.Math.Min(TrackAge, trackMemoryTime);
@@ -27,7 +27,7 @@ namespace WarThunderClone
 
         protected override void OnLaunched()
         {
-            _acquisitionDeadline = Time.timeAsDouble + acquisitionTime;
+            _acquisitionDeadline = Time.time + acquisitionTime;
             _launchRadar?.AddSemiActiveMissile(this);
         }
 
@@ -37,7 +37,7 @@ namespace WarThunderClone
                 return;
 
             if (Launched &&
-                ((!_hasAcquiredTrack && Time.timeAsDouble > _acquisitionDeadline) ||
+                ((!_hasAcquiredTrack && Time.time > _acquisitionDeadline) ||
                  (_hasAcquiredTrack && !HasRadarSource && !HasTrackMemory)))
             {
                 ExpireTrack();

@@ -12,7 +12,7 @@ namespace WarThunderClone
         [Header("Burst"), SerializeField] private Vector2 fireInterval = new(1f, 1.5f);
         [Min(0.1f), SerializeField] private float burstDuration = 1f;
         private bool _isFiring;
-        private double _nextFireTime;
+        private float _nextFireTime;
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
         public float MaxHealth => maxHealth;
@@ -38,7 +38,7 @@ namespace WarThunderClone
 
         private void FixedUpdate()
         {
-            if (Time.fixedTimeAsDouble < _nextFireTime)
+            if (Time.fixedTime < _nextFireTime)
                 return;
 
             if (_isFiring)
@@ -55,13 +55,13 @@ namespace WarThunderClone
                 gun.FireWeaponStart();
                 _isFiring = true;
 
-                _nextFireTime = Time.fixedTimeAsDouble + burstDuration;
+                _nextFireTime = Time.fixedTime + burstDuration;
             }
             else
                 SetNewFiringTime();
         }
 
-        private void SetNewFiringTime() => _nextFireTime = Time.fixedTimeAsDouble + Random.Range(fireInterval.x, fireInterval.y);
+        private void SetNewFiringTime() => _nextFireTime = Time.fixedTime + Random.Range(fireInterval.x, fireInterval.y);
 
         //TODO: Make it return false if the target is outside of range or is friendly.
         private bool Aim()

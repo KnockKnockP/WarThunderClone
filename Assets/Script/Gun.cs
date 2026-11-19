@@ -17,6 +17,7 @@ namespace WarThunderClone
         [Min(1f), SerializeField] private float muzzleSpeed = 1000f;
         internal float MuzzleSpeed => muzzleSpeed;
 
+        //Preserve sub-physics-step firing intervals as session time grows.
         private double _nextShootTime;
         private bool IsFiring { get; set; }
         protected virtual bool CanFire => isActiveAndEnabled;

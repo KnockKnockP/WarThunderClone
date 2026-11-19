@@ -29,7 +29,7 @@ namespace WarThunderClone
         private readonly Dictionary<AircraftType, AircraftScript> _aircraft = new();
         private AircraftType _currentAircraftType = AircraftType.F_14;
         private AircraftType? _requestedAircraft;
-        private double _nextManualSwitchTime;
+        private float _nextManualSwitchTime;
         internal Rigidbody PlayerRigidbody { get; private set; }
 
         [Header("Area"), SerializeField] private GameObject dummyAaaPrefab = null;
@@ -104,7 +104,7 @@ namespace WarThunderClone
             AircraftType aircraftType = _requestedAircraft.Value;
             _requestedAircraft = null;
             if (TrySwitchAircraft(aircraftType))
-                _nextManualSwitchTime = Time.fixedTimeAsDouble + manualSwitchCooldown;
+                _nextManualSwitchTime = Time.fixedTime + manualSwitchCooldown;
         }
 
         private void Update()
@@ -327,7 +327,7 @@ namespace WarThunderClone
 
         private void RequestAircraftSwitch(AircraftType aircraft)
         {
-            if (Time.timeAsDouble >= _nextManualSwitchTime &&
+            if (Time.time >= _nextManualSwitchTime &&
                 _aircraft.TryGetValue(aircraft, out AircraftScript available) &&
                 !available.IsDestroyed)
                 _requestedAircraft = aircraft;

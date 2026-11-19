@@ -6,7 +6,7 @@ namespace WarThunderClone
     internal abstract class DataLinkRadarMissile : RadarMissile
     {
         private int _dataLinkGeneration;
-        private double _nextDataLinkTime;
+        private float _nextDataLinkTime;
         private bool _dataLinkEnded;
         private AircraftRadar LaunchRadar { get; set; }
         private RadarReturn? LaunchReturn { get; set; }
@@ -92,7 +92,7 @@ namespace WarThunderClone
 
         internal override bool TryReceiveDataLink(AircraftRadar radar, RadarReturn radarReturn)
         {
-            if (!CanReceiveDataLink(radar) || Time.timeAsDouble < _nextDataLinkTime)
+            if (!CanReceiveDataLink(radar) || Time.time < _nextDataLinkTime)
                 return false;
 
             double age = Time.timeAsDouble - radarReturn.Timestamp;
@@ -101,7 +101,7 @@ namespace WarThunderClone
                 !TryUpdateTargetReturn(radarReturn))
                 return false;
 
-            _nextDataLinkTime = Time.timeAsDouble + radar.DataLinkInterval;
+            _nextDataLinkTime = Time.time + radar.DataLinkInterval;
             return true;
         }
 
