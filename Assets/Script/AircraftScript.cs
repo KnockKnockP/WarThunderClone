@@ -127,6 +127,17 @@ namespace WarThunderClone
 
         protected virtual void LateUpdate() => AnimateControlSurfaces();
 
+        protected void UpdateFlightControls()
+        {
+            float pull = -controls.Stick.x;
+            aeroBody.PitchG = pull >= 0f ? pull * (MaximumG - 1f) + 1f : pull * (1f - MinimumG) + 1f;
+            aeroBody.YawG = controls.Stick.y * aeroBody.MaximumYawG;
+            aeroBody.RollRate = controls.Stick.z * aeroBody.MaximumRollRate;
+            aeroBody.Throttle = controls.Throttle;
+        }
+
+        internal float GetPitchInput(float load) => load >= 1f ? -(load - 1f) / (MaximumG - 1f) : (1f - load) / (1f - MinimumG);
+
         private void InitializeControlSurfaces()
         {
             _neutralRotations = new Quaternion[controlSurfaces.Length];

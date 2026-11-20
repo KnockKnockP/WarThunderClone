@@ -48,16 +48,6 @@ namespace WarThunderClone
             pylons[5].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightOuterPylon), 0);
         }
 
-        private void UpdateFlightControls()
-        {
-            float pull = -controls.Stick.x;
-            
-            aeroBody.PitchG = pull >= 0f ? pull * (MaximumG - 1f) + 1f : pull * (1f - MinimumG) + 1f;
-            aeroBody.YawG = controls.Stick.y * aeroBody.MaximumYawG;
-            aeroBody.RollRate = controls.Stick.z * aeroBody.MaximumRollRate;
-            aeroBody.Throttle = controls.Throttle;
-        }
-
         private void UpdateEngineIrSources()
         {
             foreach (IrSource source in engineSources)

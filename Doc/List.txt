@@ -1,7 +1,6 @@
 MiG-29 RWR
 
 Objectives
-AI controller, aerobody
 IR and Radar retention
 
 F-16C

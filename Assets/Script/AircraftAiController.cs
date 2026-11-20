@@ -18,8 +18,7 @@ namespace WarThunderClone
         private Vector3? _pursuitDestination;
         private Vector3[] _patrolWaypoints;
         private int _patrolWaypointIndex;
-        internal bool HasDestination => _hasDestination || _pursuitDestination.HasValue;
-        internal bool HasArrived { get; private set; }
+        private bool HasDestination => _hasDestination || _pursuitDestination.HasValue;
 
         private void FixedUpdate()
         {
@@ -32,7 +31,6 @@ namespace WarThunderClone
                 if (_patrolWaypoints == null)
                 {
                     ClearDestination();
-                    HasArrived = true;
                     return;
                 }
 
@@ -58,7 +56,7 @@ namespace WarThunderClone
                                                   desiredUp,
                                                   forward),
                   load = Mathf.Max(0f, Vector3.Dot(lift, up)) / Physics.gravity.magnitude,
-                  pitch = load >= 1f ? -(load - 1f) / (aircraft.MaximumG - 1f) : (1f - load) / (1f - aircraft.MinimumG);
+                  pitch = aircraft.GetPitchInput(load);
 
             aircraft.Controls.Stick = new Vector3(Mathf.Clamp(pitch,
                                                               -1f,
@@ -90,7 +88,7 @@ namespace WarThunderClone
             _patrolWaypointIndex = 0;
         }
 
-        internal void SetDestination(Vector3 position)
+        private void SetDestination(Vector3 position)
         {
             ClearDestination();
             
@@ -98,18 +96,13 @@ namespace WarThunderClone
             _hasDestination = true;
         }
 
-        internal void SetPursuitDestination(Vector3? position)
-        {
-            _pursuitDestination = position;
-            HasArrived = HasArrived && !position.HasValue;
-        }
+        internal void SetPursuitDestination(Vector3? position) => _pursuitDestination = position;
 
-        internal void ClearDestination()
+        private void ClearDestination()
         {
             _patrolWaypoints = null;
             _pursuitDestination = null;
             _hasDestination = false;
-            HasArrived = false;
             aircraft.Controls.Stick = Vector3.zero;
         }
     }

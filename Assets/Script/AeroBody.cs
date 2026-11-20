@@ -55,7 +55,7 @@ namespace WarThunderClone
         internal void Simulate(float externalThrust = 0f)
         {
             float densityRatio = DensityRatio;
-            Vector3 baseForce = (GetThrustAcceleration(externalThrust) + Physics.gravity) * rigidbody.mass, velocity = rigidbody.linearVelocity;
+            Vector3 baseForce = (GetThrustAcceleration(externalThrust, densityRatio) + Physics.gravity) * rigidbody.mass, velocity = rigidbody.linearVelocity;
             float speed = velocity.magnitude;
             if (speed < 1f)
             {
@@ -67,7 +67,7 @@ namespace WarThunderClone
             float alpha = Mathf.Atan2(-local.y, local.z),
                   beta = Mathf.Atan2(local.x, local.z),
                   density = densityRatio * 1.225f,
-                  pressure = density * speed * speed * referenceArea * 0.5f,
+                  forceScale = density * speed * speed * referenceArea * 0.5f,
                   lift = Mathf.Clamp(liftSlope * alpha,
                                      -maximumLiftCoefficient,
                                      maximumLiftCoefficient),
@@ -77,9 +77,9 @@ namespace WarThunderClone
             Vector3 direction = velocity / speed,
                     liftAxis = Vector3.ProjectOnPlane(rigidbody.rotation * Vector3.up, direction).normalized,
                     sideAxis = Vector3.ProjectOnPlane(rigidbody.rotation * Vector3.right, direction).normalized,
-                    force = liftAxis * (pressure * lift)
-                            - direction * (pressure * drag)
-                            - sideAxis * (pressure * side)
+                    force = liftAxis * (forceScale * lift)
+                            - direction * (forceScale * drag)
+                            - sideAxis * (forceScale * side)
                             + baseForce;
 
             float weight = rigidbody.mass * Physics.gravity.magnitude,
@@ -93,15 +93,15 @@ namespace WarThunderClone
                   roll = Mathf.Clamp(RollRate,
                                      -MaximumRollRate,
                                      MaximumRollRate),
-                  wantedAlpha = Mathf.Clamp(pitchG * weight / (pressure * liftSlope),
+                  wantedAlpha = Mathf.Clamp(pitchG * weight / (forceScale * liftSlope),
                                             -alphaLimit,
                                             alphaLimit),
-                  wantedBeta = Mathf.Clamp(-yawG * weight / (pressure * sideSlope),
+                  wantedBeta = Mathf.Clamp(-yawG * weight / (forceScale * sideSlope),
                                            -maximumSideslip,
                                            maximumSideslip),
                   pathPitchRate = Vector3.Dot(force, liftAxis) / (rigidbody.mass * speed),
                   pathYawRate = Vector3.Dot(force, sideAxis) / (rigidbody.mass * speed),
-                  authority = Mathf.Clamp01(pressure / (fullControlSpeed * fullControlSpeed * referenceArea * 0.5f * 1.225f )),
+                  authority = Mathf.Clamp01(densityRatio * speed * speed / (fullControlSpeed * fullControlSpeed)),
                   turnRateLimit = maximumTurnRate * authority,
                   pitchUp = Mathf.Clamp(response * (wantedAlpha - alpha) + pathPitchRate,
                                         -turnRateLimit,
@@ -116,9 +116,11 @@ namespace WarThunderClone
                                                                          roll * authority);
         }
 
-        internal Vector3 GetThrustAcceleration(float externalThrust)
+        internal Vector3 GetThrustAcceleration(float externalThrust) => GetThrustAcceleration(externalThrust, DensityRatio);
+
+        private Vector3 GetThrustAcceleration(float externalThrust, float densityRatio)
         {
-            float densityRatio = DensityRatio, thrust = Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse) + externalThrust;
+            float thrust = Throttle * maximumThrust * Mathf.Pow(densityRatio, thrustLapse) + externalThrust;
             return rigidbody.rotation * Vector3.forward * (thrust / rigidbody.mass);
         }
     }
