@@ -14,7 +14,8 @@ namespace WarThunderClone
                               float radius,
                               float damage,
                               float visualScale,
-                              bool useDamageFalloff = true)
+                              bool useDamageFalloff = true,
+                              WeaponScript weapon = null)
         {
             Explosion effect = Instantiate(this,
                                            position,
@@ -23,12 +24,14 @@ namespace WarThunderClone
 
             effect.ApplyDamage(radius,
                                damage,
-                               useDamageFalloff);
+                               useDamageFalloff,
+                               weapon);
         }
 
         private void ApplyDamage(float radius,
                                  float damage,
-                                 bool useDamageFalloff)
+                                 bool useDamageFalloff,
+                                 WeaponScript weapon)
         {
             Vector3 origin = transform.position;
             Dictionary<IHealth, Vector3> targets = new();
@@ -59,8 +62,15 @@ namespace WarThunderClone
                 if (blockedByOtherObject)
                     continue;
 
-                float multiplier = useDamageFalloff ? Mathf.Clamp01(1f - Vector3.Distance(origin, target.Value) / radius) : 1f;
+                float multiplier = useDamageFalloff ? Mathf.Clamp01(1f - Vector3.Distance(origin, target.Value) / radius) : 1f, previousHealth = target.Key.CurrentHealth;
                 target.Key.CurrentHealth -= damage * multiplier;
+                
+                if (weapon != null &&
+                    target.Key.CurrentHealth < previousHealth &&
+                    target.Key is AircraftScript aircraft)
+                    GameManager.Instance.OnAircraftHit(weapon.Owner,
+                                                       weapon.Weapon,
+                                                       aircraft);
             }
         }
     }

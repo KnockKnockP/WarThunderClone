@@ -15,8 +15,8 @@ MonoBehaviour:
   bounds:
     m_Center: {x: -397.75, y: 5000, z: -14596.024}
     m_Extent: {x: 43149.57, y: 5000, z: 7290.979}
-  minAircraftCount: 1
-  maxAircraftCount: 1
+  minAircraftCount: 5
+  maxAircraftCount: 5
   aircraftTypes: 1
   aiLoadouts:
   - aircraft: 0

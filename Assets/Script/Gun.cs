@@ -61,7 +61,8 @@ namespace WarThunderClone
                                         muzzlePoint.rotation);
             bullet.Initialize(MuzzleVelocity,
                               damage,
-                              Owner != null ? Owner : transform);
+                              Owner != null ? Owner : transform,
+                              Weapon);
         }
 
         internal override void FireWeaponStart()

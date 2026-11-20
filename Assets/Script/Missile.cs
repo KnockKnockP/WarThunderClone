@@ -40,7 +40,8 @@ namespace WarThunderClone
                                     blastRadius,
                                     blastDamage,
                                     explosionVisualScale,
-                                    false);
+                                    false,
+                                    this);
             Destroy(gameObject);
         }
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -39,6 +40,11 @@ namespace WarThunderClone
         [SerializeField] private WeaponEngagementCatalog weaponEngagementCatalog = null;
         internal WeaponEngagementCatalog WeaponEngagements => weaponEngagementCatalog;
         private readonly List<TargetScript> _spawnedTargets = new();
+
+        [Header("Objectives and BDA UI"), SerializeField] private TMP_Text battleStatusText = null;
+        private readonly Dictionary<AircraftScript, AircraftType> _aircraftTypes = new();
+        private readonly Queue<string> _hitReports = new();
+        private int _totalTargets;
 
         [Header("Result UI"), SerializeField] private GameObject resultPanel = null;
         [SerializeField] private Text resultText = null;
@@ -85,6 +91,9 @@ namespace WarThunderClone
 
             foreach (CombatArea area in areas)
                 SpawnArea(area);
+
+            _totalTargets = _spawnedTargets.Count;
+            RefreshBattleStatus();
         }
 
         private void FixedUpdate()
@@ -114,7 +123,8 @@ namespace WarThunderClone
                 return;
 
             UpdateAircraftSwitchInput();
-            _spawnedTargets.RemoveAll(target => target == null);
+            if (_spawnedTargets.RemoveAll(target => target == null) > 0)
+                RefreshBattleStatus();
             if (_spawnedTargets.Count == 0)
                 EndGame(GameEndReason.ObjectivesCompleted);
         }
@@ -151,6 +161,7 @@ namespace WarThunderClone
                 Throttle = 1f
             });
             _aircraft.Add(AircraftType.F_14, _spawnedAircraft);
+            _aircraftTypes.Add(_spawnedAircraft, AircraftType.F_14);
         }
 
         private void SpawnAdditionalAircraft()
@@ -166,6 +177,7 @@ namespace WarThunderClone
                 AircraftScript aircraft = Instantiate(slot.Prefab, aircraftBuffer);
                 aircraft.GetComponent<RadarReflectionSource>().Iff = Iff.Blufor;
                 _aircraft.Add(slot.Aircraft, aircraft);
+                _aircraftTypes.Add(aircraft, slot.Aircraft);
 
                 aircraft.gameObject.SetActive(false);
                 aircraft.transform.SetParent(_playerRoot, false);
@@ -242,6 +254,7 @@ namespace WarThunderClone
                                                       rotation,
                                                       aircraftRoot);
                 aircraft.GetComponent<RadarReflectionSource>().Iff = Iff.Redfor;
+                _aircraftTypes.Add(aircraft, slot.Aircraft);
                 aircraft.InitializeLoadout(area.GetAiLoadout(slot.Aircraft));
                 aircraft.ApplyFlightState(new FlightState
                 {
@@ -343,6 +356,31 @@ namespace WarThunderClone
             bool hasAircraft = _aircraft.TryGetValue(aircraft, out AircraftScript available);
             if (hasAircraft && !available.IsDestroyed)
                 _requestedAircraft = aircraft;
+        }
+
+        private void RefreshBattleStatus()
+        {
+            if (battleStatusText == null)
+                return;
+
+            battleStatusText.text = $"HVT Destroyed {_totalTargets - _spawnedTargets.Count}/{_totalTargets}";
+            if (_hitReports.Count > 0)
+                battleStatusText.text += "\n" + string.Join("\n", _hitReports);
+        }
+
+        internal void OnAircraftHit(Transform owner,
+                                    WeaponType weapon,
+                                    AircraftScript target)
+        {
+            if (_gameEnded)
+                return;
+
+            string attacker = owner == _playerRoot ? "Player" : "Enemy";
+            _hitReports.Enqueue($"{attacker} {weapon} {_aircraftTypes[target]}");
+            if (_hitReports.Count > 5)
+                _hitReports.Dequeue();
+
+            RefreshBattleStatus();
         }
 
         private void EndGame(GameEndReason reason)

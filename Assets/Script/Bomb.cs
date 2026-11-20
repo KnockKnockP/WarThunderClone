@@ -41,7 +41,8 @@ namespace WarThunderClone
             explosionPrefab.Explode(position,
                                     blastRadius,
                                     blastDamage,
-                                    explosionVisualScale);
+                                    explosionVisualScale,
+                                    this);
 
             Destroy(gameObject);
         }
