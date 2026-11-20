@@ -35,6 +35,7 @@ namespace WarThunderClone
         [Header("Area"), SerializeField] private GameObject dummyAaaPrefab = null;
         [SerializeField] private CombatArea[] areas = null;
         [SerializeField] private AircraftSlot[] enemyAircraft = Array.Empty<AircraftSlot>();
+        [SerializeField] private AircraftSpottingLabel spottingLabelPrefab = null;
         [SerializeField] private WeaponEngagementCatalog weaponEngagementCatalog = null;
         internal WeaponEngagementCatalog WeaponEngagements => weaponEngagementCatalog;
         private readonly List<TargetScript> _spawnedTargets = new();
@@ -251,6 +252,12 @@ namespace WarThunderClone
                 });
                 aircraft.GetComponent<AircraftAiController>().StartPatrol(area.GetRandomPatrolLegLength());
                 aircraft.GetComponent<AircraftAiEngagement>().Initialize(WeaponEngagements);
+                
+                AircraftSpottingLabel spottingLabel = Instantiate(spottingLabelPrefab, aircraft.transform);
+                spottingLabel.Initialize(aircraft,
+                                         slot.Aircraft,
+                                         this,
+                                         _aircraftCamera.transform);
             }
         }
 
