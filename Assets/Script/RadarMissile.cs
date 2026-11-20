@@ -6,6 +6,7 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] private Transform _transform = null;
         [SerializeField] private RadarReceiver receiver = null;
+        [SerializeField] private RadarMissileCapabilities capabilities = null;
 
         //degrees
         [Header("Seeker"), Range(0.01f, 179f), SerializeField] private float foR = 120f;
@@ -28,7 +29,8 @@ namespace WarThunderClone
                                              SeekerTransmitter.IsEmitting;
         protected bool HasRadarSource { get; private set; }
         protected RadarReturn? TrackedReturn { get; private set; }
-        internal abstract RadarSeekerMode SeekerMode { get; }
+        internal RadarSeekerMode SeekerMode => capabilities.SeekerMode;
+        internal bool ShowLinkCountdown => capabilities.ShowLinkCountdown;
         internal virtual RadarReflectionSource IlluminationTarget => null;
         //s
         internal virtual float TimeToPitbull => float.PositiveInfinity;

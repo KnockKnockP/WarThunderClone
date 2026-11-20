@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 9112334628592931190}
   - component: {fileID: 4609885156113632589}
   - component: {fileID: 3734373937612892069}
+  - component: {fileID: 8100000000000000901}
   m_Layer: 0
   m_Name: AIM-7M
   m_TagString: Untagged
@@ -367,11 +368,26 @@ MonoBehaviour:
   explosionVisualScale: 12
   _transform: {fileID: 4375176181501779110}
   receiver: {fileID: 1217587818581387920}
+  capabilities: {fileID: 8100000000000000901}
   foR: 120
   gimbalSpeed: 20
   trackingResponseTime: 0.05
   trackMemoryTime: 0.75
   acquisitionTime: 3
+--- !u!114 &8100000000000000901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600544458037731291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa32f2d89a4e4ca79d7f3fa9c0b3c101, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarMissileCapabilities
+  seekerMode: 0
+  showLinkCountdown: 0
 --- !u!1 &4871225319127293656
 GameObject:
   m_ObjectHideFlags: 0

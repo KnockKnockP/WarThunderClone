@@ -9,6 +9,9 @@ namespace WarThunderClone
         {
             get
             {
+                if (!Missile.ShowLinkCountdown)
+                    return null;
+
                 float seconds = Missile.TimeToPitbull;
                 return float.IsPositiveInfinity(seconds) ? null : seconds;
             }

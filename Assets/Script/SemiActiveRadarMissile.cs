@@ -19,7 +19,6 @@ namespace WarThunderClone
         protected override bool CanReceive => base.CanReceive &&
                                               Transmitter.IsIlluminating &&
                                               _launchRadar.AcquiredReturn?.Source == _lastReturn?.Source;
-        internal override RadarSeekerMode SeekerMode => RadarSeekerMode.SemiActive;
         internal override RadarReflectionSource IlluminationTarget => isActiveAndEnabled &&
                                                                       Launched &&
                                                                       !GuidanceLost ? _lastReturn?.Source : null;
