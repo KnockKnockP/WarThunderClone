@@ -95,7 +95,6 @@ namespace WarThunderClone
                 return;
             
             Vector3 direction = Aircraft.transform.InverseTransformDirection(track.Position - Aircraft.transform.position);
-            //Vector2 angles = RadarMath.GetGimbalAngles(direction), travel = (((RectTransform)steeringCircle.parent).rect.size - steeringCircle.rect.size) * 0.5f;
             Vector2 angles = RadarMath.GetGimbalAngles(direction), travel = ((RectTransform)steeringCircle.parent).rect.size * 0.5f;
             steeringCircle.anchoredPosition = Vector2.Scale(Vector2.ClampMagnitude(angles / radar.FoR, 1f), travel);
             steeringCircle.gameObject.SetActive(true);
