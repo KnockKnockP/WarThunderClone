@@ -171,11 +171,12 @@ namespace WarThunderClone
             _weaponTypes.Clear();
 
             foreach (WeaponScript weapon in weapons)
-                if (weapon != null &&
-                    weapon.Ammo > 0 &&
-                    weapon.Weapon != WeaponType.None &&
-                    !_weaponTypes.Contains(weapon.Weapon))
+            {
+                bool hasAmmo = weapon != null && weapon.Ammo > 0;
+                bool isSelectable = hasAmmo && weapon.Weapon != WeaponType.None;
+                if (isSelectable && !_weaponTypes.Contains(weapon.Weapon))
                     _weaponTypes.Add(weapon.Weapon);
+            }
 
             foreach (Pylon pylon in pylons)
                 pylon.GetWeaponTypes(_weaponTypes);
@@ -273,9 +274,11 @@ namespace WarThunderClone
 
         internal void Reload(bool checkAmmo = false)
         {
-            if (IsDestroyed ||
-                IsReloading ||
-                (checkAmmo && !IsOutOfAmmo()))
+            if (IsDestroyed || IsReloading)
+                return;
+
+            bool ammoCheckPreventsReload = checkAmmo && !IsOutOfAmmo();
+            if (ammoCheckPreventsReload)
                 return;
 
             _reloadEndTime = Time.time + 60f;
@@ -344,10 +347,11 @@ namespace WarThunderClone
                 return null;
 
             foreach (WeaponScript weapon in weapons)
-                if (weapon != null &&
-                    weapon.Weapon == weaponType &&
-                    weapon.Ammo > 0)
+            {
+                bool matchesWeaponType = weapon != null && weapon.Weapon == weaponType;
+                if (matchesWeaponType && weapon.Ammo > 0)
                     return weapon;
+            }
 
             foreach (Pylon pylon in pylons)
             {

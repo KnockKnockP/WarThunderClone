@@ -43,9 +43,10 @@ namespace WarThunderClone
                                bool collectPulseReturns = false)
         {
             ClearReturns();
-            if (!isActiveAndEnabled ||
-                transmitter == null ||
-                !transmitter.IsEmitting)
+            bool canSimulate = isActiveAndEnabled &&
+                               transmitter != null &&
+                               transmitter.IsEmitting;
+            if (!canSimulate)
                 return;
 
             Vector3 origin = transform.position, velocity = _rigidbody.GetPointVelocity(origin);
@@ -132,11 +133,15 @@ namespace WarThunderClone
                                                                        noisePower,
                                                                        pulseCount),
                    detectionMarginDb = UnitConvertor.ToDecibels(signalToNoiseRatio) - minimumSignalToNoiseRatioDb;
-            if (detectionMarginDb < 0d || Physics.Raycast(origin,
-                                                          direction,
-                                                          range,
-                                                          blockingMask,
-                                                          QueryTriggerInteraction.Ignore))
+            if (detectionMarginDb < 0d)
+                return false;
+
+            bool isOccluded = Physics.Raycast(origin,
+                                              direction,
+                                              range,
+                                              blockingMask,
+                                              QueryTriggerInteraction.Ignore);
+            if (isOccluded)
                 return false;
 
             Vector3 sourceVelocity = source.Velocity;

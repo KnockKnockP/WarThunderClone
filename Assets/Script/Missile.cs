@@ -58,7 +58,12 @@ namespace WarThunderClone
                                                                     proximityFuzeLayer,
                                                                     QueryTriggerInteraction.Ignore))
                 {
-                    if (collider.transform.IsChildOf(transform) || (Owner != null && collider.transform.IsChildOf(Owner)))
+                    bool belongsToMissile = collider.transform.IsChildOf(transform);
+                    if (belongsToMissile)
+                        continue;
+
+                    bool belongsToOwner = Owner != null && collider.transform.IsChildOf(Owner);
+                    if (belongsToOwner)
                         continue;
 
                     Detonate();

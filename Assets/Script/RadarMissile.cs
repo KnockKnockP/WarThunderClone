@@ -43,9 +43,10 @@ namespace WarThunderClone
 
         protected bool TrySetLaunchCue(RadarTransmitter transmitter, RadarReturn radarReturn)
         {
-            if (Launched ||
-                !isActiveAndEnabled ||
-                !receiver.isActiveAndEnabled)
+            bool seekerReady = !Launched &&
+                               isActiveAndEnabled &&
+                               receiver.isActiveAndEnabled;
+            if (!seekerReady)
                 return false;
 
             Vector3 direction = (radarReturn.Position - receiver.transform.position).normalized;
@@ -131,8 +132,12 @@ namespace WarThunderClone
                 if (angle > receiver.Fov * 0.5f || !IsWithinGimbalLimits(radarReturn.Direction))
                     continue;
                 
-                if (angle > bestAngle || (angle == bestAngle &&
-                                          radarReturn.ReceivedPower <= bestReturn.Value.ReceivedPower))
+                bool hasLargerError = angle > bestAngle;
+                if (hasLargerError)
+                    continue;
+
+                bool hasWeakerTiedReturn = angle == bestAngle && radarReturn.ReceivedPower <= bestReturn.Value.ReceivedPower;
+                if (hasWeakerTiedReturn)
                     continue;
 
                 bestAngle = angle;

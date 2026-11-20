@@ -47,9 +47,8 @@ namespace WarThunderClone
             CollectObservations();
             AircraftRadar radar = aircraft.Radar;
             RadarReflectionSource supportedTarget = _supportedMissile != null ? _supportedMissile.IlluminationTarget : null;
-            if (supportedTarget != null &&
-                radar.AcquiredReturn?.Source == supportedTarget &&
-                radar.Transmitter.IsIlluminating)
+            bool trackingSupportedTarget = supportedTarget != null && radar.AcquiredReturn?.Source == supportedTarget;
+            if (trackingSupportedTarget && radar.Transmitter.IsIlluminating)
             {
                 controller.SetPursuitDestination(_observations.TryGetValue(supportedTarget, out AiTargetObservation supportObservation) ? supportObservation.Position : null);
                 return;
@@ -69,7 +68,8 @@ namespace WarThunderClone
             controller.SetPursuitDestination(observation.Position);
             
             float now = Time.fixedTime;
-            if (now >= _nextReleaseAttempt && (_lastLaunchedMissile == null || now >= _postLaunchCooldownUntil))
+            bool canAttemptRelease = now >= _nextReleaseAttempt, previousShotComplete = _lastLaunchedMissile == null || now >= _postLaunchCooldownUntil;
+            if (canAttemptRelease && previousShotComplete)
                 UpdateWeaponEmployment(target, observation);
         }
 
@@ -178,11 +178,18 @@ namespace WarThunderClone
         private bool CanEngage(RadarReflectionSource target, float distanceNmi)
         {
             foreach (WeaponEngagementRanges range in _availableRanges)
-                if (distanceNmi <= range.EngagementRangeNmi || (range.OverrideRanges &&
-                                                                distanceNmi <= range.EmploymentRangeNmi &&
-                                                                aircraft.GetNextWeapon(range.Weapon) is IrMissile missile &&
-                                                                missile.Seeker.IsTracking(target.transform)))
+            {
+                if (distanceNmi <= range.EngagementRangeNmi)
                     return true;
+
+                bool canOverrideRange = range.OverrideRanges && distanceNmi <= range.EmploymentRangeNmi;
+                if (!canOverrideRange)
+                    continue;
+
+                bool hasTrackedIrTarget = aircraft.GetNextWeapon(range.Weapon) is IrMissile missile && missile.Seeker.IsTracking(target.transform);
+                if (hasTrackedIrTarget)
+                    return true;
+            }
 
             return false;
         }
@@ -199,9 +206,8 @@ namespace WarThunderClone
                 WeaponScript weapon = aircraft.GetNextWeapon(range.Weapon);
                 if (weapon is IrMissile missile)
                 {
-                    if ((range.OverrideRanges || distanceNmi <= range.EngagementRangeNmi) &&
-                        missile.Seeker.IsTracking(target.transform) &&
-                        TryRelease(missile, range.PostLaunchCooldownSeconds))
+                    bool withinLaunchRange = range.OverrideRanges || distanceNmi <= range.EngagementRangeNmi, hasFiringSolution = withinLaunchRange && missile.Seeker.IsTracking(target.transform);
+                    if (hasFiringSolution && TryRelease(missile, range.PostLaunchCooldownSeconds))
                         return;
                 }
                 else if (distanceNmi <= range.EngagementRangeNmi && weapon is RadarMissile radarMissile)
@@ -233,9 +239,8 @@ namespace WarThunderClone
                 return;
 
             RadarReturn radarReturn = observation.RadarReturn.Value;
-            if (arh.Missile != null &&
-                radar.TrySelectReturn(radarReturn) &&
-                TryRelease(arh.Missile, arh.CooldownSeconds))
+            bool hasSelectedArhTarget = arh.Missile != null && radar.TrySelectReturn(radarReturn);
+            if (hasSelectedArhTarget && TryRelease(arh.Missile, arh.CooldownSeconds))
                 return;
 
             if (sarh.Missile != null && radar.MissileLinks.All(link => link.Missile.SeekerMode == RadarSeekerMode.SemiActive))
@@ -266,9 +271,8 @@ namespace WarThunderClone
                 foreach (RadarReturn radarReturn in radar.Returns)
                 {
                     RadarReflectionSource source = radarReturn.Source;
-                    if (source != null &&
-                        source.isActiveAndEnabled &&
-                        source.Iff == Iff.Blufor)
+                    bool isActiveSource = source != null && source.isActiveAndEnabled;
+                    if (isActiveSource && source.Iff == Iff.Blufor)
                         _observations[source] = new AiTargetObservation(radarReturn.Position, radarReturn);
                 }
 

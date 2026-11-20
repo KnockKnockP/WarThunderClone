@@ -51,10 +51,15 @@ namespace WarThunderClone
         internal bool TryIlluminate(Vector3 position, out double transmitGain)
         {
             transmitGain = GetAntennaGain(position);
-            return IsEmitting && transmitGain > 0d && !Physics.Linecast(Position,
-                                                                        position,
-                                                                        blockingMask,
-                                                                        QueryTriggerInteraction.Ignore);
+            bool hasIlluminationPower = IsEmitting && transmitGain > 0d;
+            if (!hasIlluminationPower)
+                return false;
+
+            bool isOccluded = Physics.Linecast(Position,
+                                               position,
+                                               blockingMask,
+                                               QueryTriggerInteraction.Ignore);
+            return !isOccluded;
         }
 
         internal double GetAntennaGain(Vector3 position)

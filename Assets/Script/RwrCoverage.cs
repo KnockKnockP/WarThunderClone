@@ -20,6 +20,10 @@ namespace WarThunderClone
             this.elevationLimit = elevationLimit;
         }
 
-        internal bool Contains(float bearing, float elevation) => Mathf.Abs(Mathf.DeltaAngle(azimuthCenter, bearing)) <= azimuthWidth * 0.5f && Mathf.Abs(elevation) <= elevationLimit;
+        internal bool Contains(float bearing, float elevation)
+        {
+            bool withinAzimuth = Mathf.Abs(Mathf.DeltaAngle(azimuthCenter, bearing)) <= azimuthWidth * 0.5f, withinElevation = Mathf.Abs(elevation) <= elevationLimit;
+            return withinAzimuth && withinElevation;
+        }
     }
 }

@@ -263,9 +263,11 @@ namespace WarThunderClone
 
         private bool TrySwitchAircraft(AircraftType aircraftType)
         {
-            if (!_aircraft.TryGetValue(aircraftType, out AircraftScript next) ||
-                next == _spawnedAircraft ||
-                next.IsDestroyed)
+            if (!_aircraft.TryGetValue(aircraftType, out AircraftScript next))
+                return false;
+
+            bool unavailableAircraft = next == _spawnedAircraft || next.IsDestroyed;
+            if (unavailableAircraft)
                 return false;
 
             FlightState flightState = _spawnedAircraft.CaptureFlightState();
@@ -334,9 +336,12 @@ namespace WarThunderClone
 
         private void RequestAircraftSwitch(AircraftType aircraft)
         {
-            if (Time.time >= _nextManualSwitchTime &&
-                _aircraft.TryGetValue(aircraft, out AircraftScript available) &&
-                !available.IsDestroyed)
+            bool switchCooldownElapsed = Time.time >= _nextManualSwitchTime;
+            if (!switchCooldownElapsed)
+                return;
+
+            bool hasAircraft = _aircraft.TryGetValue(aircraft, out AircraftScript available);
+            if (hasAircraft && !available.IsDestroyed)
                 _requestedAircraft = aircraft;
         }
 

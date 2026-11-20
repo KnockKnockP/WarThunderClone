@@ -21,14 +21,6 @@ namespace WarThunderClone
         [Min(0.1f), SerializeField] private float launchFlashRate = 2f;
         [Range(0f, 1f), SerializeField] private float dimmedAlpha = 0.15f;
 
-#if UNITY_EDITOR
-        private void OnValidate()
-        {
-            if (symbol != null && threatText != null && visibility != null && airborneSprites?.Length == 3 && groundSprites?.Length == 3)
-                UpdateAppearance();
-        }
-#endif
-
         private void OnEnable() => UpdateAppearance();
 
         private void Update() => UpdateFlash();
@@ -36,13 +28,23 @@ namespace WarThunderClone
         private void UpdateAppearance()
         {
             symbol.enabled = symbology == WesternRwrSymbology.DomainSymbols && domain != RwrThreatDomain.Unknown;
-            symbol.sprite = domain == RwrThreatDomain.Unknown ? null : (domain == RwrThreatDomain.Airborne ? airborneSprites : groundSprites)[(int)state];
+            if (domain == RwrThreatDomain.Unknown)
+                symbol.sprite = null;
+            else
+            {
+                Sprite[] domainSprites = domain == RwrThreatDomain.Airborne ? airborneSprites : groundSprites;
+                symbol.sprite = domainSprites[(int)state];
+            }
             threatText.text = emitterCode;
             
             UpdateFlash();
         }
 
-        private void UpdateFlash() => visibility.alpha = state == RwrThreatState.Launch && Mathf.Repeat(Time.time * launchFlashRate, 1f) >= 0.5f ? dimmedAlpha : 1f;
+        private void UpdateFlash()
+        {
+            bool shouldDim = state == RwrThreatState.Launch && Mathf.Repeat(Time.time * launchFlashRate, 1f) >= 0.5f;
+            visibility.alpha = shouldDim ? dimmedAlpha : 1f;
+        }
 
         internal void SetSymbology(WesternRwrSymbology threatSymbology)
         {

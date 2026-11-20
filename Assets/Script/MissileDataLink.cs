@@ -41,12 +41,12 @@ namespace WarThunderClone
 
         internal void Open()
         {
-            if (!isActiveAndEnabled ||
-                _radar == null ||
-                Missile == null ||
-                !Missile.isActiveAndEnabled ||
-                !Missile.Launched ||
-                !TargetReturn.HasValue)
+            bool hasLinkEndpoints = _radar != null && Missile != null;
+            if (!isActiveAndEnabled || !hasLinkEndpoints)
+                return;
+
+            bool missileInFlight = Missile.isActiveAndEnabled && Missile.Launched;
+            if (!missileInFlight || !TargetReturn.HasValue)
                 return;
 
             _generation = _radar.DataLinkGeneration;
@@ -63,35 +63,44 @@ namespace WarThunderClone
             _isOpen = false;
         }
 
-        internal bool IsOpen(AircraftRadar radar) => isActiveAndEnabled &&
-                                                     _isOpen &&
-                                                     radar != null &&
-                                                     _radar == radar &&
-                                                     _generation == radar.DataLinkGeneration &&
-                                                     Missile != null &&
-                                                     Missile.isActiveAndEnabled &&
-                                                     Missile.Launched;
+        internal bool IsOpen(AircraftRadar radar)
+        {
+            bool isRegistered = isActiveAndEnabled && _isOpen;
+            if (!isRegistered || radar == null)
+                return false;
+
+            bool matchesRadarSession = _radar == radar && _generation == radar.DataLinkGeneration;
+            if (!matchesRadarSession || Missile == null)
+                return false;
+            
+            return Missile.isActiveAndEnabled && Missile.Launched;
+        }
 
         internal void Receive(AircraftRadar radar, RadarReturn radarReturn)
         {
-            if (!IsOpen(radar) ||
-                Time.time < _nextUpdateTime ||
-                (requiresStt && (radar.Mode != RadarMode.Stt || radar.AcquiredReturn?.Source != Source)))
+            if (!IsOpen(radar) || Time.time < _nextUpdateTime)
                 return;
 
+            if (requiresStt)
+            {
+                bool hasRequiredTrack = radar.Mode == RadarMode.Stt && radar.AcquiredReturn?.Source == Source;
+                if (!hasRequiredTrack)
+                    return;
+            }
+
             double age = Time.timeAsDouble - radarReturn.Timestamp;
-            if (age >= 0d &&
-                age <= radar.ReturnLifetime &&
-                radar.CanSendDataLink(Missile) &&
-                TryUpdateTargetReturn(radarReturn))
+            bool isFresh = age >= 0d && age <= radar.ReturnLifetime, canReceiveUpdate = isFresh && radar.CanSendDataLink(Missile);
+            if (canReceiveUpdate && TryUpdateTargetReturn(radarReturn))
                 _nextUpdateTime = Time.time + radar.DataLinkInterval;
         }
 
         internal bool TryUpdateTargetReturn(RadarReturn radarReturn)
         {
-            if (!TargetReturn.HasValue ||
-                radarReturn.Source != Source ||
-                !(radarReturn.Timestamp > TargetReturn.Value.Timestamp))
+            if (!TargetReturn.HasValue)
+                return false;
+
+            bool isNewerTargetReturn = radarReturn.Source == Source && radarReturn.Timestamp > TargetReturn.Value.Timestamp;
+            if (!isNewerTargetReturn)
                 return false;
 
             double elapsed = radarReturn.Timestamp - TargetReturn.Value.Timestamp;

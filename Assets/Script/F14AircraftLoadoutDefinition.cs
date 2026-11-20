@@ -56,9 +56,10 @@ namespace WarThunderClone
 
         internal void ValidateLoadout(WeaponType selection = WeaponType.None)
         {
-            if (selection == WeaponType.AIM_7M && (bellyStation3 == WeaponType.AIM_7M ||
-                                                   bellyStation5 == WeaponType.AIM_7M ||
-                                                   bellyStation6 == WeaponType.AIM_7M))
+            bool hasForwardBellySparrow = bellyStation3 == WeaponType.AIM_7M,
+                 hasRearBellySparrow = bellyStation5 == WeaponType.AIM_7M || bellyStation6 == WeaponType.AIM_7M,
+                 shouldClearPhoenix = selection == WeaponType.AIM_7M && (hasForwardBellySparrow || hasRearBellySparrow);
+            if (shouldClearPhoenix)
             {
                 ClearWeapon(ref leftOuterPylonBottom, WeaponType.AIM_54C);
                 ClearWeapon(ref rightOuterPylonBottom, WeaponType.AIM_54C);

@@ -64,10 +64,12 @@ namespace WarThunderClone
 
         protected override void UpdateSensor()
         {
-            if (DataLink.TargetReturn.HasValue &&
-                Launched &&
-                (!DataLink.HasTargetMemory || (DataLink.PredictedTargetPosition - transform.position).sqrMagnitude <= activeRange * activeRange))
-                SeekerActive = true;
+            if (DataLink.TargetReturn.HasValue && Launched)
+            {
+                bool withinActiveRange = (DataLink.PredictedTargetPosition - transform.position).sqrMagnitude <= activeRange * activeRange, shouldActivateSeeker = !DataLink.HasTargetMemory || withinActiveRange;
+                if (shouldActivateSeeker)
+                    SeekerActive = true;
+            }
 
             UpdateEmissionState();
 
@@ -108,14 +110,26 @@ namespace WarThunderClone
 
         protected override void LoseTrack() => ClearSeekerTrack();
 
-        private void UpdateEmissionState() => activeTransmitter.State = Launched && SeekerActive ? HasRadarSource ? RadarEmissionState.Track : RadarEmissionState.Search : RadarEmissionState.Off;
+        private void UpdateEmissionState()
+        {
+            bool shouldEmit = Launched && SeekerActive;
+            if (!shouldEmit)
+            {
+                activeTransmitter.State = RadarEmissionState.Off;
+                return;
+            }
+
+            activeTransmitter.State = HasRadarSource ? RadarEmissionState.Track : RadarEmissionState.Search;
+        }
 
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {
-            if (!activeTransmitter.isActiveAndEnabled ||
-                !radar.Transmitter.IsEmitting ||
-                !radar.TryGetLaunchReturn(out RadarReturn launchReturn) ||
-                !TrySetLaunchCue(radar.Transmitter, launchReturn))
+            bool seekerReady = activeTransmitter.isActiveAndEnabled && radar.Transmitter.IsEmitting;
+            if (!seekerReady || !radar.TryGetLaunchReturn(out RadarReturn launchReturn))
+                return false;
+
+            bool hasLaunchCue = TrySetLaunchCue(radar.Transmitter, launchReturn);
+            if (!hasLaunchCue)
                 return false;
 
             DataLink.Initialize(this,

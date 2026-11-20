@@ -228,21 +228,26 @@ namespace WarThunderClone
                     _missileLinks.RemoveAt(i);
         }
 
-        internal bool CanSendDataLink(RadarMissile missile) => isActiveAndEnabled &&
-                                                               transmitter.IsEmitting &&
-                                                               !Physics.Linecast(transmitter.Position,
-                                                                                 missile.transform.position,
-                                                                                 dataLinkBlockingMask,
-                                                                                 QueryTriggerInteraction.Ignore);
+        internal bool CanSendDataLink(RadarMissile missile)
+        {
+            bool canTransmit = isActiveAndEnabled && transmitter.IsEmitting;
+            if (!canTransmit)
+                return false;
+
+            bool isOccluded = Physics.Linecast(transmitter.Position,
+                                               missile.transform.position,
+                                               dataLinkBlockingMask,
+                                               QueryTriggerInteraction.Ignore);
+            return !isOccluded;
+        }
 
         private void UpdateMissileLinks()
         {
             for (int i = _missileLinks.Count - 1; i >= 0; i--)
             {
                 RadarMissileLink link = _missileLinks[i];
-                if (link.DataLink == null ||
-                    link.Source == null ||
-                    !link.DataLink.IsOpen(this))
+                bool hasLinkSource = link.DataLink != null && link.Source != null;
+                if (!hasLinkSource || !link.DataLink.IsOpen(this))
                 {
                     _missileLinks.RemoveAt(i);
                     continue;
@@ -250,8 +255,14 @@ namespace WarThunderClone
 
                 RadarReturn? latest = null;
                 foreach (RadarReturn radarReturn in receiver.Returns)
-                    if (radarReturn.Source == link.Source && (!latest.HasValue || radarReturn.Timestamp > latest.Value.Timestamp))
+                {
+                    if (radarReturn.Source != link.Source)
+                        continue;
+
+                    bool isNewer = !latest.HasValue || radarReturn.Timestamp > latest.Value.Timestamp;
+                    if (isNewer)
                         latest = radarReturn;
+                }
 
                 if (latest.HasValue)
                     link.DataLink.Receive(this, latest.Value);
@@ -260,9 +271,8 @@ namespace WarThunderClone
 
         internal bool TrySelectReturn(RadarReturn radarReturn)
         {
-            if (!isActiveAndEnabled ||
-                Mode != RadarMode.Ltws ||
-                !IsReturnValid(radarReturn))
+            bool canSelect = isActiveAndEnabled && Mode == RadarMode.Ltws;
+            if (!canSelect || !IsReturnValid(radarReturn))
                 return false;
 
             SelectedReturn = radarReturn;
@@ -293,9 +303,8 @@ namespace WarThunderClone
                 return TryGetSelectedReturn(out radarReturn);
 
             radarReturn = default;
-            if (!isActiveAndEnabled ||
-                !AcquiredReturn.HasValue ||
-                !IsReturnValid(AcquiredReturn.Value))
+            bool hasActiveTrack = isActiveAndEnabled && AcquiredReturn.HasValue;
+            if (!hasActiveTrack || !IsReturnValid(AcquiredReturn.Value))
                 return false;
 
             radarReturn = GetLatestReturn(AcquiredReturn.Value);
@@ -305,24 +314,32 @@ namespace WarThunderClone
         private RadarReturn GetLatestReturn(RadarReturn radarReturn)
         {
             foreach (RadarReturn current in receiver.Returns)
-                if (current.Source == radarReturn.Source &&
-                    current.Timestamp > radarReturn.Timestamp &&
-                    IsReturnValid(current))
+            {
+                bool isNewerTargetReturn = current.Source == radarReturn.Source && current.Timestamp > radarReturn.Timestamp;
+                if (isNewerTargetReturn && IsReturnValid(current))
                     radarReturn = current;
+            }
 
             return radarReturn;
         }
 
-        private bool IsReturnValid(RadarReturn radarReturn) => radarReturn.Source != null &&
-                                                               radarReturn.Source.MatchesIff(iffToScanFor) &&
-                                                               Time.timeAsDouble - radarReturn.Timestamp <= ReturnLifetime;
+        private bool IsReturnValid(RadarReturn radarReturn)
+        {
+            bool matchesIff = radarReturn.Source != null && radarReturn.Source.MatchesIff(iffToScanFor);
+            if (!matchesIff)
+                return false;
+
+            bool isFresh = Time.timeAsDouble - radarReturn.Timestamp <= ReturnLifetime;
+            return isFresh;
+        }
 
         internal bool TryAcquire(RadarReturn radarReturn)
         {
-            if (Mode != RadarMode.Ltws ||
-                !isActiveAndEnabled ||
-                gimbalSpeed <= 0f ||
-                !IsReturnValid(radarReturn))
+            bool canScan = Mode == RadarMode.Ltws && isActiveAndEnabled;
+            if (!canScan || gimbalSpeed <= 0f)
+                return false;
+
+            if (!IsReturnValid(radarReturn))
                 return false;
 
             Vector2 angles = GetAnglesToPosition(radarReturn.Position);
@@ -412,12 +429,19 @@ namespace WarThunderClone
             foreach (RadarReturn radarReturn in returns)
             {
                 float rangeRateDifference = previousRangeRate.HasValue ? Mathf.Abs(radarReturn.RangeRate - previousRangeRate.Value) : 0f;
-                if (rangeRateDifference > bestRangeRateDifference ||
-                    (rangeRateDifference == bestRangeRateDifference && radarReturn.ReceivedPower <= bestPower) ||
-                    !IsWithinTrackGate(radarReturn,
-                                       position,
-                                       angle,
-                                       rangeGate))
+                bool hasWorseRangeRate = rangeRateDifference > bestRangeRateDifference;
+                if (hasWorseRangeRate)
+                    continue;
+
+                bool hasWeakerTiedReturn = rangeRateDifference == bestRangeRateDifference && radarReturn.ReceivedPower <= bestPower;
+                if (hasWeakerTiedReturn)
+                    continue;
+
+                bool withinTrackGate = IsWithinTrackGate(radarReturn,
+                                                         position,
+                                                         angle,
+                                                         rangeGate);
+                if (!withinTrackGate)
                     continue;
 
                 bestRangeRateDifference = rangeRateDifference;
@@ -434,9 +458,12 @@ namespace WarThunderClone
                                        float rangeGate)
         {
             Vector3 toPosition = position - _transform.position;
-            return Vector3.Angle(toPosition, radarReturn.Direction) <= fullAngle * 0.5f &&
-                   Mathf.Abs(radarReturn.Range - toPosition.magnitude) <= rangeGate &&
-                   IsWithinGimbalLimits(GetAnglesToPosition(radarReturn.Position));
+            bool withinAngleGate = Vector3.Angle(toPosition, radarReturn.Direction) <= fullAngle * 0.5f;
+            if (!withinAngleGate)
+                return false;
+
+            bool withinRangeGate = Mathf.Abs(radarReturn.Range - toPosition.magnitude) <= rangeGate;
+            return withinRangeGate && IsWithinGimbalLimits(GetAnglesToPosition(radarReturn.Position));
         }
 
         internal void ChangeDisplayRange(int delta) => displayRangeIndex = Mathf.Clamp(displayRangeIndex + delta,
@@ -512,7 +539,11 @@ namespace WarThunderClone
 
         private Vector2 GetAnglesToPosition(Vector3 position) => RadarMath.GetGimbalAngles(Quaternion.Inverse(_transform.rotation) * (position - _transform.position));
 
-        private bool IsWithinGimbalLimits(Vector2 angles) => Mathf.Abs(angles.x) <= foR * 0.5f && angles.y >= minimumElevation && angles.y <= maximumElevation;
+        private bool IsWithinGimbalLimits(Vector2 angles)
+        {
+            bool withinAzimuth = Mathf.Abs(angles.x) <= foR * 0.5f, withinElevation = angles.y >= minimumElevation && angles.y <= maximumElevation;
+            return withinAzimuth && withinElevation;
+        }
 
         private Vector2 ClampGimbalAngles(Vector2 angles) => new(Mathf.Clamp(angles.x,
                                                                              -foR * 0.5f,

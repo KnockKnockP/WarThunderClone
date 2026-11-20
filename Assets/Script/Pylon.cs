@@ -92,10 +92,8 @@ namespace WarThunderClone
             foreach (PylonAttachment attachment in _attachments)
             {
                 WeaponScript weapon = attachment.Weapon;
-                if (weapon != null &&
-                    weapon.Ammo > 0 &&
-                    weapon.Weapon != WeaponType.None &&
-                    !weaponTypes.Contains(weapon.Weapon))
+                bool hasAmmo = weapon != null && weapon.Ammo > 0, isSelectable = hasAmmo && weapon.Weapon != WeaponType.None;
+                if (isSelectable && !weaponTypes.Contains(weapon.Weapon))
                     weaponTypes.Add(weapon.Weapon);
             }
         }
@@ -118,9 +116,8 @@ namespace WarThunderClone
             foreach (PylonAttachment attachment in _attachments)
             {
                 WeaponScript weapon = attachment.Weapon;
-                if (weapon != null &&
-                    weapon.Weapon == weaponType &&
-                    weapon.Ammo > 0)
+                bool matchesWeaponType = weapon != null && weapon.Weapon == weaponType;
+                if (matchesWeaponType && weapon.Ammo > 0)
                     return weapon;
             }
 

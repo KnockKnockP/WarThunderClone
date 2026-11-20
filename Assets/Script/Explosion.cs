@@ -43,17 +43,20 @@ namespace WarThunderClone
                     continue;
 
                 Vector3 point = collider.ClosestPoint(origin);
-                if (!targets.TryGetValue(health, out Vector3 nearest) || (point - origin).sqrMagnitude < (nearest - origin).sqrMagnitude)
+                bool isNearestPoint = !targets.TryGetValue(health, out Vector3 nearest) || (point - origin).sqrMagnitude < (nearest - origin).sqrMagnitude;
+                if (isNearestPoint)
                     targets[health] = point;
             }
 
             foreach (KeyValuePair<IHealth, Vector3> target in targets)
             {
-                if (Physics.Linecast(origin,
-                                     target.Value,
-                                     out RaycastHit hit,
-                                     blockingLayers,
-                                     QueryTriggerInteraction.Ignore) && hit.collider.GetComponentInParent<IHealth>() != target.Key)
+                bool hasBlockingHit = Physics.Linecast(origin,
+                                                       target.Value,
+                                                       out RaycastHit hit,
+                                                       blockingLayers,
+                                                       QueryTriggerInteraction.Ignore);
+                bool blockedByOtherObject = hasBlockingHit && hit.collider.GetComponentInParent<IHealth>() != target.Key;
+                if (blockedByOtherObject)
                     continue;
 
                 float multiplier = useDamageFalloff ? Mathf.Clamp01(1f - Vector3.Distance(origin, target.Value) / radius) : 1f;

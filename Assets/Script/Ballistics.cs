@@ -51,7 +51,12 @@ namespace WarThunderClone
                 RaycastHit closest = default;
                 foreach (RaycastHit hit in hits)
                 {
-                    if (hit.collider.transform.IsChildOf(ignore) || (hasHit && hit.distance >= closest.distance))
+                    bool belongsToIgnoredObject = hit.collider.transform.IsChildOf(ignore);
+                    if (belongsToIgnoredObject)
+                        continue;
+
+                    bool isFartherHit = hasHit && hit.distance >= closest.distance;
+                    if (isFartherHit)
                         continue;
 
                     closest = hit;

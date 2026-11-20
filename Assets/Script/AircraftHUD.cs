@@ -42,9 +42,11 @@ namespace WarThunderClone
         {
             pipperImage.sprite = pipperSprite;
             impactPoint = default;
-            return Aircraft.GetNextWeapon() is Bomb bomb &&
-                   bomb.TryGetImpactPoint(Aircraft.GetPointVelocity(bomb.ReleasePosition), out impactPoint) &&
-                   SetPipperPosition(impactPoint);
+            if (Aircraft.GetNextWeapon() is not Bomb bomb)
+                return false;
+
+            bool hasImpactPoint = bomb.TryGetImpactPoint(Aircraft.GetPointVelocity(bomb.ReleasePosition), out impactPoint);
+            return hasImpactPoint && SetPipperPosition(impactPoint);
         }
 
         protected bool SetPipperPosition(Vector3 worldPoint)

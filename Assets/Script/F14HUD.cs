@@ -67,9 +67,8 @@ namespace WarThunderClone
             ammoText.text = $"{label}\n{Aircraft.Ammo}";
 
             AircraftRadar radar = Aircraft.Radar;
-            if (radar == null ||
-                radar.Mode != RadarMode.Stt ||
-                !radar.AcquiredReturn.HasValue)
+            bool hasSttRadar = radar != null && radar.Mode == RadarMode.Stt;
+            if (!hasSttRadar || !radar.AcquiredReturn.HasValue)
                 return;
 
             PipperImage.sprite = sttSprite;

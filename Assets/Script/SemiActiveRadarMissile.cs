@@ -17,13 +17,27 @@ namespace WarThunderClone
         private bool GuidanceLost { get; set; }
         private bool HasTrackMemory => !GuidanceLost && _hasAcquiredTrack && TrackAge <= trackMemoryTime;
 
-        protected override bool CanReceive => base.CanReceive &&
-                                              Transmitter.IsIlluminating &&
-                                              _launchRadar != null &&
-                                              _launchRadar.AcquiredReturn?.Source == _lastReturn?.Source;
-        internal override RadarReflectionSource IlluminationTarget => isActiveAndEnabled &&
-                                                                      Launched &&
-                                                                      !GuidanceLost ? _lastReturn?.Source : null;
+        protected override bool CanReceive
+        {
+            get
+            {
+                bool hasIllumination = base.CanReceive && Transmitter.IsIlluminating;
+                if (!hasIllumination || _launchRadar == null)
+                    return false;
+                
+                return _launchRadar.AcquiredReturn?.Source == _lastReturn?.Source;
+            }
+        }
+        internal override RadarReflectionSource IlluminationTarget
+        {
+            get
+            {
+                bool needsIllumination = isActiveAndEnabled &&
+                                         Launched &&
+                                         !GuidanceLost;
+                return needsIllumination ? _lastReturn?.Source : null;
+            }
+        }
 
         private void OnDisable()
         {
@@ -49,15 +63,16 @@ namespace WarThunderClone
             if (GuidanceLost)
                 return;
 
-            if (Launched &&
-                !HasMidcourseMemory &&
-                ((!_hasAcquiredTrack && Time.time > _acquisitionDeadline) ||
-                 (_hasAcquiredTrack &&
-                  !HasRadarSource &&
-                  !HasTrackMemory)))
+            if (Launched && !HasMidcourseMemory)
             {
-                ExpireTrack();
-                return;
+                bool acquisitionExpired = !_hasAcquiredTrack && Time.time > _acquisitionDeadline,
+                     lostAcquiredTrack = _hasAcquiredTrack && !HasRadarSource,
+                     trackMemoryExpired = lostAcquiredTrack && !HasTrackMemory;
+                if (acquisitionExpired || trackMemoryExpired)
+                {
+                    ExpireTrack();
+                    return;
+                }
             }
 
             if (_lastReturn.HasValue)
@@ -77,11 +92,14 @@ namespace WarThunderClone
                 if (DataLink != null)
                     DataLink.TryUpdateTargetReturn(radarReturn);
             }
-            else if (Launched &&
-                     _hasAcquiredTrack &&
-                     !HasTrackMemory &&
-                     !HasMidcourseMemory)
-                ExpireTrack();
+            else
+            {
+                bool launchedWithTrack = Launched && _hasAcquiredTrack, guidanceMemoryExpired = launchedWithTrack &&
+                                                                                                !HasTrackMemory &&
+                                                                                                !HasMidcourseMemory;
+                if (guidanceMemoryExpired)
+                    ExpireTrack();
+            }
         }
 
         protected override void UpdateGuidance()
@@ -95,13 +113,17 @@ namespace WarThunderClone
             if (GuidanceLost)
                 return;
 
-            if (DataLink != null && DataLink.TryGetGuidanceAcceleration(transform.position,
-                                                                        aeroBody.Velocity,
-                                                                        pnValue,
-                                                                        out Vector3 acceleration))
+            if (DataLink != null)
             {
-                SetGuidanceAcceleration(acceleration);
-                return;
+                bool hasMidcourseGuidance = DataLink.TryGetGuidanceAcceleration(transform.position,
+                                                                                aeroBody.Velocity,
+                                                                                pnValue,
+                                                                                out Vector3 acceleration);
+                if (hasMidcourseGuidance)
+                {
+                    SetGuidanceAcceleration(acceleration);
+                    return;
+                }
             }
 
             if (!HasTrackMemory)
@@ -130,10 +152,12 @@ namespace WarThunderClone
 
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {
-            if (!radar.isActiveAndEnabled ||
-                radar.Mode != RadarMode.Stt ||
-                !radar.AcquiredReturn.HasValue ||
-                !radar.Transmitter.IsIlluminating)
+            bool radarReady = radar.isActiveAndEnabled && radar.Mode == RadarMode.Stt;
+            if (!radarReady)
+                return false;
+
+            bool hasIlluminatedTrack = radar.AcquiredReturn.HasValue && radar.Transmitter.IsIlluminating;
+            if (!hasIlluminatedTrack)
                 return false;
 
             RadarReturn launchReturn = radar.AcquiredReturn.Value;

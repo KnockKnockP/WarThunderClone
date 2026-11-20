@@ -16,8 +16,7 @@ namespace WarThunderClone
         //m/s
         [Min(1f), SerializeField] private float muzzleSpeed = 1000f;
         internal float MuzzleSpeed => muzzleSpeed;
-
-        //Preserve sub-physics-step firing intervals as session time grows.
+        
         private double _nextShootTime;
         private bool IsFiring { get; set; }
         protected virtual bool CanFire => isActiveAndEnabled;
@@ -30,8 +29,14 @@ namespace WarThunderClone
         private void FireShots(bool includeEnd)
         {
             double interval = 60d / roundsPerMinute;
-            while (IsFiring && (_nextShootTime < Time.fixedTimeAsDouble || (includeEnd && _nextShootTime == Time.fixedTimeAsDouble)))
+            while (IsFiring)
             {
+                bool shotOverdue = _nextShootTime < Time.fixedTimeAsDouble, shotAtIntervalEnd = !shotOverdue &&
+                                                                                                includeEnd &&
+                                                                                                _nextShootTime == Time.fixedTimeAsDouble;
+                if (!shotOverdue && !shotAtIntervalEnd)
+                    break;
+
                 if (!CanFire || !TryConsumeAmmo())
                 {
                     IsFiring = false;

@@ -102,9 +102,8 @@ namespace WarThunderClone
         private void UpdateSteeringCircle()
         {
             AircraftRadar radar = Aircraft.Radar;
-            if (Aircraft.SelectedWeapon == Gun.Weapon ||
-                radar.Mode != RadarMode.Stt ||
-                radar.AcquiredReturn is not {} track)
+            bool showRadarSteering = Aircraft.SelectedWeapon != Gun.Weapon && radar.Mode == RadarMode.Stt;
+            if (!showRadarSteering || radar.AcquiredReturn is not {} track)
                 return;
             
             Vector3 direction = Aircraft.transform.InverseTransformDirection(track.Position - Aircraft.transform.position);

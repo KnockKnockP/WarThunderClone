@@ -24,7 +24,16 @@ namespace WarThunderClone
         [Header("IRCCM"), SerializeField] private bool useFovGatingIrccm = false;
         [Range(0.01f, 179f), SerializeField] private float postLaunchFov = 0.75f;
         private bool _fovNarrowed;
-        private float ActiveFov => useFovGatingIrccm && missile.Launched && _fovNarrowed ? postLaunchFov : fov;
+        private float ActiveFov
+        {
+            get
+            {
+                bool useNarrowFov = useFovGatingIrccm &&
+                                    missile.Launched &&
+                                    _fovNarrowed;
+                return useNarrowFov ? postLaunchFov : fov;
+            }
+        }
 
         //s
         [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
@@ -52,7 +61,11 @@ namespace WarThunderClone
 
         private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
 
-        internal bool IsTracking(Transform target) => HasIrSource && TrackedSource.isActiveAndEnabled && TrackedSource.transform.IsChildOf(target);
+        internal bool IsTracking(Transform target)
+        {
+            bool hasActiveSource = HasIrSource && TrackedSource.isActiveAndEnabled;
+            return hasActiveSource && TrackedSource.transform.IsChildOf(target);
+        }
 
         internal void Simulate()
         {
@@ -121,9 +134,8 @@ namespace WarThunderClone
                                     QueryTriggerInteraction.Ignore))
                     continue;
 
-                if (candidate == null ||
-                    predictionError < candidateError ||
-                    (predictionError == candidateError && signal > candidateIntensity))
+                bool hasBetterPrediction = candidate == null || predictionError < candidateError, hasStrongerTiedSignal = predictionError == candidateError && signal > candidateIntensity;
+                if (hasBetterPrediction || hasStrongerTiedSignal)
                 {
                     candidate = irSource;
                     candidateIntensity = signal;
@@ -138,11 +150,12 @@ namespace WarThunderClone
 
         private void TryNarrowFov(bool hadIrSource)
         {
-            if (_fovNarrowed ||
-                !useFovGatingIrccm ||
-                !missile.Launched ||
-                !hadIrSource ||
-                !HasIrSource)
+            bool canNarrowFov = !_fovNarrowed && useFovGatingIrccm;
+            if (!canNarrowFov || !missile.Launched)
+                return;
+
+            bool hasContinuousTrack = hadIrSource && HasIrSource;
+            if (!hasContinuousTrack)
                 return;
             
             float halfFov = postLaunchFov * 0.5f * Mathf.Deg2Rad * FovNarrowingMargin;
@@ -179,9 +192,15 @@ namespace WarThunderClone
 
         private void UpdateGimbal()
         {
-            Vector3 direction = !missile.Launched && SlavedDirection.HasValue ? SlavedDirection.Value : HasIrSource ? PredictedIrSourceDirection : _transform.forward,
-                    toSource = Quaternion.Inverse(_transform.rotation) * direction,
-                    limitedGimbal = RotateDirectionTowards(Vector3.forward,
+            bool useSlavedDirection = !missile.Launched && SlavedDirection.HasValue;
+            Vector3 direction;
+            if (useSlavedDirection)
+                direction = SlavedDirection.Value;
+            else
+                direction = HasIrSource ? PredictedIrSourceDirection : _transform.forward;
+
+            Vector3 toSource = Quaternion.Inverse(_transform.rotation) * direction;
+            Vector3 limitedGimbal = RotateDirectionTowards(Vector3.forward,
                                                            toSource,
                                                            foR * 0.5f * Mathf.Deg2Rad);
 
