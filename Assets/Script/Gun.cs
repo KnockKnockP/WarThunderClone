@@ -22,6 +22,9 @@ namespace WarThunderClone
         protected virtual bool CanFire => isActiveAndEnabled;
         internal override int Ammo => int.MaxValue;
 
+        //s
+        [Header("Prediction"), Min(0.01f), SerializeField] private float fallbackPredictionTime = 1f;
+
         private void FixedUpdate() => FireShots(true);
 
         private void OnDisable() => IsFiring = false;
@@ -83,16 +86,20 @@ namespace WarThunderClone
             IsFiring = false;
         }
 
-        internal bool TryGetImpactPoint(out Vector3 impactPoint)
+        internal Vector3 GetPredictionPoint()
         {
-            int mask = Physics.AllLayers & ~(1 << bulletPrefab.gameObject.layer);
-            return Ballistics.TryPredictImpact(muzzlePoint.position,
-                                               MuzzleVelocity,
-                                               0f,
-                                               bulletPrefab.LifeTime,
-                                               mask,
-                                               Owner != null ? Owner : transform,
-                                               out impactPoint);
+            Vector3 velocity = MuzzleVelocity;
+            bool hasImpact = Ballistics.TryPredictImpact(muzzlePoint.position,
+                                                         velocity,
+                                                         0f,
+                                                         bulletPrefab.LifeTime,
+                                                         Physics.AllLayers & ~(1 << bulletPrefab.gameObject.layer),
+                                                         Owner != null ? Owner : transform,
+                                                         out Vector3 impactPoint);
+            if (hasImpact)
+                return impactPoint;
+            
+            return muzzlePoint.position + velocity * fallbackPredictionTime + Physics.gravity * (fallbackPredictionTime * fallbackPredictionTime * 0.5f);
         }
     }
 }

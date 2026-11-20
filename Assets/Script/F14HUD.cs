@@ -78,11 +78,16 @@ namespace WarThunderClone
         private void SetSttPipperPosition(Vector3 targetPosition)
         {
             Transform aircraftTransform = Aircraft.transform;
-            Vector3 direction = aircraftTransform.InverseTransformDirection(targetPosition - aircraftTransform.position);
+            Quaternion hudRotation = Quaternion.LookRotation(aircraftTransform.forward, Vector3.up);
+            Vector3 direction = Quaternion.Inverse(hudRotation) * (targetPosition - aircraftTransform.position);
             if (direction.z <= 0f)
+            {
+                Pipper.gameObject.SetActive(false);
                 return;
+            }
             
-            Vector2 limit = ((RectTransform)Pipper.parent).rect.size * 0.5f * (direction.z / HudCamera.pixelHeight * HudCamera.projectionMatrix.m11 * 0.5f);
+            float focalLength = HudCamera.pixelHeight * HudCamera.projectionMatrix.m11 * 0.5f;
+            Vector2 travel = (((RectTransform)Pipper.parent).rect.size - Pipper.rect.size) * 0.5f, limit = travel * (direction.z * HudScaleFactor / focalLength);
             direction.x = Mathf.Clamp(direction.x,
                                       -limit.x,
                                       limit.x);
@@ -90,7 +95,7 @@ namespace WarThunderClone
                                       -limit.y,
                                       limit.y);
 
-            SetPipperPosition(HudCamera.transform.position + aircraftTransform.TransformDirection(direction));
+            SetPipperPosition(HudCamera.transform.position + hudRotation * direction);
         }
 
         private void UpdateOrdnanceMode()

@@ -382,7 +382,7 @@ namespace WarThunderClone
             {
                 GameEndReason.ObjectivesCompleted => "You Win",
                 GameEndReason.AllAircraftLost => "Shot Down",
-                GameEndReason.GroundCollision => "Earth Always Wins",
+                GameEndReason.GroundCollision => "Ground Collision",
                 _ => resultText.text
             };
             resultPanel.SetActive(true);

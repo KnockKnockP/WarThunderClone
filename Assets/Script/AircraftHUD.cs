@@ -32,10 +32,7 @@ namespace WarThunderClone
         protected void UpdateGunPipper()
         {
             pipperImage.sprite = pipperSprite;
-            if (Gun.TryGetImpactPoint(out Vector3 impactPoint))
-                SetPipperPosition(impactPoint);
-            else
-                pipper.gameObject.SetActive(false);
+            SetPipperPosition(Gun.GetPredictionPoint());
         }
 
         protected bool UpdateBombPipper(out Vector3 impactPoint)
