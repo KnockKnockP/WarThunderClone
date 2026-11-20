@@ -1,4 +1,3 @@
-MiG-29 R-27ER
 MiG-29 RWR
 
 AI controller, aerobody

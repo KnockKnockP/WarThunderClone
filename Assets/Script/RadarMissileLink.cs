@@ -10,7 +10,8 @@ namespace WarThunderClone
         {
             get
             {
-                if (!Missile.ShowLinkCountdown)
+                bool hasPitbullCountdown = Missile.SeekerMode == RadarSeekerMode.Active && Missile.ShowLinkCountdown;
+                if (!hasPitbullCountdown)
                     return null;
 
                 float seconds = Missile.TimeToPitbull;

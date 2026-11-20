@@ -10,11 +10,17 @@ namespace WarThunderClone
             WeaponType.None,
             WeaponType.R_73
         };
-        private static readonly WeaponType[] InnerMiddlePylonSelections =
+        private static readonly WeaponType[] MiddlePylonSelections =
         {
             WeaponType.None,
             WeaponType.R_73,
             WeaponType.FAB_250
+        };
+        private static readonly WeaponType[] InnerPylonSelections =
+        {
+            WeaponType.None,
+            WeaponType.R_73,
+            WeaponType.R_27ER
         };
 
         [Header("Left Wing"), SerializeField] private WeaponType leftOuterPylon = WeaponType.R_73;
@@ -41,21 +47,21 @@ namespace WarThunderClone
                                      leftOuterPylon,
                                      value => leftOuterPylon = value);
             hangarScript.AddDropdown("Middle Pylon",
-                                     InnerMiddlePylonSelections,
+                                     MiddlePylonSelections,
                                      leftMiddlePylon,
                                      value => leftMiddlePylon = value);
             hangarScript.AddDropdown("Inner Pylon",
-                                     InnerMiddlePylonSelections,
+                                     InnerPylonSelections,
                                      leftInnerPylon,
                                      value => leftInnerPylon = value);
 
             hangarScript.AddText("Right Wing");
             hangarScript.AddDropdown("Inner Pylon",
-                                     InnerMiddlePylonSelections,
+                                     InnerPylonSelections,
                                      rightInnerPylon,
                                      value => rightInnerPylon = value);
             hangarScript.AddDropdown("Middle Pylon",
-                                     InnerMiddlePylonSelections,
+                                     MiddlePylonSelections,
                                      rightMiddlePylon,
                                      value => rightMiddlePylon = value);
             hangarScript.AddDropdown("Outer Pylon",

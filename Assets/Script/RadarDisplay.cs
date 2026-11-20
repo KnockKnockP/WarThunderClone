@@ -151,10 +151,13 @@ namespace WarThunderClone
             foreach (RadarMissileLink link in _radar.MissileLinks)
             {
                 float? seconds = link.CountdownSeconds;
+                if (!seconds.HasValue)
+                    continue;
+
                 if (_dataLinkText.Length > 0)
                     _dataLinkText.Append('\n');
 
-                _dataLinkText.Append(seconds is {} remaining ? $"{link.Number}: {Mathf.CeilToInt(remaining)}s" : $"{link.Number}: LINK");
+                _dataLinkText.Append($"{link.Number}: {Mathf.CeilToInt(seconds.Value)}s");
             }
 
             dataLinkText.SetText(_dataLinkText);

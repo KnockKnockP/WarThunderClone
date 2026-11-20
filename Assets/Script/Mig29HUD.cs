@@ -79,7 +79,7 @@ namespace WarThunderClone
         private void UpdateMissileMode()
         {
             weaponIndicator.gameObject.SetActive(true);
-            weaponIndicator.text = "73";
+            weaponIndicator.text = Aircraft.SelectedWeapon == WeaponType.R_27ER ? "27ЭР" : "73";
 
             IrMissile missile = Aircraft.GetNextWeapon() as IrMissile;
             puskRazreshon.SetActive(missile != null &&

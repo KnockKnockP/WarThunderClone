@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 70511940405482958}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 0, z: -1.82}
+  m_LocalPosition: {x: 0, y: 0, z: -2.3875}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -47,17 +47,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
   swir:
     minimum: 0
-    maximum: 2907
+    maximum: 3368.581
     frontMinimumMultiplier: 0.02
     aspectExponent: 2
   mwir:
     minimum: 0
-    maximum: 764
+    maximum: 773.413
     frontMinimumMultiplier: 0.1
     aspectExponent: 1
   lwir:
     minimum: 0
-    maximum: 76
+    maximum: 80.514
     frontMinimumMultiplier: 0.3
     aspectExponent: 1
 --- !u!1 &2632976940108876328
@@ -88,7 +88,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1516536, y: 1.1516536, z: 1.3118132}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6604415069917628502}
@@ -176,7 +176,7 @@ Transform:
   m_GameObject: {fileID: 4121479211079558916}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1.3}
+  m_LocalPosition: {x: 0, y: 0, z: 1.2145}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -196,13 +196,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
   _rigidbody: {fileID: 4885121520837022369}
   fov: 12
-  antennaGainDb: 22.7
-  maximumRange: 70000
-  systemLossDb: 15
-  noiseTemperature: 1155
+  antennaGainDb: 23.287535
+  maximumRange: 60000
+  systemLossDb: 7.513582
+  noiseTemperature: 1154.510795
   minimumSignalToNoiseRatioDb: 13
-  pulseDuration: 0.0000027
-  pulseCount: 1024
+  pulseDuration: 1.4e-06
+  pulseCount: 1741
   filterGroundClutter: 0
   groundClutterThreshold: 0.15
   blockingMask:
@@ -257,11 +257,11 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8153311624796277547}
   serializedVersion: 5
-  m_Mass: 231.3321
+  m_Mass: 350
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaTensor: {x: 315.0997, y: 315.0997, z: 3.4900285}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
     serializedVersion: 2
@@ -270,7 +270,7 @@ Rigidbody:
     serializedVersion: 2
     m_Bits: 0
   m_ImplicitCom: 1
-  m_ImplicitTensor: 1
+  m_ImplicitTensor: 0
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 1
@@ -295,7 +295,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2032, y: 0.2032, z: 3.64}
+  m_Size: {x: 0.26, y: 0.26, z: 4.775}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1830048169019393414
 MonoBehaviour:
@@ -310,200 +310,245 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 4885121520837022369}
-  referenceArea: 0.032429278
-  liftSlope: 60.73353
-  sideSlope: 60.73353
-  maximumLiftCoefficient: 15.9
-  zeroLiftDrag: 0.34
-  inducedDrag: 0.014286
+  referenceArea: 0.0530929158
+  liftSlope: 52.35105
+  sideSlope: 52.35105
+  maximumLiftCoefficient: 13.70547
+  zeroLiftDrag: 0.48415122
+  inducedDrag: 0.02385025
   dragRise:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      time: 0.0
+      value: 1.00000000
+      inSlope: 0.00000000
+      outSlope: 0.00000000
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 0.2
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      value: 1.00000000
+      inSlope: 0.00000000
+      outSlope: 0.00000000
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 0.4
-      value: 1
-      inSlope: 0
-      outSlope: 0
+      value: 1.00000000
+      inSlope: 0.00000000
+      outSlope: 0.00000000
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 0.6
-      value: 1
-      inSlope: 0
-      outSlope: 0.14705881
+      value: 1.00000000
+      inSlope: 0.00000000
+      outSlope: 0.01030928
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 0.8
-      value: 1.0294118
-      inSlope: 0.14705881
-      outSlope: 11.029412
+      value: 1.00206186
+      inSlope: 0.01030928
+      outSlope: 3.60824742
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 1
-      value: 3.235294
-      inSlope: 11.029412
-      outSlope: 2.5
+      time: 1.0
+      value: 1.72371134
+      inSlope: 3.60824742
+      outSlope: 1.08247423
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1.2
-      value: 3.735294
-      inSlope: 2.5
-      outSlope: -0.5882353
+      value: 1.94020619
+      inSlope: 1.08247423
+      outSlope: -0.48453608
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1.4
-      value: 3.6176472
-      inSlope: -0.5882353
-      outSlope: -0.5882353
+      value: 1.84329897
+      inSlope: -0.48453608
+      outSlope: -0.58762887
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1.6
-      value: 3.5
-      inSlope: -0.5882353
-      outSlope: -1.0294118
+      value: 1.72577320
+      inSlope: -0.58762887
+      outSlope: -0.50515464
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1.8
-      value: 3.2941177
-      inSlope: -1.0294118
-      outSlope: -1.0294118
+      value: 1.62474227
+      inSlope: -0.50515464
+      outSlope: -0.43298969
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 2
-      value: 3.0882354
-      inSlope: -1.0294118
-      outSlope: -0.7352941
+      time: 2.0
+      value: 1.53814433
+      inSlope: -0.43298969
+      outSlope: -0.38144330
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 2.2
-      value: 2.9411764
-      inSlope: -0.7352941
-      outSlope: -0.7352941
+      value: 1.46185567
+      inSlope: -0.38144330
+      outSlope: -0.35051546
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 2.4
-      value: 2.7941177
-      inSlope: -0.7352941
-      outSlope: -0.5882353
+      value: 1.39175258
+      inSlope: -0.35051546
+      outSlope: -0.30927835
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 2.6
-      value: 2.6764705
-      inSlope: -0.5882353
-      outSlope: -0.5882353
+      value: 1.32989691
+      inSlope: -0.30927835
+      outSlope: -0.27835052
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 2.8
-      value: 2.5588236
-      inSlope: -0.5882353
-      outSlope: -0.44117647
+      value: 1.27422680
+      inSlope: -0.27835052
+      outSlope: -0.25773196
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 3
-      value: 2.4705882
-      inSlope: -0.44117647
-      outSlope: -0.44117647
+      time: 3.0
+      value: 1.22268041
+      inSlope: -0.25773196
+      outSlope: -0.23711340
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 3.2
-      value: 2.3823528
-      inSlope: -0.44117647
-      outSlope: -0.44117647
+      value: 1.17525773
+      inSlope: -0.23711340
+      outSlope: -0.21649485
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 3.4
-      value: 2.2941177
-      inSlope: -0.44117647
-      outSlope: -0.29411766
+      value: 1.13195876
+      inSlope: -0.21649485
+      outSlope: -0.20618557
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 3.6
-      value: 2.235294
-      inSlope: -0.29411766
-      outSlope: -0.29411766
+      value: 1.09072165
+      inSlope: -0.20618557
+      outSlope: -0.18556701
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 3.8
-      value: 2.1764705
-      inSlope: -0.29411766
-      outSlope: -0.29411766
+      value: 1.05360825
+      inSlope: -0.18556701
+      outSlope: -0.18556701
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 4
-      value: 2.1176472
-      inSlope: -0.29411766
-      outSlope: 0
+      time: 4.0
+      value: 1.01649485
+      inSlope: -0.18556701
+      outSlope: -0.16494845
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4.2
+      value: 0.98350515
+      inSlope: -0.16494845
+      outSlope: -0.15463918
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4.4
+      value: 0.95257732
+      inSlope: -0.15463918
+      outSlope: -0.14432990
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4.6
+      value: 0.92371134
+      inSlope: -0.14432990
+      outSlope: -0.14432990
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4.8
+      value: 0.89484536
+      inSlope: -0.14432990
+      outSlope: -0.13402062
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5.0
+      value: 0.86804124
+      inSlope: -0.13402062
+      outSlope: 0.00000000
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
@@ -512,9 +557,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   response: 10
-  maximumTurnRate: 1.0471976
+  maximumTurnRate: 2.0943951
   maximumSideslip: 0.2617994
-  fullControlSpeed: 150
+  fullControlSpeed: 152.5395
   maximumG: 25
   maximumYawG: 25
   rollRate: 0
@@ -534,15 +579,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RocketMotor
   rigidbody: {fileID: 4885121520837022369}
-  burnTime: 3.7
-  sustainTime: 10.8
-  ignitionDelay: 0
-  thrust: 25192
-  sustainThrust: 4140
-  nozzleExitArea: 0
+  burnTime: 2.5
+  sustainTime: 5.5
+  ignitionDelay: 0.2
+  thrust: 54779.947
+  sustainThrust: 34294.747
+  nozzleExitArea: 0.032
   referencePressure: 101325
-  fuelMass: 38.48
-  sustainFuelMass: 21.82
+  fuelMass: 57
+  sustainFuelMass: 81.5
 --- !u!114 &6107741197724300117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -564,22 +609,22 @@ MonoBehaviour:
   plumeSize: 3
   trailSize: 3
   rigidbody: {fileID: 4885121520837022369}
-  guidanceDelay: 0.6
+  guidanceDelay: 0.8
   pnValue: 4
   proximityFuzeDelay: 1.8
-  proximityFuzeRadius: 8
+  proximityFuzeRadius: 12
   proximityFuzeLayer:
     serializedVersion: 2
     m_Bits: 64
   explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
-  blastRadius: 24.384
+  blastRadius: 20
   blastDamage: 50
   explosionVisualScale: 12
   _transform: {fileID: 6604415069917628502}
   receiver: {fileID: 8643985099154947680}
   capabilities: {fileID: 8100000000000000904}
   dataLink: {fileID: 8100000000000000905}
-  foR: 120
+  foR: 100
   gimbalSpeed: 20
   trackingResponseTime: 0.05
   trackMemoryTime: 0.75
