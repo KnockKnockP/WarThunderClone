@@ -10,7 +10,7 @@ namespace WarThunderClone
 {
     internal sealed class GameManager : Singleton<GameManager>
     {
-        //5000ft and 30000ft, in metres
+        //m
         private const float MinimumAircraftAltitude = 1524f, MaximumAircraftAltitude = 9144f;
         private static readonly AircraftType[] AircraftOrder = (AircraftType[])Enum.GetValues(typeof(AircraftType));
 
@@ -70,6 +70,23 @@ namespace WarThunderClone
                                        QueryTriggerInteraction.Ignore);
             ground = hit ? raycastHit.point : position;
             return hit;
+        }
+
+        private static void HandoffTargetTracks(AircraftScript previous, AircraftScript replacement)
+        {
+            IrSource[] irSources = replacement.EngineSources;
+            foreach (IrSource source in irSources)
+                source.Level = replacement.Controls.Throttle;
+
+            RadarReflectionSource previousSource = previous.GetComponent<RadarReflectionSource>(), replacementSource = replacement.GetComponent<RadarReflectionSource>();
+            foreach (AircraftRadar radar in FindObjectsByType<AircraftRadar>())
+                radar.ReplaceTarget(previousSource, replacementSource);
+            
+            foreach (RadarMissile missile in FindObjectsByType<RadarMissile>())
+                missile.ReplaceTarget(previousSource, replacementSource);
+            
+            foreach (IrSeeker seeker in FindObjectsByType<IrSeeker>())
+                seeker.ReplaceTarget(previous.transform, irSources);
         }
 
         protected override void Awake()
@@ -283,7 +300,8 @@ namespace WarThunderClone
             if (unavailableAircraft)
                 return false;
 
-            FlightState flightState = _spawnedAircraft.CaptureFlightState();
+            AircraftScript previous = _spawnedAircraft;
+            FlightState flightState = previous.CaptureFlightState();
             AircraftInput previousInput = _spawnedPlayer.GetComponent<AircraftInput>();
             _spawnedAircraft.FireWeaponStop();
             previousInput.ClearWeaponCommands();
@@ -304,6 +322,7 @@ namespace WarThunderClone
 
             PlayerRigidbody = next.GetComponent<Rigidbody>();
             Physics.SyncTransforms();
+            HandoffTargetTracks(previous, next);
 
             RefreshPlayerWeaponCollisions();
 

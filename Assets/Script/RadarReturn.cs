@@ -25,5 +25,14 @@ namespace WarThunderClone
         internal double DetectionMarginDb { get; set; }
         //m
         internal Vector3 Position => AntennaPosition + Direction * Range;
+
+        internal RadarReturn WithReplacedSource(RadarReflectionSource previous, RadarReflectionSource replacement)
+        {
+            RadarReturn radarReturn = this;
+            if (radarReturn.Source == previous)
+                radarReturn.Source = replacement;
+            
+            return radarReturn;
+        }
     }
 }

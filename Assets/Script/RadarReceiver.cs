@@ -89,6 +89,15 @@ namespace WarThunderClone
             _pulseReturns.Clear();
         }
 
+        internal void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)
+        {
+            for (int i = 0; i < _returns.Count; i++)
+                _returns[i] = _returns[i].WithReplacedSource(previous, replacement);
+            
+            for (int i = 0; i < _pulseReturns.Count; i++)
+                _pulseReturns[i] = _pulseReturns[i].WithReplacedSource(previous, replacement);
+        }
+
         private bool TryGetReturn(RadarReflectionSource source,
                                   RadarTransmitter transmitter,
                                   Vector3 origin,

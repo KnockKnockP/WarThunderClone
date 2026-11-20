@@ -1,11 +1,7 @@
-using UnityEngine;
-
 namespace WarThunderClone
 {
     internal sealed class F14Script : AircraftScript
     {
-        [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
-
         private static void ConfigureBellyPylon(Pylon pylon, WeaponType selection)
         {
             WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
@@ -18,12 +14,6 @@ namespace WarThunderClone
             UpdateTelemetry();
             UpdateFlightControls();
             aeroBody.Simulate();
-        }
-
-        protected override void LateUpdate()
-        {
-            base.LateUpdate();
-            UpdateEngineIrSources();
         }
 
         protected override void ConfigureLoadout(AircraftLoadoutDefinition loadout)
@@ -54,12 +44,6 @@ namespace WarThunderClone
             ConfigureBellyPylon(pylons[3], f14Loadout.BellyStation4);
             ConfigureBellyPylon(pylons[4], f14Loadout.BellyStation5);
             ConfigureBellyPylon(pylons[5], f14Loadout.BellyStation6);
-        }
-
-        private void UpdateEngineIrSources()
-        {
-            foreach (IrSource source in engineSources)
-                source.Level = controls.Throttle;
         }
     }
 }

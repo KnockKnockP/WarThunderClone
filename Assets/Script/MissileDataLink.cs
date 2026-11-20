@@ -26,6 +26,8 @@ namespace WarThunderClone
 
         private void OnDisable() => Close();
 
+        internal void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement) => TargetReturn = TargetReturn?.WithReplacedSource(previous, replacement);
+
         internal void Initialize(RadarMissile missile,
                                  AircraftRadar radar,
                                  RadarReturn launchReturn)

@@ -65,9 +65,42 @@ namespace WarThunderClone
             return hasActiveSource && TrackedSource.transform.IsChildOf(target);
         }
 
+        internal void ReplaceTarget(Transform previous, IrSource[] replacements)
+        {
+            if (!HasIrSource || !TrackedSource.transform.IsChildOf(previous))
+                return;
+
+            IrSource replacement = null;
+            float nearestDistanceSquared = float.PositiveInfinity;
+            Vector3 previousPosition = TrackedSource.transform.position;
+            foreach (IrSource source in replacements)
+            {
+                float distanceSquared = (source.transform.position - previousPosition).sqrMagnitude;
+                if (!source.isActiveAndEnabled || distanceSquared >= nearestDistanceSquared)
+                    continue;
+
+                replacement = source;
+                nearestDistanceSquared = distanceSquared;
+            }
+
+            if (replacement == null)
+                return;
+            
+            Quaternion correction = Quaternion.FromToRotation(previousPosition - _transform.position, replacement.transform.position - _transform.position);
+            _trackedDirection = correction * _trackedDirection;
+            IrSourceDirection = correction * IrSourceDirection;
+            PredictedIrSourceDirection = correction * PredictedIrSourceDirection;
+            IrSourceAngularVelocity = correction * IrSourceAngularVelocity;
+            
+            Vector3 seekerDirection = _worldSeekerDirection.sqrMagnitude > 0f ? _worldSeekerDirection : _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
+            _worldSeekerDirection = correction * seekerDirection;
+            
+            GimbalDirectionOffset = Quaternion.Inverse(_transform.rotation) * _worldSeekerDirection - Vector3.forward;
+            TrackedSource = replacement;
+        }
+
         internal void Simulate()
         {
-            //TODO: This code lacks background / seeker noise.
             GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
 
             bool hadIrSource = HasIrSource;

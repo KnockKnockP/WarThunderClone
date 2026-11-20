@@ -7,8 +7,6 @@ namespace WarThunderClone
         internal override float MinimumG => Mathf.Max(aeroBody.MinimumG, aeroBody.Mach > 0.85f ? -1.5f : -2.5f);
         internal override float MaximumG => Mathf.Min(aeroBody.MaximumG, aeroBody.Mach > 0.85f ? 7f : 9f);
 
-        [Header("Infrared"), SerializeField] private IrSource[] engineSources = null;
-
         private static void ConfigureInnerPylon(Pylon pylon, WeaponType selection)
         {
             WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
@@ -28,12 +26,6 @@ namespace WarThunderClone
             aeroBody.Simulate();
         }
 
-        protected override void LateUpdate()
-        {
-            base.LateUpdate();
-            UpdateEngineIrSources();
-        }
-
         protected override void ConfigureLoadout(AircraftLoadoutDefinition loadout)
         {
             if (loadout is not Mig29AircraftLoadoutDefinition mig29Loadout)
@@ -46,12 +38,6 @@ namespace WarThunderClone
             ConfigureInnerPylon(pylons[3], mig29Loadout.RightInnerPylon);
             pylons[4].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightMiddlePylon), 0);
             pylons[5].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightOuterPylon), 0);
-        }
-
-        private void UpdateEngineIrSources()
-        {
-            foreach (IrSource source in engineSources)
-                source.Level = controls.Throttle;
         }
     }
 }

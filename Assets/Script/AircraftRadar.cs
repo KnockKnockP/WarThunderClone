@@ -213,6 +213,15 @@ namespace WarThunderClone
 
         internal void AddSemiActiveMissile(SemiActiveRadarMissile missile) => _semiActiveMissiles.Add(missile);
 
+        internal void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)
+        {
+            AcquiredReturn = AcquiredReturn?.WithReplacedSource(previous, replacement);
+            SelectedReturn = SelectedReturn?.WithReplacedSource(previous, replacement);
+            _acquisitionReturn = _acquisitionReturn.WithReplacedSource(previous, replacement);
+            
+            receiver.ReplaceTarget(previous, replacement);
+        }
+
         private HashSet<RadarReflectionSource> GetSemiActiveLaunchTargets()
         {
             _illuminationTargets.Clear();

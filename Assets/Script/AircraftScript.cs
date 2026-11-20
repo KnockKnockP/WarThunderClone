@@ -26,6 +26,9 @@ namespace WarThunderClone
         private Quaternion[] _neutralRotations;
         private float[] _deflections;
 
+        [Header("Infrared"), SerializeField] private IrSource[] engineSources = Array.Empty<IrSource>();
+        internal IrSource[] EngineSources => engineSources;
+
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
         public float MaxHealth => maxHealth;
         private float _currentHealth;
@@ -125,7 +128,12 @@ namespace WarThunderClone
 
         private void Update() => UpdateReload();
 
-        protected virtual void LateUpdate() => AnimateControlSurfaces();
+        protected virtual void LateUpdate()
+        {
+            AnimateControlSurfaces();
+            foreach (IrSource source in engineSources)
+                source.Level = controls.Throttle;
+        }
 
         protected void UpdateFlightControls()
         {

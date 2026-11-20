@@ -52,6 +52,17 @@ namespace WarThunderClone
 
         internal abstract bool TryPrepareLaunch(AircraftRadar radar);
 
+        internal virtual void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)
+        {
+            _lastSeekerReturn = _lastSeekerReturn?.WithReplacedSource(previous, replacement);
+            TrackedReturn = TrackedReturn?.WithReplacedSource(previous, replacement);
+            
+            receiver.ReplaceTarget(previous, replacement);
+            
+            if (DataLink != null)
+                DataLink.ReplaceTarget(previous, replacement);
+        }
+
         protected bool TrySetLaunchCue(RadarTransmitter transmitter, RadarReturn radarReturn)
         {
             bool seekerReady = !Launched &&

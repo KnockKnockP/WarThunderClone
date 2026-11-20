@@ -123,6 +123,12 @@ namespace WarThunderClone
             base.LoseTrack();
         }
 
+        internal override void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)
+        {
+            base.ReplaceTarget(previous, replacement);
+            _launchReturn = _launchReturn?.WithReplacedSource(previous, replacement);
+        }
+
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {
             bool radarReady = radar.isActiveAndEnabled && radar.Mode == RadarMode.Stt;
