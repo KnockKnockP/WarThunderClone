@@ -7,6 +7,8 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private Transform _transform = null;
         [SerializeField] private RadarReceiver receiver = null;
         [SerializeField] private RadarMissileCapabilities capabilities = null;
+        [SerializeField] private MissileDataLink dataLink = null;
+        protected MissileDataLink DataLink => dataLink;
 
         //degrees
         [Header("Seeker"), Range(0.01f, 179f), SerializeField] private float foR = 120f;
@@ -38,10 +40,6 @@ namespace WarThunderClone
         private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
 
         internal abstract bool TryPrepareLaunch(AircraftRadar radar);
-
-        internal virtual bool CanReceiveDataLink(AircraftRadar radar) => false;
-
-        internal virtual bool TryReceiveDataLink(AircraftRadar radar, RadarReturn radarReturn) => false;
 
         protected bool TrySetLaunchCue(RadarTransmitter transmitter, RadarReturn radarReturn)
         {

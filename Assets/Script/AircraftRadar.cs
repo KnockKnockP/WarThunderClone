@@ -193,18 +193,16 @@ namespace WarThunderClone
             ++DataLinkGeneration;
         }
 
-        internal void RegisterMissile(RadarMissile missile, RadarReflectionSource source)
+        internal void RegisterMissileLink(MissileDataLink dataLink)
         {
-            if (!missile.CanReceiveDataLink(this))
+            if (!dataLink.IsOpen(this))
                 return;
 
             foreach (RadarMissileLink link in _missileLinks)
-                if (link.Missile == missile)
+                if (link.DataLink == dataLink)
                     return;
 
-            _missileLinks.Add(new RadarMissileLink(missile,
-                                                   source,
-                                                   ++_missileNumber));
+            _missileLinks.Add(new RadarMissileLink(dataLink, ++_missileNumber));
         }
 
         internal void AddSemiActiveMissile(SemiActiveRadarMissile missile) => _semiActiveMissiles.Add(missile);
@@ -223,10 +221,10 @@ namespace WarThunderClone
             return null;
         }
 
-        internal void UnregisterMissile(RadarMissile missile)
+        internal void UnregisterMissileLink(MissileDataLink dataLink)
         {
             for (int i = _missileLinks.Count - 1; i >= 0; i--)
-                if (_missileLinks[i].Missile == missile)
+                if (_missileLinks[i].DataLink == dataLink)
                     _missileLinks.RemoveAt(i);
         }
 
@@ -242,9 +240,9 @@ namespace WarThunderClone
             for (int i = _missileLinks.Count - 1; i >= 0; i--)
             {
                 RadarMissileLink link = _missileLinks[i];
-                if (link.Missile == null ||
+                if (link.DataLink == null ||
                     link.Source == null ||
-                    !link.Missile.CanReceiveDataLink(this))
+                    !link.DataLink.IsOpen(this))
                 {
                     _missileLinks.RemoveAt(i);
                     continue;
@@ -256,7 +254,7 @@ namespace WarThunderClone
                         latest = radarReturn;
 
                 if (latest.HasValue)
-                    link.Missile.TryReceiveDataLink(this, latest.Value);
+                    link.DataLink.Receive(this, latest.Value);
             }
         }
 

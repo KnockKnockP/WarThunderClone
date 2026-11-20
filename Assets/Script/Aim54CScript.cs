@@ -2,26 +2,24 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class Aim54CScript : DataLinkRadarMissile
+    internal sealed class Aim54CScript : RadarMissile
     {
         [Header("ARH"), SerializeField] private RadarTransmitter activeTransmitter = null;
         //m
         [Min(0f), SerializeField] private float activeRange = 18520f;
         private bool SeekerActive { get; set; }
         private bool Terminal { get; set; }
-
-        //m
-        [Header("Loft"), Min(0f), SerializeField] private float loftHeight = 18288f, fullLoftRange = 55560f;
-
         protected override RadarTransmitter SeekerTransmitter => activeTransmitter;
         protected override bool OwnsSeekerTransmitter => true;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
 
-        protected override Vector3 MidcourseAimPosition
+        //m
+        [Header("Loft"), Min(0f), SerializeField] private float loftHeight = 18288f, fullLoftRange = 55560f;
+        private Vector3 MidcourseAimPosition
         {
             get
             {
-                Vector3 position = PredictedTargetPosition;
+                Vector3 position = DataLink.PredictedTargetPosition;
                 if (SeekerActive)
                     return position;
 
@@ -42,48 +40,87 @@ namespace WarThunderClone
                 if (SeekerActive)
                     return 0f;
 
-                Vector3 offset = PredictedTargetPosition - transform.position;
+                if (!DataLink.TargetReturn.HasValue)
+                    return float.PositiveInfinity;
+
+                Vector3 offset = DataLink.PredictedTargetPosition - transform.position;
                 float range = offset.magnitude;
                 if (range <= activeRange)
                     return 0f;
 
-                float closingSpeed = Vector3.Dot(aeroBody.Velocity - TargetVelocity, offset / range), timeToRange = closingSpeed > 0f ? (range - activeRange) / closingSpeed : float.PositiveInfinity;
-                return Mathf.Min(timeToRange, TargetMemoryRemaining);
+                float closingSpeed = Vector3.Dot(aeroBody.Velocity - DataLink.TargetVelocity, offset / range), timeToRange = closingSpeed > 0f ? (range - activeRange) / closingSpeed : float.PositiveInfinity;
+                return Mathf.Min(timeToRange, DataLink.TargetMemoryRemaining);
             }
         }
 
-        protected override void OnDisable()
+        private void OnDisable()
         {
             activeTransmitter.State = RadarEmissionState.Off;
-            base.OnDisable();
+            DataLink.Close();
+            ClearSeekerTrack();
         }
+
+        protected override void OnLaunched() => DataLink.Open();
 
         protected override void UpdateSensor()
         {
-            if (TargetReturn.HasValue &&
+            if (DataLink.TargetReturn.HasValue &&
                 Launched &&
-                (!HasTargetMemory || (PredictedTargetPosition - transform.position).sqrMagnitude <= activeRange * activeRange))
+                (!DataLink.HasTargetMemory || (DataLink.PredictedTargetPosition - transform.position).sqrMagnitude <= activeRange * activeRange))
                 SeekerActive = true;
 
             UpdateEmissionState();
 
+            if (DataLink.TargetReturn.HasValue)
+                TrySetSeekerCue(DataLink.PredictedTargetPosition);
+
             base.UpdateSensor();
+
+            if (HasRadarSource)
+                DataLink.TryUpdateTargetReturn(TrackedReturn.Value);
+
             UpdateEmissionState();
 
             if (HasRadarSource && !Terminal)
             {
                 Terminal = true;
-                EndDataLink();
+                DataLink.Close();
             }
         }
+
+        protected override void UpdateGuidance()
+        {
+            if (HasRadarSource)
+            {
+                base.UpdateGuidance();
+                return;
+            }
+
+            if (DataLink.TryGetGuidanceAcceleration(transform.position,
+                                                    aeroBody.Velocity,
+                                                    pnValue,
+                                                    out Vector3 acceleration,
+                                                    MidcourseAimPosition))
+                SetGuidanceAcceleration(acceleration);
+        }
+
+        protected override bool CanTrackReturn(RadarReturn radarReturn) => radarReturn.Source == DataLink.Source;
+
+        protected override void LoseTrack() => ClearSeekerTrack();
 
         private void UpdateEmissionState() => activeTransmitter.State = Launched && SeekerActive ? HasRadarSource ? RadarEmissionState.Track : RadarEmissionState.Search : RadarEmissionState.Off;
 
         internal override bool TryPrepareLaunch(AircraftRadar radar)
         {
-            if (!activeTransmitter.isActiveAndEnabled || !base.TryPrepareLaunch(radar))
+            if (!activeTransmitter.isActiveAndEnabled ||
+                !radar.Transmitter.IsEmitting ||
+                !radar.TryGetLaunchReturn(out RadarReturn launchReturn) ||
+                !TrySetLaunchCue(radar.Transmitter, launchReturn))
                 return false;
 
+            DataLink.Initialize(this,
+                                radar,
+                                launchReturn);
             SeekerActive = Terminal = false;
             return true;
         }

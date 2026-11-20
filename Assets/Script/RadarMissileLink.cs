@@ -2,8 +2,9 @@ namespace WarThunderClone
 {
     internal readonly struct RadarMissileLink
     {
-        internal RadarMissile Missile { get; }
-        internal RadarReflectionSource Source { get; }
+        internal MissileDataLink DataLink { get; }
+        internal RadarMissile Missile => DataLink.Missile;
+        internal RadarReflectionSource Source => DataLink.Source;
         internal int Number { get; }
         internal float? CountdownSeconds
         {
@@ -17,12 +18,9 @@ namespace WarThunderClone
             }
         }
 
-        internal RadarMissileLink(RadarMissile missile,
-                                  RadarReflectionSource source,
-                                  int number)
+        internal RadarMissileLink(MissileDataLink dataLink, int number)
         {
-            Missile = missile;
-            Source = source;
+            DataLink = dataLink;
             Number = number;
         }
     }

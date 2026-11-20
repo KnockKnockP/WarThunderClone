@@ -343,9 +343,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1600544458037731291}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa01afb0328b4819b53027167f5236a9, type: 3}
+  m_Script: {fileID: 11500000, guid: 151743466ca9494cbbdbe0d3c364ec84, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Aim7MScript
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.SemiActiveRadarMissile
   weaponType: 6
   aeroBody: {fileID: 9112334628592931190}
   rocketMotor: {fileID: 4609885156113632589}

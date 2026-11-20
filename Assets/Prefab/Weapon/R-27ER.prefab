@@ -222,6 +222,8 @@ GameObject:
   - component: {fileID: 1830048169019393414}
   - component: {fileID: 6406859949354998205}
   - component: {fileID: 6107741197724300117}
+  - component: {fileID: 8100000000000000904}
+  - component: {fileID: 8100000000000000905}
   m_Layer: 0
   m_Name: R-27ER
   m_TagString: Untagged
@@ -550,9 +552,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8153311624796277547}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa01afb0328b4819b53027167f5236a9, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ab0c705f4b444688fa642cf8f89b687, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Aim7MScript
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.R27ERScript
   weaponType: 9
   aeroBody: {fileID: 1830048169019393414}
   rocketMotor: {fileID: 6406859949354998205}
@@ -575,11 +577,42 @@ MonoBehaviour:
   explosionVisualScale: 12
   _transform: {fileID: 6604415069917628502}
   receiver: {fileID: 8643985099154947680}
+  capabilities: {fileID: 8100000000000000904}
+  dataLink: {fileID: 8100000000000000905}
   foR: 120
   gimbalSpeed: 20
   trackingResponseTime: 0.05
   trackMemoryTime: 0.75
   acquisitionTime: 3
+  terminalAcquisitionRange: 30000
+--- !u!114 &8100000000000000904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8153311624796277547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa32f2d89a4e4ca79d7f3fa9c0b3c101, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarMissileCapabilities
+  seekerMode: 0
+  showLinkCountdown: 0
+--- !u!114 &8100000000000000905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8153311624796277547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63766597bb4f48debba83947ad23b5e1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.MissileDataLink
+  targetMemoryTime: 20
+  requiresStt: 1
 --- !u!1001 &268299246909946847
 PrefabInstance:
   m_ObjectHideFlags: 0

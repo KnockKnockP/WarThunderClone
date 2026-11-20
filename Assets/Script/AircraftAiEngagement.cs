@@ -238,7 +238,7 @@ namespace WarThunderClone
                 TryRelease(arh.Missile, arh.CooldownSeconds))
                 return;
 
-            if (sarh.Missile != null && radar.MissileLinks.Count == 0)
+            if (sarh.Missile != null && radar.MissileLinks.All(link => link.Missile.SeekerMode == RadarSeekerMode.SemiActive))
                 radar.TryAcquire(radarReturn);
         }
 

@@ -242,6 +242,7 @@ GameObject:
   - component: {fileID: 4609885156113632589}
   - component: {fileID: 603111248288692712}
   - component: {fileID: 8100000000000000902}
+  - component: {fileID: 8100000000000000903}
   m_Layer: 0
   m_Name: AIM-54C
   m_TagString: Untagged
@@ -506,10 +507,10 @@ MonoBehaviour:
   _transform: {fileID: 8729529400791495059}
   receiver: {fileID: 1217587818581387920}
   capabilities: {fileID: 8100000000000000902}
+  dataLink: {fileID: 8100000000000000903}
   foR: 120
   gimbalSpeed: 20
   trackingResponseTime: 0.05
-  targetMemoryTime: 20
   activeTransmitter: {fileID: 8100000000000000052}
   activeRange: 18520
 --- !u!114 &8100000000000000902
@@ -526,6 +527,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarMissileCapabilities
   seekerMode: 1
   showLinkCountdown: 1
+--- !u!114 &8100000000000000903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8542657967144102469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63766597bb4f48debba83947ad23b5e1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.MissileDataLink
+  targetMemoryTime: 20
+  requiresStt: 0
 --- !u!1001 &3695457613673492482
 PrefabInstance:
   m_ObjectHideFlags: 0
