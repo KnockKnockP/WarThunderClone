@@ -176,3 +176,4 @@ MonoBehaviour:
   reticle: {fileID: 5993937172825378515}
   prelockSprite: {fileID: 21300000, guid: abcb45bd579b1ca4c92abbbc55b81302, type: 3}
   postlockSprite: {fileID: 21300000, guid: a150da76b411b5c408644c72fe0238ec, type: 3}
+  postlockScale: 1.26

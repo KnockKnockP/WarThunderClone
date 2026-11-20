@@ -11,6 +11,7 @@ namespace WarThunderClone
         private Camera _camera;
         private Canvas _canvas;
         protected Camera HudCamera => _camera;
+        protected float HudScaleFactor => _canvas.scaleFactor;
         protected RectTransform Pipper => pipper;
         protected Image PipperImage => pipperImage;
 

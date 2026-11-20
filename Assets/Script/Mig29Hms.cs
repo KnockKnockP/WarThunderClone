@@ -6,6 +6,7 @@ namespace WarThunderClone
     {
         [Header("HMS"), SerializeField] private Sprite prelockSprite = null;
         [SerializeField] private Sprite postlockSprite = null;
+        [Min(0f), SerializeField] private float postlockScale = 1.26f;
         private IrSeeker _slavedSeeker;
         protected override bool CanActivate => Aircraft.SelectedWeapon == WeaponType.R_73 && Aircraft.GetNextWeapon() is R73Script;
 
@@ -25,7 +26,9 @@ namespace WarThunderClone
                 return;
 
             seeker.SlavedDirection = ViewDirection;
-            Reticle.sprite = seeker.HasIrSource ? postlockSprite : prelockSprite;
+            bool locked = seeker.HasIrSource;
+            Reticle.sprite = locked ? postlockSprite : prelockSprite;
+            Reticle.rectTransform.localScale = Vector3.one * (locked ? postlockScale : 1f);
         }
     }
 }

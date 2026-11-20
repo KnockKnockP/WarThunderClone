@@ -14,13 +14,14 @@ namespace WarThunderClone
 
         [Header("Ordnance"), SerializeField] private Text weaponIndicator = null;
         [SerializeField] private GameObject puskRazreshon = null;
-        [SerializeField] private RectTransform ccipLine = null;
+        [SerializeField] private RectTransform ccipLine = null, steeringCircle = null;
 
         private void LateUpdate()
         {
             UpdateTelemetry();
             UpdateSpeedArrow();
             UpdateWeaponMode();
+            UpdateSteeringCircle();
         }
 
         private void UpdateTelemetry()
@@ -42,6 +43,7 @@ namespace WarThunderClone
             puskRazreshon.SetActive(false);
             Pipper.gameObject.SetActive(false);
             ccipLine.gameObject.SetActive(false);
+            steeringCircle.gameObject.SetActive(false);
             
             if (Aircraft.SelectedWeapon == Gun.Weapon)
                 UpdateGunMode();
@@ -82,6 +84,21 @@ namespace WarThunderClone
 
             SetCcipLine(ccipLine, impactPoint);
             ccipLine.gameObject.SetActive(true);
+        }
+
+        private void UpdateSteeringCircle()
+        {
+            AircraftRadar radar = Aircraft.Radar;
+            if (Aircraft.SelectedWeapon == Gun.Weapon ||
+                radar.Mode != RadarMode.Stt ||
+                radar.AcquiredReturn is not {} track)
+                return;
+            
+            Vector3 direction = Aircraft.transform.InverseTransformDirection(track.Position - Aircraft.transform.position);
+            //Vector2 angles = RadarMath.GetGimbalAngles(direction), travel = (((RectTransform)steeringCircle.parent).rect.size - steeringCircle.rect.size) * 0.5f;
+            Vector2 angles = RadarMath.GetGimbalAngles(direction), travel = ((RectTransform)steeringCircle.parent).rect.size * 0.5f;
+            steeringCircle.anchoredPosition = Vector2.Scale(Vector2.ClampMagnitude(angles / radar.FoR, 1f), travel);
+            steeringCircle.gameObject.SetActive(true);
         }
     }
 }

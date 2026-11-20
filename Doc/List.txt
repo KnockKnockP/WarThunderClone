@@ -1,6 +1,7 @@
-MiG-29 STT HUD
 MiG-29 R-27ER
 MiG-29 RWR
+
+IR and Radar retention
 
 F-16C
 F-16C Flare

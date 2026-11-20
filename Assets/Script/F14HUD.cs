@@ -73,21 +73,25 @@ namespace WarThunderClone
                 return;
 
             PipperImage.sprite = sttSprite;
-            if (SetPipperPosition(radar.AcquiredReturn.Value.Position))
-                ClampSttPipper();
+            SetSttPipperPosition(radar.AcquiredReturn.Value.Position);
         }
 
-        private void ClampSttPipper()
+        private void SetSttPipperPosition(Vector3 targetPosition)
         {
-            Rect area = ((RectTransform)Pipper.parent).rect;
-            Vector2 position = Pipper.anchoredPosition;
-            position.x = Mathf.Clamp(position.x,
-                                     area.xMin,
-                                     area.xMax);
-            position.y = Mathf.Clamp(position.y,
-                                     area.yMin,
-                                     area.yMax);
-            Pipper.anchoredPosition = position;
+            Transform aircraftTransform = Aircraft.transform;
+            Vector3 direction = aircraftTransform.InverseTransformDirection(targetPosition - aircraftTransform.position);
+            if (direction.z <= 0f)
+                return;
+            
+            Vector2 limit = ((RectTransform)Pipper.parent).rect.size * 0.5f * (direction.z / HudCamera.pixelHeight * HudCamera.projectionMatrix.m11 * 0.5f);
+            direction.x = Mathf.Clamp(direction.x,
+                                      -limit.x,
+                                      limit.x);
+            direction.y = Mathf.Clamp(direction.y,
+                                      -limit.y,
+                                      limit.y);
+
+            SetPipperPosition(HudCamera.transform.position + aircraftTransform.TransformDirection(direction));
         }
 
         private void UpdateOrdnanceMode()
