@@ -7,7 +7,7 @@ namespace WarThunderClone
     {
         [Header("MiG-29"), SerializeField] private Text speedText = null;
         [SerializeField] private Text altitudeText = null;
-        [SerializeField] private RectTransform speedLine = null, speedArrow = null;
+        [SerializeField] private RectTransform speedLine = null, speedArrow = null, attitudeIndicator = null;
 
         [Header("Gun"), SerializeField] private GameObject ammoBox = null;
         [SerializeField] private Text ammoText = null;
@@ -20,6 +20,7 @@ namespace WarThunderClone
         {
             UpdateTelemetry();
             UpdateSpeedArrow();
+            UpdateAttitudeIndicator();
             UpdateWeaponMode();
             UpdateSteeringCircle();
         }
@@ -34,6 +35,18 @@ namespace WarThunderClone
         {
             float direction = Mathf.Abs(Aircraft.SpeedChangeRate) <= 3f ? 0f : Mathf.Sign(Aircraft.SpeedChangeRate);
             speedArrow.anchoredPosition = new Vector2(direction * speedLine.rect.width * 0.5f, speedArrow.anchoredPosition.y);
+        }
+
+        private void UpdateAttitudeIndicator()
+        {
+            Vector3 forward = Aircraft.transform.forward, levelUp = Vector3.ProjectOnPlane(Vector3.up, forward);
+            if (levelUp.sqrMagnitude < 0.000001f)
+                return;
+
+            float bank = Vector3.SignedAngle(levelUp,
+                                             Aircraft.transform.up,
+                                             forward);
+            attitudeIndicator.localRotation = Quaternion.AngleAxis(bank, Vector3.forward);
         }
 
         private void UpdateWeaponMode()

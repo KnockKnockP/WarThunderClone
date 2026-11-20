@@ -1168,6 +1168,7 @@ MonoBehaviour:
   altitudeText: {fileID: 9071816399868794320}
   speedLine: {fileID: 7790128598061523203}
   speedArrow: {fileID: 6258542141683221921}
+  attitudeIndicator: {fileID: 3335580439773853299}
   ammoBox: {fileID: 4446919480515182321}
   ammoText: {fileID: 3566687769536449295}
   weaponIndicator: {fileID: 774083287021811666}
