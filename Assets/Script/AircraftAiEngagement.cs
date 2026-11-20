@@ -29,7 +29,7 @@ namespace WarThunderClone
         private double _defenseReceptionTime;
         private float _nextChaffTime;
         private float _defenseBearing, _defenseAltitude;
-        private bool _notching, _chaffing;
+        private bool _notching;
 
         private void FixedUpdate()
         {
@@ -46,11 +46,12 @@ namespace WarThunderClone
 
             CollectObservations();
             AircraftRadar radar = aircraft.Radar;
-            RadarReflectionSource supportedTarget = _supportedMissile != null ? _supportedMissile.IlluminationTarget : null;
-            bool trackingSupportedTarget = supportedTarget != null && radar.AcquiredReturn?.Source == supportedTarget;
-            if (trackingSupportedTarget && radar.Transmitter.IsIlluminating)
+            bool supportingMissile = _supportedMissile is SemiActiveRadarMissile { NeedsIllumination: true } &&
+                                     radar.Mode == RadarMode.Stt &&
+                                     radar.AcquiredReturn.HasValue;
+            if (supportingMissile && radar.Transmitter.IsIlluminating)
             {
-                controller.SetPursuitDestination(_observations.TryGetValue(supportedTarget, out AiTargetObservation supportObservation) ? supportObservation.Position : null);
+                controller.SetPursuitDestination(radar.AcquiredReturn.Value.Position);
                 return;
             }
 
@@ -106,7 +107,6 @@ namespace WarThunderClone
             {
                 _defenseContact = warning;
                 _notching = Random.value < 0.5f;
-                _chaffing = false;
                 _defenseAltitude = aircraft.transform.position.y;
                 _nextChaffTime = Time.fixedTime;
                 
@@ -129,8 +129,8 @@ namespace WarThunderClone
             destination.y = _defenseAltitude;
             controller.SetPursuitDestination(destination);
 
-            _chaffing |= _notching && Mathf.Abs(turn) <= EstablishedBearingTolerance;
-            if (_chaffing && Time.fixedTime >= _nextChaffTime)
+            bool shouldDispenseChaff = !_notching || Mathf.Abs(turn) <= EstablishedBearingTolerance;
+            if (shouldDispenseChaff && Time.fixedTime >= _nextChaffTime)
             {
                 aircraft.DispenseChaff();
                 _nextChaffTime = Time.fixedTime + ChaffInterval;

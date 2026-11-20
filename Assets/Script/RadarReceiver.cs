@@ -27,8 +27,9 @@ namespace WarThunderClone
         [Min(0.000000001f), SerializeField] private float pulseDuration = 0.0000027f;
         [Min(1), SerializeField] private int pulseCount = 1024;
 
-        [Header("Ground Clutter"), SerializeField] private bool filterGroundClutter = false;
-        [Range(0f, 1f), SerializeField] private float groundClutterThreshold = 0.15f;
+        //m/s
+        [Header("Pulse Doppler"), Min(0f), SerializeField] private float minimumRadialSpeed = 30f, radialVelocityGate = 50f;
+        internal float RadialVelocityGate => radialVelocityGate;
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
@@ -71,13 +72,13 @@ namespace WarThunderClone
                                   systemLoss,
                                   noisePower,
                                   out RadarReturn radarReturn,
-                                  out bool filteredByGroundClutter))
+                                  out bool filteredByDoppler))
                     continue;
 
                 if (collectPulseReturns)
                     _pulseReturns.Add(radarReturn);
                 
-                if (!filteredByGroundClutter)
+                if (!filteredByDoppler)
                     _returns.Add(radarReturn);
             }
         }
@@ -98,10 +99,10 @@ namespace WarThunderClone
                                   double systemLoss,
                                   double noisePower,
                                   out RadarReturn radarReturn,
-                                  out bool filteredByGroundClutter)
+                                  out bool filteredByDoppler)
         {
             radarReturn = default;
-            filteredByGroundClutter = false;
+            filteredByDoppler = false;
             if (source.transform.IsChildOf(_rigidbody.transform))
                 return false;
 
@@ -145,7 +146,8 @@ namespace WarThunderClone
                 return false;
 
             Vector3 sourceVelocity = source.Velocity;
-            filteredByGroundClutter = filterGroundClutter && Mathf.Abs(Vector3.Dot(sourceVelocity.normalized, direction)) < groundClutterThreshold;
+            float radialVelocity = Vector3.Dot(sourceVelocity, toIlluminatedSource / transmitRange);
+            filteredByDoppler = Mathf.Abs(radialVelocity) < minimumRadialSpeed;
 
             radarReturn = new RadarReturn
             {
@@ -156,6 +158,7 @@ namespace WarThunderClone
                 Direction = direction,
                 Range = range,
                 RangeRate = Vector3.Dot(sourceVelocity - velocity, direction),
+                RadialVelocity = radialVelocity,
                 ReceivedPower = receivedPower,
                 SignalToNoiseRatio = signalToNoiseRatio,
                 DetectionMarginDb = detectionMarginDb

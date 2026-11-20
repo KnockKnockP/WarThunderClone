@@ -2,6 +2,7 @@ MiG-29 RWR
 
 Objectives
 IR and Radar retention
+MiG-29 RWR
 
 F-16C
 F-16C Flare

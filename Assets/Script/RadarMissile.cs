@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -16,10 +17,22 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float gimbalSpeed = 20f;
         private bool _hasSeekerCue;
         private Vector3 _seekerCueDirection, _worldSeekerDirection;
+        private float _seekerCueRange;
 
         //s
         [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
+        [Min(0f), SerializeField] private float trackMemoryTime = 0.75f;
+        //m
+        [Min(0f), SerializeField] private float trackingRangeGate = 1000f;
         private Vector3 _trackedDirection;
+        private RadarReturn? _lastSeekerReturn;
+        private Vector3 _targetVelocity;
+        protected bool HasAcquiredTrack => _lastSeekerReturn.HasValue;
+        protected RadarReturn? LastSeekerReturn => _lastSeekerReturn;
+        private double TrackAge => _lastSeekerReturn.HasValue ? System.Math.Max(0d, Time.timeAsDouble - _lastSeekerReturn.Value.Timestamp) : double.PositiveInfinity;
+        protected bool HasTrackMemory => HasAcquiredTrack && TrackAge <= trackMemoryTime;
+        protected Vector3 PredictedSeekerPosition => _lastSeekerReturn.Value.Position + _targetVelocity * (float)System.Math.Min(TrackAge, trackMemoryTime);
+        internal RadarTrackMode TrackingMode { get; private set; }
         private Vector3 RadarSourceDirection { get; set; }
         //radians/s
         private Vector3 RadarSourceAngularVelocity { get; set; }
@@ -53,6 +66,7 @@ namespace WarThunderClone
 
             Transmitter = transmitter;
             _hasSeekerCue = true;
+            _seekerCueRange = Vector3.Distance(radarReturn.Position, receiver.transform.position);
             _seekerCueDirection = _worldSeekerDirection = direction;
             ClearSeekerTrack();
             receiver.transform.rotation = Quaternion.LookRotation(direction, _transform.up);
@@ -70,6 +84,7 @@ namespace WarThunderClone
 
             _hasSeekerCue = true;
             _seekerCueDirection = direction;
+            _seekerCueRange = Vector3.Distance(position, receiver.transform.position);
             return true;
         }
 
@@ -92,17 +107,19 @@ namespace WarThunderClone
                 return;
             }
 
-            bool hadRadarSource = HasRadarSource;
+            bool hadTrackMemory = HasTrackMemory;
             UpdatePrediction();
             UpdateGimbal();
             if (OwnsSeekerTransmitter)
                 SeekerTransmitter.SimulateIllumination(receiver.Owner);
-            receiver.Simulate(SeekerTransmitter);
+            receiver.Simulate(SeekerTransmitter,
+                              null,
+                              true);
 
             RadarReturn? radarReturn = GetBestReturn();
             if (!radarReturn.HasValue)
             {
-                if (hadRadarSource)
+                if (HasRadarSource)
                     LoseTrack();
                 
                 return;
@@ -111,41 +128,92 @@ namespace WarThunderClone
             HasRadarSource = true;
             TrackedReturn = radarReturn;
             RadarSourceDirection = radarReturn.Value.Direction;
-            UpdateTrack(hadRadarSource);
+            if (_lastSeekerReturn.HasValue && _lastSeekerReturn.Value.Source == radarReturn.Value.Source)
+            {
+                double elapsed = radarReturn.Value.Timestamp - _lastSeekerReturn.Value.Timestamp;
+                if (elapsed > 0d)
+                    _targetVelocity = (radarReturn.Value.Position - _lastSeekerReturn.Value.Position) / (float)elapsed;
+            }
+            else
+                _targetVelocity = radarReturn.Value.Source.Velocity;
+
+            _lastSeekerReturn = radarReturn;
+            UpdateTrack(hadTrackMemory);
             UpdatePrediction();
         }
 
-        protected override void UpdateGuidance() => SetGuidanceAcceleration(Vector3.Cross(RadarSourceAngularVelocity, aeroBody.Velocity) * pnValue);
+        protected override void UpdateGuidance()
+        {
+            if (HasRadarSource)
+            {
+                SetGuidanceAcceleration(Vector3.Cross(RadarSourceAngularVelocity, aeroBody.Velocity) * pnValue);
+                return;
+            }
+
+            if (!HasTrackMemory)
+                return;
+
+            Vector3 offset = PredictedSeekerPosition - transform.position;
+            if (offset.sqrMagnitude < 1f)
+                return;
+
+            Vector3 relativeVelocity = _targetVelocity - aeroBody.Velocity, angularVelocity = Vector3.Cross(offset, relativeVelocity) / offset.sqrMagnitude;
+            SetGuidanceAcceleration(Vector3.Cross(angularVelocity, aeroBody.Velocity) * pnValue);
+        }
 
         private RadarReturn? GetBestReturn()
         {
-            float bestAngle = float.PositiveInfinity;
-            RadarReturn? bestReturn = null;
-            foreach (RadarReturn radarReturn in receiver.Returns)
+            Vector3 position = HasTrackMemory ? PredictedSeekerPosition : receiver.transform.position + _seekerCueDirection * _seekerCueRange;
+            RadarReturn? radarReturn = null;
+            if (TrackingMode == RadarTrackMode.Pulse)
+                radarReturn = GetBestReturn(receiver.PulseReturns, position);
+
+            Vector3 recoveryPosition = radarReturn?.Position ?? position;
+            float? radialVelocity = radarReturn?.RadialVelocity ?? _lastSeekerReturn?.RadialVelocity;
+            RadarReturn? dopplerReturn = GetBestReturn(receiver.Returns,
+                                                       recoveryPosition,
+                                                       radialVelocity);
+            if (dopplerReturn.HasValue)
             {
-                if (!CanTrackReturn(radarReturn))
+                TrackingMode = RadarTrackMode.PulseDoppler;
+                return dopplerReturn;
+            }
+
+            TrackingMode = RadarTrackMode.Pulse;
+            return radarReturn ?? GetBestReturn(receiver.PulseReturns, position);
+        }
+
+        private RadarReturn? GetBestReturn(IReadOnlyList<RadarReturn> returns,
+                                           Vector3 position,
+                                           float? radialVelocity = null)
+        {
+            float bestVelocityDifference = float.PositiveInfinity;
+            double bestPower = double.NegativeInfinity;
+            RadarReturn? bestReturn = null;
+            foreach (RadarReturn radarReturn in returns)
+            {
+                float velocityDifference = radialVelocity.HasValue ? Mathf.Abs(radarReturn.RadialVelocity - radialVelocity.Value) : 0f;
+                bool outsideVelocityGate = radialVelocity.HasValue && velocityDifference > receiver.RadialVelocityGate;
+                if (outsideVelocityGate || velocityDifference > bestVelocityDifference)
                     continue;
 
-                float angle = Vector3.Angle(PredictedRadarSourceDirection, radarReturn.Direction);
-                if (angle > receiver.Fov * 0.5f || !IsWithinGimbalLimits(radarReturn.Direction))
-                    continue;
-                
-                bool hasLargerError = angle > bestAngle;
-                if (hasLargerError)
+                Vector3 toPosition = position - radarReturn.AntennaPosition;
+                bool withinGate = Vector3.Angle(toPosition, radarReturn.Direction) <= receiver.Fov * 0.5f &&
+                                  Mathf.Abs(radarReturn.Range - toPosition.magnitude) <= trackingRangeGate;
+                if (!withinGate || !IsWithinGimbalLimits(radarReturn.Direction))
                     continue;
 
-                bool hasWeakerTiedReturn = angle == bestAngle && radarReturn.ReceivedPower <= bestReturn.Value.ReceivedPower;
+                bool hasWeakerTiedReturn = velocityDifference == bestVelocityDifference && radarReturn.ReceivedPower <= bestPower;
                 if (hasWeakerTiedReturn)
                     continue;
 
-                bestAngle = angle;
+                bestVelocityDifference = velocityDifference;
+                bestPower = radarReturn.ReceivedPower;
                 bestReturn = radarReturn;
             }
 
             return bestReturn;
         }
-
-        protected abstract bool CanTrackReturn(RadarReturn radarReturn);
 
         private void UpdatePrediction()
         {
@@ -197,15 +265,18 @@ namespace WarThunderClone
 
         protected virtual void LoseTrack()
         {
-            _hasSeekerCue = false;
-            _seekerCueDirection = Vector3.zero;
-            ClearSeekerTrack();
+            HasRadarSource = false;
+            TrackedReturn = null;
+            receiver.ClearReturns();
         }
 
         protected void ClearSeekerTrack()
         {
             HasRadarSource = false;
             TrackedReturn = null;
+            _lastSeekerReturn = null;
+            _targetVelocity = Vector3.zero;
+            TrackingMode = RadarTrackMode.PulseDoppler;
             _trackedDirection = RadarSourceDirection = RadarSourceAngularVelocity = Vector3.zero;
             PredictedRadarSourceDirection = _hasSeekerCue ? _seekerCueDirection : Vector3.zero;
             receiver.ClearReturns();

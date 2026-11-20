@@ -15,6 +15,8 @@ namespace WarThunderClone
         internal float Range { get; set; }
         //m/s
         internal float RangeRate { get; set; }
+        //m/s
+        internal float RadialVelocity { get; set; }
         //W
         internal double ReceivedPower { get; set; }
         //Linear ratio

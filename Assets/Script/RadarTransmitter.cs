@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -30,7 +31,7 @@ namespace WarThunderClone
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
-        internal void SimulateIllumination(Transform owner, RadarReflectionSource missileTarget = null)
+        internal void SimulateIllumination(Transform owner, HashSet<RadarReflectionSource> missileTargets = null)
         {
             if (!IsEmitting)
                 return;
@@ -44,7 +45,9 @@ namespace WarThunderClone
                 if (TryIlluminate(rwr.transform.position, out double transmitGain))
                     rwr.ReceiveEmission(this,
                                         transmitGain,
-                                        source == missileTarget);
+                                        IsIlluminating &&
+                                        missileTargets != null &&
+                                        missileTargets.Contains(source));
             }
         }
 
@@ -62,7 +65,7 @@ namespace WarThunderClone
             return !isOccluded;
         }
 
-        internal double GetAntennaGain(Vector3 position)
+        private double GetAntennaGain(Vector3 position)
         {
             Vector3 toPosition = position - Position;
             if (toPosition.sqrMagnitude == 0f)

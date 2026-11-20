@@ -18,7 +18,7 @@ namespace WarThunderClone
                 if (HasRadarSource)
                     return true;
 
-                Vector3 targetOffset = DataLink.PredictedTargetPosition - transform.position;
+                Vector3 targetOffset = PredictedTargetPosition - transform.position;
                 return targetOffset.sqrMagnitude <= terminalAcquisitionRange * terminalAcquisitionRange;
             }
         }

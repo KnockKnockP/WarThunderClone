@@ -9,6 +9,10 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float activeRange = 18520f;
         private bool SeekerActive { get; set; }
         private bool Terminal { get; set; }
+        //s
+        [Header("Recovery"), Min(0f), SerializeField] private float acquisitionTime = 3f;
+        private float _acquisitionDeadline;
+        private bool _guidanceLost;
         protected override RadarTransmitter SeekerTransmitter => activeTransmitter;
         protected override bool OwnsSeekerTransmitter => true;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
@@ -64,22 +68,38 @@ namespace WarThunderClone
 
         protected override void UpdateSensor()
         {
+            if (_guidanceLost)
+                return;
+
             if (DataLink.TargetReturn.HasValue && Launched)
             {
                 bool withinActiveRange = (DataLink.PredictedTargetPosition - transform.position).sqrMagnitude <= activeRange * activeRange, shouldActivateSeeker = !DataLink.HasTargetMemory || withinActiveRange;
-                if (shouldActivateSeeker)
+                if (shouldActivateSeeker && !SeekerActive)
+                {
                     SeekerActive = true;
+                    _acquisitionDeadline = Time.time + acquisitionTime;
+                }
+            }
+
+            bool acquisitionExpired = SeekerActive && !HasAcquiredTrack && !DataLink.HasTargetMemory && Time.time > _acquisitionDeadline,
+                 trackExpired = HasAcquiredTrack && !HasTrackMemory;
+            if (acquisitionExpired || trackExpired)
+            {
+                _guidanceLost = true;
+                DataLink.Close();
+                LoseTrack();
+                UpdateEmissionState();
+                return;
             }
 
             UpdateEmissionState();
 
-            if (DataLink.TargetReturn.HasValue)
+            if (HasAcquiredTrack)
+                TrySetSeekerCue(PredictedSeekerPosition);
+            else if (DataLink.TargetReturn.HasValue)
                 TrySetSeekerCue(DataLink.PredictedTargetPosition);
 
             base.UpdateSensor();
-
-            if (HasRadarSource)
-                DataLink.TryUpdateTargetReturn(TrackedReturn.Value);
 
             UpdateEmissionState();
 
@@ -92,7 +112,10 @@ namespace WarThunderClone
 
         protected override void UpdateGuidance()
         {
-            if (HasRadarSource)
+            if (_guidanceLost)
+                return;
+
+            if (HasRadarSource || HasAcquiredTrack)
             {
                 base.UpdateGuidance();
                 return;
@@ -106,13 +129,9 @@ namespace WarThunderClone
                 SetGuidanceAcceleration(acceleration);
         }
 
-        protected override bool CanTrackReturn(RadarReturn radarReturn) => radarReturn.Source == DataLink.Source;
-
-        protected override void LoseTrack() => ClearSeekerTrack();
-
         private void UpdateEmissionState()
         {
-            bool shouldEmit = Launched && SeekerActive;
+            bool shouldEmit = Launched && SeekerActive && !_guidanceLost;
             if (!shouldEmit)
             {
                 activeTransmitter.State = RadarEmissionState.Off;
@@ -136,6 +155,7 @@ namespace WarThunderClone
                                 radar,
                                 launchReturn);
             SeekerActive = Terminal = false;
+            _guidanceLost = false;
             return true;
         }
     }

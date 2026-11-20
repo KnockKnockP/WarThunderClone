@@ -203,8 +203,8 @@ MonoBehaviour:
   minimumSignalToNoiseRatioDb: 13
   pulseDuration: 1.4e-06
   pulseCount: 1741
-  filterGroundClutter: 0
-  groundClutterThreshold: 0.15
+  minimumRadialSpeed: 30
+  radialVelocityGate: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

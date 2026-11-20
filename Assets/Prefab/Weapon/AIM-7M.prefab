@@ -531,6 +531,8 @@ MonoBehaviour:
   minimumSignalToNoiseRatioDb: 13
   pulseDuration: 0.0000027
   pulseCount: 1024
+  minimumRadialSpeed: 30
+  radialVelocityGate: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

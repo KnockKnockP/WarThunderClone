@@ -75,6 +75,7 @@ namespace WarThunderClone
         private int AcquisitionBarCount => Mathf.CeilToInt(AcquisitionTravel.y / (Fov * 0.6f)) + 1;
         internal RadarMode Mode { get; private set; }
         internal RadarReturn? AcquiredReturn { get; private set; }
+        private RadarTrackMode TrackingMode { get; set; }
 
         //degrees
         [Header("Tracking"), Range(0.01f, 179f), SerializeField] private float trackingAngle = 2.3f;
@@ -97,6 +98,7 @@ namespace WarThunderClone
         internal float DataLinkInterval => dataLinkInterval;
         private readonly List<RadarMissileLink> _missileLinks = new();
         private readonly List<SemiActiveRadarMissile> _semiActiveMissiles = new();
+        private readonly HashSet<RadarReflectionSource> _illuminationTargets = new();
         private int _missileNumber;
         internal int DataLinkGeneration { get; private set; }
         internal IReadOnlyList<RadarMissileLink> MissileLinks => _missileLinks;
@@ -131,16 +133,17 @@ namespace WarThunderClone
                 _trackElapsed += Time.fixedDeltaTime;
 
             UpdateGimbal();
-            transmitter.SimulateIllumination(receiver.Owner, GetSemiActiveLaunchTarget());
+            transmitter.SimulateIllumination(receiver.Owner, GetSemiActiveLaunchTargets());
             receiver.Simulate(transmitter,
                               iffToScanFor,
                               Mode == RadarMode.Stt);
-            UpdateMissileLinks();
             
             if (Mode == RadarMode.Acquiring)
                 UpdateAcquisition();
             else if (Mode == RadarMode.Stt)
                 UpdateTracking();
+
+            UpdateMissileLinks();
         }
 
         private void UpdateGimbal()
@@ -210,18 +213,18 @@ namespace WarThunderClone
 
         internal void AddSemiActiveMissile(SemiActiveRadarMissile missile) => _semiActiveMissiles.Add(missile);
 
-        private RadarReflectionSource GetSemiActiveLaunchTarget()
+        private HashSet<RadarReflectionSource> GetSemiActiveLaunchTargets()
         {
-            _semiActiveMissiles.RemoveAll(missile => missile == null || missile.IlluminationTarget == null);
+            _illuminationTargets.Clear();
+            _semiActiveMissiles.RemoveAll(missile => missile == null || !missile.NeedsIllumination);
             if (Mode != RadarMode.Stt)
-                return null;
+                return _illuminationTargets;
 
-            RadarReflectionSource target = AcquiredReturn.Value.Source;
             foreach (SemiActiveRadarMissile missile in _semiActiveMissiles)
-                if (missile.IlluminationTarget == target)
-                    return target;
+                if (missile.IlluminationTarget != null)
+                    _illuminationTargets.Add(missile.IlluminationTarget);
 
-            return null;
+            return _illuminationTargets;
         }
 
         internal void UnregisterMissileLink(MissileDataLink dataLink)
@@ -257,6 +260,9 @@ namespace WarThunderClone
                 }
 
                 RadarReturn? latest = null;
+                if (Mode == RadarMode.Stt && AcquiredReturn?.Source == link.Source)
+                    latest = AcquiredReturn;
+
                 foreach (RadarReturn radarReturn in receiver.Returns)
                 {
                     if (radarReturn.Source != link.Source)
@@ -374,6 +380,7 @@ namespace WarThunderClone
             _acquisitionTimeLimit = 0f;
             _trackVelocity = Vector3.zero;
             _trackElapsed = 0f;
+            TrackingMode = RadarTrackMode.PulseDoppler;
             ResetScan();
         }
 
@@ -384,11 +391,11 @@ namespace WarThunderClone
                                                      acquisitionAngle,
                                                      acquisitionRangeGate,
                                                      receiver.Returns,
-                                                     _acquisitionReturn.RangeRate);
+                                                     _acquisitionReturn.RadialVelocity);
             if (radarReturn.HasValue)
             {
                 AcquiredReturn = radarReturn;
-                _trackVelocity = Vector3.zero;
+                _trackVelocity = radarReturn.Value.Source.Velocity;
                 _trackElapsed = 0f;
                 Mode = RadarMode.Stt;
                 transmitter.State = RadarEmissionState.Illuminate;
@@ -401,15 +408,33 @@ namespace WarThunderClone
         {
             RadarReflectionSource trackedSource = AcquiredReturn.Value.Source;
             Vector3 predictedPosition = PredictedTrackPosition;
-            RadarReturn? radarReturn = GetBestReturn(predictedPosition,
-                                                     trackingAngle,
-                                                     trackingRangeGate,
-                                                     receiver.Returns,
-                                                     AcquiredReturn.Value.RangeRate);
-            radarReturn ??= GetBestReturn(predictedPosition,
-                                          trackingAngle,
-                                          trackingRangeGate,
-                                          receiver.PulseReturns);
+            RadarReturn? radarReturn = null;
+            if (TrackingMode == RadarTrackMode.Pulse)
+                radarReturn = GetBestReturn(predictedPosition,
+                                            trackingAngle,
+                                            trackingRangeGate,
+                                            receiver.PulseReturns);
+
+            Vector3 recoveryPosition = radarReturn?.Position ?? predictedPosition;
+            float radialVelocity = radarReturn?.RadialVelocity ?? AcquiredReturn.Value.RadialVelocity;
+            RadarReturn? dopplerReturn = GetBestReturn(recoveryPosition,
+                                                       trackingAngle,
+                                                       trackingRangeGate,
+                                                       receiver.Returns,
+                                                       radialVelocity);
+            if (dopplerReturn.HasValue)
+            {
+                radarReturn = dopplerReturn;
+                TrackingMode = RadarTrackMode.PulseDoppler;
+            }
+            else
+            {
+                radarReturn ??= GetBestReturn(predictedPosition,
+                                              trackingAngle,
+                                              trackingRangeGate,
+                                              receiver.PulseReturns);
+                TrackingMode = RadarTrackMode.Pulse;
+            }
             if (radarReturn.HasValue)
             {
                 _trackVelocity = radarReturn.Value.Source == trackedSource ? (radarReturn.Value.Position - AcquiredReturn.Value.Position) / _trackElapsed : radarReturn.Value.Source.Velocity;
@@ -424,19 +449,19 @@ namespace WarThunderClone
                                            float angle,
                                            float rangeGate,
                                            IReadOnlyList<RadarReturn> returns,
-                                           float? previousRangeRate = null)
+                                           float? previousRadialVelocity = null)
         {
-            float bestRangeRateDifference = float.PositiveInfinity;
+            float bestVelocityDifference = float.PositiveInfinity;
             double bestPower = double.NegativeInfinity;
             RadarReturn? bestReturn = null;
             foreach (RadarReturn radarReturn in returns)
             {
-                float rangeRateDifference = previousRangeRate.HasValue ? Mathf.Abs(radarReturn.RangeRate - previousRangeRate.Value) : 0f;
-                bool hasWorseRangeRate = rangeRateDifference > bestRangeRateDifference;
-                if (hasWorseRangeRate)
+                float velocityDifference = previousRadialVelocity.HasValue ? Mathf.Abs(radarReturn.RadialVelocity - previousRadialVelocity.Value) : 0f;
+                bool outsideVelocityGate = previousRadialVelocity.HasValue && velocityDifference > receiver.RadialVelocityGate;
+                if (outsideVelocityGate || velocityDifference > bestVelocityDifference)
                     continue;
 
-                bool hasWeakerTiedReturn = rangeRateDifference == bestRangeRateDifference && radarReturn.ReceivedPower <= bestPower;
+                bool hasWeakerTiedReturn = velocityDifference == bestVelocityDifference && radarReturn.ReceivedPower <= bestPower;
                 if (hasWeakerTiedReturn)
                     continue;
 
@@ -447,7 +472,7 @@ namespace WarThunderClone
                 if (!withinTrackGate)
                     continue;
 
-                bestRangeRateDifference = rangeRateDifference;
+                bestVelocityDifference = velocityDifference;
                 bestPower = radarReturn.ReceivedPower;
                 bestReturn = radarReturn;
             }
