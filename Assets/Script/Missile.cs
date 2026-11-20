@@ -14,7 +14,6 @@ namespace WarThunderClone
         //m
         [Min(0f), SerializeField] private float proximityFuzeRadius = 9f;
         [SerializeField] private LayerMask proximityFuzeLayer = default;
-        private readonly MissileProximityFuze _proximityFuze = new();
 
         [Header("Explosion"), SerializeField] private Explosion explosionPrefab = null;
         [Min(0f), SerializeField] private float blastRadius = 20f,
@@ -27,16 +26,14 @@ namespace WarThunderClone
 
         private void OnCollisionEnter(Collision _) => Detonate();
 
-        private void Detonate() => Detonate(transform.position);
-
-        private void Detonate(Vector3 position)
+        private void Detonate()
         {
             if (_detonated)
                 return;
 
             _detonated = true;
 
-            explosionPrefab.Explode(position,
+            explosionPrefab.Explode(transform.position,
                                     blastRadius,
                                     blastDamage,
                                     explosionVisualScale,
@@ -54,20 +51,27 @@ namespace WarThunderClone
             if (!Launched)
                 return;
 
-            bool proximityHit = _proximityFuze.TryGetDetonationPosition(rigidbody.position,
-                                                                        _launchTime + proximityFuzeDelay,
-                                                                        proximityFuzeRadius,
-                                                                        proximityFuzeLayer,
-                                                                        transform,
-                                                                        Owner,
-                                                                        out Vector3 detonationPosition);
-            if (proximityHit)
+            float elapsed = Time.time - _launchTime;
+            if (elapsed >= proximityFuzeDelay)
             {
-                Detonate(detonationPosition);
-                return;
+                foreach (Collider collider in Physics.OverlapSphere(transform.position,
+                                                                    proximityFuzeRadius,
+                                                                    proximityFuzeLayer,
+                                                                    QueryTriggerInteraction.Ignore))
+                {
+                    bool belongsToMissile = collider.transform.IsChildOf(transform);
+                    if (belongsToMissile)
+                        continue;
+
+                    bool belongsToOwner = Owner != null && collider.transform.IsChildOf(Owner);
+                    if (belongsToOwner)
+                        continue;
+
+                    Detonate();
+                    return;
+                }
             }
 
-            float elapsed = Time.time - _launchTime;
             if (elapsed >= guidanceDelay)
                 UpdateGuidance();
         }
@@ -101,7 +105,6 @@ namespace WarThunderClone
             Launched = true;
             _launchTime = Time.time;
             rigidbody.isKinematic = false;
-            _proximityFuze.Initialize(rigidbody.position);
 
             base.FireWeaponStart();
             OnLaunched();

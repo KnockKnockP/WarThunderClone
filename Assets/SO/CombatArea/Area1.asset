@@ -23,8 +23,8 @@ MonoBehaviour:
     loadout: {fileID: 11400000, guid: 362989a5af2668c41abf16e4bbd7401e, type: 2}
   - aircraft: 1
     loadout: {fileID: 11400000, guid: 69ef92bb8af043678847d4cac8373f2e, type: 2}
-  minPatrolLegNmi: 10
-  maxPatrolLegNmi: 10
+  minPatrolLegNmi: 25
+  maxPatrolLegNmi: 30
   minDummyAaaCount: 0
   maxDummyAaaCount: 0
   targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}

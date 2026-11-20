@@ -41,9 +41,9 @@ namespace WarThunderClone
         internal WeaponEngagementCatalog WeaponEngagements => weaponEngagementCatalog;
         private readonly List<TargetScript> _spawnedTargets = new();
 
-        [Header("Objectives and BDA UI"), SerializeField] private TMP_Text battleStatusText = null;
+        [Header("Objectives UI"), SerializeField] private RectTransform objectivesUi = null;
+        [SerializeField] private TMP_Text objectivesText = null, hitReportPrefab = null;
         private readonly Dictionary<AircraftScript, AircraftType> _aircraftTypes = new();
-        private readonly Queue<string> _hitReports = new();
         private int _totalTargets;
 
         [Header("Result UI"), SerializeField] private GameObject resultPanel = null;
@@ -93,7 +93,7 @@ namespace WarThunderClone
                 SpawnArea(area);
 
             _totalTargets = _spawnedTargets.Count;
-            RefreshBattleStatus();
+            UpdateBattleStatus();
         }
 
         private void FixedUpdate()
@@ -124,7 +124,7 @@ namespace WarThunderClone
 
             UpdateAircraftSwitchInput();
             if (_spawnedTargets.RemoveAll(target => target == null) > 0)
-                RefreshBattleStatus();
+                UpdateBattleStatus();
             if (_spawnedTargets.Count == 0)
                 EndGame(GameEndReason.ObjectivesCompleted);
         }
@@ -358,15 +358,7 @@ namespace WarThunderClone
                 _requestedAircraft = aircraft;
         }
 
-        private void RefreshBattleStatus()
-        {
-            if (battleStatusText == null)
-                return;
-
-            battleStatusText.text = $"HVT Destroyed {_totalTargets - _spawnedTargets.Count}/{_totalTargets}";
-            if (_hitReports.Count > 0)
-                battleStatusText.text += "\n" + string.Join("\n", _hitReports);
-        }
+        private void UpdateBattleStatus() => objectivesText.text = $"HVT Destroyed {_totalTargets - _spawnedTargets.Count} / {_totalTargets}";
 
         internal void OnAircraftHit(Transform owner,
                                     WeaponType weapon,
@@ -376,11 +368,10 @@ namespace WarThunderClone
                 return;
 
             string attacker = owner == _playerRoot ? "Player" : "Enemy";
-            _hitReports.Enqueue($"{attacker} {weapon} {_aircraftTypes[target]}");
-            if (_hitReports.Count > 5)
-                _hitReports.Dequeue();
-
-            RefreshBattleStatus();
+            TMP_Text report = Instantiate(hitReportPrefab, objectivesUi);
+            report.text = $"{attacker} {weapon} {_aircraftTypes[target]}";
+            
+            Destroy(report.gameObject, 5f);
         }
 
         private void EndGame(GameEndReason reason)

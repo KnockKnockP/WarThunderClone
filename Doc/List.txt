@@ -1,7 +1,6 @@
 MiG-29 RWR
 
 Objectives
-Killog
 AI controller, aerobody
 IR and Radar retention
 
