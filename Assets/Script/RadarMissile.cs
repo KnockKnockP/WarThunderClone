@@ -37,8 +37,6 @@ namespace WarThunderClone
         //s
         internal virtual float TimeToPitbull => float.PositiveInfinity;
 
-        private static float GetAngle(Vector3 current, Vector3 target) => Mathf.Atan2(Vector3.Cross(current, target).magnitude, Vector3.Dot(current, target));
-
         internal abstract bool TryPrepareLaunch(AircraftRadar radar);
 
         protected bool TrySetLaunchCue(RadarTransmitter transmitter, RadarReturn radarReturn)
@@ -157,8 +155,9 @@ namespace WarThunderClone
                 return;
             }
 
-            float angularSpeed = RadarSourceAngularVelocity.magnitude;
-            PredictedRadarSourceDirection = angularSpeed > 0f ? Quaternion.AngleAxis(angularSpeed * Time.fixedDeltaTime * Mathf.Rad2Deg, RadarSourceAngularVelocity / angularSpeed) * _trackedDirection : _trackedDirection;
+            PredictedRadarSourceDirection = SeekerTrackingMath.PredictDirection(_trackedDirection,
+                                                                                RadarSourceAngularVelocity,
+                                                                                Time.fixedDeltaTime);
         }
 
         private void UpdateTrack(bool hadRadarSource)
@@ -170,18 +169,11 @@ namespace WarThunderClone
                 return;
             }
 
-            float retention = trackingResponseTime > 0f ? Mathf.Exp(-Time.fixedDeltaTime / trackingResponseTime) : 0f,
-                  directionGain = 1f - retention * retention,
-                  rateGain = (1f - retention) * (1f - retention);
-            Vector3 axis = Vector3.Cross(PredictedRadarSourceDirection, RadarSourceDirection);
-            float sine = axis.magnitude, error = GetAngle(PredictedRadarSourceDirection, RadarSourceDirection);
-
-            _trackedDirection = Vector3.Slerp(PredictedRadarSourceDirection,
-                                              RadarSourceDirection,
-                                              directionGain);
-            if (sine > 0f)
-                RadarSourceAngularVelocity += axis / sine * (error * rateGain / Time.fixedDeltaTime);
-            RadarSourceAngularVelocity = Vector3.ProjectOnPlane(RadarSourceAngularVelocity, _trackedDirection);
+            (_trackedDirection, RadarSourceAngularVelocity) = SeekerTrackingMath.FilterTrack(PredictedRadarSourceDirection,
+                                                                                             RadarSourceDirection,
+                                                                                             RadarSourceAngularVelocity,
+                                                                                             trackingResponseTime,
+                                                                                             Time.fixedDeltaTime);
         }
 
         private void UpdateGimbal()

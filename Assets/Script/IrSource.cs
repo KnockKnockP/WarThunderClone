@@ -1,9 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace WarThunderClone
 {
     internal sealed class IrSource : MonoBehaviour
     {
+        private static readonly List<IrSource> Sources = new();
+        internal static IReadOnlyList<IrSource> ActiveSources => Sources;
+
         [Header("Intensity"), SerializeField] private IrSettings swir = new()
         {
             Minimum = 180f,
@@ -26,6 +30,10 @@ namespace WarThunderClone
             AspectExponent = 0.5f
         };
         internal float Level { get; set; }
+
+        private void OnEnable() => Sources.Add(this);
+
+        private void OnDisable() => Sources.Remove(this);
 
         internal float GetCurrentIntensity(IrBand irBand, Vector3 seekerPosition)
         {

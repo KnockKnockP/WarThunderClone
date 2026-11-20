@@ -109,7 +109,6 @@ namespace WarThunderClone
 
         private void OnDisable()
         {
-            _semiActiveMissiles.Clear();
             transmitter.State = RadarEmissionState.Off;
             _gimbalAngles = Vector2.zero;
             receiver.transform.rotation = AntennaRotation;
@@ -117,7 +116,11 @@ namespace WarThunderClone
             ClearSelection();
         }
 
-        private void OnDestroy() => _missileLinks.Clear();
+        private void OnDestroy()
+        {
+            _semiActiveMissiles.Clear();
+            _missileLinks.Clear();
+        }
 
         private void Simulate()
         {
