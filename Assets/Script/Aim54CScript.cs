@@ -35,6 +35,8 @@ namespace WarThunderClone
             }
         }
 
+        internal override RadarSeekerMode SeekerMode => RadarSeekerMode.Active;
+
         internal override float TimeToPitbull
         {
             get

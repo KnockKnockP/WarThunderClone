@@ -28,6 +28,8 @@ namespace WarThunderClone
                                              SeekerTransmitter.IsEmitting;
         protected bool HasRadarSource { get; private set; }
         protected RadarReturn? TrackedReturn { get; private set; }
+        internal abstract RadarSeekerMode SeekerMode { get; }
+        internal virtual RadarReflectionSource IlluminationTarget => null;
         //s
         internal virtual float TimeToPitbull => float.PositiveInfinity;
 

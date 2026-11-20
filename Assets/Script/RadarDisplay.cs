@@ -150,8 +150,7 @@ namespace WarThunderClone
             _dataLinkText.Clear();
             foreach (RadarMissileLink link in _radar.MissileLinks)
             {
-                float seconds = link.Missile.TimeToPitbull;
-                if (float.IsPositiveInfinity(seconds))
+                if (link.CountdownSeconds is not {} seconds)
                     continue;
                 
                 if (_dataLinkText.Length > 0)

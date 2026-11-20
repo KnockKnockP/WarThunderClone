@@ -19,7 +19,7 @@ namespace WarThunderClone
         private WeaponEngagementCatalog _catalog;
         private readonly List<WeaponEngagementRanges> _availableRanges = new();
         private readonly Dictionary<RadarReflectionSource, AiTargetObservation> _observations = new();
-        private SemiActiveRadarMissile _supportedMissile;
+        private RadarMissile _supportedMissile;
         private Missile _lastLaunchedMissile;
         private float _postLaunchCooldownUntil, _nextReleaseAttempt;
 
@@ -190,8 +190,7 @@ namespace WarThunderClone
         private void UpdateWeaponEmployment(RadarReflectionSource target, AiTargetObservation observation)
         {
             float distanceNmi = UnitConvertor.MetresToNauticalMiles(Vector3.Distance(observation.Position, aircraft.transform.position));
-            (SemiActiveRadarMissile Missile, float CooldownSeconds) sarh = default;
-            (DataLinkRadarMissile Missile, float CooldownSeconds) arh = default;
+            (RadarMissile Missile, float CooldownSeconds) sarh = default, arh = default;
             foreach (WeaponEngagementRanges range in _availableRanges)
             {
                 if (distanceNmi > range.EmploymentRangeNmi)
@@ -205,12 +204,18 @@ namespace WarThunderClone
                         TryRelease(missile, range.PostLaunchCooldownSeconds))
                         return;
                 }
-                else if (distanceNmi <= range.EngagementRangeNmi)
+                else if (distanceNmi <= range.EngagementRangeNmi && weapon is RadarMissile radarMissile)
                 {
-                    if (weapon is SemiActiveRadarMissile sarhMissile)
-                        sarh = (sarhMissile, range.PostLaunchCooldownSeconds);
-                    else if (weapon is DataLinkRadarMissile arhMissile)
-                        arh = (arhMissile, range.PostLaunchCooldownSeconds);
+                    switch (radarMissile.SeekerMode)
+                    {
+                        case RadarSeekerMode.SemiActive:
+                            sarh = (radarMissile, range.PostLaunchCooldownSeconds);
+                            break;
+
+                        case RadarSeekerMode.Active:
+                            arh = (radarMissile, range.PostLaunchCooldownSeconds);
+                            break;
+                    }
                 }
             }
 

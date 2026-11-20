@@ -5,6 +5,14 @@ namespace WarThunderClone
         internal RadarMissile Missile { get; }
         internal RadarReflectionSource Source { get; }
         internal int Number { get; }
+        internal float? CountdownSeconds
+        {
+            get
+            {
+                float seconds = Missile.TimeToPitbull;
+                return float.IsPositiveInfinity(seconds) ? null : seconds;
+            }
+        }
 
         internal RadarMissileLink(RadarMissile missile,
                                   RadarReflectionSource source,
