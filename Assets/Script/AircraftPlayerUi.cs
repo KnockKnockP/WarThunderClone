@@ -12,11 +12,13 @@ namespace WarThunderClone
         [SerializeField] private AircraftHmd hmdPrefab = null;
         [SerializeField] private RadarDisplay radarDisplayPrefab = null;
         [SerializeField] private WesternRwrDisplay rwrDisplayPrefab = null;
+        [SerializeField] private Spo15LmRwrDisplay spo15DisplayPrefab = null;
         private AircraftTelemetry _telemetry;
         private AircraftHUD _hud;
         private AircraftHmd _hmd;
         private RadarDisplay _radarDisplay;
         private WesternRwrDisplay _rwrDisplay;
+        private Spo15LmRwrDisplay _spo15Display;
 
         private void LateUpdate()
         {
@@ -42,6 +44,9 @@ namespace WarThunderClone
 
             if (_rwrDisplay != null)
                 Destroy(_rwrDisplay.gameObject);
+
+            if (_spo15Display != null)
+                Destroy(_spo15Display.gameObject);
         }
 
         internal void SetVisible(bool visible)
@@ -64,6 +69,9 @@ namespace WarThunderClone
 
                 if (_rwrDisplay != null)
                     _rwrDisplay.gameObject.SetActive(false);
+
+                if (_spo15Display != null)
+                    _spo15Display.gameObject.SetActive(false);
             }
         }
 
@@ -96,6 +104,12 @@ namespace WarThunderClone
                 _rwrDisplay.Initialize(westernRwr, westernRwr.Symbology);
             }
 
+            if (_spo15Display == null && aircraft.Rwr is Spo15LmRwrReceiver spo15)
+            {
+                _spo15Display = Instantiate(spo15DisplayPrefab);
+                _spo15Display.Initialize(spo15);
+            }
+
             _telemetry.gameObject.SetActive(true);
             _hud.gameObject.SetActive(true);
 
@@ -106,6 +120,9 @@ namespace WarThunderClone
 
             if (_rwrDisplay != null)
                 _rwrDisplay.gameObject.SetActive(true);
+
+            if (_spo15Display != null)
+                _spo15Display.gameObject.SetActive(true);
 
             _telemetry.SetData(aircraft, controls.Throttle);
         }

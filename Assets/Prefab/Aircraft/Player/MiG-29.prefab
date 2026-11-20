@@ -105,6 +105,7 @@ MonoBehaviour:
   hmdPrefab: {fileID: 1957500862831354112, guid: 878c7971b6fc5774cba5c35aa6bbabf5, type: 3}
   radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
   rwrDisplayPrefab: {fileID: 0}
+  spo15DisplayPrefab: {fileID: 4163423809963911556, guid: 86e023885f8253d4887d6c6f8de619b9, type: 3}
 --- !u!114 &2663593253622342670 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3296667147063075417, guid: d3becd65810843d459073dc28b8928cd, type: 3}

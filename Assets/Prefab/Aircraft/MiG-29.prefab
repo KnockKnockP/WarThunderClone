@@ -853,7 +853,7 @@ MonoBehaviour:
   threatLibrary: {fileID: 11400000, guid: 4e3bc8a7a0f1460785998122619c77e0, type: 2}
   antennaGainDb: 0
   minimumReceivedPowerDbm: -60
-  contactMemoryTime: 8
+  contactMemoryTime: 12
 --- !u!1 &2210837712241295287
 GameObject:
   m_ObjectHideFlags: 0

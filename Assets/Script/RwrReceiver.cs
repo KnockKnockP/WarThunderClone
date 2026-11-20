@@ -18,6 +18,7 @@ namespace WarThunderClone
         [Header("Reception"), SerializeField] private float antennaGainDb = 0f;
         //dBm
         [SerializeField] private float minimumReceivedPowerDbm = -60f;
+        protected float MinimumReceivedPowerDbm => minimumReceivedPowerDbm;
         //s
         [Min(0f), SerializeField] private float contactMemoryTime = 5f;
         private readonly Dictionary<RadarTransmitter, RwrContact> _contacts = new();
