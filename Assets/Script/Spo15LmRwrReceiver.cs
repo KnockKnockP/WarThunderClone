@@ -4,14 +4,25 @@ namespace WarThunderClone
 {
     internal sealed class Spo15LmRwrReceiver : RwrReceiver
     {
-        internal const int SignalSegmentCount = 15;
+        private const int SignalSegmentCount = 15;
+        private static readonly float[] AzimuthBearings =
+        {
+            -135f,
+            -90f,
+            -50f,
+            -30f,
+            -10f,
+            10f,
+            30f,
+            50f,
+            90f,
+            135f
+        };
 
-        internal static readonly float[] AzimuthBearings = { -135f, -90f, -50f, -30f, -10f, 10f, 30f, 50f, 90f, 135f };
-
-        //s; representative values within the documented search and track memory intervals.
-        [Header("SPO-15LM"), Min(0f), SerializeField] private float searchMemoryTime = 10f, trackMemoryTime = 3f;
-        //dB; the elevation channels are less sensitive than the azimuth channels.
-        [Min(0f), SerializeField] private float elevationSensitivityLossDb = 12f;
+        [Header("SPO-15LM"), Min(0f), SerializeField] private float searchMemoryTime = 10f;
+        [SerializeField, Min(0f)] private float trackMemoryTime = 3f,
+        //dB
+                                                elevationSensitivityLossDb = 12f;
 
         internal RwrContact PrimaryThreat
         {
@@ -30,57 +41,57 @@ namespace WarThunderClone
                         bool primaryTracking = primary.Assessment.State != RwrThreatState.Search;
                         if (primaryTracking && !tracking)
                             continue;
+
                         if (tracking == primaryTracking && contact.ReceivedPower <= primary.ReceivedPower)
                             continue;
                     }
                     primary = contact;
                 }
+                
                 return primary;
             }
         }
 
-        internal static int GetAzimuthMask(float bearing)
+        internal static bool IsAzimuthIndicatorLit(float bearing, int indicatorIndex)
         {
-            // Nominal sector overlaps; antenna side lobes and power-dependent coverage are not simulated.
-            float signedBearing = Mathf.DeltaAngle(0f, bearing), angle = Mathf.Abs(signedBearing);
-            bool right = signedBearing >= 0f;
+            float signedBearing = Mathf.DeltaAngle(0f, bearing),
+                  angle = Mathf.Abs(signedBearing),
+                  indicatorBearing = AzimuthBearings[indicatorIndex],
+                  indicatorAngle = Mathf.Abs(indicatorBearing);
+            
             if (angle <= 5f)
-                return (1 << 4) | (1 << 5);
+                return indicatorAngle == 10f;
+            
             if (angle >= 175f)
-                return (1 << 0) | (1 << 9);
+                return indicatorAngle == 135f;
 
-            int ten = right ? 5 : 4,
-                thirty = right ? 6 : 3,
-                fifty = right ? 7 : 2;
-            if (angle <= 15f)
-                return 1 << ten;
-            if (angle <= 25f)
-                return (1 << ten) | (1 << thirty);
-            if (angle <= 35f)
-                return 1 << thirty;
-            if (angle <= 45f)
-                return (1 << thirty) | (1 << fifty);
-            if (angle < 80f)
-                return 1 << fifty;
-            // The LM's 90-degree indication represents overlapping front and rear reception.
-            if (angle <= 100f)
-                return (1 << fifty) | (1 << (right ? 8 : 1));
-            return 1 << (right ? 9 : 0);
+            if (Mathf.Sign(signedBearing) != Mathf.Sign(indicatorBearing))
+                return false;
+
+            return indicatorAngle switch
+            {
+                10f => angle <= 25f,
+                30f => angle is > 15f and <= 45f,
+                50f => angle is > 35f and <= 100f,
+                90f => angle is >= 80f and <= 100f,
+                135f => angle > 100f,
+                _ => false
+            };
         }
 
         internal override float GetReportedBearing(float bearing)
         {
             float nearestBearing = 0f, smallestError = float.PositiveInfinity;
-            int mask = GetAzimuthMask(bearing);
             for (int i = 0; i < AzimuthBearings.Length; i++)
             {
                 float error = Mathf.Abs(Mathf.DeltaAngle(bearing, AzimuthBearings[i]));
-                if ((mask & (1 << i)) == 0 || error >= smallestError)
+                if (!IsAzimuthIndicatorLit(bearing, i) || error >= smallestError)
                     continue;
 
                 smallestError = error;
                 nearestBearing = AzimuthBearings[i];
             }
+            
             return Mathf.Repeat(nearestBearing, 360f);
         }
 

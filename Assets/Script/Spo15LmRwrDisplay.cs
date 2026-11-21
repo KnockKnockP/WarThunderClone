@@ -32,7 +32,7 @@ namespace WarThunderClone
         private void UpdateIndicators()
         {
             RwrContact primary = _receiver.PrimaryThreat;
-            int mask = primary != null ? Spo15LmRwrReceiver.GetAzimuthMask(primary.Direction.x) : 0, strength = primary != null ? _receiver.GetSignalStrength(primary) : 0;
+            int strength = primary != null ? _receiver.GetSignalStrength(primary) : 0;
             string code = primary is { Assessment: { Identified: true } } ? primary.Assessment.Code : "?";
             
             lockIndicator.color = primary != null && primary.Assessment.State != RwrThreatState.Search ? red : unlit;
@@ -44,7 +44,7 @@ namespace WarThunderClone
             
             for (int i = 0; i < azimuthIndicators.Length; i++)
             {
-                bool lit = (mask & (1 << i)) != 0;
+                bool lit = primary != null && Spo15LmRwrReceiver.IsAzimuthIndicatorLit(primary.Direction.x, i);
                 azimuthIndicators[i].color = lit ? yellow : unlit;
                 azimuthCodes[i].text = lit ? code : string.Empty;
             }
