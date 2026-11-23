@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8401508176920904084
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3722504910568637335, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: maxHealth
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 3954139740876069721, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: iffToScanFor
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_Name
+      value: F-16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6162829091492849591, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: iff
+      value: 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3270006888570791869}
+    - targetCorrespondingSourceObject: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5767250186721812533}
+  m_SourcePrefab: {fileID: 100100000, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+--- !u!54 &1524303755012180064 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 7043433125315250676, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+  m_PrefabInstance: {fileID: 8401508176920904084}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4353583594319854822 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+  m_PrefabInstance: {fileID: 8401508176920904084}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3270006888570791869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4353583594319854822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1910d6b7f03d4f9ea57f40f8e6ef372f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiController
+  aircraft: {fileID: 5129838922523623939}
+  rigidbody: {fileID: 1524303755012180064}
+  arrivalRadius: 250
+  steeringResponse: 0.75
+  fullRollAngle: 45
+--- !u!114 &5767250186721812533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4353583594319854822}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0efcf2a898c94609a54ac98d0cf57814, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiEngagement
+  aircraft: {fileID: 5129838922523623939}
+  controller: {fileID: 3270006888570791869}
+  burningEffectPrefab: {fileID: 9068629424398043476, guid: c679f289006a78042940a8f840abfd2c, type: 3}
+--- !u!114 &5129838922523623939 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3722504910568637335, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+  m_PrefabInstance: {fileID: 8401508176920904084}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4353583594319854822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86d477780775e884383da1fb928d64eb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F16Script

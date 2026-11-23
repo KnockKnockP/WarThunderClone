@@ -386,7 +386,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSourceScript
   swir:
     minimum: 180
@@ -517,7 +517,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43c57906ace14f745902e5e273297d41, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 1342155733234267757}
   referenceArea: 52.5
@@ -624,9 +624,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 354bf9e7cec94a4a8be9f8ce2864a180, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F14Script
   rigidbody: {fileID: 1342155733234267757}
+  aeroBody: {fileID: 989285375014258095}
   controls: {fileID: 6515638541492425486}
   aircraftRadar: {fileID: 8100000000000000602}
   rwrReceiver: {fileID: 345602816214971691}
@@ -657,6 +658,9 @@ MonoBehaviour:
     minimumAngle: -30
     maximumAngle: 30
   controlSurfaceSpeed: 120
+  engineSources:
+  - {fileID: 2432497749350282224}
+  - {fileID: 6186616154109594572}
   maxHealth: 100
   weapons:
   - {fileID: 8100000000000000003}
@@ -672,12 +676,8 @@ MonoBehaviour:
   flarePrefab: {fileID: 8100000000000000031, guid: b96260d4c0aeb2e4f942c1db35ce2dbe, type: 3}
   flareEjectionSpeed: 10
   flareCount: 30
-  chaffPrefab: {fileID: 5180054050394499307, guid: 880d400e5486dac408d78be8251f414a, type: 3}
+  chaffPrefab: {fileID: 8161607697164189562, guid: e6639e197cb4ab34e8c51a8575886901, type: 3}
   chaffCount: 30
-  aeroBody: {fileID: 989285375014258095}
-  engineSources:
-  - {fileID: 2432497749350282224}
-  - {fileID: 6186616154109594572}
 --- !u!114 &8100000000000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -688,7 +688,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b2f4627e6f844ac9e6068e682ac8e97, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftGun
   weaponType: 1
   rigidbody: {fileID: 1342155733234267757}
@@ -697,6 +697,7 @@ MonoBehaviour:
   roundsPerMinute: 6000
   damage: 10
   muzzleSpeed: 1030
+  fallbackPredictionTime: 1
   aircraft: {fileID: 3209361142880452218}
   ammo: 675
 --- !u!114 &6515638541492425486
@@ -709,7 +710,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4f3e8929fa448deae8a792f556a718b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftControls
 --- !u!114 &8100000000000000500
 MonoBehaviour:
@@ -721,11 +722,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8f2647e2d189435ca2fb14ca7e6a1d90, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReflectionSource
-  iff: 0
   _rigidbody: {fileID: 1342155733234267757}
   rwrReceiver: {fileID: 345602816214971691}
+  iff: 0
   frontRcs: 6
   rearRcs: 5
   sideRcs: 20
@@ -943,7 +944,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 1425774456757834725}
@@ -1063,6 +1064,38 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 6814957592489695967, guid: ecf4340b75bc5c268519574354e4b673, type: 3}
+--- !u!1 &2464008507377032266
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3501982424209499581}
+  - component: {fileID: 345602816214971691}
+  m_Layer: 0
+  m_Name: AN-ALR-67
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3501982424209499581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2464008507377032266}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4375176181501779110}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2638714785780213382
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251,7 +1284,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 1207403008097818141}
@@ -1533,6 +1566,28 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 1fd385f292e30eb45b6799441429485c, type: 2}
+--- !u!114 &345602816214971691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2464008507377032266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95eb3ea4b98f44fcadc9c397543aad85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.WesternRwr
+  coverage:
+    azimuthCenter: 0
+    azimuthWidth: 360
+    elevationLimit: 60
+  frequencyRangeGHz: {x: 0.5, y: 20}
+  threatLibrary: {fileID: 11400000, guid: b150f55565814112a9a06447c3eab661, type: 2}
+  antennaGainDb: 0
+  minimumReceivedPowerDbm: -60
+  contactMemoryTime: 5
+  symbology: 0
 --- !u!1 &4518708572533651253
 GameObject:
   m_ObjectHideFlags: 0
@@ -1575,7 +1630,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSourceScript
   swir:
     minimum: 180
@@ -2327,7 +2382,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 5215443714887755215}
@@ -2878,7 +2933,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 7445710645482345694}
@@ -2990,7 +3045,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 432ad4cf9de5de74683f0c0a390ebe5e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftRadar
   _transform: {fileID: 8100000000000000601}
   transmitter: {fileID: 8100000000000000612}
@@ -3068,7 +3123,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1604eed5427418fa861197df6d43662, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarTransmitter
   family: 1
   fov: 2.3
@@ -3088,7 +3143,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63de1eb09b134f9fb630d179e649310e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
   _rigidbody: {fileID: 1342155733234267757}
   fov: 2.3
@@ -3520,7 +3575,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
 --- !u!1001 &2311114939585552794
 PrefabInstance:
@@ -3605,78 +3660,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
---- !u!1001 &3335755620768992675
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 4375176181501779110}
-    m_Modifications:
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8253285699242142708, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-      propertyPath: m_Name
-      value: AN-ALR-67
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
---- !u!114 &345602816214971691 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3062781991245904008, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-  m_PrefabInstance: {fileID: 3335755620768992675}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95eb3ea4b98f44fcadc9c397543aad85, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.WesternRwr
---- !u!4 &3501982424209499581 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2221249220170082334, guid: 512fc3c547fa4eb4cb8210f0a521cdac, type: 3}
-  m_PrefabInstance: {fileID: 3335755620768992675}
-  m_PrefabAsset: {fileID: 0}

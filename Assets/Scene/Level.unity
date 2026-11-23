@@ -265,7 +265,7 @@ MonoBehaviour:
   - aircraft: 1
     prefab: {fileID: 5257881686834560468, guid: 035fc135e656a864eb0d3afca2ddcfdd, type: 3}
   - aircraft: 2
-    prefab: {fileID: 0}
+    prefab: {fileID: 5426886298559665547, guid: eca5e89a5c7801845bacc4237f99c515, type: 3}
   - aircraft: 3
     prefab: {fileID: 0}
   initialSpeed: 200
@@ -278,6 +278,8 @@ MonoBehaviour:
     prefab: {fileID: 80648706472406512, guid: e4ad7f07813dc7242a2ba24c9f267922, type: 3}
   - aircraft: 1
     prefab: {fileID: 7561300167519186115, guid: 4026db4309b11e443b061bb5f97f1b42, type: 3}
+  - aircraft: 2
+    prefab: {fileID: 5129838922523623939, guid: b1567cf21e605804a83faa7ebd4fdddc, type: 3}
   spottingLabelPrefab: {fileID: 672529008694358296, guid: 48caa0c2e42ae684abfac2e8a2f2726b, type: 3}
   weaponEngagementCatalog: {fileID: 11400000, guid: 79afb540b2ca48cab51c3c05c754484b, type: 2}
   objectivesUi: {fileID: 2100000021}

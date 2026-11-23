@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8716948164038497820
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2023072065588639477, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: m_Name
+      value: F-16
+      objectReference: {fileID: 0}
+    - target: {fileID: 6162829091492849591, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      propertyPath: iff
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1617124439480070136}
+    - targetCorrespondingSourceObject: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9152486844858260306}
+  m_SourcePrefab: {fileID: 100100000, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+--- !u!1 &3462138028943485806 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5256595879435844978, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+  m_PrefabInstance: {fileID: 8716948164038497820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1617124439480070136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3462138028943485806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4bce5a8e4ff6ef4fbd95183f1af4fda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftInput
+  aircraft: {fileID: 5426886298559665547}
+  controls: {fileID: 6185761839847867618}
+--- !u!114 &9152486844858260306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3462138028943485806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67fd05db6d6484ca8d863e3e26fc5ef, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftPlayerUi
+  aircraft: {fileID: 5426886298559665547}
+  controls: {fileID: 6185761839847867618}
+  telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
+  hudPrefab: {fileID: 8100000000000000103, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
+  hmdPrefab: {fileID: 0}
+  radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
+  rwrDisplayPrefab: {fileID: 2970859116721079449, guid: c2ed897d1c2c10c4fb9db076dffa9af1, type: 3}
+  spo15DisplayPrefab: {fileID: 0}
+--- !u!114 &5426886298559665547 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3722504910568637335, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+  m_PrefabInstance: {fileID: 8716948164038497820}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3462138028943485806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86d477780775e884383da1fb928d64eb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F16Script
+--- !u!114 &6185761839847867618 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3251862491936756478, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
+  m_PrefabInstance: {fileID: 8716948164038497820}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3462138028943485806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f3e8929fa448deae8a792f556a718b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftControls

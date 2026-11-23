@@ -28,3 +28,8 @@ MonoBehaviour:
     domain: 0
     detectTracking: 1
     warnOnActiveSeeker: 1
+  - family: 4
+    code: '16'
+    domain: 0
+    detectTracking: 1
+    warnOnActiveSeeker: 0
