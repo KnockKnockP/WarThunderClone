@@ -30,5 +30,3 @@ Bigger Terrain
 Fog
 OOB Reset
 Better Visuals
-
-AI ground collision

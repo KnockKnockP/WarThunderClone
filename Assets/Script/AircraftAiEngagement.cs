@@ -9,6 +9,7 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private AircraftAiController controller = null;
         [SerializeField] private GameObject burningEffectPrefab = null;
+        [SerializeField] private Explosion groundImpactExplosionPrefab = null;
         private WeaponEngagementCatalog _catalog;
         private readonly List<WeaponEngagementRanges> _availableRanges = new();
         private readonly Dictionary<RadarReflectionSource, AiTargetObservation> _observations = new();
@@ -65,6 +66,15 @@ namespace WarThunderClone
             bool canAttemptRelease = now >= _nextReleaseAttempt, previousShotComplete = _lastLaunchedMissile == null || now >= _postLaunchCooldownUntil;
             if (canAttemptRelease && previousShotComplete)
                 UpdateWeaponEmployment(target, observation);
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (!enabled || collision.gameObject.layer != LayerMask.NameToLayer("World"))
+                return;
+
+            aircraft.CurrentHealth = 0f;
+            CreateWreck().Settle(collision);
         }
 
         private void OnDisable()
@@ -139,7 +149,7 @@ namespace WarThunderClone
             return true;
         }
 
-        private void CreateWreck()
+        private AircraftWreck CreateWreck()
         {
             controller.enabled = false;
             aircraft.Radar.enabled = false;
@@ -149,9 +159,13 @@ namespace WarThunderClone
                 source.enabled = false;
 
             aircraft.DisableFlight();
+            
             AircraftWreck wreck = aircraft.gameObject.AddComponent<AircraftWreck>();
-            wreck.Initialize(aircraft.GetComponent<Rigidbody>(), burningEffectPrefab);
+            wreck.Initialize(aircraft.GetComponent<Rigidbody>(),
+                             burningEffectPrefab,
+                             groundImpactExplosionPrefab);
             enabled = false;
+            return wreck;
         }
 
         private bool TryFindTarget(out RadarReflectionSource target, out AiTargetObservation observation)

@@ -114,6 +114,7 @@ MonoBehaviour:
   aircraft: {fileID: 5129838922523623939}
   controller: {fileID: 3270006888570791869}
   burningEffectPrefab: {fileID: 9068629424398043476, guid: c679f289006a78042940a8f840abfd2c, type: 3}
+  groundImpactExplosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
 --- !u!114 &5129838922523623939 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3722504910568637335, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
