@@ -154,9 +154,9 @@ namespace WarThunderClone
                                     blockingMask,
                                     QueryTriggerInteraction.Ignore))
                     continue;
-
-                bool hasBetterPrediction = candidate == null || predictionError < candidateError, hasStrongerTiedSignal = predictionError == candidateError && signal > candidateIntensity;
-                if (hasBetterPrediction || hasStrongerTiedSignal)
+                
+                bool hasStrongerSignal = candidate == null || signal > candidateIntensity, hasBetterTiedPrediction = signal == candidateIntensity && predictionError < candidateError;
+                if (hasStrongerSignal || hasBetterTiedPrediction)
                 {
                     candidate = irSource;
                     candidateIntensity = signal;
