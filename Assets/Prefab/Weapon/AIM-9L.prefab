@@ -234,8 +234,8 @@ MonoBehaviour:
   motorIrSource: {fileID: 8100000000000000051}
   motorPlume: {fileID: 3325093649914848334}
   smokeTrail: {fileID: 2051724805307839958}
-  plumeSize: 1.8
-  trailSize: 2.5
+  plumeSize: 3
+  trailSize: 3
   rigidbody: {fileID: 2655812242521441873}
   guidanceDelay: 0.5
   pnValue: 3

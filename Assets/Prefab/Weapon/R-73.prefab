@@ -56,9 +56,6 @@ MonoBehaviour:
     m_Bits: 8
   useFovGatingIrccm: 1
   postLaunchFov: 0.75
-  debugDistance: 10
-  drawInGameView: 1
-  debugLineWidth: 0.05
 --- !u!1 &7714695720259057092
 GameObject:
   m_ObjectHideFlags: 0
@@ -355,8 +352,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57a62f878cc000e4aa5c619b24326f59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RocketMotor
+  rigidbody: {fileID: 0}
   burnTime: 4.8
+  sustainTime: 0
+  ignitionDelay: 0
   thrust: 15600
+  sustainThrust: 0
+  nozzleExitArea: 0
+  referencePressure: 101325
+  fuelMass: 0
+  sustainFuelMass: 0
 --- !u!114 &6831399715961091325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -375,8 +380,8 @@ MonoBehaviour:
   motorIrSource: {fileID: 5541658951789465584}
   motorPlume: {fileID: 7055761831179504796}
   smokeTrail: {fileID: 6032345034535804164}
-  plumeSize: 1.8
-  trailSize: 2.5
+  plumeSize: 3
+  trailSize: 3
   rigidbody: {fileID: 3599331650331081743}
   guidanceDelay: 0.35
   pnValue: 6

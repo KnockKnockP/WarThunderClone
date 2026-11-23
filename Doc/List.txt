@@ -26,8 +26,6 @@ SA-6 Launcher
 HVT
 AAA
 
-Check flare usefullness
-Check TVC
 Check overspeeding
 Aircraft Fire
 AI ground collision

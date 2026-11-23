@@ -489,8 +489,8 @@ MonoBehaviour:
   motorIrSource: {fileID: 8100000000000000051}
   motorPlume: {fileID: 3971628484967574175}
   smokeTrail: {fileID: 378905765424888583}
-  plumeSize: 1.8
-  trailSize: 2.5
+  plumeSize: 3
+  trailSize: 3
   rigidbody: {fileID: 3812260510552490151}
   guidanceDelay: 2.5
   pnValue: 6
@@ -510,9 +510,11 @@ MonoBehaviour:
   foR: 120
   gimbalSpeed: 20
   trackMemoryTime: 20
-  acquisitionTime: 3
   activeTransmitter: {fileID: 8100000000000000052}
   activeRange: 18520
+  acquisitionTime: 3
+  loftHeight: 18288
+  fullLoftRange: 55560
 --- !u!114 &8100000000000000902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -523,7 +525,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa32f2d89a4e4ca79d7f3fa9c0b3c101, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarMissileCapabilities
   seekerMode: 1
   showLinkCountdown: 1
@@ -537,7 +539,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 63766597bb4f48debba83947ad23b5e1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.MissileDataLink
   requiresStt: 0
 --- !u!1001 &3695457613673492482
