@@ -8,7 +8,7 @@ namespace WarThunderClone
     internal sealed class WeaponEngagementCatalog : ScriptableObject
     {
         [SerializeField] private WeaponEngagementRanges[] weapons = Array.Empty<WeaponEngagementRanges>();
-        internal IReadOnlyList<WeaponEngagementRanges> Weapons => weapons;
+        private IReadOnlyList<WeaponEngagementRanges> Weapons => weapons;
 
         internal void GetAvailableRanges(AircraftScript aircraft, List<WeaponEngagementRanges> ranges)
         {

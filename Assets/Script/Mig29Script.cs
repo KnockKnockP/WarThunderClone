@@ -6,7 +6,7 @@ namespace WarThunderClone
     {
         private const float HighMachThreshold = 0.85f;
 
-        internal override float MinimumG
+        protected override float MinimumG
         {
             get
             {
@@ -14,7 +14,7 @@ namespace WarThunderClone
                 return Mathf.Max(aeroBody.MinimumG, aeroBody.Mach > HighMachThreshold ? highMachMinimumG : lowMachMinimumG);
             }
         }
-        internal override float MaximumG
+        protected override float MaximumG
         {
             get
             {

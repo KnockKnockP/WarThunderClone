@@ -29,9 +29,9 @@ namespace WarThunderClone
         [Min(0f), SerializeField] private float maximumTurnRate = 1.05f, maximumSideslip = 0.175f;
         //m/s
         [Min(1f), SerializeField] private float fullControlSpeed = 150f;
-        internal float PitchG { get; set; } = 1f;
-        internal float YawG { get; set; }
-        internal float RollRate { get; set; }
+        internal float PitchG { private get; set; } = 1f;
+        internal float YawG { private get; set; }
+        internal float RollRate { private get; set; }
 
         [Min(0f), SerializeField] private float maximumG = 7.5f,
                                                 maximumYawG = 1f,
@@ -47,7 +47,7 @@ namespace WarThunderClone
         //N
         [Header("Propulsion"), Min(0f), SerializeField] private float maximumThrust = 238000f;
         [Min(0f), SerializeField] private float thrustLapse = 0.7f;
-        internal float Throttle { get; set; }
+        internal float Throttle { private get; set; }
 
         internal Vector3 Velocity => rigidbody.linearVelocity;
         internal float Mach => Atmosphere.GetMachNumber(Velocity.magnitude, rigidbody.position.y);

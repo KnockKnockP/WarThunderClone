@@ -6,11 +6,11 @@ namespace WarThunderClone
 {
     internal abstract class AircraftScript : MonoBehaviour, IHealth
     {
-        [Header("Dependencies"), SerializeField] protected Rigidbody rigidbody = null;
+        [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
         [SerializeField] protected AeroBody aeroBody = null;
-        internal virtual float MinimumG => aeroBody.MinimumG;
-        internal virtual float MaximumG => aeroBody.MaximumG;
-        [SerializeField] protected AircraftControls controls = null;
+        protected virtual float MinimumG => aeroBody.MinimumG;
+        protected virtual float MaximumG => aeroBody.MaximumG;
+        [SerializeField] private AircraftControls controls = null;
         internal AircraftControls Controls => controls;
         [SerializeField] private AircraftRadar aircraftRadar = null;
         internal AircraftRadar Radar => aircraftRadar;
@@ -218,7 +218,7 @@ namespace WarThunderClone
             }
         }
 
-        protected void ResetTelemetry()
+        private void ResetTelemetry()
         {
             _hasPreviousVelocity = false;
             UpdateTelemetry();

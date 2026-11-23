@@ -34,7 +34,7 @@ namespace WarThunderClone
         [SerializeField] private AircraftSlot[] enemyAircraft = Array.Empty<AircraftSlot>();
         [SerializeField] private AircraftSpottingLabel spottingLabelPrefab = null;
         [SerializeField] private WeaponEngagementCatalog weaponEngagementCatalog = null;
-        internal WeaponEngagementCatalog WeaponEngagements => weaponEngagementCatalog;
+        private WeaponEngagementCatalog WeaponEngagements => weaponEngagementCatalog;
         private readonly List<TargetScript> _spawnedTargets = new();
 
         [Header("Objectives UI"), SerializeField] private RectTransform objectivesUi = null;

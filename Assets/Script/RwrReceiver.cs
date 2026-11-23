@@ -70,7 +70,7 @@ namespace WarThunderClone
                            assessment);
         }
 
-        internal bool TryGetDirection(Vector3 emitterPosition,
+        private bool TryGetDirection(Vector3 emitterPosition,
                                       out float bearing,
                                       out float elevation)
         {

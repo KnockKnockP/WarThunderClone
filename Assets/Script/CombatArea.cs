@@ -21,7 +21,7 @@ namespace WarThunderClone
         internal int MaxAircraftCount => maxAircraftCount;
         [SerializeField] private AircraftTypeMask aircraftTypes = AircraftTypeMask.F_14 | AircraftTypeMask.MiG_29;
         [SerializeField] private AircraftToLoadout[] aiLoadouts = Array.Empty<AircraftToLoadout>();
-        internal IReadOnlyList<AircraftToLoadout> AILoadouts => aiLoadouts;
+        private IReadOnlyList<AircraftToLoadout> AILoadouts => aiLoadouts;
 
         [Header("Patrol"), Min(1f), SerializeField] private float minPatrolLegNmi = 4f, maxPatrolLegNmi = 8f;
         

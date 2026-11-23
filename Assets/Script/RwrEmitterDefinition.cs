@@ -13,7 +13,7 @@ namespace WarThunderClone
         [SerializeField] private RwrThreatDomain domain;
         [SerializeField] private bool detectTracking, warnOnActiveSeeker;
 
-        internal RwrEmitterDefinition(RadarFamily family,
+        private RwrEmitterDefinition(RadarFamily family,
                                       string code,
                                       RwrThreatDomain domain,
                                       bool detectTracking,

@@ -29,7 +29,7 @@ namespace WarThunderClone
             FrontMinimumMultiplier = 0.5f,
             AspectExponent = 0.5f
         };
-        internal float Level { get; set; }
+        internal float Level { private get; set; }
 
         private void OnEnable() => Sources.Add(this);
 

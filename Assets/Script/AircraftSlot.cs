@@ -12,7 +12,7 @@ namespace WarThunderClone
         [SerializeField] private AircraftScript prefab;
         internal AircraftScript Prefab => prefab;
 
-        internal AircraftSlot(AircraftType aircraft, AircraftScript prefab)
+        private AircraftSlot(AircraftType aircraft, AircraftScript prefab)
         {
             this.aircraft = aircraft;
             this.prefab = prefab;

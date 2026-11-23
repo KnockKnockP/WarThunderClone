@@ -4,10 +4,10 @@ namespace WarThunderClone
 {
     internal sealed class RwrContact
     {
-        internal RadarTransmitter Transmitter { get; }
-        internal RadarFamily Family { get; private set; }
-        internal RadarBand Band { get; private set; }
-        internal RadarEmissionState EmissionState { get; private set; }
+        private RadarTransmitter Transmitter { get; }
+        private RadarFamily Family { get; set; }
+        private RadarBand Band { get; set; }
+        private RadarEmissionState EmissionState { get; set; }
         internal RwrThreatAssessment Assessment { get; private set; }
         internal Vector2 Direction { get; private set; }
         internal double ReceivedPower { get; private set; }
