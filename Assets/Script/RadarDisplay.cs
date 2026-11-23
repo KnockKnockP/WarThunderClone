@@ -34,9 +34,11 @@ namespace WarThunderClone
         private void Update()
         {
             Vector2 input = GameInput.RadarSlew.ReadValue<Vector2>();
+
+            const float slewDegreesPerSecond = 40f;
             
             if (input != Vector2.zero)
-                _radar.MoveScanCenter(Vector2.ClampMagnitude(input, 1f) * (Time.deltaTime * 40f));
+                _radar.MoveScanCenter(Vector2.ClampMagnitude(input, 1f) * (Time.deltaTime * slewDegreesPerSecond));
         }
 
         private void LateUpdate()
@@ -195,9 +197,11 @@ namespace WarThunderClone
         private void UpdateElevationIndicator()
         {
             Rect area = bScope.rect;
+
+            const float elevationSpanDegrees = 180f;
             float height = Mathf.Lerp(area.yMin,
                                       area.yMax,
-                                      _radar.ScanCenter.y / 180f + 0.5f);
+                                      _radar.ScanCenter.y / elevationSpanDegrees + 0.5f);
             elevationIndicator.anchoredPosition = new Vector2(elevationIndicator.anchoredPosition.x, bScope.anchoredPosition.y + height);
         }
 

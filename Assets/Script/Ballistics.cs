@@ -12,7 +12,8 @@ namespace WarThunderClone
             if (dragAreaPerMass <= 0f)
                 return Vector3.zero;
 
-            float density = Atmosphere.GetDensityRatio(position.y) * 1.225f;
+            const float seaLevelAirDensity = 1.225f;
+            float density = Atmosphere.GetDensityRatio(position.y) * seaLevelAirDensity;
             return -velocity * (density * dragAreaPerMass * velocity.magnitude * 0.5f);
         }
 

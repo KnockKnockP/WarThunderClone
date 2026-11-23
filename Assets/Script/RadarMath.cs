@@ -36,7 +36,11 @@ namespace WarThunderClone
             return new Vector2(Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg, Mathf.Atan2(direction.y, horizontal) * Mathf.Rad2Deg);
         }
 
-        internal static double GetBeamGain(double angle, double fov) => Math.Exp(-4d * Math.Log(2d) * angle * angle / (fov * fov));
+        internal static double GetBeamGain(double angle, double fov)
+        {
+            const double fullWidthHalfMaximumScale = 4d;
+            return Math.Exp(-fullWidthHalfMaximumScale * Math.Log(2d) * angle * angle / (fov * fov));
+        }
 
         internal static double GetReceivedPower(double transmitPower,
                                                 double transmitGain,
@@ -63,7 +67,8 @@ namespace WarThunderClone
                                                       double wavelength,
                                                       double range)
         {
-            double propagation = wavelength / (4d * Math.PI * range);
+            const double fourPi = 4d * Math.PI;
+            double propagation = wavelength / (fourPi * range);
             return transmitPower * transmitGain * receiveGain * propagation * propagation;
         }
 

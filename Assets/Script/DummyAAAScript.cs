@@ -78,7 +78,9 @@ namespace WarThunderClone
         private Vector3 GetLeadDirection(Vector3 offset, Vector3 velocity)
         {
             float time = offset.magnitude / gun.MuzzleSpeed;
-            for (int i = 0; i < 10; ++i)
+
+            const int maximumIterations = 10;
+            for (int i = 0; i < maximumIterations; ++i)
             {
                 Vector3 direction = offset + velocity * time - Physics.gravity * (0.5f * time * time);
                 float distance = direction.magnitude;

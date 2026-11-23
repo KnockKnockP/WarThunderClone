@@ -42,7 +42,8 @@ namespace WarThunderClone
 
         private void UpdateFlash()
         {
-            bool shouldDim = state == RwrThreatState.Launch && Mathf.Repeat(Time.time * launchFlashRate, 1f) >= 0.5f;
+            const float dimmingPhaseStart = 0.5f;
+            bool shouldDim = state == RwrThreatState.Launch && Mathf.Repeat(Time.time * launchFlashRate, 1f) >= dimmingPhaseStart;
             visibility.alpha = shouldDim ? dimmedAlpha : 1f;
         }
 

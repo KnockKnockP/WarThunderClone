@@ -237,7 +237,9 @@ namespace WarThunderClone
             AoA = Mathf.Atan2(-localVelocity.y, localVelocity.z) * Mathf.Rad2Deg;
 
             Vector3 acceleration = _hasPreviousVelocity ? (velocity - _previousVelocity) / Time.fixedDeltaTime : Vector3.zero;
-            GForce = !_hasPreviousVelocity ? 0f : Vector3.ProjectOnPlane(acceleration - Physics.gravity, velocity.normalized).magnitude / 9.81f;
+
+            const float standardGravity = 9.81f;
+            GForce = !_hasPreviousVelocity ? 0f : Vector3.ProjectOnPlane(acceleration - Physics.gravity, velocity.normalized).magnitude / standardGravity;
 
             _hasPreviousVelocity = true;
             _previousVelocity = velocity;
@@ -300,7 +302,8 @@ namespace WarThunderClone
             if (ammoCheckPreventsReload)
                 return;
 
-            _reloadEndTime = Time.time + 60f;
+            const float reloadDurationSeconds = 60f;
+            _reloadEndTime = Time.time + reloadDurationSeconds;
             FireWeaponStop();
         }
 

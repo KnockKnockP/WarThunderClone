@@ -5,6 +5,8 @@ namespace WarThunderClone
 {
     internal sealed class AircraftRadar : MonoBehaviour
     {
+        private const float ScanBarSpacingFraction = 0.6f;
+
         [Header("Dependencies"), SerializeField] private Transform _transform = null;
         [SerializeField] private RadarTransmitter transmitter = null;
         [SerializeField] private RadarReceiver receiver = null;
@@ -56,7 +58,7 @@ namespace WarThunderClone
         internal Vector2 ScanCenter { get; private set; }
         internal Vector2 ScanZone => scanZones[ScanRangeIndex];
         private Vector2 ScanTravelBound => new(ScanZone.x - Fov, ScanZone.y - Fov);
-        private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * 0.6f)) + 1 : 1;
+        private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * ScanBarSpacingFraction)) + 1 : 1;
         //s
         private float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
         internal float ReturnLifetime => ScanCycleDuration + 1f;
@@ -72,7 +74,7 @@ namespace WarThunderClone
         //s
         private float _acquisitionElapsed, _acquisitionTimeLimit;
         private Vector2 AcquisitionTravel => Vector2.one * acquisitionAngle;
-        private int AcquisitionBarCount => Mathf.CeilToInt(AcquisitionTravel.y / (Fov * 0.6f)) + 1;
+        private int AcquisitionBarCount => Mathf.CeilToInt(AcquisitionTravel.y / (Fov * ScanBarSpacingFraction)) + 1;
         internal RadarMode Mode { get; private set; }
         internal RadarReturn? AcquiredReturn { get; private set; }
         private RadarTrackMode TrackingMode { get; set; }

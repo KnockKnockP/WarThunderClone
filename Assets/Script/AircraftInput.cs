@@ -10,7 +10,13 @@ namespace WarThunderClone
 
         private readonly Queue<WeaponCommand> _weaponCommands = new();
 
-        private static float Smooth(float current, float target) => Mathf.MoveTowards(current, target, (target == 0f ? 4f : 2f) * Time.deltaTime);
+        private static float Smooth(float current, float target)
+        {
+            const float releaseRate = 4f, inputRate = 2f;
+            return Mathf.MoveTowards(current,
+                                     target,
+                                     (target == 0f ? releaseRate : inputRate) * Time.deltaTime);
+        }
 
         private void FixedUpdate()
         {
@@ -62,7 +68,11 @@ namespace WarThunderClone
                                          Smooth(controls.Stick.z, input.z));
         }
 
-        private void UpdateThrottle() => controls.SetThrottle(controls.Throttle + GameInput.Throttle.ReadValue<float>() * 0.1f);
+        private void UpdateThrottle()
+        {
+            const float throttleStep = 0.1f;
+            controls.SetThrottle(controls.Throttle + GameInput.Throttle.ReadValue<float>() * throttleStep);
+        }
 
         private void UpdateWeapons()
         {

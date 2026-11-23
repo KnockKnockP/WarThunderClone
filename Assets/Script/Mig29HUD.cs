@@ -33,7 +33,9 @@ namespace WarThunderClone
 
         private void UpdateSpeedArrow()
         {
-            float direction = Mathf.Abs(Aircraft.SpeedChangeRate) <= 3f ? 0f : Mathf.Sign(Aircraft.SpeedChangeRate);
+
+            const float speedChangeDeadZone = 3f;
+            float direction = Mathf.Abs(Aircraft.SpeedChangeRate) <= speedChangeDeadZone ? 0f : Mathf.Sign(Aircraft.SpeedChangeRate);
             speedArrow.anchoredPosition = new Vector2(direction * speedLine.rect.width * 0.5f, speedArrow.anchoredPosition.y);
         }
 
@@ -71,9 +73,11 @@ namespace WarThunderClone
             ammoBox.SetActive(true);
             
             UpdateGunPipper();
-            ammoText.text = Mathf.Clamp(Gun.AmmoCapacity > 0 ? Mathf.CeilToInt(Gun.Ammo * 4f / Gun.AmmoCapacity) : 0,
+
+            const int ammoDisplaySteps = 4;
+            ammoText.text = Mathf.Clamp(Gun.AmmoCapacity > 0 ? Mathf.CeilToInt(Gun.Ammo * (float)ammoDisplaySteps / Gun.AmmoCapacity) : 0,
                                         0,
-                                        4).ToString();
+                                        ammoDisplaySteps).ToString();
         }
 
         private void UpdateMissileMode()

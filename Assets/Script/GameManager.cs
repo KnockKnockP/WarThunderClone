@@ -12,6 +12,7 @@ namespace WarThunderClone
     {
         //m
         private const float MinimumAircraftAltitude = 1524f, MaximumAircraftAltitude = 9144f;
+
         private static readonly AircraftType[] AircraftOrder = (AircraftType[])Enum.GetValues(typeof(AircraftType));
 
         [Header("Dependencies"), SerializeField] private CursorManager cursorManager = null;
@@ -389,8 +390,9 @@ namespace WarThunderClone
             string attacker = owner == _playerRoot ? "Player" : "Enemy";
             TMP_Text report = Instantiate(hitReportPrefab, objectivesUi);
             report.text = $"{attacker} {weapon} {_aircraftTypes[target]}";
-            
-            Destroy(report.gameObject, 5f);
+
+            const float reportLifetimeSeconds = 5f;
+            Destroy(report.gameObject, reportLifetimeSeconds);
         }
 
         private void EndGame(GameEndReason reason)

@@ -37,7 +37,9 @@ namespace WarThunderClone
             _detonated = true;
 
             ContactPoint contact = collision.GetContact(0);
-            Vector3 position = contact.point + contact.normal * 0.05f;
+
+            const float surfaceOffset = 0.05f;
+            Vector3 position = contact.point + contact.normal * surfaceOffset;
             explosionPrefab.Explode(position,
                                     blastRadius,
                                     blastDamage,
@@ -59,12 +61,16 @@ namespace WarThunderClone
             rigidbody.isKinematic = false;
         }
 
-        internal bool TryGetImpactPoint(Vector3 releaseVelocity, out Vector3 impactPoint) => Ballistics.TryPredictImpact(rigidbody.position,
-                                                                                                                         releaseVelocity,
-                                                                                                                         DragAreaPerMass,
-                                                                                                                         120f,
-                                                                                                                         impactLayers,
-                                                                                                                         Owner != null ? Owner : transform,
-                                                                                                                         out impactPoint);
+        internal bool TryGetImpactPoint(Vector3 releaseVelocity, out Vector3 impactPoint)
+        {
+            const float maximumPredictionTimeSeconds = 120f;
+            return Ballistics.TryPredictImpact(rigidbody.position,
+                                               releaseVelocity,
+                                               DragAreaPerMass,
+                                               maximumPredictionTimeSeconds,
+                                               impactLayers,
+                                               Owner != null ? Owner : transform,
+                                               out impactPoint);
+        }
     }
 }

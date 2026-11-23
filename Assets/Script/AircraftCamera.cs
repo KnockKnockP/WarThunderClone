@@ -45,7 +45,9 @@ namespace WarThunderClone
         private void Awake()
         {
             _fieldOfView = camera.fieldOfView;
-            _zoomFieldOfView = 2f * Mathf.Atan(Mathf.Tan(_fieldOfView * 0.5f * Mathf.Deg2Rad) / 2f) * Mathf.Rad2Deg;
+
+            const float zoomMagnification = 2f;
+            _zoomFieldOfView = 2f * Mathf.Atan(Mathf.Tan(_fieldOfView * 0.5f * Mathf.Deg2Rad) / zoomMagnification) * Mathf.Rad2Deg;
         }
 
         private void LateUpdate()
@@ -56,7 +58,9 @@ namespace WarThunderClone
 
         private void UpdateOrbit(Vector2 mouseDelta)
         {
-            float mouseSensitivity = sensitivity * (GameInput.Zoom.IsPressed() ? 0.5f : 1f);
+
+            const float zoomSensitivityScale = 0.5f;
+            float mouseSensitivity = sensitivity * (GameInput.Zoom.IsPressed() ? zoomSensitivityScale : 1f);
             _yaw += mouseDelta.x * mouseSensitivity;
             _pitch = Mathf.Clamp(_pitch - mouseDelta.y * mouseSensitivity,
                                  -MaximumPitch,

@@ -64,9 +64,11 @@ namespace WarThunderClone
             }
 
             Vector3 local = Quaternion.Inverse(rigidbody.rotation) * velocity;
+
+            const float seaLevelAirDensity = 1.225f;
             float alpha = Mathf.Atan2(-local.y, local.z),
                   beta = Mathf.Atan2(local.x, local.z),
-                  density = densityRatio * 1.225f,
+                  density = densityRatio * seaLevelAirDensity,
                   forceScale = density * speed * speed * referenceArea * 0.5f,
                   lift = Mathf.Clamp(liftSlope * alpha,
                                      -maximumLiftCoefficient,

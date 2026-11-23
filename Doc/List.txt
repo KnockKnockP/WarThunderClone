@@ -1,3 +1,4 @@
+F-16C Loadout
 F-16C Gun CCIP HUD
 F-16C MK-82
 F-16C Bomb CCIP HUD
@@ -25,9 +26,9 @@ SA-6 Launcher
 HVT
 AAA
 
-Check unnamed constants
 Check useless serialized fields and make them constants
 Check flare usefullness
+Check TVC
 Check overspeeding
 Aircraft Fire
 AI ground collision

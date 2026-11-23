@@ -32,7 +32,9 @@ namespace WarThunderClone
             GetState(altitudeMetres,
                      out float temperature,
                      out float pressure);
-            return pressure / (GasConstant * temperature * 1.225f);
+
+            const float seaLevelAirDensity = 1.225f;
+            return pressure / (GasConstant * temperature * seaLevelAirDensity);
         }
 
         internal static float GetPressure(float altitudeMetres)
@@ -48,8 +50,12 @@ namespace WarThunderClone
                                      out float pressure)
         {
             float altitude = Mathf.Max(0f, altitudeMetres), baseHeight = 0f;
-            temperature = 288.15f;
-            pressure = 101325f;
+
+            const float seaLevelTemperatureKelvin = 288.15f;
+            temperature = seaLevelTemperatureKelvin;
+
+            const float seaLevelPressurePascals = 101325f;
+            pressure = seaLevelPressurePascals;
 
             for (int i = 0; i < LayerHeights.Length; i++)
             {
@@ -89,7 +95,9 @@ namespace WarThunderClone
             GetState(altitudeMetres,
                      out float temperature,
                      out _);
-            return Mathf.Sqrt(GasConstant * temperature * 1.4f);
+
+            const float specificHeatRatio = 1.4f;
+            return Mathf.Sqrt(GasConstant * temperature * specificHeatRatio);
         }
     }
 }

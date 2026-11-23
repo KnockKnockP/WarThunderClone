@@ -4,19 +4,25 @@ namespace WarThunderClone
 {
     internal sealed class Spo15LmRwrReceiver : RwrReceiver
     {
+        private const float ForwardIndicatorBearing = 10f,
+                            InnerForwardIndicatorBearing = 30f,
+                            OuterForwardIndicatorBearing = 50f,
+                            SideIndicatorBearing = 90f,
+                            AftIndicatorBearing = 135f;
         private const int SignalSegmentCount = 15;
+
         private static readonly float[] AzimuthBearings =
         {
-            -135f,
-            -90f,
-            -50f,
-            -30f,
-            -10f,
-            10f,
-            30f,
-            50f,
-            90f,
-            135f
+            -AftIndicatorBearing,
+            -SideIndicatorBearing,
+            -OuterForwardIndicatorBearing,
+            -InnerForwardIndicatorBearing,
+            -ForwardIndicatorBearing,
+            ForwardIndicatorBearing,
+            InnerForwardIndicatorBearing,
+            OuterForwardIndicatorBearing,
+            SideIndicatorBearing,
+            AftIndicatorBearing
         };
 
         [Header("SPO-15LM"), Min(0f), SerializeField] private float searchMemoryTime = 10f;
@@ -58,23 +64,26 @@ namespace WarThunderClone
                   angle = Mathf.Abs(signedBearing),
                   indicatorBearing = AzimuthBearings[indicatorIndex],
                   indicatorAngle = Mathf.Abs(indicatorBearing);
-            
-            if (angle <= 5f)
-                return indicatorAngle == 10f;
-            
-            if (angle >= 175f)
-                return indicatorAngle == 135f;
+
+            const float forwardOverlapLimit = 5f;
+            if (angle <= forwardOverlapLimit)
+                return indicatorAngle == ForwardIndicatorBearing;
+
+            const float aftOverlapStart = 175f;
+            if (angle >= aftOverlapStart)
+                return indicatorAngle == AftIndicatorBearing;
 
             if (Mathf.Sign(signedBearing) != Mathf.Sign(indicatorBearing))
                 return false;
 
+            const float aftSectorStart = 100f;
             return indicatorAngle switch
             {
-                10f => angle <= 25f,
-                30f => angle is > 15f and <= 45f,
-                50f => angle is > 35f and <= 100f,
-                90f => angle is >= 80f and <= 100f,
-                135f => angle > 100f,
+                ForwardIndicatorBearing => angle <= 25f,
+                InnerForwardIndicatorBearing => angle is > 15f and <= 45f,
+                OuterForwardIndicatorBearing => angle is > 35f and <= aftSectorStart,
+                SideIndicatorBearing => angle is >= 80f and <= aftSectorStart,
+                AftIndicatorBearing => angle > aftSectorStart,
                 _ => false
             };
         }
@@ -97,9 +106,13 @@ namespace WarThunderClone
 
         private float GetPowerAboveThreshold(RwrContact contact) => (float)UnitConvertor.ToDecibels(contact.ReceivedPower) + 30f - MinimumReceivedPowerDbm;
 
-        internal int GetSignalStrength(RwrContact contact) => Mathf.Clamp(Mathf.FloorToInt(GetPowerAboveThreshold(contact) / 2f),
-                                                                          0,
-                                                                          SignalSegmentCount);
+        internal int GetSignalStrength(RwrContact contact)
+        {
+            const float decibelsPerSegment = 2f;
+            return Mathf.Clamp(Mathf.FloorToInt(GetPowerAboveThreshold(contact) / decibelsPerSegment),
+                               0,
+                               SignalSegmentCount);
+        }
 
         internal bool HasUpperIndication(RwrContact contact) => GetPowerAboveThreshold(contact) >= elevationSensitivityLossDb && contact.Direction.y > 0f;
 

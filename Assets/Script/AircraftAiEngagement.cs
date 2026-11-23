@@ -8,8 +8,10 @@ namespace WarThunderClone
     {
         //m
         private const float ProximityRange = 9260f, DefenseDistance = 5000f;
+
         //degrees
         private const float EstablishedBearingTolerance = 5f;
+
         //s
         private const float ChaffInterval = 0.25f;
 
@@ -106,7 +108,9 @@ namespace WarThunderClone
             if (newWarning)
             {
                 _defenseContact = warning;
-                _notching = Random.value < 0.5f;
+
+                const float notchingProbability = 0.5f;
+                _notching = Random.value < notchingProbability;
                 _defenseAltitude = aircraft.transform.position.y;
                 _nextChaffTime = Time.fixedTime;
                 

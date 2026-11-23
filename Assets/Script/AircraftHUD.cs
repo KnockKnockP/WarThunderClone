@@ -59,9 +59,11 @@ namespace WarThunderClone
         protected void SetCcipLine(RectTransform ccipLine, Vector3 worldPoint)
         {
             Vector3 screenUp = _camera.WorldToScreenPoint(worldPoint + Vector3.up) - _camera.WorldToScreenPoint(worldPoint);
+
+            const float verticalAxisOffsetDegrees = 90f;
             ccipLine.localRotation = Quaternion.Euler(0f,
                                                       0f,
-                                                      Mathf.Atan2(screenUp.y, screenUp.x) * Mathf.Rad2Deg - 90f);
+                                                      Mathf.Atan2(screenUp.y, screenUp.x) * Mathf.Rad2Deg - verticalAxisOffsetDegrees);
         }
 
         private bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
