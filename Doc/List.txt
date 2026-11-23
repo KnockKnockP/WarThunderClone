@@ -26,6 +26,9 @@ SA-6 Launcher
 HVT
 AAA
 
-Check overspeeding
-Aircraft Fire
+Bigger Terrain
+Fog
+OOB Reset
+Better Visuals
+
 AI ground collision
