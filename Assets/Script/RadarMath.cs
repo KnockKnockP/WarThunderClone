@@ -5,9 +5,6 @@ namespace WarThunderClone
 {
     internal static class RadarMath
     {
-        //J/K
-        private const double BoltzmannConstant = 1.380649e-23;
-
         internal static RadarBand GetFrequencyBand(double frequency) => frequency switch
         {
             >= 3_000_000d and < 30_000_000d => RadarBand.Hf,
@@ -72,7 +69,11 @@ namespace WarThunderClone
             return transmitPower * transmitGain * receiveGain * propagation * propagation;
         }
 
-        internal static double GetNoisePower(double noiseTemperature, double pulseDuration) => BoltzmannConstant * noiseTemperature / pulseDuration;
+        internal static double GetNoisePower(double noiseTemperature, double pulseDuration)
+        {
+            const double boltzmannConstant = 1.380649e-23;
+            return boltzmannConstant * noiseTemperature / pulseDuration;
+        }
 
         internal static double GetSignalToNoiseRatio(double receivedPower,
                                                      double noisePower,

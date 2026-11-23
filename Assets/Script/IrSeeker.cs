@@ -4,8 +4,6 @@ namespace WarThunderClone
 {
     internal sealed class IrSeeker : MonoBehaviour
     {
-        private const float FovNarrowingMargin = 0.9f;
-
         [Header("Dependencies"),  SerializeField] private Transform _transform = null;
         [SerializeField] private Missile missile = null;
 
@@ -184,7 +182,8 @@ namespace WarThunderClone
             if (!hasContinuousTrack)
                 return;
             
-            float halfFov = postLaunchFov * 0.5f * Mathf.Deg2Rad * FovNarrowingMargin;
+            const float fovNarrowingMargin = 0.9f;
+            float halfFov = postLaunchFov * 0.5f * Mathf.Deg2Rad * fovNarrowingMargin;
             Vector3 seekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
             
             if (SeekerTrackingMath.GetAngle(seekerDirection, IrSourceDirection) > halfFov || SeekerTrackingMath.GetAngle(PredictedIrSourceDirection, IrSourceDirection) > halfFov)

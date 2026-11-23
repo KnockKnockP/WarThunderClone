@@ -10,9 +10,6 @@ namespace WarThunderClone
 {
     internal sealed class GameManager : Singleton<GameManager>
     {
-        //m
-        private const float MinimumAircraftAltitude = 1524f, MaximumAircraftAltitude = 9144f;
-
         private static readonly AircraftType[] AircraftOrder = (AircraftType[])Enum.GetValues(typeof(AircraftType));
 
         [Header("Dependencies"), SerializeField] private CursorManager cursorManager = null;
@@ -260,8 +257,9 @@ namespace WarThunderClone
             Bounds bounds = area.Bounds;
             for (int i = 0; i < count; i++)
             {
+                const float minimumAircraftAltitude = 1524f, maximumAircraftAltitude = 9144f;
                 Vector3 position = new(Random.Range(bounds.min.x, bounds.max.x),
-                                       Random.Range(MinimumAircraftAltitude, MaximumAircraftAltitude),
+                                       Random.Range(minimumAircraftAltitude, maximumAircraftAltitude),
                                        Random.Range(bounds.min.z, bounds.max.z));
                 Quaternion rotation = Quaternion.Euler(0f,
                                                        Random.Range(0f, 360f),

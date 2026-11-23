@@ -6,15 +6,6 @@ namespace WarThunderClone
 {
     internal sealed class AircraftAiEngagement : MonoBehaviour
     {
-        //m
-        private const float ProximityRange = 9260f, DefenseDistance = 5000f;
-
-        //degrees
-        private const float EstablishedBearingTolerance = 5f;
-
-        //s
-        private const float ChaffInterval = 0.25f;
-
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private AircraftAiController controller = null;
         [SerializeField] private GameObject burningEffectPrefab = null;
@@ -128,16 +119,21 @@ namespace WarThunderClone
 
             float reportedBearing = rwr.GetReportedBearing(RadarMath.GetGimbalAngles(rwr.transform.InverseTransformDirection(_defenseDirection)).x),
                   turn = Mathf.DeltaAngle(_defenseBearing, reportedBearing);
+            
+            const float defenseDistance = 5000f;
             Vector3 heading = Quaternion.AngleAxis(turn, Vector3.up) * Vector3.ProjectOnPlane(aircraft.transform.forward, Vector3.up).normalized,
-                    destination = aircraft.transform.position + heading * DefenseDistance;
+                    destination = aircraft.transform.position + heading * defenseDistance;
             destination.y = _defenseAltitude;
             controller.SetPursuitDestination(destination);
-
-            bool shouldDispenseChaff = !_notching || Mathf.Abs(turn) <= EstablishedBearingTolerance;
+            
+            const float establishedBearingTolerance = 5f;
+            bool shouldDispenseChaff = !_notching || Mathf.Abs(turn) <= establishedBearingTolerance;
             if (shouldDispenseChaff && Time.fixedTime >= _nextChaffTime)
             {
                 aircraft.DispenseChaff();
-                _nextChaffTime = Time.fixedTime + ChaffInterval;
+                
+                const float chaffInterval = 0.25f;
+                _nextChaffTime = Time.fixedTime + chaffInterval;
             }
 
             return true;
@@ -287,7 +283,10 @@ namespace WarThunderClone
                     continue;
 
                 Vector3 sourcePosition = source.Position;
-                if ((sourcePosition - position).sqrMagnitude > ProximityRange * ProximityRange)
+
+                //m
+                const float proximityRange = 9260f;
+                if ((sourcePosition - position).sqrMagnitude > proximityRange * proximityRange)
                     continue;
 
                 _observations.TryGetValue(source, out AiTargetObservation observation);

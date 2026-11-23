@@ -5,9 +5,6 @@ namespace WarThunderClone
 {
     internal sealed class RadarTransmitter : MonoBehaviour
     {
-        //m/s
-        private const double SpeedOfLight = 299792458d;
-
         [Header("Identification"), SerializeField] private RadarFamily family = RadarFamily.AN_AWG_9;
         internal RadarFamily Family => family;
 
@@ -20,7 +17,14 @@ namespace WarThunderClone
         //m
         [Min(0.0001f), SerializeField] private float wavelength = 0.03f;
         //Hz
-        internal double Frequency => SpeedOfLight / wavelength;
+        internal double Frequency
+        {
+            get
+            {
+                const double speedOfLight = 299792458d;
+                return speedOfLight / wavelength;
+            }
+        }
         internal RadarBand Band => RadarMath.GetFrequencyBand(Frequency);
         internal RadarEmissionState State { get; set; }
         internal bool IsEmitting => isActiveAndEnabled && State != RadarEmissionState.Off;

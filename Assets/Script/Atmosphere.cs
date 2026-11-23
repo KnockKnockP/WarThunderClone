@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal static class Atmosphere
     {
-        private const float GasConstant = 287.05287f, StandardGravity = 9.80665f;
+        private const float GasConstant = 287.05287f;
 
         private static readonly float[] LayerHeights =
         {
@@ -57,10 +57,11 @@ namespace WarThunderClone
             const float seaLevelPressurePascals = 101325f;
             pressure = seaLevelPressurePascals;
 
+            const float standardGravity = 9.80665f;
             for (int i = 0; i < LayerHeights.Length; i++)
             {
                 float height = Mathf.Min(altitude, LayerHeights[i]) - baseHeight, lapse = LapseRates[i], nextTemperature = temperature + lapse * height;
-                pressure *= lapse == 0f ? Mathf.Exp(-StandardGravity * height / (GasConstant * temperature)) : Mathf.Pow(nextTemperature / temperature, -StandardGravity / (GasConstant * lapse));
+                pressure *= lapse == 0f ? Mathf.Exp(-standardGravity * height / (GasConstant * temperature)) : Mathf.Pow(nextTemperature / temperature, -standardGravity / (GasConstant * lapse));
                 temperature = nextTemperature;
 
                 if (altitude <= LayerHeights[i])
@@ -69,7 +70,7 @@ namespace WarThunderClone
                 baseHeight = LayerHeights[i];
             }
 
-            pressure *= Mathf.Exp(-StandardGravity * (altitude - baseHeight) / (GasConstant * temperature));
+            pressure *= Mathf.Exp(-standardGravity * (altitude - baseHeight) / (GasConstant * temperature));
         }
 
         internal static float GetIrTransmission(Vector3 origin,

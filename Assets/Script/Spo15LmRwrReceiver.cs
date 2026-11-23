@@ -9,7 +9,6 @@ namespace WarThunderClone
                             OuterForwardIndicatorBearing = 50f,
                             SideIndicatorBearing = 90f,
                             AftIndicatorBearing = 135f;
-        private const int SignalSegmentCount = 15;
 
         private static readonly float[] AzimuthBearings =
         {
@@ -108,10 +107,11 @@ namespace WarThunderClone
 
         internal int GetSignalStrength(RwrContact contact)
         {
+            const int signalSegmentCount = 15;
             const float decibelsPerSegment = 2f;
             return Mathf.Clamp(Mathf.FloorToInt(GetPowerAboveThreshold(contact) / decibelsPerSegment),
                                0,
-                               SignalSegmentCount);
+                               signalSegmentCount);
         }
 
         internal bool HasUpperIndication(RwrContact contact) => GetPowerAboveThreshold(contact) >= elevationSensitivityLossDb && contact.Direction.y > 0f;
