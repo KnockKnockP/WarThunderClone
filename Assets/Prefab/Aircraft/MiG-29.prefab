@@ -851,8 +851,6 @@ MonoBehaviour:
     elevationLimit: 30
   frequencyRangeGHz: {x: 4.45, y: 10.354}
   threatLibrary: {fileID: 11400000, guid: 4e3bc8a7a0f1460785998122619c77e0, type: 2}
-  antennaGainDb: 0
-  minimumReceivedPowerDbm: -60
   contactMemoryTime: 12
 --- !u!1 &2210837712241295287
 GameObject:
@@ -2274,7 +2272,6 @@ MonoBehaviour:
   - 150000
   displayRangeIndex: 3
   acquisitionAngle: 11
-  acquisitionRangeGate: 1000
   acquisitionDuration: 3.5
   trackingAngle: 3.5
   trackingRangeGate: 250
@@ -2282,7 +2279,6 @@ MonoBehaviour:
   dataLinkBlockingMask:
     serializedVersion: 2
     m_Bits: 8
-  dataLinkInterval: 0.2
 --- !u!1 &8100000000000000610
 GameObject:
   m_ObjectHideFlags: 0
@@ -2354,11 +2350,8 @@ MonoBehaviour:
   maximumRange: 100000
   systemLossDb: 12.74
   noiseTemperature: 600
-  minimumSignalToNoiseRatioDb: 13
   pulseDuration: 0.0000014
   pulseCount: 1741
-  minimumRadialSpeed: 30
-  radialVelocityGate: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

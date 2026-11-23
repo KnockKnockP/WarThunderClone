@@ -19,8 +19,6 @@ namespace WarThunderClone
         [SerializeField] private AircraftSlot[] additionalAircraft = null;
         //m/s
         [Min(0f), SerializeField] private float initialSpeed = 200f;
-        //s
-        [Min(0f), SerializeField] private float manualSwitchCooldown = 5f;
         private GameObject _spawnedPlayer;
         private AircraftScript _spawnedAircraft;
         private AircraftCamera _aircraftCamera;
@@ -129,7 +127,10 @@ namespace WarThunderClone
             AircraftType aircraftType = _requestedAircraft.Value;
             _requestedAircraft = null;
             if (TrySwitchAircraft(aircraftType))
+            {
+                const float manualSwitchCooldown = 5f;
                 _nextManualSwitchTime = Time.fixedTime + manualSwitchCooldown;
+            }
         }
 
         private void Update()

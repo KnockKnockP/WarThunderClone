@@ -4,8 +4,6 @@ namespace WarThunderClone
 {
     internal class SemiActiveRadarMissile : RadarMissile
     {
-        //s
-        [Header("Track Loss"), Min(0f), SerializeField] private float acquisitionTime = 3f;
         private RadarReturn? _launchReturn;
         private AircraftRadar _launchRadar;
         private float _acquisitionDeadline;
@@ -41,6 +39,7 @@ namespace WarThunderClone
 
         protected override void OnLaunched()
         {
+            const float acquisitionTime = 3f;
             _acquisitionDeadline = Time.time + acquisitionTime;
             if (_launchRadar == null)
                 return;

@@ -200,11 +200,8 @@ MonoBehaviour:
   maximumRange: 60000
   systemLossDb: 7.513582
   noiseTemperature: 1154.510795
-  minimumSignalToNoiseRatioDb: 13
   pulseDuration: 1.4e-06
   pulseCount: 1741
-  minimumRadialSpeed: 30
-  radialVelocityGate: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -626,9 +623,7 @@ MonoBehaviour:
   dataLink: {fileID: 8100000000000000905}
   foR: 100
   gimbalSpeed: 20
-  trackingResponseTime: 0.05
   trackMemoryTime: 0.75
-  acquisitionTime: 3
   terminalAcquisitionRange: 30000
 --- !u!114 &8100000000000000904
 MonoBehaviour:
@@ -656,7 +651,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63766597bb4f48debba83947ad23b5e1, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.MissileDataLink
-  targetMemoryTime: 20
   requiresStt: 1
 --- !u!1001 &268299246909946847
 PrefabInstance:

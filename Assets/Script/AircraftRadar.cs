@@ -65,10 +65,8 @@ namespace WarThunderClone
 
         //degrees
         [Header("Acquisition"), Range(0.01f, 179f), SerializeField] private float acquisitionAngle = 5f;
-        //m
-        [Min(0.01f), SerializeField] private float acquisitionRangeGate = 1000f,
         //s
-                                                   acquisitionDuration = 1f;
+        [Min(0.01f), SerializeField] private float acquisitionDuration = 1f;
         private RadarReturn _acquisitionReturn;
         private bool _acquisitionAligned;
         //s
@@ -96,8 +94,14 @@ namespace WarThunderClone
 
         [Header("Datalink"), SerializeField] private LayerMask dataLinkBlockingMask = 0;
         //s
-        [Min(0f), SerializeField] private float dataLinkInterval = 0.2f;
-        internal float DataLinkInterval => dataLinkInterval;
+        internal float DataLinkInterval
+        {
+            get
+            {
+                const float dataLinkInterval = 0.2f;
+                return dataLinkInterval;
+            }
+        }
         private readonly List<RadarMissileLink> _missileLinks = new();
         private readonly List<SemiActiveRadarMissile> _semiActiveMissiles = new();
         private readonly HashSet<RadarReflectionSource> _illuminationTargets = new();
@@ -398,6 +402,7 @@ namespace WarThunderClone
         private void UpdateAcquisition()
         {
             _acquisitionElapsed += Time.fixedDeltaTime;
+            const float acquisitionRangeGate = 1000f;
             RadarReturn? radarReturn = GetBestReturn(_acquisitionReturn.Position,
                                                      acquisitionAngle,
                                                      acquisitionRangeGate,

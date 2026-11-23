@@ -7,12 +7,6 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
         [SerializeField] private Rigidbody rigidbody = null;
 
-        //m
-        [Header("Steering"), Min(1f), SerializeField] private float arrivalRadius = 250f;
-        //1/s
-        [Min(0.01f), SerializeField] private float steeringResponse = 0.75f;
-        //degrees
-        [Min(1f), SerializeField] private float fullRollAngle = 45f;
         private Vector3 _destination;
         private bool _hasDestination;
         private Vector3? _pursuitDestination;
@@ -26,6 +20,7 @@ namespace WarThunderClone
                 return;
 
             Vector3 toDestination = (_pursuitDestination ?? _destination) - rigidbody.position;
+            const float arrivalRadius = 250f;
             if (!_pursuitDestination.HasValue && toDestination.sqrMagnitude <= arrivalRadius * arrivalRadius)
             {
                 if (_patrolWaypoints == null)
@@ -50,6 +45,7 @@ namespace WarThunderClone
                 turn = Vector3.ProjectOnPlane(rotation * Vector3.right, forward);
 
             float angle = Vector3.Angle(forward, direction) * Mathf.Deg2Rad;
+            const float steeringResponse = 0.75f;
             Vector3 lift = turn.normalized * (angle * speed * steeringResponse) - Vector3.ProjectOnPlane(Physics.gravity, forward),
                     desiredUp = lift.sqrMagnitude > 0.0001f ? lift.normalized : up;
             float bankError = Vector3.SignedAngle(up,
@@ -58,6 +54,7 @@ namespace WarThunderClone
                   load = Mathf.Max(0f, Vector3.Dot(lift, up)) / Physics.gravity.magnitude,
                   pitch = aircraft.GetPitchInput(load);
 
+            const float fullRollAngle = 45f;
             aircraft.Controls.Stick = new Vector3(Mathf.Clamp(pitch,
                                                               -1f,
                                                               1f),

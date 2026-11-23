@@ -269,7 +269,6 @@ MonoBehaviour:
   - aircraft: 3
     prefab: {fileID: 0}
   initialSpeed: 200
-  manualSwitchCooldown: 5
   dummyAaaPrefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
   areas:
   - {fileID: 11400000, guid: 506b272cd26a4d27b569f42c6d17be08, type: 2}
@@ -451,8 +450,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftCamera
   camera: {fileID: 330585545}
   viewOffset: {x: 0, y: 5, z: -32}
-  sensitivity: 3
-  centeredAngle: 20
 --- !u!1 &405627443
 GameObject:
   m_ObjectHideFlags: 0

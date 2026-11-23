@@ -98,7 +98,6 @@ MonoBehaviour:
   rigidbody: {fileID: 5400000}
   impactEffectPrefab: {fileID: 3651759838143452551, guid: f3fdaa377286a2344b1f6406f1c62d27, type: 3}
   impactScale: 1
-  lifeTime: 5
 --- !u!1 &2182977680678750711
 GameObject:
   m_ObjectHideFlags: 0

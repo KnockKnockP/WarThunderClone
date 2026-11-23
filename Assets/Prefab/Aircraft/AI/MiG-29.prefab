@@ -94,9 +94,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiController
   aircraft: {fileID: 7561300167519186115}
   rigidbody: {fileID: 6904242950404206109}
-  arrivalRadius: 250
-  steeringResponse: 0.75
-  fullRollAngle: 45
 --- !u!54 &6904242950404206109 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 8574492113341856093, guid: d3becd65810843d459073dc28b8928cd, type: 3}

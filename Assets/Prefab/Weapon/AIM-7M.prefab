@@ -371,9 +371,7 @@ MonoBehaviour:
   capabilities: {fileID: 8100000000000000901}
   foR: 120
   gimbalSpeed: 20
-  trackingResponseTime: 0.05
   trackMemoryTime: 0.75
-  acquisitionTime: 3
 --- !u!114 &8100000000000000901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,11 +526,8 @@ MonoBehaviour:
   maximumRange: 70000
   systemLossDb: 15
   noiseTemperature: 1155
-  minimumSignalToNoiseRatioDb: 13
   pulseDuration: 0.0000027
   pulseCount: 1024
-  minimumRadialSpeed: 30
-  radialVelocityGate: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

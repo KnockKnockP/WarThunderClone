@@ -22,9 +22,6 @@ namespace WarThunderClone
         protected virtual bool CanFire => isActiveAndEnabled;
         internal override int Ammo => int.MaxValue;
 
-        //s
-        [Header("Prediction"), Min(0.01f), SerializeField] private float fallbackPredictionTime = 1f;
-
         private void FixedUpdate() => FireShots(true);
 
         private void OnDisable() => IsFiring = false;
@@ -99,6 +96,7 @@ namespace WarThunderClone
             if (hasImpact)
                 return impactPoint;
             
+            const float fallbackPredictionTime = 1f;
             return muzzlePoint.position + velocity * fallbackPredictionTime + Physics.gravity * (fallbackPredictionTime * fallbackPredictionTime * 0.5f);
         }
     }

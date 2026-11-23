@@ -5,6 +5,8 @@ namespace WarThunderClone
 {
     internal sealed class MissileDataLink : MonoBehaviour
     {
+        private const float TargetMemoryTime = 20f;
+
         [SerializeField] private bool requiresStt = false;
         private AircraftRadar _radar;
         private bool _isOpen;
@@ -12,17 +14,15 @@ namespace WarThunderClone
         private float _nextUpdateTime;
         internal RadarMissile Missile { get; private set; }
 
-        //s
-        [Header("Midcourse"), Min(0f), SerializeField] private float targetMemoryTime = 20f;
         private double TargetAge => TargetReturn.HasValue ? Math.Max(0d, Time.timeAsDouble - TargetReturn.Value.Timestamp) : double.PositiveInfinity;
         internal RadarReturn? TargetReturn { get; private set; }
         internal RadarReflectionSource Source => TargetReturn?.Source;
         internal Vector3 TargetVelocity { get; private set; }
         internal bool HasTargetMemory => isActiveAndEnabled &&
                                          TargetReturn.HasValue &&
-                                         TargetAge <= targetMemoryTime;
-        internal float TargetMemoryRemaining => (float)Math.Max(0d, targetMemoryTime - TargetAge);
-        internal Vector3 PredictedTargetPosition => TargetReturn.HasValue ? TargetReturn.Value.Position + TargetVelocity * (float)Math.Min(TargetAge, targetMemoryTime) : Vector3.zero;
+                                         TargetAge <= TargetMemoryTime;
+        internal float TargetMemoryRemaining => (float)Math.Max(0d, TargetMemoryTime - TargetAge);
+        internal Vector3 PredictedTargetPosition => TargetReturn.HasValue ? TargetReturn.Value.Position + TargetVelocity * (float)Math.Min(TargetAge, TargetMemoryTime) : Vector3.zero;
 
         private void OnDisable() => Close();
 
@@ -106,7 +106,7 @@ namespace WarThunderClone
                 return false;
 
             double elapsed = radarReturn.Timestamp - TargetReturn.Value.Timestamp;
-            TargetVelocity = elapsed <= targetMemoryTime ? (radarReturn.Position - TargetReturn.Value.Position) / (float)elapsed : Vector3.zero;
+            TargetVelocity = elapsed <= TargetMemoryTime ? (radarReturn.Position - TargetReturn.Value.Position) / (float)elapsed : Vector3.zero;
             TargetReturn = radarReturn;
             return true;
         }

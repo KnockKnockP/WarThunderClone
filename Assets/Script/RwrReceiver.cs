@@ -5,6 +5,8 @@ namespace WarThunderClone
 {
     internal abstract class RwrReceiver : MonoBehaviour
     {
+        private const float DetectionThresholdDbm = -60f;
+
         [Header("Coverage"), SerializeField] private RwrCoverage coverage = new(0f,
                                                                                 360f,
                                                                                 60f);
@@ -14,13 +16,10 @@ namespace WarThunderClone
 
         [Header("Identification"), SerializeField] private RwrThreatLibrary threatLibrary = null;
 
-        //dBi
-        [Header("Reception"), SerializeField] private float antennaGainDb = 0f;
         //dBm
-        [SerializeField] private float minimumReceivedPowerDbm = -60f;
-        protected float MinimumReceivedPowerDbm => minimumReceivedPowerDbm;
+        protected float MinimumReceivedPowerDbm => DetectionThresholdDbm;
         //s
-        [Min(0f), SerializeField] private float contactMemoryTime = 5f;
+        [Header("Reception"), Min(0f), SerializeField] private float contactMemoryTime = 5f;
         private readonly Dictionary<RadarTransmitter, RwrContact> _contacts = new();
         private readonly List<RadarTransmitter> _expiredEmitters = new();
         internal IReadOnlyCollection<RwrContact> Contacts => _contacts.Values;
@@ -48,12 +47,13 @@ namespace WarThunderClone
             if (frequencyGHz < frequencyRangeGHz.x || frequencyGHz > frequencyRangeGHz.y)
                 return;
 
+            const float antennaGainDb = 0f;
             double power = RadarMath.GetDirectReceivedPower(transmitter.TransmitPower,
                                                             transmitGain,
                                                             UnitConvertor.FromDecibels(antennaGainDb),
                                                             transmitter.Wavelength,
                                                             Vector3.Distance(transmitter.Position, transform.position));
-            if (UnitConvertor.ToDecibels(power) + 30d < minimumReceivedPowerDbm)
+            if (UnitConvertor.ToDecibels(power) + 30d < DetectionThresholdDbm)
                 return;
 
             if (!_contacts.TryGetValue(transmitter, out RwrContact contact))

@@ -15,8 +15,6 @@ namespace WarThunderClone
         //W/m^2
         [Min(0f), SerializeField] private float minimumIntensity = 0.00000035f;
 
-        [Header("Atmospheric Transmission"), Min(0f), SerializeField] private float atmosphericExtinction = 0.1f;
-
         [Header("Collision"), SerializeField] private LayerMask blockingMask = default;
 
         [Header("IRCCM"), SerializeField] private bool useFovGatingIrccm = false;
@@ -33,8 +31,6 @@ namespace WarThunderClone
             }
         }
 
-        //s
-        [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
         private Vector3 _trackedDirection;
 
         private Vector3 GimbalDirectionOffset { get; set; }
@@ -144,6 +140,7 @@ namespace WarThunderClone
                 if (HasIrSource && predictionError > halfFov)
                     continue;
 
+                const float atmosphericExtinction = 0.1f;
                 float intensity = irSource.GetCurrentIntensity(irBand, origin),
                       transmission = Atmosphere.GetIrTransmission(origin, irSource.transform.position, atmosphericExtinction),
                       signal = intensity / distanceSquared * transmission;
@@ -201,6 +198,7 @@ namespace WarThunderClone
                 return;
             }
             
+            const float trackingResponseTime = 0.05f;
             (_trackedDirection, IrSourceAngularVelocity) = SeekerTrackingMath.FilterTrack(PredictedIrSourceDirection,
                                                                                           IrSourceDirection,
                                                                                           IrSourceAngularVelocity,

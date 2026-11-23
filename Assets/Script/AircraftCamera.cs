@@ -13,10 +13,14 @@ namespace WarThunderClone
         private Vector3 viewOffset = new(0f,
                                          5f,
                                          -32f);
-        [Min(0f), SerializeField] private float sensitivity = 3f;
-        //degrees
-        [Min(0f), SerializeField] private float centeredAngle = 20f;
-        internal bool IsCentered => Vector3.Angle(transform.forward, _aircraft.forward) <= centeredAngle;
+        internal bool IsCentered
+        {
+            get
+            {
+                const float centeredAngle = 20f;
+                return Vector3.Angle(transform.forward, _aircraft.forward) <= centeredAngle;
+            }
+        }
 
         private float _fieldOfView, _zoomFieldOfView;
 
@@ -59,7 +63,7 @@ namespace WarThunderClone
         private void UpdateOrbit(Vector2 mouseDelta)
         {
 
-            const float zoomSensitivityScale = 0.5f;
+            const float zoomSensitivityScale = 0.5f, sensitivity = 3f;
             float mouseSensitivity = sensitivity * (GameInput.Zoom.IsPressed() ? zoomSensitivityScale : 1f);
             _yaw += mouseDelta.x * mouseSensitivity;
             _pitch = Mathf.Clamp(_pitch - mouseDelta.y * mouseSensitivity,

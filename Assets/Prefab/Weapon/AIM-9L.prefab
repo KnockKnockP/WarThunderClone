@@ -390,13 +390,11 @@ MonoBehaviour:
   gimbalSpeed: 20
   irBand: 1
   minimumIntensity: 0.00000035
-  atmosphericExtinction: 0.1
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
   useFovGatingIrccm: 0
   postLaunchFov: 0.75
-  trackingResponseTime: 0.05
 --- !u!1 &7487978963144163646
 GameObject:
   m_ObjectHideFlags: 0

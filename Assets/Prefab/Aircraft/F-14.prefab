@@ -697,7 +697,6 @@ MonoBehaviour:
   roundsPerMinute: 6000
   damage: 10
   muzzleSpeed: 1030
-  fallbackPredictionTime: 1
   aircraft: {fileID: 3209361142880452218}
   ammo: 675
 --- !u!114 &6515638541492425486
@@ -1584,8 +1583,6 @@ MonoBehaviour:
     elevationLimit: 60
   frequencyRangeGHz: {x: 0.5, y: 20}
   threatLibrary: {fileID: 11400000, guid: b150f55565814112a9a06447c3eab661, type: 2}
-  antennaGainDb: 0
-  minimumReceivedPowerDbm: -60
   contactMemoryTime: 5
   symbology: 0
 --- !u!1 &4518708572533651253
@@ -3071,7 +3068,6 @@ MonoBehaviour:
   - 370400
   displayRangeIndex: 4
   acquisitionAngle: 5
-  acquisitionRangeGate: 1000
   acquisitionDuration: 1
   trackingAngle: 2.3
   trackingRangeGate: 100
@@ -3079,7 +3075,6 @@ MonoBehaviour:
   dataLinkBlockingMask:
     serializedVersion: 2
     m_Bits: 8
-  dataLinkInterval: 0.2
 --- !u!1 &8100000000000000610
 GameObject:
   m_ObjectHideFlags: 0
@@ -3151,11 +3146,8 @@ MonoBehaviour:
   maximumRange: 370400
   systemLossDb: 11.72
   noiseTemperature: 600
-  minimumSignalToNoiseRatioDb: 13
   pulseDuration: 0.0000027
   pulseCount: 1024
-  minimumRadialSpeed: 30
-  radialVelocityGate: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

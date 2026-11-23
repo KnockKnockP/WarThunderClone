@@ -20,10 +20,7 @@ namespace WarThunderClone
         private float _seekerCueRange;
 
         //s
-        [Header("Tracking"), Min(0f), SerializeField] private float trackingResponseTime = 0.05f;
-        [Min(0f), SerializeField] private float trackMemoryTime = 0.75f;
-        //m
-        [Min(0f), SerializeField] private float trackingRangeGate = 1000f;
+        [Header("Tracking"), Min(0f), SerializeField] private float trackMemoryTime = 0.75f;
         private Vector3 _trackedDirection;
         private RadarReturn? _lastSeekerReturn;
         private Vector3 _targetVelocity;
@@ -209,6 +206,7 @@ namespace WarThunderClone
                     continue;
 
                 Vector3 toPosition = position - radarReturn.AntennaPosition;
+                const float trackingRangeGate = 1000f;
                 bool withinGate = Vector3.Angle(toPosition, radarReturn.Direction) <= receiver.Fov * 0.5f &&
                                   Mathf.Abs(radarReturn.Range - toPosition.magnitude) <= trackingRangeGate;
                 if (!withinGate || !IsWithinGimbalLimits(radarReturn.Direction))
@@ -248,6 +246,7 @@ namespace WarThunderClone
                 return;
             }
 
+            const float trackingResponseTime = 0.05f;
             (_trackedDirection, RadarSourceAngularVelocity) = SeekerTrackingMath.FilterTrack(PredictedRadarSourceDirection,
                                                                                              RadarSourceDirection,
                                                                                              RadarSourceAngularVelocity,

@@ -26,7 +26,6 @@ SA-6 Launcher
 HVT
 AAA
 
-Check useless serialized fields and make them constants
 Check flare usefullness
 Check TVC
 Check overspeeding

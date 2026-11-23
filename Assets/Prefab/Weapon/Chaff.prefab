@@ -2395,7 +2395,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Chaff
   rigidbody: {fileID: 4807545560707490495}
-  lifetime: 5
 --- !u!114 &5473014100770189960
 MonoBehaviour:
   m_ObjectHideFlags: 0

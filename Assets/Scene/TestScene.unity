@@ -326,7 +326,6 @@ MonoBehaviour:
   - {x: 130, y: 2.3}
   - {x: 130, y: 11.5}
   acquisitionAngle: 5
-  acquisitionRangeGate: 1000
   acquisitionDuration: 1
   trackingAngle: 2.3
   trackingRangeGate: 100
@@ -905,11 +904,8 @@ MonoBehaviour:
   maximumRange: 370400
   systemLossDb: 11.72
   noiseTemperature: 600
-  minimumSignalToNoiseRatioDb: 13
   pulseDuration: 0.0000027
   pulseCount: 1024
-  minimumRadialSpeed: 30
-  radialVelocityGate: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

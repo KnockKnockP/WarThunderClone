@@ -21,15 +21,19 @@ namespace WarThunderClone
         [Header("Receiver"), Min(0f), SerializeField] private float systemLossDb = 11.72f;
         //K
         [Min(0.01f), SerializeField] private float noiseTemperature = 600f;
-        //dB
-        [SerializeField] private float minimumSignalToNoiseRatioDb = 13f;
         //s
         [Min(0.000000001f), SerializeField] private float pulseDuration = 0.0000027f;
         [Min(1), SerializeField] private int pulseCount = 1024;
 
         //m/s
-        [Header("Pulse Doppler"), Min(0f), SerializeField] private float minimumRadialSpeed = 30f, radialVelocityGate = 50f;
-        internal float RadialVelocityGate => radialVelocityGate;
+        internal float RadialVelocityGate
+        {
+            get
+            {
+                const float radialVelocityGate = 50f;
+                return radialVelocityGate;
+            }
+        }
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
@@ -130,6 +134,7 @@ namespace WarThunderClone
 
             Vector3 transmitterPosition = transmitter.Position, toIlluminatedSource = position - transmitterPosition;
             float transmitRange = toIlluminatedSource.magnitude;
+            const float minimumSignalToNoiseRatioDb = 13f;
             double beamGain = RadarMath.GetBeamGain(angle, fov),
                    receivedPower = RadarMath.GetReceivedPower(transmitter.TransmitPower,
                                                               transmitGain,
@@ -156,6 +161,7 @@ namespace WarThunderClone
 
             Vector3 sourceVelocity = source.Velocity;
             float radialVelocity = Vector3.Dot(sourceVelocity, toIlluminatedSource / transmitRange);
+            const float minimumRadialSpeed = 30f;
             filteredByDoppler = Mathf.Abs(radialVelocity) < minimumRadialSpeed;
 
             radarReturn = new RadarReturn
