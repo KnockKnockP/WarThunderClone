@@ -1743,7 +1743,6 @@ MonoBehaviour:
   - {fileID: 8516044894937099339}
   - {fileID: 3235016143112492478}
   - {fileID: 5224470298813998139}
-  readyIndicator: {fileID: 409629687226414080}
   yellow: {r: 1, g: 0.78, b: 0.03, a: 1}
   red: {r: 1, g: 0.08, b: 0.04, a: 1}
   unlit: {r: 0.12, g: 0.13, b: 0.12, a: 1}
@@ -3597,7 +3596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.12, g: 0.13, b: 0.12, a: 1}
+  m_Color: {r: 1, g: 0.78039217, b: 0.03137255, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

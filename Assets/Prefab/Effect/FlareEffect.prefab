@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2738241005075766334}
   - component: {fileID: 4343437777938980605}
   m_Layer: 9
-  m_Name: Flare Core
+  m_Name: FlareCore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2332,7 +2332,7 @@ GameObject:
   - component: {fileID: 8082066249810966009}
   - component: {fileID: 8718833428025710554}
   m_Layer: 9
-  m_Name: Flare Halo
+  m_Name: FlareHalo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4652,7 +4652,7 @@ GameObject:
   - component: {fileID: 3490193204571165502}
   - component: {fileID: 6753509176138312096}
   m_Layer: 9
-  m_Name: Flare Light
+  m_Name: FlareLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4777,7 +4777,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3184678921929736422}
   m_Layer: 9
-  m_Name: FlareEffects
+  m_Name: FlareEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4814,7 +4814,7 @@ GameObject:
   - component: {fileID: 8917661877504199809}
   - component: {fileID: 70106407203638362}
   m_Layer: 9
-  m_Name: Smoke Trail
+  m_Name: SmokeTrail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

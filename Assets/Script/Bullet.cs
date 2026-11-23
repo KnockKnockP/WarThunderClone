@@ -6,6 +6,10 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
         private float _damage;
+        private bool _hit;
+
+        [Header("Impact"), SerializeField] private BulletImpactEffect impactEffectPrefab = null;
+        [Min(0.1f), SerializeField] private float impactScale = 1f;
         
         //s
         [Header("Bullet"), Min(0.1f), SerializeField] private float lifeTime = 5f;
@@ -13,6 +17,12 @@ namespace WarThunderClone
 
         private void OnCollisionEnter(Collision collision)
         {
+            if (_hit)
+                return;
+
+            _hit = true;
+            impactEffectPrefab.Spawn(collision, impactScale);
+
             IHealth health = collision.collider.GetComponentInParent<IHealth>();
             if (health != null)
                 health.CurrentHealth -= _damage;
