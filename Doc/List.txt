@@ -1,4 +1,3 @@
-F-16C Loadout
 F-16C Gun CCIP HUD
 F-16C MK-82
 F-16C Bomb CCIP HUD
@@ -30,3 +29,14 @@ Bigger Terrain
 Fog
 OOB Reset
 Better Visuals
+
+F-16 MK-82:
+Pylons: Inner, middle
+3 Bombs on pylon's bottom, left and right
+AGM-88C:
+Pylons: Inner, middle
+
+Gun CCIP:
+STRF in NAV
+CCIP line from boresight crosshair
+Needs pipper sprite and crosshair sprite

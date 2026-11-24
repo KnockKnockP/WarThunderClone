@@ -91,6 +91,7 @@ namespace WarThunderClone
         //m
         internal float Altitude { get; private set; }
         internal float GForce { get; private set; }
+        internal float MaximumNormalGForce { get; private set; }
         //degrees
         internal float AoA { get; private set; }
         //m/s^2
@@ -236,10 +237,11 @@ namespace WarThunderClone
             Vector3 localVelocity = worldToBody * velocity;
             AoA = Mathf.Atan2(-localVelocity.y, localVelocity.z) * Mathf.Rad2Deg;
 
-            Vector3 acceleration = _hasPreviousVelocity ? (velocity - _previousVelocity) / Time.fixedDeltaTime : Vector3.zero;
+            Vector3 acceleration = _hasPreviousVelocity ? (velocity - _previousVelocity) / Time.fixedDeltaTime : Vector3.zero, specificForce = acceleration - Physics.gravity;
 
             const float standardGravity = 9.81f;
-            GForce = !_hasPreviousVelocity ? 0f : Vector3.ProjectOnPlane(acceleration - Physics.gravity, velocity.normalized).magnitude / standardGravity;
+            GForce = !_hasPreviousVelocity ? 0f : Vector3.Dot(specificForce, rigidbody.rotation * Vector3.up) / standardGravity;
+            MaximumNormalGForce = Mathf.Max(MaximumNormalGForce, GForce);
 
             _hasPreviousVelocity = true;
             _previousVelocity = velocity;

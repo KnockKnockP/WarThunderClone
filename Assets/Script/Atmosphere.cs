@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal static class Atmosphere
     {
-        private const float GasConstant = 287.05287f;
+        private const float GasConstant = 287.05287f, SpecificHeatRatio = 1.4f;
 
         private static readonly float[] LayerHeights =
         {
@@ -97,8 +97,7 @@ namespace WarThunderClone
                      out float temperature,
                      out _);
 
-            const float specificHeatRatio = 1.4f;
-            return Mathf.Sqrt(GasConstant * temperature * specificHeatRatio);
+            return Mathf.Sqrt(GasConstant * temperature * SpecificHeatRatio);
         }
     }
 }
