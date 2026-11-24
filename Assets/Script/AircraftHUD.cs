@@ -66,7 +66,7 @@ namespace WarThunderClone
                                                       Mathf.Atan2(screenUp.y, screenUp.x) * Mathf.Rad2Deg - verticalAxisOffsetDegrees);
         }
 
-        private bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
+        protected bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
         {
             Vector3 screenPoint = _camera.WorldToScreenPoint(worldPoint);
             if (screenPoint.z <= 0f)
