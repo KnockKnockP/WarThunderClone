@@ -15,7 +15,9 @@ namespace WarThunderClone
         [Header("Weapons"), SerializeField] private TMP_Text modeText = null;
         [SerializeField] private RectTransform boresight = null,
                                                ccipLine = null,
-                                               ccipLineEnd = null;
+                                               ccipLineEnd = null,
+                                               bombPipper = null,
+                                               bombCcipLineEnd = null;
 
         private void LateUpdate()
         {
@@ -30,6 +32,7 @@ namespace WarThunderClone
             currentGText.text = $"{Aircraft.GForce:F2}";
             maximumGText.text = $"{Aircraft.MaximumNormalGForce:F2}";
 
+            ccipLine.gameObject.SetActive(false);
             UpdateBoresight();
             UpdateWeaponMode();
         }
@@ -44,16 +47,48 @@ namespace WarThunderClone
 
         private void UpdateWeaponMode()
         {
-            bool gunMode = Gun != null && Aircraft.SelectedWeapon == Gun.Weapon;
-            modeText.text = gunMode ? "STRF" : "NAV";
             Pipper.gameObject.SetActive(false);
+            bombPipper.gameObject.SetActive(false);
             ccipLine.gameObject.SetActive(false);
 
-            if (!gunMode || !SetPipperPosition(Gun.GetPredictionPoint()) || !boresight.gameObject.activeSelf)
-                return;
+            modeText.text = "NAV";
+            if (Aircraft.SelectedWeapon == WeaponType.Mk_82)
+                UpdateBombMode();
+            else if (Gun != null && Aircraft.SelectedWeapon == Gun.Weapon)
+                UpdateGunMode();
+        }
 
+        private void UpdateGunMode()
+        {
+            modeText.text = "STRF";
+            if (!SetPipperPosition(Gun.GetPredictionPoint()))
+                return;
+            
+            UpdateCcipLine(ccipLineEnd);
+        }
+
+        private void UpdateBombMode()
+        {
+            if (Aircraft.GetNextWeapon() is not Bomb bomb ||
+                !bomb.TryGetImpactPoint(Aircraft.GetPointVelocity(bomb.ReleasePosition), out Vector3 impactPoint) ||
+                !TryProjectToHud(impactPoint, out Vector2 position))
+                return;
+            
+            modeText.text = "CCIP";
+            bombPipper.anchoredPosition = position;
+            bombPipper.gameObject.SetActive(true);
+            
+            Vector2 direction = (Vector2)bombPipper.parent.InverseTransformPoint(boresight.position) - position;
+            bombPipper.localRotation = Quaternion.Euler(0f, 
+                                                        0f, 
+                                                        Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
+            UpdateCcipLine(bombCcipLineEnd);
+        }
+
+        private void UpdateCcipLine(RectTransform lineEnd)
+        {
             Vector2 start = ccipLine.parent.InverseTransformPoint(boresight.position),
-                    end = ccipLine.parent.InverseTransformPoint(ccipLineEnd.position),
+                    end = ccipLine.parent.InverseTransformPoint(lineEnd.position),
                     direction = end - start;
             ccipLine.anchoredPosition = start;
             ccipLine.sizeDelta = new Vector2(ccipLine.sizeDelta.x, direction.magnitude);
