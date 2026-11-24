@@ -14,8 +14,8 @@ namespace WarThunderClone
 
         [Header("Weapons"), SerializeField] private TMP_Text modeText = null;
         [SerializeField] private RectTransform boresight = null,
-                                              ccipLine = null,
-                                              ccipLineEnd = null;
+                                               ccipLine = null,
+                                               ccipLineEnd = null;
 
         private void LateUpdate()
         {
