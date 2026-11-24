@@ -160,7 +160,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 2278087909721784220}
-    prefab: {fileID: 0}
+    prefab: {fileID: 1785201590994045384, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
 --- !u!1 &360021652953999194
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,7 +864,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 7243563566972603410}
-    prefab: {fileID: 0}
+    prefab: {fileID: 1785201590994045384, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
 --- !u!1 &3493570026937435391
 GameObject:
   m_ObjectHideFlags: 0
@@ -1510,9 +1510,6 @@ MonoBehaviour:
   - {fileID: 6349812797527788870}
   - {fileID: 5523890941689336849}
   - {fileID: 3619585109538083301}
-  - {fileID: 2491927434120474750}
-  - {fileID: 2940836189484307164}
-  - {fileID: 6946810182932244997}
   - {fileID: 2243167662483803369}
   - {fileID: 856552921980740603}
   - {fileID: 5172108388782709479}
@@ -2381,7 +2378,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 9082828248205473770}
-    prefab: {fileID: 0}
+    prefab: {fileID: 1785201590994045384, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
 --- !u!1 &8500636115459600188
 GameObject:
   m_ObjectHideFlags: 0
@@ -2790,4 +2787,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 1322081019543978681}
-    prefab: {fileID: 0}
+    prefab: {fileID: 1785201590994045384, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
