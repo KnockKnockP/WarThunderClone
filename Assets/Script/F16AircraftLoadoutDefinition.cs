@@ -16,12 +16,14 @@ namespace WarThunderClone
             WeaponType.None,
             WeaponType.AIM_9L,
             WeaponType.AIM_9M,
-            WeaponType.Mk_82
+            WeaponType.Mk_82,
+            WeaponType.AGM_88C
         };
         private static readonly WeaponType[] InnerPylonSelections =
         {
             WeaponType.None,
-            WeaponType.Mk_82
+            WeaponType.Mk_82,
+            WeaponType.AGM_88C
         };
 
         [Header("Left Wing"), SerializeField] private WeaponType leftWingtip = WeaponType.AIM_9L;

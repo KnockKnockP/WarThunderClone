@@ -12,6 +12,7 @@ namespace WarThunderClone
         AIM_54C,
         FAB_250,
         R_27ER,
-        AIM_9M
+        AIM_9M,
+        AGM_88C
     }
 }

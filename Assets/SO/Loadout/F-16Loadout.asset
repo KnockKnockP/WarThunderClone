@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F16AircraftLoadoutDefinition
   leftWingtip: 10
   leftOuterPylon: 10
-  leftMiddlePylon: 2
-  leftInnerPylon: 3
-  rightInnerPylon: 3
-  rightMiddlePylon: 2
+  leftMiddlePylon: 11
+  leftInnerPylon: 11
+  rightInnerPylon: 11
+  rightMiddlePylon: 11
   rightOuterPylon: 10
   rightWingtip: 10

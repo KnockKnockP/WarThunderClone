@@ -1984,6 +1984,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 69ef92bb8af043678847d4cac8373f2e, type: 2}
   - {fileID: 11400000, guid: 82005deabc124a69b6711930277e504c, type: 2}
   weaponPrefabs:
+  - {fileID: 1785201590994045384, guid: 20d5a79418824df394b2d52be13bd86c, type: 3}
   - {fileID: 1785201590994045384, guid: d427d9b218f06bc4a9d5425e3de31ff4, type: 3}
   - {fileID: 1785201590994045384, guid: 4d4d95722519467e997688f03c2edfa3, type: 3}
   - {fileID: 5771410034545000938, guid: 4940658642ac9c24c957b0645d6c555b, type: 3}
