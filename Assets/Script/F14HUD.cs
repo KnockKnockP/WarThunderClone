@@ -9,7 +9,7 @@ namespace WarThunderClone
         [SerializeField] private RectTransform ccipLine = null;
         [SerializeField] private Sprite boresightSprite = null, sttSprite = null;
 
-        private void LateUpdate() => UpdateWeaponMode();
+        protected override void UpdateDisplay() => UpdateWeaponMode();
 
         private void UpdateWeaponMode()
         {

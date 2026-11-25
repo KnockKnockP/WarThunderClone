@@ -8,6 +8,7 @@ namespace WarThunderClone
         [Header("Display"), SerializeField] private Image reticle = null;
         private AircraftCamera _camera;
         protected Image Reticle => reticle;
+        protected Camera ViewCamera => _camera.Camera;
         protected Vector3 ViewDirection => _camera.transform.forward;
         protected AircraftScript Aircraft { get; private set; }
         protected virtual bool CanActivate { get; }

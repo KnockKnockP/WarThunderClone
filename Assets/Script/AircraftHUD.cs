@@ -8,9 +8,9 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private RectTransform hud = null;
         [SerializeField] private RectTransform pipper = null;
         [SerializeField] private Image pipperImage = null;
-        private Camera _camera;
         private Canvas _canvas;
-        protected Camera HudCamera => _camera;
+        protected Camera HudCamera { get; private set; }
+
         protected float HudScaleFactor => _canvas.scaleFactor;
         protected RectTransform Pipper => pipper;
         protected Image PipperImage => pipperImage;
@@ -20,13 +20,47 @@ namespace WarThunderClone
 
         protected AircraftScript Aircraft { get; private set; }
         protected AircraftGun Gun { get; private set; }
-        
+
+        private void LateUpdate()
+        {
+            if (Aircraft == null || !AnchorToAircraftForward())
+                return;
+
+            UpdateDisplay();
+        }
+
         internal void Initialize(AircraftScript aircraft)
         {
             Aircraft = aircraft;
             Gun = aircraft.GetComponent<AircraftGun>();
-            _camera = FindAnyObjectByType<Camera>();
+            HudCamera = FindAnyObjectByType<Camera>();
             _canvas = hud.GetComponentInParent<Canvas>();
+        }
+
+        protected abstract void UpdateDisplay();
+
+        private bool AnchorToAircraftForward()
+        {
+            Vector3 screenPoint = HudCamera.WorldToScreenPoint(HudCamera.transform.position + Aircraft.transform.forward * HudCamera.farClipPlane);
+            if (screenPoint.z <= HudCamera.nearClipPlane)
+            {
+                hud.gameObject.SetActive(false);
+                return false;
+            }
+
+            RectTransform parent = (RectTransform)hud.parent;
+            bool visible = RectTransformUtility.ScreenPointToLocalPointInRectangle(parent,
+                                                                                   screenPoint,
+                                                                                   null,
+                                                                                   out Vector2 position);
+            hud.gameObject.SetActive(visible);
+            if (visible)
+            {
+                Vector2 anchor = hud.anchorMin + Vector2.Scale(hud.anchorMax - hud.anchorMin, hud.pivot);
+                hud.anchoredPosition = position - parent.rect.min - Vector2.Scale(parent.rect.size, anchor);
+            }
+
+            return visible;
         }
 
         protected void UpdateGunPipper()
@@ -58,7 +92,7 @@ namespace WarThunderClone
 
         protected void SetCcipLine(RectTransform ccipLine, Vector3 worldPoint)
         {
-            Vector3 screenUp = _camera.WorldToScreenPoint(worldPoint + Vector3.up) - _camera.WorldToScreenPoint(worldPoint);
+            Vector3 screenUp = HudCamera.WorldToScreenPoint(worldPoint + Vector3.up) - HudCamera.WorldToScreenPoint(worldPoint);
 
             const float verticalAxisOffsetDegrees = 90f;
             ccipLine.localRotation = Quaternion.Euler(0f,
@@ -68,7 +102,7 @@ namespace WarThunderClone
 
         protected bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
         {
-            Vector3 screenPoint = _camera.WorldToScreenPoint(worldPoint);
+            Vector3 screenPoint = HudCamera.WorldToScreenPoint(worldPoint);
             if (screenPoint.z <= 0f)
             {
                 position = default;

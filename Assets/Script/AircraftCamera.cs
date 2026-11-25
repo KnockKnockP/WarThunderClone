@@ -7,6 +7,7 @@ namespace WarThunderClone
         private const float MaximumPitch = 89f;
 
         [Header("Dependencies"), SerializeField] private Camera camera = null;
+        internal Camera Camera => camera;
         private Transform _aircraft;
 
         [Header("Camera"), SerializeField]

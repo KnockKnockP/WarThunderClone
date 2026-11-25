@@ -24,11 +24,8 @@ namespace WarThunderClone
         [Header("Radar"), SerializeField] private RectTransform targetBox = null;
         [SerializeField] private TMP_Text rangeText = null;
 
-        private void LateUpdate()
+        protected override void UpdateDisplay()
         {
-            if (Aircraft == null)
-                return;
-
             speedText.text = Mathf.RoundToInt(UnitConvertor.MetresPerSecondToKnots(Aircraft.Speed)).ToString();
             altitudeText.text = Mathf.RoundToInt(UnitConvertor.MetresToFeet(Aircraft.Altitude)).ToString("N0", CultureInfo.InvariantCulture);
 

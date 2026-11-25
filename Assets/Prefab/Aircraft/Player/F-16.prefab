@@ -102,7 +102,7 @@ MonoBehaviour:
   controls: {fileID: 6185761839847867618}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
   hudPrefab: {fileID: 6824190586185874303, guid: a864cd5c927851d42a78350a08da4247, type: 3}
-  hmdPrefab: {fileID: 0}
+  hmdPrefab: {fileID: 6201742185443822011, guid: b55bd2ca53b348f438bfef48e928d034, type: 3}
   radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
   rwrDisplayPrefab: {fileID: 2970859116721079449, guid: c2ed897d1c2c10c4fb9db076dffa9af1, type: 3}
   spo15DisplayPrefab: {fileID: 0}

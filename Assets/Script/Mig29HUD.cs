@@ -16,7 +16,7 @@ namespace WarThunderClone
         [SerializeField] private GameObject puskRazreshon = null;
         [SerializeField] private RectTransform ccipLine = null, steeringCircle = null;
 
-        private void LateUpdate()
+        protected override void UpdateDisplay()
         {
             UpdateTelemetry();
             UpdateSpeedArrow();
