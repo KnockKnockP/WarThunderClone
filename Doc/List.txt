@@ -1,4 +1,3 @@
-F-16C STT HUD
 F-16C AIM-9L HUD
 F-16C HMD
 AIM-9M
@@ -6,6 +5,7 @@ F-16 AIM-9M
 AGM-88
 F-16C AGM-88 HAS HUD
 
+Radar Angular Normalization
 Radar Elevation Scan
 Radar Azimuth Scan
 Ordanance View
@@ -31,10 +31,6 @@ Bigger Terrain
 Fog
 OOB Reset
 Better Visuals
-
-F-16 MK-82:
-Pylons: Inner, middle
-3 Bombs on pylon's bottom, left and right
 
 AGM-88C:
 Pylons: Inner, middle

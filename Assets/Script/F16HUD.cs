@@ -19,6 +19,8 @@ namespace WarThunderClone
                                                bombPipper = null,
                                                bombCcipLineEnd = null;
 
+        [Header("Radar"), SerializeField] private RectTransform targetBox = null;
+
         private void LateUpdate()
         {
             if (Aircraft == null)
@@ -32,9 +34,14 @@ namespace WarThunderClone
             currentGText.text = $"{Aircraft.GForce:F2}";
             maximumGText.text = $"{Aircraft.MaximumNormalGForce:F2}";
 
+            Pipper.gameObject.SetActive(false);
+            bombPipper.gameObject.SetActive(false);
             ccipLine.gameObject.SetActive(false);
+            targetBox.gameObject.SetActive(false);
+            
             UpdateBoresight();
             UpdateWeaponMode();
+            UpdateRadarTrack();
         }
 
         private void UpdateBoresight()
@@ -47,15 +54,25 @@ namespace WarThunderClone
 
         private void UpdateWeaponMode()
         {
-            Pipper.gameObject.SetActive(false);
-            bombPipper.gameObject.SetActive(false);
-            ccipLine.gameObject.SetActive(false);
-
             modeText.text = "NAV";
             if (Aircraft.SelectedWeapon == WeaponType.Mk_82)
                 UpdateBombMode();
-            else if (Gun != null && Aircraft.SelectedWeapon == Gun.Weapon)
+            else if (Aircraft.SelectedWeapon == Gun.Weapon)
                 UpdateGunMode();
+            else if (Aircraft.SelectedWeapon == WeaponType.AIM_9L)
+                modeText.text = Aircraft.Ammo > 0 ? $"{Aircraft.Ammo} SRM" : "AAM";
+        }
+
+        private void UpdateRadarTrack()
+        {
+            AircraftRadar radar = Aircraft.Radar;
+            if (radar.Mode != RadarMode.Stt ||
+                !radar.AcquiredReturn.HasValue ||
+                !TryProjectToHud(radar.AcquiredReturn.Value.Position, out Vector2 position))
+                return;
+
+            targetBox.anchoredPosition = position;
+            targetBox.gameObject.SetActive(true);
         }
 
         private void UpdateGunMode()

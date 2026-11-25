@@ -24,7 +24,7 @@ namespace WarThunderClone
 
         internal void Settle(Collision collision)
         {
-            if (collision.gameObject.layer != LayerMask.NameToLayer("World"))
+            if (collision.gameObject.layer != LayerMask.NameToLayer("World") || _body.isKinematic)
                 return;
 
             _body.linearVelocity = Vector3.zero;
