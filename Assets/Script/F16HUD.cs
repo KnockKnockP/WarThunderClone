@@ -17,7 +17,9 @@ namespace WarThunderClone
                                                ccipLine = null,
                                                ccipLineEnd = null,
                                                bombPipper = null,
-                                               bombCcipLineEnd = null;
+                                               bombCcipLineEnd = null,
+                                               cagedSeeker = null,
+                                               uncagedSeeker = null;
 
         [Header("Radar"), SerializeField] private RectTransform targetBox = null;
 
@@ -38,6 +40,8 @@ namespace WarThunderClone
             bombPipper.gameObject.SetActive(false);
             ccipLine.gameObject.SetActive(false);
             targetBox.gameObject.SetActive(false);
+            cagedSeeker.gameObject.SetActive(false);
+            uncagedSeeker.gameObject.SetActive(false);
             
             UpdateBoresight();
             UpdateWeaponMode();
@@ -60,7 +64,7 @@ namespace WarThunderClone
             else if (Aircraft.SelectedWeapon == Gun.Weapon)
                 UpdateGunMode();
             else if (Aircraft.SelectedWeapon == WeaponType.AIM_9L)
-                modeText.text = Aircraft.Ammo > 0 ? $"{Aircraft.Ammo} SRM" : "AAM";
+                UpdateSidewinderMode();
         }
 
         private void UpdateRadarTrack()
@@ -73,6 +77,23 @@ namespace WarThunderClone
 
             targetBox.anchoredPosition = position;
             targetBox.gameObject.SetActive(true);
+        }
+
+        private void UpdateSidewinderMode()
+        {
+            modeText.text = Aircraft.Ammo > 0 ? $"{Aircraft.Ammo} SRM" : "AAM";
+            if (Aircraft.GetNextWeapon() is not IrMissile missile)
+                return;
+
+            IrSeeker seeker = missile.Seeker;
+            bool hasIrSource = seeker != null && seeker.HasIrSource;
+            Vector3 direction = hasIrSource ? seeker.IrSourceDirection : Aircraft.transform.forward;
+            if (!TryProjectToHud(HudCamera.transform.position + direction, out Vector2 position))
+                return;
+
+            RectTransform symbol = hasIrSource ? uncagedSeeker : cagedSeeker;
+            symbol.anchoredPosition = position;
+            symbol.gameObject.SetActive(true);
         }
 
         private void UpdateGunMode()
