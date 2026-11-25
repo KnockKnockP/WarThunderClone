@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class AircraftRadar : MonoBehaviour
+    internal sealed class AircraftRadar : MonoBehaviour, IMissileDataLinkSource
     {
         private const float ScanBarSpacingFraction = 0.6f;
 
@@ -94,20 +94,32 @@ namespace WarThunderClone
 
         [Header("Datalink"), SerializeField] private LayerMask dataLinkBlockingMask = 0;
         //s
-        internal float DataLinkInterval
-        {
-            get
-            {
-                const float dataLinkInterval = 0.2f;
-                return dataLinkInterval;
-            }
-        }
+        internal static float DataLinkInterval => 0.2f;
         private readonly List<RadarMissileLink> _missileLinks = new();
         private readonly List<SemiActiveRadarMissile> _semiActiveMissiles = new();
         private readonly HashSet<RadarReflectionSource> _illuminationTargets = new();
         private int _missileNumber;
         internal int DataLinkGeneration { get; private set; }
         internal IReadOnlyList<RadarMissileLink> MissileLinks => _missileLinks;
+
+        bool IRadarFireControl.IsActive => this != null && isActiveAndEnabled;
+        RadarTransmitter IRadarFireControl.Transmitter => Transmitter;
+        float IMissileDataLinkSource.ReturnLifetime => ReturnLifetime;
+        RadarReturn? IRadarFireControl.TrackedReturn => this != null &&
+                                                        isActiveAndEnabled &&
+                                                        Mode == RadarMode.Stt ? AcquiredReturn : null;
+        int IMissileDataLinkSource.DataLinkGeneration => DataLinkGeneration;
+        float IMissileDataLinkSource.DataLinkInterval => DataLinkInterval;
+
+        void IMissileDataLinkSource.RegisterMissileLink(MissileDataLink dataLink) => RegisterMissileLink(dataLink);
+
+        void IRadarFireControl.AddSemiActiveMissile(SemiActiveRadarMissile missile) => AddSemiActiveMissile(missile);
+
+        void IMissileDataLinkSource.UnregisterMissileLink(MissileDataLink dataLink) => UnregisterMissileLink(dataLink);
+
+        bool IMissileDataLinkSource.CanSendDataLink(RadarMissile missile) => CanSendDataLink(missile);
+
+        bool IRadarFireControl.TryGetLaunchReturn(out RadarReturn radarReturn) => TryGetLaunchReturn(out radarReturn);
 
         private void Awake() => SetScanCenter(ScanCenter);
 

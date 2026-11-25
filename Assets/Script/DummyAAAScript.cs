@@ -15,8 +15,9 @@ namespace WarThunderClone
         private float _nextFireTime;
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
-        public float MaxHealth => maxHealth;
         private float _currentHealth;
+
+        public float MaxHealth => maxHealth;
         public float CurrentHealth
         {
             get => _currentHealth;

@@ -8,7 +8,7 @@ namespace WarThunderClone
         private const float TargetMemoryTime = 20f;
 
         [SerializeField] private bool requiresStt = false;
-        private AircraftRadar _radar;
+        private IMissileDataLinkSource _radar;
         private bool _isOpen;
         private int _generation;
         private float _nextUpdateTime;
@@ -29,7 +29,7 @@ namespace WarThunderClone
         internal void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement) => TargetReturn = TargetReturn?.WithReplacedSource(previous, replacement);
 
         internal void Initialize(RadarMissile missile,
-                                 AircraftRadar radar,
+                                 IMissileDataLinkSource radar,
                                  RadarReturn launchReturn)
         {
             Close();
@@ -43,7 +43,7 @@ namespace WarThunderClone
 
         internal void Open()
         {
-            bool hasLinkEndpoints = _radar != null && Missile != null;
+            bool hasLinkEndpoints = _radar is { IsActive: true } && Missile != null;
             if (!isActiveAndEnabled || !hasLinkEndpoints)
                 return;
 
@@ -65,10 +65,10 @@ namespace WarThunderClone
             _isOpen = false;
         }
 
-        internal bool IsOpen(AircraftRadar radar)
+        internal bool IsOpen(IMissileDataLinkSource radar)
         {
             bool isRegistered = isActiveAndEnabled && _isOpen;
-            if (!isRegistered || radar == null)
+            if (!isRegistered || radar is not { IsActive: true })
                 return false;
 
             bool matchesRadarSession = _radar == radar && _generation == radar.DataLinkGeneration;
@@ -78,14 +78,14 @@ namespace WarThunderClone
             return Missile.isActiveAndEnabled && Missile.Launched;
         }
 
-        internal void Receive(AircraftRadar radar, RadarReturn radarReturn)
+        internal void Receive(IMissileDataLinkSource radar, RadarReturn radarReturn)
         {
             if (!IsOpen(radar) || Time.time < _nextUpdateTime)
                 return;
 
             if (requiresStt)
             {
-                bool hasRequiredTrack = radar.Mode == RadarMode.Stt && radar.AcquiredReturn?.Source == Source;
+                bool hasRequiredTrack = radar.TrackedReturn?.Source == Source;
                 if (!hasRequiredTrack)
                     return;
             }

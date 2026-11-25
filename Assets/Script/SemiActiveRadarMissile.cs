@@ -5,7 +5,7 @@ namespace WarThunderClone
     internal class SemiActiveRadarMissile : RadarMissile
     {
         private RadarReturn? _launchReturn;
-        private AircraftRadar _launchRadar;
+        private IRadarFireControl _launchRadar;
         private float _acquisitionDeadline;
         private bool HasMidcourseMemory => DataLink != null &&
                                            DataLink.HasTargetMemory &&
@@ -21,10 +21,10 @@ namespace WarThunderClone
                 bool hasIllumination = Launched &&
                                        base.CanReceive &&
                                        Transmitter.IsIlluminating;
-                if (!hasIllumination || _launchRadar == null)
+                if (!hasIllumination || _launchRadar is not { IsActive: true })
                     return false;
                 
-                return _launchRadar.Mode == RadarMode.Stt && _launchRadar.AcquiredReturn.HasValue;
+                return _launchRadar.TrackedReturn.HasValue;
             }
         }
         internal override RadarReflectionSource IlluminationTarget => NeedsIllumination ? (LastSeekerReturn ?? _launchReturn)?.Source : null;
@@ -41,7 +41,7 @@ namespace WarThunderClone
         {
             const float acquisitionTime = 3f;
             _acquisitionDeadline = Time.time + acquisitionTime;
-            if (_launchRadar == null)
+            if (_launchRadar is not { IsActive: true })
                 return;
 
             _launchRadar.AddSemiActiveMissile(this);
@@ -128,17 +128,24 @@ namespace WarThunderClone
             _launchReturn = _launchReturn?.WithReplacedSource(previous, replacement);
         }
 
-        internal override bool TryPrepareLaunch(AircraftRadar radar)
+        internal override bool TryPrepareLaunch(IRadarFireControl radar)
         {
-            bool radarReady = radar.isActiveAndEnabled && radar.Mode == RadarMode.Stt;
+            bool radarReady = radar is { IsActive: true };
             if (!radarReady)
                 return false;
 
-            bool hasIlluminatedTrack = radar.AcquiredReturn.HasValue && radar.Transmitter.IsIlluminating;
+            RadarReturn? trackedReturn = radar.TrackedReturn;
+            bool hasIlluminatedTrack = trackedReturn.HasValue &&
+                                       radar.Transmitter != null &&
+                                       radar.Transmitter.IsIlluminating;
             if (!hasIlluminatedTrack)
                 return false;
 
-            RadarReturn launchReturn = radar.AcquiredReturn.Value;
+            IMissileDataLinkSource dataLinkSource = radar as IMissileDataLinkSource;
+            if (DataLink != null && dataLinkSource == null)
+                return false;
+
+            RadarReturn launchReturn = trackedReturn.Value;
             if (!TrySetLaunchCue(radar.Transmitter, launchReturn))
                 return false;
 
@@ -147,7 +154,7 @@ namespace WarThunderClone
             GuidanceLost = false;
             if (DataLink != null)
                 DataLink.Initialize(this,
-                                    radar,
+                                    dataLinkSource,
                                     launchReturn);
             return true;
         }

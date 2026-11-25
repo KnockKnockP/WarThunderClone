@@ -47,7 +47,7 @@ namespace WarThunderClone
         //s
         internal virtual float TimeToPitbull => float.PositiveInfinity;
 
-        internal abstract bool TryPrepareLaunch(AircraftRadar radar);
+        internal abstract bool TryPrepareLaunch(IRadarFireControl radar);
 
         internal virtual void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)
         {

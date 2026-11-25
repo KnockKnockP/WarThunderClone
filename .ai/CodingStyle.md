@@ -27,8 +27,11 @@ Order each class or struct as follows:
 2. Static fields and properties.
 3. Instance fields and properties.
 4. Static methods.
-5. Unity event methods, in lifecycle order.
-6. Instance methods.
+5. Interface implementation members, including properties and methods.
+6. Unity event methods, in lifecycle order.
+7. Instance methods.
+
+Group interface implementation members immediately after static methods.
 
 Keep Unity events together: Reset/OnValidate, Awake, OnEnable, Start,
 FixedUpdate, physics callbacks, Update, LateUpdate, rendering/editor callbacks,

@@ -30,27 +30,8 @@ namespace WarThunderClone
         internal IrSource[] EngineSources => engineSources;
 
         [Header("Health"), Min(1f), SerializeField] private float maxHealth = 100f;
-        public float MaxHealth => maxHealth;
         private float _currentHealth;
         internal bool IsDestroyed { get; private set; }
-        public float CurrentHealth
-        {
-            get => _currentHealth;
-            set
-            {
-                if (IsDestroyed)
-                    return;
-
-                _currentHealth = Mathf.Clamp(value,
-                                             0f,
-                                             MaxHealth);
-                if (_currentHealth > 0f)
-                    return;
-
-                IsDestroyed = true;
-                FireWeaponStop();
-            }
-        }
 
         [Header("Weapons"), SerializeField] private List<WeaponScript> weapons = new();
         private readonly List<WeaponType> _weaponTypes = new();
@@ -96,6 +77,26 @@ namespace WarThunderClone
         internal float AoA { get; private set; }
         //m/s^2
         internal float SpeedChangeRate { get; private set; }
+
+        public float MaxHealth => maxHealth;
+        public float CurrentHealth
+        {
+            get => _currentHealth;
+            set
+            {
+                if (IsDestroyed)
+                    return;
+
+                _currentHealth = Mathf.Clamp(value,
+                                             0f,
+                                             MaxHealth);
+                if (_currentHealth > 0f)
+                    return;
+
+                IsDestroyed = true;
+                FireWeaponStop();
+            }
+        }
 
         private void Awake()
         {

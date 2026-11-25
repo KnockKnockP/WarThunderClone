@@ -141,9 +141,14 @@ namespace WarThunderClone
             activeTransmitter.State = HasRadarSource ? RadarEmissionState.Track : RadarEmissionState.Search;
         }
 
-        internal override bool TryPrepareLaunch(AircraftRadar radar)
+        internal override bool TryPrepareLaunch(IRadarFireControl radar)
         {
-            bool seekerReady = activeTransmitter.isActiveAndEnabled && radar.Transmitter.IsEmitting;
+            IMissileDataLinkSource dataLinkSource = radar as IMissileDataLinkSource;
+            bool seekerReady = radar is { IsActive: true } &&
+                               dataLinkSource != null &&
+                               activeTransmitter.isActiveAndEnabled &&
+                               radar.Transmitter != null &&
+                               radar.Transmitter.IsEmitting;
             if (!seekerReady || !radar.TryGetLaunchReturn(out RadarReturn launchReturn))
                 return false;
 
@@ -152,7 +157,7 @@ namespace WarThunderClone
                 return false;
 
             DataLink.Initialize(this,
-                                radar,
+                                dataLinkSource,
                                 launchReturn);
             SeekerActive = Terminal = false;
             _guidanceLost = false;
