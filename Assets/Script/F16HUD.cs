@@ -22,6 +22,7 @@ namespace WarThunderClone
                                                uncagedSeeker = null;
 
         [Header("Radar"), SerializeField] private RectTransform targetBox = null;
+        [SerializeField] private TMP_Text rangeText = null;
 
         private void LateUpdate()
         {
@@ -40,6 +41,7 @@ namespace WarThunderClone
             bombPipper.gameObject.SetActive(false);
             ccipLine.gameObject.SetActive(false);
             targetBox.gameObject.SetActive(false);
+            rangeText.gameObject.SetActive(false);
             cagedSeeker.gameObject.SetActive(false);
             uncagedSeeker.gameObject.SetActive(false);
             
@@ -70,9 +72,14 @@ namespace WarThunderClone
         private void UpdateRadarTrack()
         {
             AircraftRadar radar = Aircraft.Radar;
-            if (radar.Mode != RadarMode.Stt ||
-                !radar.AcquiredReturn.HasValue ||
-                !TryProjectToHud(radar.AcquiredReturn.Value.Position, out Vector2 position))
+            if (radar.Mode != RadarMode.Stt || !radar.AcquiredReturn.HasValue)
+                return;
+
+            RadarReturn radarReturn = radar.AcquiredReturn.Value;
+            rangeText.text = $"F{UnitConvertor.MetresToNauticalMiles(radarReturn.Range):000.0}";
+            rangeText.gameObject.SetActive(true);
+
+            if (!TryProjectToHud(radarReturn.Position, out Vector2 position))
                 return;
 
             targetBox.anchoredPosition = position;

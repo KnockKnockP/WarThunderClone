@@ -1,9 +1,8 @@
-F-16C AIM-9L HUD
 F-16C HMD
 AIM-9M
 F-16 AIM-9M
 AGM-88
-F-16C AGM-88 HAS HUD
+F-16C AGM-88 SP HUD
 
 Radar Angular Normalization
 Radar Elevation Scan
