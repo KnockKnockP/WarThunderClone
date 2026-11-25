@@ -393,8 +393,12 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
-  useFovGatingIrccm: 0
+  useFovGatingIrccm: 1
   postLaunchFov: 0.75
+  useRiseTimeIrccm: 1
+  signalResponseTime: 0.1
+  relativeRiseThreshold: 1
+  riseRejectionTime: 0.25
 --- !u!1 &7487978963144163646
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,6 +467,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6026743149160055020}
     m_Modifications:
+    - target: {fileID: 3894140160144182021, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3894140160144182021, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+      propertyPath: EmissionModule.rateOverDistance.scalar
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8440770763434874902, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
       propertyPath: m_Name
       value: MissileExhaustEffects
@@ -506,14 +518,6 @@ PrefabInstance:
     - target: {fileID: 8632451883595237297, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3894140160144182021, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
-      propertyPath: EmissionModule.rateOverTime.scalar
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3894140160144182021, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
-      propertyPath: EmissionModule.rateOverDistance.scalar
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

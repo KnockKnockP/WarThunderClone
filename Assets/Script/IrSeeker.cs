@@ -1,9 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 
 namespace WarThunderClone
 {
     internal sealed class IrSeeker : MonoBehaviour
     {
+        private const float RiseRejectionTime = 0.25f, SignalResponseTime = 0.1f;
+        
         [Header("Dependencies"),  SerializeField] private Transform _transform = null;
         [SerializeField] private Missile missile = null;
 
@@ -31,6 +35,9 @@ namespace WarThunderClone
             }
         }
 
+        [SerializeField] private bool useRiseTimeIrccm = false;
+        private readonly Dictionary<IrSource, IrSignalHistory> _signalHistory = new();
+
         private Vector3 _trackedDirection;
 
         private Vector3 GimbalDirectionOffset { get; set; }
@@ -52,6 +59,8 @@ namespace WarThunderClone
                                               target,
                                               Mathf.Min(1f, maximumAngle / angle)) : current;
         }
+
+        private void OnDisable() => _signalHistory.Clear();
 
         internal bool IsTracking(Transform target)
         {
@@ -126,9 +135,25 @@ namespace WarThunderClone
         {
             float halfFov = ActiveFov * 0.5f * Mathf.Deg2Rad,
                   candidateIntensity = 0f,
-                  candidateError = float.PositiveInfinity;
-            IrSource candidate = null;
-            Vector3 origin = _transform.position, direction = Vector3.zero;
+                  candidateError = float.PositiveInfinity,
+                  acceptedIntensity = 0f,
+                  acceptedError = float.PositiveInfinity;
+            IrSource candidate = null, acceptedCandidate = null;
+            
+            Vector3 origin = _transform.position,
+                    direction = Vector3.zero,
+                    acceptedDirection = Vector3.zero;
+            
+            IrSignalHistory trackedHistory = default;
+            bool hasTrackedHistory = HasIrSource && _signalHistory.TryGetValue(TrackedSource, out trackedHistory);
+            float trackedSignal = hasTrackedHistory ? trackedHistory.SmoothedSignal : minimumIntensity;
+            bool rejectRapidRises = useRiseTimeIrccm &&
+                                    missile.Launched &&
+                                    hasTrackedHistory, trackedSourceVisible = false;
+
+            if (!useRiseTimeIrccm)
+                _signalHistory.Clear();
+
             foreach (IrSource irSource in IrSource.ActiveSources)
             {
                 Vector3 toSource = irSource.transform.position - origin;
@@ -154,6 +179,12 @@ namespace WarThunderClone
                                     blockingMask,
                                     QueryTriggerInteraction.Ignore))
                     continue;
+
+                trackedSourceVisible |= irSource == TrackedSource;
+                bool rejected = useRiseTimeIrccm && IsSignalRejected(irSource,
+                                                                     signal,
+                                                                     trackedSignal,
+                                                                     rejectRapidRises);
                 
                 bool hasStrongerSignal = candidate == null || signal > candidateIntensity, hasBetterTiedPrediction = signal == candidateIntensity && predictionError < candidateError;
                 if (hasStrongerSignal || hasBetterTiedPrediction)
@@ -163,10 +194,75 @@ namespace WarThunderClone
                     candidateError = predictionError;
                     direction = toSource;
                 }
+
+                bool hasStrongerAcceptedSignal = acceptedCandidate == null || signal > acceptedIntensity, hasBetterAcceptedPrediction = signal == acceptedIntensity && predictionError < acceptedError;
+                if (!rejected && (hasStrongerAcceptedSignal || hasBetterAcceptedPrediction))
+                {
+                    acceptedCandidate = irSource;
+                    acceptedIntensity = signal;
+                    acceptedError = predictionError;
+                    acceptedDirection = toSource;
+                }
             }
+
+            if (rejectRapidRises && trackedSourceVisible)
+            {
+                candidate = acceptedCandidate;
+                direction = acceptedDirection;
+            }
+
+            if (useRiseTimeIrccm)
+                RemoveExpiredSignalHistory();
 
             TrackedSource = candidate;
             IrSourceDirection = HasIrSource ? direction.normalized : Vector3.zero;
+        }
+
+        private bool IsSignalRejected(IrSource source,
+                                      float signal,
+                                      float trackedSignal,
+                                      bool rejectRapidRises)
+        {
+            const float relativeRiseThreshold = 1f;
+            
+            double now = Time.timeAsDouble;
+            bool hasHistory = _signalHistory.TryGetValue(source, out IrSignalHistory history);
+            float baseline = hasHistory ? history.SmoothedSignal : trackedSignal;
+            bool rapidRise = rejectRapidRises &&
+                             source != TrackedSource &&
+                             signal > trackedSignal &&
+                             signal > Mathf.Max(baseline, Mathf.Epsilon) * (1f + relativeRiseThreshold);
+            
+            if (rapidRise &&
+                !history.WasRising &&
+                now >= history.RejectedUntil)
+                history.RejectedUntil = now + RiseRejectionTime;
+
+            float elapsed = hasHistory ? Mathf.Max(0f, (float)(now - history.LastObservedTime)) : 0f, retention = Mathf.Exp(-elapsed / SignalResponseTime);
+            history.SmoothedSignal = hasHistory ? Mathf.Lerp(signal,
+                                                             baseline,
+                                                             retention) : signal;
+            history.LastObservedTime = now;
+            history.WasRising = rapidRise;
+            _signalHistory[source] = history;
+            return source != TrackedSource && now < history.RejectedUntil;
+        }
+
+        private void RemoveExpiredSignalHistory()
+        {
+            double now = Time.timeAsDouble;
+            float retentionTime = Mathf.Max(SignalResponseTime, RiseRejectionTime);
+            using (ListPool<IrSource>.Get(out List<IrSource> expiredSources))
+            {
+                foreach (KeyValuePair<IrSource, IrSignalHistory> entry in _signalHistory)
+                    if (entry.Key == null ||
+                        !entry.Key.isActiveAndEnabled ||
+                        (now - entry.Value.LastObservedTime > retentionTime && now >= entry.Value.RejectedUntil))
+                        expiredSources.Add(entry.Key);
+
+                foreach (IrSource source in expiredSources)
+                    _signalHistory.Remove(source);
+            }
         }
 
         private void TryNarrowFov(bool hadIrSource)

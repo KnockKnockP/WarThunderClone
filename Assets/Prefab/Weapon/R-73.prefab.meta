@@ -2,21 +2,6 @@ fileFormatVersion: 2
 guid: 1cdfd53ff82ad8f478389aac6bedb225
 PrefabImporter:
   externalObjects: {}
-  userData: >-
-    MWIR sensitivity calibration, 2026-11-26. Threshold 0.00000035 W/m^2
-    uses the user's tested AIM-9L baseline. WT AIM-9L and R-73 both use
-    rangeBand0 11000 m. For the same target and path, signal = intensity /
-    range^2 * transmission. Threshold scaling is 3.5e-7 * (11000 / 11000)^2
-    = 3.5e-7 W/m^2; equal paths cancel atmospheric transmission as well.
-    https://github.com/gszabi99/War-Thunder-Datamine/blob/master/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9l_sidewinder.blkx
-    https://github.com/gszabi99/War-Thunder-Datamine/blob/master/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_73.blkx
-    DCS P_73 and AIM_9 both use SeekerSensivityDistance 20000 m, supporting
-    comparable base sensitivity.
-    https://github.com/Quaggles/dcs-lua-datamine/blob/master/_G/rockets/P_73.lua
-    https://github.com/Quaggles/dcs-lua-datamine/blob/master/_G/rockets/AIM_9.lua
-    This single-threshold game approximation prioritizes rear-aspect parity.
-    WT all-aspect references differ (R-73 3400 m, AIM-9L 3000 m), so their
-    full aspect response needs richer seeker modelling. In this project,
-    target aspect, throttle and atmospheric density set actual lock ranges.
+  userData:
   assetBundleName: 
   assetBundleVariant: ""
