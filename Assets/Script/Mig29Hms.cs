@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace WarThunderClone
 {
     internal sealed class Mig29Hms : AircraftHmd
     {
-        [Header("HMS"), SerializeField] private Sprite prelockSprite = null;
+        [Header("HMS"), SerializeField] private Image reticle = null;
+        [SerializeField] private Sprite prelockSprite = null;
         [SerializeField] private Sprite postlockSprite = null;
         [Min(0f), SerializeField] private float postlockScale = 1.26f;
         private IrSeeker _slavedSeeker;
@@ -27,8 +29,8 @@ namespace WarThunderClone
 
             seeker.SlavedDirection = ViewDirection;
             bool locked = seeker.HasIrSource;
-            Reticle.sprite = locked ? postlockSprite : prelockSprite;
-            Reticle.rectTransform.localScale = Vector3.one * (locked ? postlockScale : 1f);
+            reticle.sprite = locked ? postlockSprite : prelockSprite;
+            reticle.rectTransform.localScale = Vector3.one * (locked ? postlockScale : 1f);
         }
     }
 }

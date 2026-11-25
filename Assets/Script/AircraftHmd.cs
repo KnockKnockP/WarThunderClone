@@ -1,13 +1,12 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace WarThunderClone
 {
     internal abstract class AircraftHmd : MonoBehaviour
     {
-        [Header("Display"), SerializeField] private Image reticle = null;
+        [Header("Display"), SerializeField] private RectTransform display = null;
         private AircraftCamera _camera;
-        protected Image Reticle => reticle;
+        protected RectTransform Display => display;
         protected Camera ViewCamera => _camera.Camera;
         protected Vector3 ViewDirection => _camera.transform.forward;
         protected AircraftScript Aircraft { get; private set; }
@@ -17,13 +16,13 @@ namespace WarThunderClone
         {
             bool active = !_camera.IsCentered && CanActivate;
             
-            reticle.gameObject.SetActive(active);
+            display.gameObject.SetActive(active);
             UpdateDisplay(active);
         }
 
         private void OnDisable()
         {
-            reticle.gameObject.SetActive(false);
+            display.gameObject.SetActive(false);
             UpdateDisplay(false);
         }
 

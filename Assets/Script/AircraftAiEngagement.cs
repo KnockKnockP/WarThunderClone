@@ -297,8 +297,7 @@ namespace WarThunderClone
                     continue;
 
                 Vector3 sourcePosition = source.Position;
-
-                //m
+                
                 const float proximityRange = 9260f;
                 if ((sourcePosition - position).sqrMagnitude > proximityRange * proximityRange)
                     continue;

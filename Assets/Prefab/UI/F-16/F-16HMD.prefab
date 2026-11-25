@@ -871,7 +871,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cedd265206805a94597dddd9057d4cda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F16Hmd
-  reticle: {fileID: 1357050074884525796}
   display: {fileID: 3565178620813994580}
   speedText: {fileID: 635342474664107781}
   altitudeText: {fileID: 5781195291926112939}

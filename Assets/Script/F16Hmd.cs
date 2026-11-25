@@ -6,11 +6,10 @@ namespace WarThunderClone
 {
     internal sealed class F16Hmd : AircraftHmd
     {
-        [Header("F-16"), SerializeField] private RectTransform display = null;
         private Canvas _canvas;
-        [SerializeField] private TMP_Text speedText = null,
-                                          altitudeText = null,
-                                          currentGText = null;
+        [Header("F-16"), SerializeField] private TMP_Text speedText = null,
+                                                          altitudeText = null,
+                                                          currentGText = null;
 
         [Header("Weapons"), SerializeField] private TMP_Text missileText = null;
         [SerializeField] private TMP_Text rangeText = null;
@@ -22,7 +21,6 @@ namespace WarThunderClone
 
         protected override void UpdateDisplay(bool active)
         {
-            display.gameObject.SetActive(active);
             UpdateSeeker(active);
             if (!active)
                 return;
@@ -62,10 +60,10 @@ namespace WarThunderClone
                 return;
 
             Camera canvasCamera = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(display,
-                                                                          screenPoint,
-                                                                          canvasCamera,
-                                                                          out Vector2 position))
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(Display,
+                                                                         screenPoint,
+                                                                         canvasCamera,
+                                                                         out Vector2 position))
                 return;
 
             seekerDiamond.anchoredPosition = position;

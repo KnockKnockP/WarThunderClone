@@ -173,6 +173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6fc7eae8d0483dbfb7d0950a3f7b0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29Hmd
+  display: {fileID: 501350896624192324}
   reticle: {fileID: 5993937172825378515}
   prelockSprite: {fileID: 21300000, guid: abcb45bd579b1ca4c92abbbc55b81302, type: 3}
   postlockSprite: {fileID: 21300000, guid: a150da76b411b5c408644c72fe0238ec, type: 3}
