@@ -396,9 +396,6 @@ MonoBehaviour:
   useFovGatingIrccm: 1
   postLaunchFov: 0.75
   useRiseTimeIrccm: 1
-  signalResponseTime: 0.1
-  relativeRiseThreshold: 1
-  riseRejectionTime: 0.25
 --- !u!1 &7487978963144163646
 GameObject:
   m_ObjectHideFlags: 0
