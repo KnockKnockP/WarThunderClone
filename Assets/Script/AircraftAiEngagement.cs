@@ -137,7 +137,7 @@ namespace WarThunderClone
             controller.SetPursuitDestination(destination);
             
             const float establishedBearingTolerance = 5f;
-            bool shouldDispenseChaff = !_notching || Mathf.Abs(turn) <= establishedBearingTolerance;
+            bool shouldDispenseChaff = _notching && Mathf.Abs(turn) <= establishedBearingTolerance;
             if (shouldDispenseChaff && Time.fixedTime >= _nextChaffTime)
             {
                 aircraft.DispenseChaff();

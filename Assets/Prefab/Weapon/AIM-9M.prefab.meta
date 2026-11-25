@@ -1,0 +1,30 @@
+fileFormatVersion: 2
+guid: 4d4d95722519467e997688f03c2edfa3
+PrefabImporter:
+  externalObjects: {}
+  userData: >-
+    AIM-9M simulation tuning, 2026-11-26. WT rocket fields supply launch mass
+    84.46 kg, burnout mass 57.06 kg, thrust 10800 N, burn 5.3 s and immediate
+    ignition. Fuel mass 27.4 kg is their mass difference. No sustain stage.
+    WT opticalSeeker supplies full FOV 3.6 deg, angleMax 45 deg per side
+    (foR 90 deg here) and tracking rate 22 deg/s. The common gimbal limit
+    applies before and after launch in this implementation. WT autopilot
+    supplies guidance delay 0.4 s and PN multiplier 4. WT proximityFuse
+    supplies arming delay 1.8 s and collider clearance radius 5 m.
+    https://github.com/gszabi99/War-Thunder-Datamine/blob/master/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9m_sidewinder.blkx
+    DCS AIM_9 (display_name AIM-9M) supplies nozzle_exit_area 0.0068 m^2.
+    This hybrid uses WT thrust at the project's 101325 Pa reference pressure.
+    https://github.com/Quaggles/dcs-lua-datamine/blob/master/_G/rockets/AIM_9.lua
+    MWIR threshold 0.00000035 W/m^2 uses the user's tested AIM-9L baseline.
+    WT AIM-9L and AIM-9M both use rangeBand0 11000 m and rangeBand1 3000 m.
+    For the same target and path, signal = intensity / range^2 * transmission.
+    Threshold scaling is 3.5e-7 * (11000 / 11000)^2 = 3.5e-7 W/m^2;
+    equal paths also cancel atmospheric transmission in the comparison.
+    https://github.com/gszabi99/War-Thunder-Datamine/blob/master/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9l_sidewinder.blkx
+    DCS AIM_9 and P_73 both use SeekerSensivityDistance 20000 m, supporting
+    comparable base sensitivity. This is a game calibration anchored to the
+    AIM-9L. Target aspect, throttle and atmospheric density set actual ranges.
+    Damage 50, blast radius 20 m, effect scale 10 and exhaust emission use
+    existing game balance. They have no direct physical warhead conversion.
+  assetBundleName:
+  assetBundleVariant:

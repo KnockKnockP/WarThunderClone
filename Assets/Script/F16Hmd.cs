@@ -28,7 +28,8 @@ namespace WarThunderClone
             speedText.text = Mathf.RoundToInt(UnitConvertor.MetresPerSecondToKnots(Aircraft.Speed)).ToString(CultureInfo.InvariantCulture);
             altitudeText.text = Mathf.RoundToInt(UnitConvertor.MetresToFeet(Aircraft.Altitude)).ToString(CultureInfo.InvariantCulture);
             currentGText.text = Aircraft.GForce.ToString("F1", CultureInfo.InvariantCulture);
-            missileText.text = $"{Aircraft.GetAmmo(WeaponType.AIM_9L)} SRM-V";
+            int sidewinderCount = Aircraft.GetAmmo(WeaponType.AIM_9L) + Aircraft.GetAmmo(WeaponType.AIM_9M);
+            missileText.text = $"{sidewinderCount} SRM-V";
 
             AircraftRadar radar = Aircraft.Radar;
             rangeText.text = radar.Mode == RadarMode.Stt && radar.AcquiredReturn.HasValue
@@ -38,7 +39,8 @@ namespace WarThunderClone
 
         private void UpdateSeeker(bool active)
         {
-            IrMissile missile = active && Aircraft.SelectedWeapon == WeaponType.AIM_9L ? Aircraft.GetNextWeapon() as IrMissile : null;
+            bool sidewinderSelected = Aircraft.SelectedWeapon is WeaponType.AIM_9L or WeaponType.AIM_9M;
+            IrMissile missile = active && sidewinderSelected ? Aircraft.GetNextWeapon() as IrMissile : null;
             IrSeeker seeker = missile != null ? missile.Seeker : null;
             if (_slavedSeeker != seeker)
             {

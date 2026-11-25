@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a014d46ab9ad434b8a9722aab38fee8b, type: 3}
   m_Name: F-16Loadout
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F16AircraftLoadoutDefinition
-  leftWingtip: 2
-  leftOuterPylon: 2
+  leftWingtip: 10
+  leftOuterPylon: 10
   leftMiddlePylon: 2
   leftInnerPylon: 3
   rightInnerPylon: 3
   rightMiddlePylon: 2
-  rightOuterPylon: 2
-  rightWingtip: 2
+  rightOuterPylon: 10
+  rightWingtip: 10

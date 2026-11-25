@@ -62,7 +62,7 @@ namespace WarThunderClone
                 UpdateBombMode();
             else if (Aircraft.SelectedWeapon == Gun.Weapon)
                 UpdateGunMode();
-            else if (Aircraft.SelectedWeapon == WeaponType.AIM_9L)
+            else if (Aircraft.SelectedWeapon is WeaponType.AIM_9L or WeaponType.AIM_9M)
                 UpdateSidewinderMode();
         }
 

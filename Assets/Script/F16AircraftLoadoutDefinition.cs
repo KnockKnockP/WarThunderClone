@@ -8,12 +8,14 @@ namespace WarThunderClone
         private static readonly WeaponType[] PylonSelections =
         {
             WeaponType.None,
-            WeaponType.AIM_9L
+            WeaponType.AIM_9L,
+            WeaponType.AIM_9M
         };
         private static readonly WeaponType[] MiddlePylonSelections =
         {
             WeaponType.None,
             WeaponType.AIM_9L,
+            WeaponType.AIM_9M,
             WeaponType.Mk_82
         };
         private static readonly WeaponType[] InnerPylonSelections =

@@ -50,7 +50,7 @@ MonoBehaviour:
   foR: 150
   gimbalSpeed: 60
   irBand: 1
-  minimumIntensity: 0.0000056395515
+  minimumIntensity: 0.00000035
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

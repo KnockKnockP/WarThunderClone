@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29AircraftLoadoutDefinition
   leftOuterPylon: 5
   leftMiddlePylon: 5
-  leftInnerPylon: 5
-  rightInnerPylon: 5
+  leftInnerPylon: 9
+  rightInnerPylon: 9
   rightMiddlePylon: 5
   rightOuterPylon: 5
