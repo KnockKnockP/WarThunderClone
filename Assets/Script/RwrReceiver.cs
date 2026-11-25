@@ -34,26 +34,19 @@ namespace WarThunderClone
 
         internal virtual float GetReportedBearing(float bearing) => bearing;
 
-        internal void ReceiveEmission(RadarTransmitter transmitter,
-                                      double transmitGain,
-                                      bool supportsMissile = false)
+        internal void ReceiveEmission(RadarTransmitter transmitter, bool supportsMissile = false)
         {
             if (!TryGetDirection(transmitter.Position,
                                  out float bearing,
                                  out float elevation))
                 return;
 
-            double frequencyGHz = transmitter.Frequency / 1_000_000_000d;
-            if (frequencyGHz < frequencyRangeGHz.x || frequencyGHz > frequencyRangeGHz.y)
-                return;
-
             const float antennaGainDb = 0f;
-            double power = RadarMath.GetDirectReceivedPower(transmitter.TransmitPower,
-                                                            transmitGain,
-                                                            UnitConvertor.FromDecibels(antennaGainDb),
-                                                            transmitter.Wavelength,
-                                                            Vector3.Distance(transmitter.Position, transform.position));
-            if (UnitConvertor.ToDecibels(power) + 30d < DetectionThresholdDbm)
+            if (!transmitter.TryGetReceivedPower(transform.position,
+                                                 frequencyRangeGHz,
+                                                 antennaGainDb,
+                                                 DetectionThresholdDbm,
+                                                 out double power))
                 return;
 
             if (!_contacts.TryGetValue(transmitter, out RwrContact contact))

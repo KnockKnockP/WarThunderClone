@@ -1,5 +1,8 @@
+SA-6 Radar
+SA-6 Launcher
+
 AGM-88
-F-16C AGM-88 SP HUD
+F-16C AGM-88 HAS HUD
 
 Radar Angular Normalization
 Radar Elevation Scan
@@ -17,9 +20,6 @@ F-15E STT HUD
 F-15E AIM-7M
 F-15E HMD
 
-SA-6 Radar
-SA-6 Launcher
-
 HVT
 AAA
 
@@ -27,6 +27,3 @@ Bigger Terrain
 Fog
 OOB Reset
 Better Visuals
-
-AGM-88C:
-Pylons: Inner, middle

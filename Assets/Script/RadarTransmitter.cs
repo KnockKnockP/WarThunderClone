@@ -5,6 +5,9 @@ namespace WarThunderClone
 {
     internal sealed class RadarTransmitter : MonoBehaviour
     {
+        private static readonly HashSet<RadarTransmitter> Sources = new();
+        internal static IReadOnlyCollection<RadarTransmitter> ActiveSources => Sources;
+
         [Header("Identification"), SerializeField] private RadarFamily family = RadarFamily.AN_AWG_9;
         internal RadarFamily Family => family;
 
@@ -35,6 +38,10 @@ namespace WarThunderClone
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 
+        private void OnEnable() => Sources.Add(this);
+
+        private void OnDisable() => Sources.Remove(this);
+
         internal void SimulateIllumination(Transform owner, HashSet<RadarReflectionSource> missileTargets = null)
         {
             if (!IsEmitting)
@@ -46,13 +53,33 @@ namespace WarThunderClone
                 if (rwr == null || source.transform.IsChildOf(owner))
                     continue;
 
-                if (TryIlluminate(rwr.transform.position, out double transmitGain))
-                    rwr.ReceiveEmission(this,
-                                        transmitGain,
-                                        IsIlluminating &&
-                                        missileTargets != null &&
-                                        missileTargets.Contains(source));
+                rwr.ReceiveEmission(this,
+                                    IsIlluminating &&
+                                    missileTargets != null &&
+                                    missileTargets.Contains(source));
             }
+        }
+
+        internal bool TryGetReceivedPower(Vector3 receiverPosition,
+                                          Vector2 frequencyRangeGHz,
+                                          float receiveGainDb,
+                                          float minimumReceivedPowerDbm,
+                                          out double receivedPower)
+        {
+            receivedPower = 0d;
+            
+            double frequencyGHz = Frequency / 1_000_000_000d;
+            if (frequencyGHz < frequencyRangeGHz.x ||
+                frequencyGHz > frequencyRangeGHz.y ||
+                !TryIlluminate(receiverPosition, out double transmitGain))
+                return false;
+
+            receivedPower = RadarMath.GetDirectReceivedPower(transmitPower,
+                                                             transmitGain,
+                                                             UnitConvertor.FromDecibels(receiveGainDb),
+                                                             wavelength,
+                                                             Vector3.Distance(Position, receiverPosition));
+            return UnitConvertor.ToDecibels(receivedPower) + 30d >= minimumReceivedPowerDbm;
         }
 
         internal bool TryIlluminate(Vector3 position, out double transmitGain)

@@ -365,6 +365,7 @@ MonoBehaviour:
   blastRadius: 20
   blastDamage: 50
   explosionVisualScale: 10
+  seeker: {fileID: 3433986652127234422}
 --- !u!1 &1844261478968544678
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,6 +465,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6696175628736900971}
+  - component: {fileID: 3433986652127234422}
   m_Layer: 0
   m_Name: Seeker
   m_TagString: Untagged
@@ -486,6 +488,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4375176181501779110}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3433986652127234422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5410397957928297816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d20bd6d9c6f24ce5b37a355d118b28ae, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Agm88Seeker
+  missile: {fileID: 1785201590994045384}
+  threatLibrary: {fileID: 11400000, guid: 94e49a47dd034b389a782d29bead775b, type: 2}
+  fov: {x: 120, y: 120}
+  frequencyRangeGHz: {x: 0.5, y: 20}
+  antennaGainDb: 0
+  minimumReceivedPowerDbm: -45.05
+  contactMemoryTime: 1
 --- !u!1 &7487978963144163646
 GameObject:
   m_ObjectHideFlags: 0
