@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -9,6 +10,7 @@ namespace WarThunderClone
     internal sealed class RadarDisplay : MonoBehaviour
     {
         [Header("Dependencies"), SerializeField] private RectTransform bScope = null;
+        [SerializeField] private HasDisplay hasDisplay = null;
         [SerializeField] private RectTransform scanZone = null,
                                                radarBrickPrefab = null,
                                                elevationIndicator = null;
@@ -20,7 +22,9 @@ namespace WarThunderClone
                                           dataLinkText = null;
         [SerializeField] private Button decreaseRangeButton = null,
                                         increaseRangeButton = null,
-                                        lockButton = null;
+                                        lockButton = null,
+                                        cycleScanButton = null,
+                                        centerScanButton = null;
         private AircraftScript _aircraft;
         private AircraftRadar _radar;
         private readonly List<RadarBrick> _bricks = new();
@@ -30,27 +34,25 @@ namespace WarThunderClone
         private Vector2 _displayScanCenter;
         private int _displayScanIndex = -1;
         private RadarBrick _selectedBrick;
+        private bool ShowingHas => _aircraft != null && _aircraft.SelectedWeapon == WeaponType.AGM_88C;
 
         private void Update()
         {
-            Vector2 input = GameInput.RadarSlew.ReadValue<Vector2>();
-
-            const float slewDegreesPerSecond = 40f;
+            if (ShowingHas)
+                return;
             
+            const float slewDegreesPerSecond = 40f;
+            Vector2 input = GameInput.RadarSlew.ReadValue<Vector2>();
             if (input != Vector2.zero)
                 _radar.MoveScanCenter(Vector2.ClampMagnitude(input, 1f) * (Time.deltaTime * slewDegreesPerSecond));
         }
 
-        private void LateUpdate()
-        {
-            UpdateScanZone();
-            UpdateBricks();
-            UpdateControls();
-        }
+        private void LateUpdate() => UpdateDisplay();
 
         private void OnDisable()
         {
             ClearBricks();
+            hasDisplay.gameObject.SetActive(false);
             _lastReturnTime = double.NegativeInfinity;
             dataLinkText.text = string.Empty;
             dataLinkText.gameObject.SetActive(false);
@@ -63,13 +65,20 @@ namespace WarThunderClone
             _radar = aircraft.Radar;
             _lastReturnTime = double.NegativeInfinity;
             
-            UpdateScanZone();
-            UpdateControls();
+            UpdateDisplay();
         }
 
-        public void CycleScanZone() => _radar.CycleScanZone();
+        public void CycleScanZone()
+        {
+            if (!ShowingHas)
+                _radar.CycleScanZone();
+        }
 
-        public void CenterScan() => _radar.CenterScan();
+        public void CenterScan()
+        {
+            if (!ShowingHas)
+                _radar.CenterScan();
+        }
 
         public void DecreaseDisplayRange() => ChangeDisplayRange(-1);
 
@@ -77,6 +86,9 @@ namespace WarThunderClone
 
         private void ChangeDisplayRange(int direction)
         {
+            if (ShowingHas)
+                return;
+
             _radar.ChangeDisplayRange(direction);
             UpdateBricks();
             UpdateControls();
@@ -84,7 +96,7 @@ namespace WarThunderClone
 
         internal void SelectBrick(RadarBrick brick)
         {
-            if (!_bricks.Contains(brick) || !_radar.TrySelectReturn(brick.Return))
+            if (ShowingHas || !_bricks.Contains(brick) || !_radar.TrySelectReturn(brick.Return))
                 return;
 
             if (_selectedBrick != null)
@@ -106,7 +118,7 @@ namespace WarThunderClone
 
         public void ToggleLock()
         {
-            if (_radar.Mode == RadarMode.Acquiring)
+            if (ShowingHas || _radar.Mode == RadarMode.Acquiring)
                 return;
 
             if (_radar.Mode == RadarMode.Stt)
@@ -117,6 +129,41 @@ namespace WarThunderClone
             else if (_radar.TryGetSelectedReturn(out RadarReturn radarReturn) && !_radar.TryAcquire(radarReturn))
                 ClearSelection();
 
+            UpdateControls();
+        }
+
+        private void UpdateDisplay()
+        {
+            bool showingHas = ShowingHas;
+            hasDisplay.gameObject.SetActive(showingHas);
+            
+            cycleScanButton.gameObject.SetActive(!showingHas);
+            centerScanButton.gameObject.SetActive(!showingHas);
+            lockButton.gameObject.SetActive(!showingHas);
+            
+            decreaseRangeButton.gameObject.SetActive(!showingHas);
+            increaseRangeButton.gameObject.SetActive(!showingHas);
+            displayRangeText.gameObject.SetActive(!showingHas);
+            
+            elevationIndicator.gameObject.SetActive(!showingHas);
+
+            if (showingHas)
+            {
+                Agm88Seeker seeker = (_aircraft.GetNextWeapon() as Agm88Script)?.Seeker;
+                hasDisplay.SetSeeker(seeker);
+                foreach (RadarBrick brick in _bricks.Where(brick => brick != null))
+                    brick.gameObject.SetActive(false);
+
+                scanZone.gameObject.SetActive(false);
+                sttText.gameObject.SetActive(false);
+                dataLinkText.gameObject.SetActive(false);
+                
+                modeText.text = "HAS";
+                return;
+            }
+
+            UpdateScanZone();
+            UpdateBricks();
             UpdateControls();
         }
 

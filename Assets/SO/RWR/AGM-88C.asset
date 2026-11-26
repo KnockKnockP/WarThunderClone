@@ -13,38 +13,11 @@ MonoBehaviour:
   m_Name: AGM-88C
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RwrThreatLibrary
   emitters:
-  - family: 1
-    frequencyRangeHz: {x: 8000000000, y: 12000000000}
-    code: '14'
-    domain: 0
-    detectTracking: 1
-    warnOnActiveSeeker: 0
-    warnOnIllumination: 1
-  - family: 2
-    frequencyRangeHz: {x: 8000000000, y: 12000000000}
-    code: '29'
-    domain: 0
-    detectTracking: 1
-    warnOnActiveSeeker: 0
-    warnOnIllumination: 1
-  - family: 3
-    frequencyRangeHz: {x: 8000000000, y: 12000000000}
-    code: 'M'
-    domain: 0
-    detectTracking: 1
-    warnOnActiveSeeker: 1
-    warnOnIllumination: 0
-  - family: 4
-    frequencyRangeHz: {x: 8000000000, y: 12000000000}
-    code: '16'
-    domain: 0
-    detectTracking: 1
-    warnOnActiveSeeker: 0
-    warnOnIllumination: 1
   - family: 5
-    frequencyRangeHz: {x: 8000000000, y: 10000000000}
-    code: '6'
+    frequencyRangeHz: {x: 8e+9, y: 1e+10}
+    code: 6
     domain: 1
     detectTracking: 1
     warnOnActiveSeeker: 0
     warnOnIllumination: 1
+  classifyContinuousWave: 0

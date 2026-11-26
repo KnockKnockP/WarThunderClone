@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarDisplay
   bScope: {fileID: 2001}
+  hasDisplay: {fileID: 6168386770935186654}
   scanZone: {fileID: 5001}
   radarBrickPrefab: {fileID: 4101}
   elevationIndicator: {fileID: 9501}
@@ -139,6 +140,8 @@ MonoBehaviour:
   decreaseRangeButton: {fileID: 1891229408519416565}
   increaseRangeButton: {fileID: 6113369329129439431}
   lockButton: {fileID: 6204}
+  cycleScanButton: {fileID: 6004}
+  centerScanButton: {fileID: 6104}
 --- !u!1 &2000
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,6 +334,7 @@ RectTransform:
   - {fileID: 9421}
   - {fileID: 5001}
   - {fileID: 4101}
+  - {fileID: 2249989660528140979}
   m_Father: {fileID: 2001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2975,6 +2979,56 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   thickness: 2
+--- !u!1 &8343145227794576328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2249989660528140979}
+  - component: {fileID: 6168386770935186654}
+  m_Layer: 5
+  m_Name: HAS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2249989660528140979
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8343145227794576328}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6168386770935186654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8343145227794576328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bfe6aef8b2b47b3825420cedc976a91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.HasDisplay
+  plot: {fileID: 2249989660528140979}
+  contactPrefab: {fileID: 2441747306982756830, guid: a7ca548a22445cc4c8f775088e039d56, type: 3}
 --- !u!1 &8608909676899282518
 GameObject:
   m_ObjectHideFlags: 0
@@ -2992,7 +3046,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1715856695420680972
 RectTransform:
   m_ObjectHideFlags: 0
