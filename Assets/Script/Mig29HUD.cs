@@ -1,18 +1,18 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace WarThunderClone
 {
     internal sealed class Mig29HUD : AircraftHUD
     {
-        [Header("MiG-29"), SerializeField] private Text speedText = null;
-        [SerializeField] private Text altitudeText = null;
+        [Header("MiG-29"), SerializeField] private TMP_Text speedText = null;
+        [SerializeField] private TMP_Text altitudeText = null;
         [SerializeField] private RectTransform speedLine = null, speedArrow = null, attitudeIndicator = null;
 
         [Header("Gun"), SerializeField] private GameObject ammoBox = null;
-        [SerializeField] private Text ammoText = null;
+        [SerializeField] private TMP_Text ammoText = null;
 
-        [Header("Ordnance"), SerializeField] private Text weaponIndicator = null;
+        [Header("Ordnance"), SerializeField] private TMP_Text weaponIndicator = null;
         [SerializeField] private GameObject puskRazreshon = null;
         [SerializeField] private RectTransform ccipLine = null, steeringCircle = null;
 
@@ -85,10 +85,12 @@ namespace WarThunderClone
             weaponIndicator.gameObject.SetActive(true);
             weaponIndicator.text = Aircraft.SelectedWeapon == WeaponType.R_27ER ? "27ЭР" : "73";
 
-            IrMissile missile = Aircraft.GetNextWeapon() as IrMissile;
-            puskRazreshon.SetActive(missile != null &&
-                                    !missile.Launched &&
-                                    missile.Seeker.HasIrSource);
+            WeaponScript weapon = Aircraft.GetNextWeapon();
+            bool infraredReady = weapon is IrMissile { Launched: false } infraredMissile && infraredMissile.Seeker.HasIrSource,
+                 radarReady = weapon is R27ERScript { Launched: false } &&
+                              Aircraft.Radar.Mode == RadarMode.Stt &&
+                              Aircraft.Radar.TryGetLaunchReturn(out _);
+            puskRazreshon.SetActive(infraredReady || radarReady);
         }
 
         private void UpdateBombMode()
