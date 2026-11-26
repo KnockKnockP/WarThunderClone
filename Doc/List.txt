@@ -1,12 +1,12 @@
-AGM-88
 F-16C AGM-88 HAS HUD
+
+F-16 RWR Symbols
 
 Keyword, LINQ
 
 Radar Angular Normalization
 Radar Elevation Scan
 Radar Azimuth Scan
-Ordanance View
 
 F-16 HMD RWR
 

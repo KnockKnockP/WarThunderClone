@@ -16,6 +16,7 @@ MonoBehaviour:
   - family: 5
     frequencyRangeHz: {x: 8e+9, y: 1e+10}
     code: 6
+    trackingCode: 6T
     domain: 1
     detectTracking: 1
     warnOnActiveSeeker: 0

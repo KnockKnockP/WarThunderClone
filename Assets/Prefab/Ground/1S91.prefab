@@ -457,6 +457,9 @@ MonoBehaviour:
   antennaGainDb: 42.2189
   transmitPower: 600000
   wavelength: 0.0352697
+  modelSideLobes: 1
+  sideLobeAttenuationDb: 30
+  backLobeAttenuationDb: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -533,6 +536,9 @@ MonoBehaviour:
   antennaGainDb: 42.47013
   transmitPower: 270000
   wavelength: 0.0315571
+  modelSideLobes: 1
+  sideLobeAttenuationDb: 30
+  backLobeAttenuationDb: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8

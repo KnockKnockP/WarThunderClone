@@ -17,6 +17,7 @@ namespace WarThunderClone
 
         internal static InputAction Look { get; private set; }
         internal static InputAction Zoom { get; private set; }
+        internal static InputAction OrdnanceView { get; private set; }
         internal static InputAction UIInteraction { get; private set; }
 
         internal static InputAction Aircraft1 { get; private set; }
@@ -41,6 +42,7 @@ namespace WarThunderClone
 
             Look = actions.FindAction("Camera/Look", true);
             Zoom = actions.FindAction("Camera/Zoom", true);
+            OrdnanceView = actions.FindAction("Camera/OrdnanceView", true);
             UIInteraction = actions.FindAction("Game/UIInteraction", true);
 
             Aircraft1 = actions.FindAction("Game/Aircraft1", true);

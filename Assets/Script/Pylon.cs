@@ -130,6 +130,9 @@ namespace WarThunderClone
                 return false;
 
             SynchronizeAttachedBodies();
+            if (!weapon.TryPrepareRelease())
+                return false;
+
             weapon.transform.parent = null;
 
             PylonAttachment attachment = _attachments[index];

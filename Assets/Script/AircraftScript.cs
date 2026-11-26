@@ -455,6 +455,9 @@ namespace WarThunderClone
                 return true;
             }
 
+            if (!weapon.TryPrepareRelease())
+                return false;
+
             if (_firingWeapon != weapon)
                 FireWeaponStop();
 

@@ -24,8 +24,14 @@ namespace WarThunderClone
         private float _launchTime;
         private bool _detonated;
         internal bool Launched { get; private set; }
+        protected bool IsProximityFuzeArmed => Launched && Time.time - _launchTime >= proximityFuzeDelay;
+        protected virtual bool IsImpactFuzeArmed => true;
 
-        private void OnCollisionEnter(Collision _) => Detonate();
+        private void OnCollisionEnter(Collision _)
+        {
+            if (IsImpactFuzeArmed)
+                Detonate();
+        }
 
         private void Detonate()
         {
@@ -53,7 +59,7 @@ namespace WarThunderClone
                 return;
 
             float elapsed = Time.time - _launchTime;
-            if (elapsed >= proximityFuzeDelay)
+            if (IsProximityFuzeArmed)
             {
                 foreach (Collider collider in Physics.OverlapSphere(transform.position,
                                                                     proximityFuzeRadius,

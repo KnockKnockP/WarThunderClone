@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Pool;
 
 namespace WarThunderClone
@@ -69,15 +71,51 @@ namespace WarThunderClone
             UpdateSelection();
         }
 
-        internal void SelectContact(HasContactIcon icon)
+        internal void SelectContact(HasContactIcon icon, PointerEventData eventData)
         {
             if (_seeker == null ||
                 !_icons.TryGetValue(icon.Contact, out HasContactIcon current) ||
-                current != icon ||
-                !_seeker.TrySelectContact(icon.Contact))
+                current != icon)
+                return;
+
+            bool passedThrough = icon.Contact == _seeker.SelectedContact && TrySelectContactBehind(icon, eventData);
+            if (passedThrough)
+                icon.transform.SetAsFirstSibling();
+            else if (!_seeker.TrySelectContact(icon.Contact))
                 return;
 
             UpdateSelection();
+        }
+
+        private bool TrySelectContactBehind(HasContactIcon selected, PointerEventData eventData)
+        {
+            if (EventSystem.current == null)
+                return false;
+
+            using (ListPool<RaycastResult>.Get(out List<RaycastResult> hits))
+            {
+                EventSystem.current.RaycastAll(eventData, hits);
+                bool behindSelected = false;
+                foreach (HasContactIcon icon in hits.Select(hit => hit.gameObject.GetComponentInParent<HasContactIcon>()))
+                {
+                    if (icon == selected)
+                    {
+                        behindSelected = true;
+                        continue;
+                    }
+
+                    if (!behindSelected ||
+                        icon == null ||
+                        !_icons.TryGetValue(icon.Contact, out HasContactIcon current) ||
+                        current != icon ||
+                        !_seeker.TrySelectContact(icon.Contact))
+                        continue;
+
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private bool TryGetPosition(Agm88Contact contact,

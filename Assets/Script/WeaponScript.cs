@@ -11,6 +11,8 @@ namespace WarThunderClone
         
         internal abstract int Ammo { get; }
 
+        internal virtual bool TryPrepareRelease() => true;
+
         internal abstract void FireWeaponStart();
 
         internal virtual void FireWeaponStop() { }

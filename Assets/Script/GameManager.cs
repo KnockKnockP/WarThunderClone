@@ -515,6 +515,8 @@ namespace WarThunderClone
                 return;
 
             _playerProjectiles.Add(projectile);
+            if (projectile.TryGetComponent<WeaponScript>(out _))
+                _aircraftCamera.SetLatestOrdnance(projectile);
         }
 
         public void ToMainMenu() => SceneManager.LoadScene("MainMenu");

@@ -10,7 +10,7 @@ namespace WarThunderClone
         //Hz
         [SerializeField] private Vector2 frequencyRangeHz;
 
-        [SerializeField] private string code;
+        [SerializeField] private string code, trackingCode;
         [SerializeField] private RwrThreatDomain domain;
         [SerializeField] private bool detectTracking,
                                       warnOnActiveSeeker,
@@ -22,11 +22,13 @@ namespace WarThunderClone
                                       RwrThreatDomain domain,
                                       bool detectTracking,
                                       bool warnOnActiveSeeker,
-                                      bool warnOnIllumination)
+                                      bool warnOnIllumination,
+                                      string trackingCode = null)
         {
             this.family = family;
             this.frequencyRangeHz = frequencyRangeHz;
             this.code = code;
+            this.trackingCode = trackingCode;
             this.domain = domain;
             this.detectTracking = detectTracking;
             this.warnOnActiveSeeker = warnOnActiveSeeker;
@@ -43,7 +45,8 @@ namespace WarThunderClone
                  tracking = detectTracking && signature.State is RadarEmissionState.Track or RadarEmissionState.Illuminate;
             RwrThreatState state = launchWarning ? RwrThreatState.Launch :
                                                    tracking ? RwrThreatState.Track : RwrThreatState.Search;
-            return new RwrThreatAssessment(code,
+            string symbol = tracking && !string.IsNullOrEmpty(trackingCode) ? trackingCode : code;
+            return new RwrThreatAssessment(symbol,
                                            domain,
                                            state,
                                            true);

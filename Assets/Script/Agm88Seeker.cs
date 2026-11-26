@@ -27,6 +27,7 @@ namespace WarThunderClone
         internal IReadOnlyCollection<Agm88Contact> Contacts => _contacts.Values;
 
         private double _lastSignalTime;
+        private RadarTransmitter _launchTarget;
         internal Agm88Contact SelectedContact { get; private set; }
         internal bool HasSelectedSignal { get; private set; }
         internal Vector3 SelectedSignalDirection { get; private set; }
@@ -36,6 +37,7 @@ namespace WarThunderClone
         private void OnDisable()
         {
             _contacts.Clear();
+            _launchTarget = null;
             ResetSelection();
         }
 
@@ -63,6 +65,8 @@ namespace WarThunderClone
             if (!missile.Launched)
                 ResetSelection();
         }
+
+        internal void CommitLaunch() => _launchTarget = SelectedContact?.Transmitter;
 
         internal void Simulate()
         {
@@ -107,6 +111,9 @@ namespace WarThunderClone
                                direction.normalized,
                                power,
                                assessment);
+
+                if (missile.Launched && transmitter == _launchTarget)
+                    SelectedContact = contact;
             }
 
             ExpireContacts();

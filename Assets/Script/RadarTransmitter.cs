@@ -19,6 +19,9 @@ namespace WarThunderClone
         [Header("Transmitter"), Min(0f), SerializeField] private float transmitPower = 10000f;
         //m
         [Min(0.0001f), SerializeField] private float wavelength = 0.03f;
+        [Header("Passive"), SerializeField] private bool modelSideLobes = false;
+        //dB
+        [Min(0f), SerializeField] private float sideLobeAttenuationDb = 30f, backLobeAttenuationDb = 50f;
         //Hz
         internal double Frequency
         {
@@ -73,7 +76,9 @@ namespace WarThunderClone
             double frequency = Frequency;
             if (frequency < frequencyRangeHz.x ||
                 frequency > frequencyRangeHz.y ||
-                !TryIlluminate(receiverPosition, out double transmitGain))
+                !TryGetTransmitGain(receiverPosition,
+                                    true,
+                                    out double transmitGain))
                 return false;
 
             receivedPower = RadarMath.GetDirectReceivedPower(transmitPower,
@@ -84,9 +89,15 @@ namespace WarThunderClone
             return receivedPower >= minimumReceivedPower;
         }
 
-        internal bool TryIlluminate(Vector3 position, out double transmitGain)
+        internal bool TryIlluminate(Vector3 position, out double transmitGain) => TryGetTransmitGain(position,
+                                                                                                     false,
+                                                                                                     out transmitGain);
+
+        private bool TryGetTransmitGain(Vector3 position,
+                                        bool includeSideLobes,
+                                        out double transmitGain)
         {
-            transmitGain = GetAntennaGain(position);
+            transmitGain = GetAntennaGain(position, includeSideLobes);
             bool hasIlluminationPower = IsEmitting && transmitGain > 0d;
             if (!hasIlluminationPower)
                 return false;
@@ -98,14 +109,24 @@ namespace WarThunderClone
             return !isOccluded;
         }
 
-        private double GetAntennaGain(Vector3 position)
+        private double GetAntennaGain(Vector3 position, bool includeSideLobes)
         {
             Vector3 toPosition = position - Position;
             if (toPosition.sqrMagnitude == 0f)
                 return 0d;
 
             float angle = Vector3.Angle(transform.forward, toPosition);
-            return angle <= fov * 0.5f ? UnitConvertor.FromDecibels(antennaGainDb) * RadarMath.GetBeamGain(angle, fov) : 0d;
+            double beamGain = RadarMath.GetBeamGain(angle, fov);
+            if (angle > fov * 0.5f)
+            {
+                if (!includeSideLobes || !modelSideLobes)
+                    return 0d;
+
+                float attenuationDb = angle <= 90f ? sideLobeAttenuationDb : backLobeAttenuationDb;
+                beamGain = System.Math.Max(beamGain, UnitConvertor.FromDecibels(-attenuationDb));
+            }
+
+            return UnitConvertor.FromDecibels(antennaGainDb) * beamGain;
         }
     }
 }

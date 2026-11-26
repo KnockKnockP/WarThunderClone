@@ -4,16 +4,19 @@ namespace WarThunderClone
 {
     internal sealed class AircraftCamera : MonoBehaviour
     {
-        private const float MaximumPitch = 89f;
-
         [Header("Dependencies"), SerializeField] private Camera camera = null;
         internal Camera Camera => camera;
-        private Transform _aircraft;
+        private Transform _aircraft, _latestOrdnance;
+        internal bool IsOrdnanceView { get; private set; }
 
         [Header("Camera"), SerializeField]
         private Vector3 viewOffset = new(0f,
                                          5f,
                                          -32f);
+        //m
+        [SerializeField] private Vector3 ordnanceViewOffset = new(0f,
+                                                                  1.5f,
+                                                                  -10f);
         internal bool IsCentered
         {
             get
@@ -25,27 +28,10 @@ namespace WarThunderClone
 
         private float _fieldOfView, _zoomFieldOfView;
 
-        private Vector3 _offset, _referenceOffset;
-        private Quaternion _rotation,
-                           _referenceRotation,
-                           _heading = Quaternion.identity;
-        private float _yaw, _pitch;
-        private Vector3 DefaultOffset => DefaultRotation * viewOffset;
-        private Quaternion DefaultRotation
-        {
-            get
-            {
-                Vector3 forward = Vector3.ProjectOnPlane(_aircraft.forward, Vector3.up);
-                if (forward.sqrMagnitude > 0.0001f)
-                    _heading = Quaternion.LookRotation(forward, Vector3.up);
-
-                Vector3 aim = _aircraft.forward;
-                float pitch = Mathf.Clamp(Mathf.Atan2(aim.y, new Vector2(aim.x, aim.z).magnitude) * Mathf.Rad2Deg,
-                                          -MaximumPitch,
-                                          MaximumPitch);
-                return Quaternion.AngleAxis(-pitch, _heading * Vector3.right) * _heading;
-            }
-        }
+        private Quaternion _heading = Quaternion.identity;
+        private readonly CameraOrbit _aircraftOrbit = new(), _ordnanceOrbit = new();
+        private CameraOrbit ActiveOrbit => IsOrdnanceView ? _ordnanceOrbit : _aircraftOrbit;
+        private bool HasOrdnance => _latestOrdnance != null && _latestOrdnance.gameObject.activeInHierarchy;
 
         private void Awake()
         {
@@ -57,6 +43,20 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
+            if (_aircraft == null)
+                return;
+
+            if (IsOrdnanceView && !HasOrdnance)
+                IsOrdnanceView = false;
+
+            if (GameInput.OrdnanceView.WasPressedThisFrame())
+            {
+                if (IsOrdnanceView)
+                    IsOrdnanceView = false;
+                else if (HasOrdnance)
+                    StartOrdnanceView();
+            }
+
             camera.fieldOfView = GameInput.Zoom.IsPressed() ? _zoomFieldOfView : _fieldOfView;
             UpdateOrbit(GameInput.UIInteraction.IsPressed() ? Vector2.zero : GameInput.Look.ReadValue<Vector2>());
         }
@@ -66,29 +66,50 @@ namespace WarThunderClone
 
             const float zoomSensitivityScale = 0.5f, sensitivity = 3f;
             float mouseSensitivity = sensitivity * (GameInput.Zoom.IsPressed() ? zoomSensitivityScale : 1f);
-            _yaw += mouseDelta.x * mouseSensitivity;
-            _pitch = Mathf.Clamp(_pitch - mouseDelta.y * mouseSensitivity,
-                                 -MaximumPitch,
-                                 MaximumPitch);
-
-            Quaternion yaw = Quaternion.AngleAxis(_yaw, Vector3.up),
-                       pitch = Quaternion.AngleAxis(_pitch, yaw * (_referenceRotation * Vector3.right)),
-                       orbit = pitch * yaw;
-            _offset = orbit * _referenceOffset;
-            _rotation = orbit * _referenceRotation;
+            ActiveOrbit.Rotate(mouseDelta * mouseSensitivity);
 
             SetTransform();
         }
 
-        private void SetTransform() => transform.SetPositionAndRotation(_aircraft.position + _offset, _rotation);
+        private void SetTransform()
+        {
+            Transform target = IsOrdnanceView ? _latestOrdnance : _aircraft;
+            CameraOrbit orbit = ActiveOrbit;
+            transform.SetPositionAndRotation(target.position + orbit.Offset, orbit.Rotation);
+        }
+
+        private Quaternion GetDefaultRotation(Transform target)
+        {
+            Vector3 forward = Vector3.ProjectOnPlane(target.forward, Vector3.up);
+            if (forward.sqrMagnitude > 0.0001f)
+                _heading = Quaternion.LookRotation(forward, Vector3.up);
+
+            Vector3 aim = target.forward;
+            float pitch = Mathf.Clamp(Mathf.Atan2(aim.y, new Vector2(aim.x, aim.z).magnitude) * Mathf.Rad2Deg,
+                                      -CameraOrbit.MaximumPitch,
+                                      CameraOrbit.MaximumPitch);
+            return Quaternion.AngleAxis(-pitch, _heading * Vector3.right) * _heading;
+        }
+
+        private void StartOrdnanceView()
+        {
+            _ordnanceOrbit.Initialize(ordnanceViewOffset, GetDefaultRotation(_latestOrdnance));
+            IsOrdnanceView = true;
+        }
+
+        internal void SetLatestOrdnance(Transform ordnance)
+        {
+            _latestOrdnance = ordnance;
+            if (IsOrdnanceView && HasOrdnance)
+                StartOrdnanceView();
+        }
 
         internal void Initialize(Transform aircraft)
         {
             _aircraft = aircraft;
-            _offset = DefaultOffset;
-            _rotation = DefaultRotation;
-            _referenceOffset = _offset;
-            _referenceRotation = _rotation;
+            _latestOrdnance = null;
+            IsOrdnanceView = false;
+            _aircraftOrbit.Initialize(viewOffset, GetDefaultRotation(aircraft));
 
             SetTransform();
         }
@@ -96,6 +117,7 @@ namespace WarThunderClone
         internal void SetTarget(Transform aircraft)
         {
             _aircraft = aircraft;
+            IsOrdnanceView = false;
             SetTransform();
         }
     }

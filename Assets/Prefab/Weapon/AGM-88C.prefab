@@ -355,15 +355,16 @@ MonoBehaviour:
   trailSize: 2.5
   rigidbody: {fileID: 2655812242521441873}
   guidanceDelay: 1
+  lifetime: 400
   pnValue: 3
-  proximityFuzeDelay: 0
-  proximityFuzeRadius: 0
+  proximityFuzeDelay: 1.6
+  proximityFuzeRadius: 8
   proximityFuzeLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
   blastRadius: 20
-  blastDamage: 50
+  blastDamage: 100
   explosionVisualScale: 10
   seeker: {fileID: 3433986652127234422}
 --- !u!1 &1844261478968544678
