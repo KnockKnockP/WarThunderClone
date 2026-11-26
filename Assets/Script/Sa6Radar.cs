@@ -6,8 +6,6 @@ namespace WarThunderClone
 {
     internal sealed class Sa6Radar : MonoBehaviour, IRadarFireControl
     {
-        private const int MaximumSupportedMissiles = 2;
-        
         //m
         private const float LockRange = 42000f,
                             ShootRange = 17300f,
@@ -27,7 +25,8 @@ namespace WarThunderClone
         //s
                             AcquisitionTime = 22f,
                             AcquisitionTimeout = 8f,
-                            TrackMemoryTime = 1f;
+                            TrackMemoryTime = 1f, 
+                            LaunchInterval = 5f;
 
         [Header("Search Radar"), SerializeField] private Transform searchAzimuth = null;
         [SerializeField] private Transform searchElevation = null;
@@ -52,9 +51,9 @@ namespace WarThunderClone
         private Vector3 _targetVelocity;
         private float _acquisitionElapsed;
         private bool _hasTrackingReturn;
-        private Vector3 PredictedTargetPosition => _targetReturn.Value.Position + _targetVelocity * Mathf.Clamp((float)(Time.fixedTimeAsDouble - _targetReturn.Value.Timestamp),
-                                                                                                                0f,
-                                                                                                                TrackMemoryTime);
+        private Vector3 PredictedTargetPosition => _targetReturn.Value.PredictPosition(_targetVelocity,
+                                                                                     (float)(Time.fixedTimeAsDouble - _targetReturn.Value.Timestamp),
+                                                                                     TrackMemoryTime);
         internal bool IsTracking { get; private set; }
         internal RadarReturn? TrackedReturn => isActiveAndEnabled && IsTracking ? _targetReturn : null;
         internal bool CanShoot => TrackedReturn.HasValue &&
@@ -62,8 +61,10 @@ namespace WarThunderClone
                                   IsWithinShootRange(_targetReturn.Value.Range) &&
                                   _targetReturn.Value.Position.y - transform.position.y is >= MinimumEngagementAltitude and <= MaximumEngagementAltitude &&
                                   _targetVelocity.sqrMagnitude is >= MinimumTargetSpeed * MinimumTargetSpeed and <= MaximumTargetSpeed * MaximumTargetSpeed &&
-                                  _supportedMissiles.Count(missile => missile != null && missile.NeedsIllumination) < MaximumSupportedMissiles;
-        private readonly List<SemiActiveRadarMissile> _supportedMissiles = new();
+                                  Time.fixedTime >= _nextLaunchTime &&
+                                  (_supportedMissile == null || !_supportedMissile.NeedsIllumination);
+        private SemiActiveRadarMissile _supportedMissile;
+        private float _nextLaunchTime;
 
         internal readonly List<Sa6Launcher> Launchers = new();
 
@@ -79,7 +80,11 @@ namespace WarThunderClone
             return CanShoot;
         }
 
-        void IRadarFireControl.AddSemiActiveMissile(SemiActiveRadarMissile missile) => _supportedMissiles.Add(missile);
+        void IRadarFireControl.AddSemiActiveMissile(SemiActiveRadarMissile missile)
+        {
+            _supportedMissile = missile;
+            _nextLaunchTime = Time.fixedTime + LaunchInterval;
+        }
 
         private void OnEnable()
         {
@@ -102,9 +107,9 @@ namespace WarThunderClone
             if (_targetReturn.HasValue)
                 UpdateTracking();
 
-            _supportedMissiles.RemoveAll(missile => missile == null || !missile.NeedsIllumination);
             trackingTransmitter.ContinuousWave = IsTracking;
             trackingTransmitter.SimulateIllumination(transform);
+            TryFire();
         }
 
         private void OnDisable()
@@ -113,8 +118,6 @@ namespace WarThunderClone
             searchReceiver.ClearReturns();
             DropTrack();
             
-            _supportedMissiles.Clear();
-
             foreach (Sa6Launcher launcher in Launchers.Where(launcher => launcher != null && launcher.Radar == this))
                 launcher.Radar = null;
         }
@@ -198,6 +201,16 @@ namespace WarThunderClone
                                                                                         0f),
                                                                        TrackingElevationSpeed * Time.fixedDeltaTime);
             return true;
+        }
+
+        private void TryFire()
+        {
+            if (!CanShoot)
+                return;
+            
+            _ = Launchers.Any(launcher => launcher != null &&
+                                          launcher.Radar == this &&
+                                          launcher.TryFire());
         }
 
         private void DropTrack()

@@ -26,6 +26,12 @@ namespace WarThunderClone
         //m
         internal Vector3 Position => AntennaPosition + Direction * Range;
 
+        internal Vector3 PredictPosition(Vector3 velocity,
+                                         float elapsed,
+                                         float memoryTime = float.PositiveInfinity) => Position + velocity * Mathf.Clamp(elapsed,
+                                                                                                                         0f,
+                                                                                                                         memoryTime);
+
         internal RadarReturn WithReplacedSource(RadarReflectionSource previous, RadarReflectionSource replacement)
         {
             RadarReturn radarReturn = this;

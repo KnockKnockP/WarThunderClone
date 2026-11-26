@@ -22,7 +22,9 @@ namespace WarThunderClone
                                          TargetReturn.HasValue &&
                                          TargetAge <= TargetMemoryTime;
         internal float TargetMemoryRemaining => (float)Math.Max(0d, TargetMemoryTime - TargetAge);
-        internal Vector3 PredictedTargetPosition => TargetReturn.HasValue ? TargetReturn.Value.Position + TargetVelocity * (float)Math.Min(TargetAge, TargetMemoryTime) : Vector3.zero;
+        internal Vector3 PredictedTargetPosition => TargetReturn.HasValue ? TargetReturn.Value.PredictPosition(TargetVelocity,
+                                                                                                               (float)TargetAge,
+                                                                                                               TargetMemoryTime) : Vector3.zero;
 
         private void OnDisable() => Close();
 

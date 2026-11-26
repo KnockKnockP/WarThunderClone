@@ -28,7 +28,9 @@ namespace WarThunderClone
         protected RadarReturn? LastSeekerReturn => _lastSeekerReturn;
         private double TrackAge => _lastSeekerReturn.HasValue ? System.Math.Max(0d, Time.timeAsDouble - _lastSeekerReturn.Value.Timestamp) : double.PositiveInfinity;
         protected bool HasTrackMemory => HasAcquiredTrack && TrackAge <= trackMemoryTime;
-        protected Vector3 PredictedSeekerPosition => _lastSeekerReturn.Value.Position + _targetVelocity * (float)System.Math.Min(TrackAge, trackMemoryTime);
+        protected Vector3 PredictedSeekerPosition => _lastSeekerReturn.Value.PredictPosition(_targetVelocity,
+                                                                                             (float)TrackAge,
+                                                                                             trackMemoryTime);
         private RadarTrackMode TrackingMode { get; set; }
         private Vector3 RadarSourceDirection { get; set; }
         //radians/s

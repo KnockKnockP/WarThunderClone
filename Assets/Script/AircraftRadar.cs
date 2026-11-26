@@ -87,7 +87,7 @@ namespace WarThunderClone
         private Vector3 _trackVelocity;
         //s
         private float _trackElapsed;
-        private Vector3 PredictedTrackPosition => AcquiredReturn.Value.Position + _trackVelocity * _trackElapsed;
+        private Vector3 PredictedTrackPosition => AcquiredReturn.Value.PredictPosition(_trackVelocity, _trackElapsed);
 
         internal IReadOnlyList<RadarReturn> Returns => receiver.Returns;
         internal RadarReturn? SelectedReturn { get; private set; }
