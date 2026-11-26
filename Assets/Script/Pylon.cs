@@ -2,16 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
-
 namespace WarThunderClone
 {
     internal sealed class Pylon : MonoBehaviour
     {
         [SerializeField] private PylonSlot[] slots = null;
-        private Rigidbody _aircraft;
+        private Rigidbody _carrier;
         private Transform _owner;
         private PylonAttachment[] _attachments = Array.Empty<PylonAttachment>();
 
@@ -36,9 +32,9 @@ namespace WarThunderClone
 
         internal void SetLoadout(WeaponScript prefab, int index) => slots[index].Prefab = prefab;
 
-        internal void Initialize(Rigidbody aircraft, Transform owner)
+        internal void Initialize(Rigidbody carrier, Transform owner)
         {
-            _aircraft = aircraft;
+            _carrier = carrier;
             _owner = owner;
             _attachments = new PylonAttachment[slots.Length];
             Reload();
@@ -142,34 +138,14 @@ namespace WarThunderClone
             _attachments[index] = default;
 
             rigidbody.isKinematic = false;
-            rigidbody.linearVelocity = _aircraft.GetPointVelocity(rigidbody.worldCenterOfMass);
-            rigidbody.angularVelocity = _aircraft.angularVelocity;
+            rigidbody.linearVelocity = _carrier.GetPointVelocity(rigidbody.worldCenterOfMass);
+            rigidbody.angularVelocity = _carrier.angularVelocity;
 
-            GameManager.Instance.RegisterProjectile(weapon.transform, weapon.Owner);
+            if (GameManager.Instance != null)
+                GameManager.Instance.RegisterProjectile(weapon.transform, weapon.Owner);
+            
             weapon.FireWeaponStart();
             return true;
         }
     }
-
-#if UNITY_EDITOR
-    [CustomEditor(typeof(Pylon))]
-    internal sealed class PylonEditor : Editor
-    {
-        private WeaponType _weaponType = WeaponType.AIM_9L;
-
-        public override void OnInspectorGUI()
-        {
-            DrawDefaultInspector();
-
-            _weaponType = (WeaponType)EditorGUILayout.EnumPopup("Weapon Type", _weaponType);
-
-            using (new EditorGUI.DisabledScope(!Application.isPlaying))
-                if (GUILayout.Button("Release"))
-                {
-                    Pylon pylon = (Pylon)target;
-                    pylon.TryRelease(pylon.GetNextWeapon(_weaponType));
-                }
-        }
-    }
-#endif
 }

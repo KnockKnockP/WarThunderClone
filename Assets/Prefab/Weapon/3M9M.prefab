@@ -1,0 +1,606 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1030331653849555646
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5010014548942235474}
+  - component: {fileID: 5248153520652577444}
+  m_Layer: 0
+  m_Name: Exhaust
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5010014548942235474
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030331653849555646}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+  m_LocalPosition: {x: 0, y: 0, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6677640440797614841}
+  m_Father: {fileID: 6421442613984070502}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5248153520652577444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030331653849555646}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b330869bbebd4824b8d2a326b8a1a15a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
+  swir:
+    minimum: 0
+    maximum: 2907
+    frontMinimumMultiplier: 0.02
+    aspectExponent: 2
+  mwir:
+    minimum: 0
+    maximum: 764
+    frontMinimumMultiplier: 0.1
+    aspectExponent: 1
+  lwir:
+    minimum: 0
+    maximum: 76
+    frontMinimumMultiplier: 0.3
+    aspectExponent: 1
+--- !u!1 &4198089400072295564
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4117615257563875310}
+  - component: {fileID: 1359636773346365586}
+  m_Layer: 0
+  m_Name: Antenna
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4117615257563875310
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4198089400072295564}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6421442613984070502}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1359636773346365586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4198089400072295564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63de1eb09b134f9fb630d179e649310e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
+  _rigidbody: {fileID: 4182238037202405652}
+  fov: 12
+  antennaGainDb: 22.7
+  maximumRange: 70000
+  systemLossDb: 15
+  noiseTemperature: 1155
+  pulseDuration: 0.0000027
+  pulseCount: 1024
+  blockingMask:
+    serializedVersion: 2
+    m_Bits: 8
+--- !u!1 &5871968034727771000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6421442613984070502}
+  - component: {fileID: 1016050356546865628}
+  - component: {fileID: 2099749991104531845}
+  - component: {fileID: 4182238037202405652}
+  - component: {fileID: 2944003319092200877}
+  - component: {fileID: 6644912272222032186}
+  - component: {fileID: 3232653896358046476}
+  - component: {fileID: 117274164434633076}
+  - component: {fileID: 8749472512620328590}
+  m_Layer: 0
+  m_Name: 3M9M
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6421442613984070502
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4117615257563875310}
+  - {fileID: 5010014548942235474}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &1016050356546865628
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  m_Mesh: {fileID: -6736911875322422896, guid: cd94b81c5413f5046b913f09b22e5d9c, type: 3}
+--- !u!23 &2099749991104531845
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 6b9dc8a49f3753bb858e93e42f8d57c7, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!54 &4182238037202405652
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  serializedVersion: 5
+  m_Mass: 600
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 1
+--- !u!65 &2944003319092200877
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.34, y: 0.34, z: 5.8}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6644912272222032186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43c57906ace14f745902e5e273297d41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
+  rigidbody: {fileID: 4182238037202405652}
+  referenceArea: 0.09079203
+  liftSlope: 60.73353
+  sideSlope: 60.73353
+  maximumLiftCoefficient: 15.9
+  zeroLiftDrag: 0.34
+  inducedDrag: 0.014286
+  dragRise:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.2
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.4
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.6
+      value: 1
+      inSlope: 0
+      outSlope: 0.14705881
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.8
+      value: 1.0294118
+      inSlope: 0.14705881
+      outSlope: 11.029412
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 3.235294
+      inSlope: 11.029412
+      outSlope: 2.5
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.2
+      value: 3.735294
+      inSlope: 2.5
+      outSlope: -0.5882353
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.4
+      value: 3.6176472
+      inSlope: -0.5882353
+      outSlope: -0.5882353
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.6
+      value: 3.5
+      inSlope: -0.5882353
+      outSlope: -1.0294118
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.8
+      value: 3.2941177
+      inSlope: -1.0294118
+      outSlope: -1.0294118
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2
+      value: 3.0882354
+      inSlope: -1.0294118
+      outSlope: -0.7352941
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2.2
+      value: 2.9411764
+      inSlope: -0.7352941
+      outSlope: -0.7352941
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2.4
+      value: 2.7941177
+      inSlope: -0.7352941
+      outSlope: -0.5882353
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2.6
+      value: 2.6764705
+      inSlope: -0.5882353
+      outSlope: -0.5882353
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2.8
+      value: 2.5588236
+      inSlope: -0.5882353
+      outSlope: -0.44117647
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3
+      value: 2.4705882
+      inSlope: -0.44117647
+      outSlope: -0.44117647
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3.2
+      value: 2.3823528
+      inSlope: -0.44117647
+      outSlope: -0.44117647
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3.4
+      value: 2.2941177
+      inSlope: -0.44117647
+      outSlope: -0.29411766
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3.6
+      value: 2.235294
+      inSlope: -0.29411766
+      outSlope: -0.29411766
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3.8
+      value: 2.1764705
+      inSlope: -0.29411766
+      outSlope: -0.29411766
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4
+      value: 2.1176472
+      inSlope: -0.29411766
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  response: 10
+  maximumTurnRate: 1.0471976
+  maximumSideslip: 0.2617994
+  fullControlSpeed: 150
+  maximumG: 16
+  maximumYawG: 16
+  rollRate: 0
+  minimumG: -16
+  maximumThrust: 0
+  thrustLapse: 0
+--- !u!114 &3232653896358046476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57a62f878cc000e4aa5c619b24326f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RocketMotor
+  rigidbody: {fileID: 4182238037202405652}
+  burnTime: 4
+  sustainTime: 22
+  ignitionDelay: 0
+  thrust: 0
+  sustainThrust: 0
+  nozzleExitArea: 0
+  referencePressure: 101325
+  fuelMass: 0
+  sustainFuelMass: 0
+--- !u!114 &117274164434633076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 151743466ca9494cbbdbe0d3c364ec84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.SemiActiveRadarMissile
+  weaponType: 12
+  aeroBody: {fileID: 6644912272222032186}
+  rocketMotor: {fileID: 3232653896358046476}
+  motorIrSource: {fileID: 5248153520652577444}
+  motorPlume: {fileID: 3400771700693602261}
+  smokeTrail: {fileID: 2120592953375514189}
+  plumeSize: 3
+  trailSize: 3
+  rigidbody: {fileID: 4182238037202405652}
+  guidanceDelay: 0
+  pnValue: 3
+  proximityFuzeDelay: 1.8
+  proximityFuzeRadius: 20
+  proximityFuzeLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
+  blastRadius: 20
+  blastDamage: 50
+  explosionVisualScale: 12
+  _transform: {fileID: 6421442613984070502}
+  receiver: {fileID: 1359636773346365586}
+  capabilities: {fileID: 8749472512620328590}
+  dataLink: {fileID: 0}
+  foR: 120
+  gimbalSpeed: 20
+  trackMemoryTime: 0.75
+--- !u!114 &8749472512620328590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5871968034727771000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa32f2d89a4e4ca79d7f3fa9c0b3c101, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarMissileCapabilities
+  seekerMode: 0
+  showLinkCountdown: 0
+--- !u!1001 &3127503486151742792
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5010014548942235474}
+    m_Modifications:
+    - target: {fileID: 8440770763434874902, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+      propertyPath: m_Name
+      value: MissileExhaustEffect
+      objectReference: {fileID: 0}
+    - target: {fileID: 8632451883595237297, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8632451883595237297, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8632451883595237297, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+--- !u!198 &2120592953375514189 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3894140160144182021, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+  m_PrefabInstance: {fileID: 3127503486151742792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &3400771700693602261 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 312692372248320669, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+  m_PrefabInstance: {fileID: 3127503486151742792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6677640440797614841 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8632451883595237297, guid: 4086bf0f18738b148bccfedb97dfb04c, type: 3}
+  m_PrefabInstance: {fileID: 3127503486151742792}
+  m_PrefabAsset: {fileID: 0}

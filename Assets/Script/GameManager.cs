@@ -77,6 +77,9 @@ namespace WarThunderClone
             RadarReflectionSource previousSource = previous.GetComponent<RadarReflectionSource>(), replacementSource = replacement.GetComponent<RadarReflectionSource>();
             foreach (AircraftRadar radar in FindObjectsByType<AircraftRadar>())
                 radar.ReplaceTarget(previousSource, replacementSource);
+
+            foreach (Sa6Radar radar in FindObjectsByType<Sa6Radar>())
+                radar.ReplaceTarget(previousSource, replacementSource);
             
             foreach (RadarMissile missile in FindObjectsByType<RadarMissile>())
                 missile.ReplaceTarget(previousSource, replacementSource);
