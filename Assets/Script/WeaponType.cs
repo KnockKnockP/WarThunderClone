@@ -14,6 +14,6 @@ namespace WarThunderClone
         R_27ER,
         AIM_9M,
         AGM_88C,
-        ThreeM9M
+        _3M9M
     }
 }

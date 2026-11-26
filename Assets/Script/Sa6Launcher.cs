@@ -16,7 +16,7 @@ namespace WarThunderClone
         [SerializeField] private Pylon pylon = null;
         internal Pylon Pylon => pylon;
         internal Sa6Radar Radar { get; set; }
-        internal int Ammo => pylon.GetAmmo(WeaponType.ThreeM9M);
+        internal int Ammo => pylon.GetAmmo(WeaponType._3M9M);
 
         [Header("Launcher"), SerializeField] private Transform azimuthPivot = null;
         internal Transform AzimuthPivot => azimuthPivot;
@@ -45,7 +45,7 @@ namespace WarThunderClone
                 !((IRadarFireControl)Radar).TryGetLaunchReturn(out RadarReturn radarReturn))
                 return false;
 
-            if (pylon.GetNextWeapon(WeaponType.ThreeM9M) is not SemiActiveRadarMissile missile)
+            if (pylon.GetNextWeapon(WeaponType._3M9M) is not SemiActiveRadarMissile missile)
                 return false;
 
             pylon.SynchronizeAttachedBodies();

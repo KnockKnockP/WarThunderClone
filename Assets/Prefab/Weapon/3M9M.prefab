@@ -110,7 +110,7 @@ MonoBehaviour:
   maximumRange: 17300
   systemLossDb: 32.99648
   noiseTemperature: 1155
-  pulseDuration: 4.5e-07
+  pulseDuration: 0.00000045
   pulseCount: 40
   blockingMask:
     serializedVersion: 2
@@ -525,8 +525,8 @@ MonoBehaviour:
   motorIrSource: {fileID: 5248153520652577444}
   motorPlume: {fileID: 3400771700693602261}
   smokeTrail: {fileID: 2120592953375514189}
-  plumeSize: 3
-  trailSize: 3
+  plumeSize: 8
+  trailSize: 8
   rigidbody: {fileID: 4182238037202405652}
   guidanceDelay: 1.3
   lifetime: 60
