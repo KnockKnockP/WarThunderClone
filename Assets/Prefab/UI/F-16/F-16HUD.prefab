@@ -649,6 +649,8 @@ MonoBehaviour:
   bombCcipLineEnd: {fileID: 8526649982465575270}
   cagedSeeker: {fileID: 1764121945043527576}
   uncagedSeeker: {fileID: 3876536108235617451}
+  harmBox: {fileID: 7201062439805711004}
+  harmFlashRate: 2
   targetBox: {fileID: 9009675648295585495}
   rangeText: {fileID: 800261670330694226}
 --- !u!1 &3116726023287894687
@@ -1155,6 +1157,7 @@ RectTransform:
   - {fileID: 1764121945043527576}
   - {fileID: 3876536108235617451}
   - {fileID: 5926686626391962332}
+  - {fileID: 7201062439805711002}
   m_Father: {fileID: 4158679755563488480}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1799,6 +1802,72 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &7201062439805711001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7201062439805711002}
+  - component: {fileID: 7201062439805711003}
+  - component: {fileID: 7201062439805711004}
+  m_Layer: 5
+  m_Name: HarmBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &7201062439805711002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7201062439805711001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1316468814401531869}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -203.71796}
+  m_SizeDelta: {x: 220, y: 57.6601}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7201062439805711003
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7201062439805711001}
+  m_CullTransparentMesh: 1
+--- !u!114 &7201062439805711004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7201062439805711001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa015e4dac5e4be6af1ea1be9f55baa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.UiBorder
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.34, g: 1, b: 0.42, a: 0.9}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  thickness: 2
 --- !u!1 &7404963573642336154
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,8 +1,8 @@
-F-16C AGM-88 HAS HUD
-
 F-16 RWR Symbols
 
-Keyword, LINQ
+Keyword + Accessor + Method Ordering
+const
+LINQ
 
 Radar Angular Normalization
 Radar Elevation Scan

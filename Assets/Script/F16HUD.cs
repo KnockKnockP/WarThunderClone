@@ -21,6 +21,8 @@ namespace WarThunderClone
                                                cagedSeeker = null,
                                                uncagedSeeker = null;
 
+        [Header("HARM"), SerializeField] private UiBorder harmBox = null;
+
         [Header("Radar"), SerializeField] private RectTransform targetBox = null;
         [SerializeField] private TMP_Text rangeText = null;
 
@@ -41,6 +43,7 @@ namespace WarThunderClone
             rangeText.gameObject.SetActive(false);
             cagedSeeker.gameObject.SetActive(false);
             uncagedSeeker.gameObject.SetActive(false);
+            harmBox.gameObject.SetActive(false);
             
             UpdateBoresight();
             UpdateWeaponMode();
@@ -64,6 +67,8 @@ namespace WarThunderClone
                 UpdateGunMode();
             else if (Aircraft.SelectedWeapon is WeaponType.AIM_9L or WeaponType.AIM_9M)
                 UpdateSidewinderMode();
+            else if (Aircraft.SelectedWeapon == WeaponType.AGM_88C)
+                UpdateHarmMode();
         }
 
         private void UpdateRadarTrack()
@@ -81,32 +86,6 @@ namespace WarThunderClone
 
             targetBox.anchoredPosition = position;
             targetBox.gameObject.SetActive(true);
-        }
-
-        private void UpdateSidewinderMode()
-        {
-            modeText.text = Aircraft.Ammo > 0 ? $"{Aircraft.Ammo} SRM" : "AAM";
-            if (Aircraft.GetNextWeapon() is not IrMissile missile)
-                return;
-
-            IrSeeker seeker = missile.Seeker;
-            bool hasIrSource = seeker != null && seeker.HasIrSource;
-            Vector3 direction = hasIrSource ? seeker.IrSourceDirection : Aircraft.transform.forward;
-            if (!TryProjectToHud(HudCamera.transform.position + direction, out Vector2 position))
-                return;
-
-            RectTransform symbol = hasIrSource ? uncagedSeeker : cagedSeeker;
-            symbol.anchoredPosition = position;
-            symbol.gameObject.SetActive(true);
-        }
-
-        private void UpdateGunMode()
-        {
-            modeText.text = "STRF";
-            if (!SetPipperPosition(Gun.GetPredictionPoint()))
-                return;
-            
-            UpdateCcipLine(ccipLineEnd);
         }
 
         private void UpdateBombMode()
@@ -140,6 +119,43 @@ namespace WarThunderClone
                                                       0f,
                                                       Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - verticalAxisOffsetDegrees);
             ccipLine.gameObject.SetActive(true);
+        }
+        
+        private void UpdateGunMode()
+        {
+            modeText.text = "STRF";
+            if (!SetPipperPosition(Gun.GetPredictionPoint()))
+                return;
+            
+            UpdateCcipLine(ccipLineEnd);
+        }
+        
+        private void UpdateSidewinderMode()
+        {
+            modeText.text = Aircraft.Ammo > 0 ? $"{Aircraft.Ammo} SRM" : "AAM";
+            if (Aircraft.GetNextWeapon() is not IrMissile missile)
+                return;
+
+            IrSeeker seeker = missile.Seeker;
+            bool hasIrSource = seeker != null && seeker.HasIrSource;
+            Vector3 direction = hasIrSource ? seeker.IrSourceDirection : Aircraft.transform.forward;
+            if (!TryProjectToHud(HudCamera.transform.position + direction, out Vector2 position))
+                return;
+
+            RectTransform symbol = hasIrSource ? uncagedSeeker : cagedSeeker;
+            symbol.anchoredPosition = position;
+            symbol.gameObject.SetActive(true);
+        }
+        
+        private void UpdateHarmMode()
+        {
+            modeText.text = "HARM";
+            harmBox.gameObject.SetActive(true);
+
+            const float harmFlashRate = 5f;
+            Agm88Seeker seeker = (Aircraft.GetNextWeapon() as Agm88Script)?.Seeker;
+            bool hasTarget = seeker != null && seeker.SelectedContact != null;
+            harmBox.enabled = !hasTarget || Mathf.Repeat(Time.time * harmFlashRate, 1f) < 0.5f;
         }
     }
 }
