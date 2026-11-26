@@ -174,14 +174,14 @@ namespace WarThunderClone
             observation = default;
             
             Vector3 position = aircraft.transform.position;
-            float nearestDistanceNmi = float.PositiveInfinity;
+            float nearestDistance = float.PositiveInfinity;
             foreach (KeyValuePair<RadarReflectionSource, AiTargetObservation> contact in _observations)
             {
-                float distanceNmi = UnitConvertor.MetresToNauticalMiles(Vector3.Distance(contact.Value.Position, position));
-                if (distanceNmi > nearestDistanceNmi || !CanEngage(contact.Key, distanceNmi))
+                float distance = Vector3.Distance(contact.Value.Position, position);
+                if (distance > nearestDistance || !CanEngage(contact.Key, distance))
                     continue;
 
-                nearestDistanceNmi = distanceNmi;
+                nearestDistance = distance;
                 target = contact.Key;
                 observation = contact.Value;
             }
@@ -189,14 +189,14 @@ namespace WarThunderClone
             return target != null;
         }
 
-        private bool CanEngage(RadarReflectionSource target, float distanceNmi)
+        private bool CanEngage(RadarReflectionSource target, float distance)
         {
             foreach (WeaponEngagementRanges range in _availableRanges)
             {
-                if (distanceNmi <= range.EngagementRangeNmi)
+                if (distance <= range.EngagementRange)
                     return true;
 
-                bool canOverrideRange = range.OverrideRanges && distanceNmi <= range.EmploymentRangeNmi;
+                bool canOverrideRange = range.OverrideRanges && distance <= range.EmploymentRange;
                 if (!canOverrideRange)
                     continue;
 
@@ -210,21 +210,21 @@ namespace WarThunderClone
 
         private void UpdateWeaponEmployment(RadarReflectionSource target, AiTargetObservation observation)
         {
-            float distanceNmi = UnitConvertor.MetresToNauticalMiles(Vector3.Distance(observation.Position, aircraft.transform.position));
+            float distance = Vector3.Distance(observation.Position, aircraft.transform.position);
             (RadarMissile Missile, float CooldownSeconds) sarh = default, arh = default;
             foreach (WeaponEngagementRanges range in _availableRanges)
             {
-                if (distanceNmi > range.EmploymentRangeNmi)
+                if (distance > range.EmploymentRange)
                     continue;
 
                 WeaponScript weapon = aircraft.GetNextWeapon(range.Weapon);
                 if (weapon is IrMissile missile)
                 {
-                    bool withinLaunchRange = range.OverrideRanges || distanceNmi <= range.EngagementRangeNmi, hasFiringSolution = withinLaunchRange && missile.Seeker.IsTracking(target.transform);
+                    bool withinLaunchRange = range.OverrideRanges || distance <= range.EngagementRange, hasFiringSolution = withinLaunchRange && missile.Seeker.IsTracking(target.transform);
                     if (hasFiringSolution && TryRelease(missile, range.PostLaunchCooldownSeconds))
                         return;
                 }
-                else if (distanceNmi <= range.EngagementRangeNmi && weapon is RadarMissile radarMissile)
+                else if (distance <= range.EngagementRange && weapon is RadarMissile radarMissile)
                 {
                     switch (radarMissile.SeekerMode)
                     {

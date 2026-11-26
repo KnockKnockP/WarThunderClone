@@ -23,7 +23,8 @@ namespace WarThunderClone
         [SerializeField] private AircraftToLoadout[] aiLoadouts = Array.Empty<AircraftToLoadout>();
         private IReadOnlyList<AircraftToLoadout> AILoadouts => aiLoadouts;
 
-        [Header("Patrol"), Min(1f), SerializeField] private float minPatrolLegNmi = 4f, maxPatrolLegNmi = 8f;
+        //m
+        [Header("Patrol"), Min(1f), SerializeField] private float minPatrolLegLength = 7408f, maxPatrolLegLength = 14816f;
         
         [Header("Ground"), Min(0), SerializeField] private int minDummyAaaCount = 0, maxDummyAaaCount = 0;
         internal int MinDummyAaaCount => minDummyAaaCount;
@@ -34,6 +35,11 @@ namespace WarThunderClone
         
         [Range(0f, 1f), SerializeField] private float dummyAaaTargetBias = 0f;
         internal float DummyAaaTargetBias => dummyAaaTargetBias;
+
+        [Header("SA-6"), Min(0), SerializeField] private int sa6Count = 0;
+        internal int Sa6Count => sa6Count;
+        [Range(0f, 1f), SerializeField] private float sa6TargetBias = 0f;
+        internal float Sa6TargetBias => sa6TargetBias;
 
         internal bool AllowsAircraft(AircraftType aircraft) => (aircraftTypes & (AircraftTypeMask)(1 << (int)aircraft)) != 0;
 
@@ -49,6 +55,6 @@ namespace WarThunderClone
             return null;
         }
 
-        internal float GetRandomPatrolLegLength() => UnitConvertor.NauticalMilesToMetres(Random.Range(minPatrolLegNmi, maxPatrolLegNmi));
+        internal float GetRandomPatrolLegLength() => Random.Range(minPatrolLegLength, maxPatrolLegLength);
     }
 }

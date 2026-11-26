@@ -19,6 +19,17 @@ and syntax fixes and guide Reformat Code and code generation.
 - Keep `using` directives outside the namespace, with System directives first.
 - Do not add a final newline to source files.
 
+## Simulation units
+
+Store simulation distances in metres, speed in metres/second, mass in kilograms,
+time in seconds, frequency in hertz, power in watts and pressure in pascals.
+Use base-unit values for constants, serialized settings and calculations;
+convert only at instrument/display boundaries. Document angular units explicitly
+because Unity rotation APIs use degrees while physics uses radians/second.
+Keep dimensionless gains, Mach, g-loads and presentation scale factors explicit.
+When changing a serialized unit or scale, migrate its asset values and prefab
+overrides together; a field rename alone does not convert stored numbers.
+
 ## Member organization
 
 Order each class or struct as follows:

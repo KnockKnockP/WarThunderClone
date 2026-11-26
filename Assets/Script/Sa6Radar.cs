@@ -6,18 +6,29 @@ namespace WarThunderClone
 {
     internal sealed class Sa6Radar : MonoBehaviour, IRadarFireControl
     {
+        private const int MaximumSupportedMissiles = 2;
+
+        //Sources and approximation details: Doc/SA6Numbers.md.
         //m
-        private const float LockRange = 30000f, 
-                            ShootRange = 25000f,
+        private const float LockRange = 42000f,
+                            ShootRange = 17300f,
+                            MinimumShootRange = 3500f,
+                            MinimumEngagementAltitude = 60f,
+                            MaximumEngagementAltitude = 7000f,
+        //m/s
+                            MinimumTargetSpeed = 60f,
+                            MaximumTargetSpeed = 600f,
         //degrees/s
                             SearchRotationSpeed = 90f,
-                            TrackingRotationSpeed = 30f,
+                            TrackingAzimuthSpeed = 20f,
+                            TrackingElevationSpeed = 10f,
         //degrees
+                            MinimumElevation = -4f,
                             MaximumElevation = 45f,
         //s
-                            AcquisitionTime = 1f,
-                            AcquisitionTimeout = 10f,
-                            TrackMemoryTime = 3f;
+                            AcquisitionTime = 22f,
+                            AcquisitionTimeout = 8f,
+                            TrackMemoryTime = 1f;
 
         [Header("Search Radar"), SerializeField] private Transform searchAzimuth = null;
         [SerializeField] private Transform searchElevation = null;
@@ -49,9 +60,11 @@ namespace WarThunderClone
         internal RadarReturn? TrackedReturn => isActiveAndEnabled && IsTracking ? _targetReturn : null;
         internal bool CanShoot => TrackedReturn.HasValue &&
                                   _hasTrackingReturn &&
-                                  _targetReturn.Value.Range <= ShootRange;
+                                  _targetReturn.Value.Range is >= MinimumShootRange and <= ShootRange &&
+                                  _targetReturn.Value.Position.y - transform.position.y is >= MinimumEngagementAltitude and <= MaximumEngagementAltitude &&
+                                  _targetVelocity.sqrMagnitude is >= MinimumTargetSpeed * MinimumTargetSpeed and <= MaximumTargetSpeed * MaximumTargetSpeed &&
+                                  _supportedMissiles.Count(missile => missile != null && missile.NeedsIllumination) < MaximumSupportedMissiles;
         private readonly List<SemiActiveRadarMissile> _supportedMissiles = new();
-        private readonly HashSet<RadarReflectionSource> _illuminationTargets = new();
 
         internal readonly List<Sa6Launcher> Launchers = new();
 
@@ -88,7 +101,9 @@ namespace WarThunderClone
             if (_targetReturn.HasValue)
                 UpdateTracking();
 
-            trackingTransmitter.SimulateIllumination(transform, GetIlluminationTargets());
+            _supportedMissiles.RemoveAll(missile => missile == null || !missile.NeedsIllumination);
+            trackingTransmitter.ContinuousWave = IsTracking;
+            trackingTransmitter.SimulateIllumination(transform);
         }
 
         private void OnDisable()
@@ -98,7 +113,6 @@ namespace WarThunderClone
             DropTrack();
             
             _supportedMissiles.Clear();
-            _illuminationTargets.Clear();
 
             foreach (Sa6Launcher launcher in Launchers.Where(launcher => launcher != null && launcher.Radar == this))
                 launcher.Radar = null;
@@ -169,19 +183,19 @@ namespace WarThunderClone
         {
             Vector3 direction = trackingAzimuth.parent.InverseTransformDirection(position - trackingTransmitter.Position);
             Vector2 angles = RadarMath.GetGimbalAngles(direction);
-            if (angles.y is < 0f or > MaximumElevation)
+            if (angles.y is < MinimumElevation or > MaximumElevation)
                 return false;
 
             trackingAzimuth.localRotation = Quaternion.RotateTowards(trackingAzimuth.localRotation,
                                                                      Quaternion.Euler(0f,
                                                                                       angles.x,
                                                                                       0f),
-                                                                     TrackingRotationSpeed * Time.fixedDeltaTime);
+                                                                     TrackingAzimuthSpeed * Time.fixedDeltaTime);
             trackingElevation.localRotation = Quaternion.RotateTowards(trackingElevation.localRotation,
                                                                        Quaternion.Euler(-angles.y,
                                                                                         0f,
                                                                                         0f),
-                                                                       TrackingRotationSpeed * Time.fixedDeltaTime);
+                                                                       TrackingElevationSpeed * Time.fixedDeltaTime);
             return true;
         }
 
@@ -193,16 +207,6 @@ namespace WarThunderClone
             _hasTrackingReturn = IsTracking = false;
             trackingTransmitter.State = RadarEmissionState.Off;
             trackingReceiver.ClearReturns();
-        }
-
-        private HashSet<RadarReflectionSource> GetIlluminationTargets()
-        {
-            _illuminationTargets.Clear();
-            _supportedMissiles.RemoveAll(missile => missile == null || !missile.NeedsIllumination);
-            foreach (SemiActiveRadarMissile missile in _supportedMissiles.Where(missile => missile.IlluminationTarget != null))
-                _illuminationTargets.Add(missile.IlluminationTarget);
-
-            return _illuminationTargets;
         }
 
         internal void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)

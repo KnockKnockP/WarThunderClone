@@ -8,6 +8,7 @@ namespace WarThunderClone
 
         //s
         [Header("Guidance"), Min(0f), SerializeField] private float guidanceDelay = 0.4f;
+        [Min(0f), SerializeField] private float lifetime = 0f;
         [Header("Proportional Navigation"), Min(0f), SerializeField] protected float pnValue = 3f;
 
         [Header("Proximity Fuze"), Min(0f), SerializeField] private float proximityFuzeDelay = 1.8f;
@@ -105,6 +106,8 @@ namespace WarThunderClone
             Launched = true;
             _launchTime = Time.time;
             rigidbody.isKinematic = false;
+            if (lifetime > 0f)
+                Destroy(gameObject, lifetime);
 
             base.FireWeaponStart();
             OnLaunched();

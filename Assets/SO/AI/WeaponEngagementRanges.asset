@@ -14,27 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.WeaponEngagementCatalog
   weapons:
   - weapon: 2
-    engagementRangeNmi: 5
-    employmentRangeNmi: 2
+    engagementRange: 9260
+    employmentRange: 3704
     postLaunchCooldownSeconds: 5
     overrideRanges: 1
   - weapon: 5
-    engagementRangeNmi: 5
-    employmentRangeNmi: 2
+    engagementRange: 9260
+    employmentRange: 3704
     postLaunchCooldownSeconds: 5
     overrideRanges: 1
   - weapon: 6
-    engagementRangeNmi: 30
-    employmentRangeNmi: 15
+    engagementRange: 55560
+    employmentRange: 27780
     postLaunchCooldownSeconds: 15
     overrideRanges: 0
   - weapon: 7
-    engagementRangeNmi: 50
-    employmentRangeNmi: 30
+    engagementRange: 92600
+    employmentRange: 55560
     postLaunchCooldownSeconds: 20
     overrideRanges: 0
   - weapon: 9
-    engagementRangeNmi: 30
-    employmentRangeNmi: 15
+    engagementRange: 55560
+    employmentRange: 27780
     postLaunchCooldownSeconds: 15
     overrideRanges: 0

@@ -165,7 +165,8 @@ namespace WarThunderClone
                 if (HasIrSource && predictionError > halfFov)
                     continue;
 
-                const float atmosphericExtinction = 0.1f;
+                //m^-1
+                const float atmosphericExtinction = 0.0001f;
                 float intensity = irSource.GetCurrentIntensity(irBand, origin),
                       transmission = Atmosphere.GetIrTransmission(origin, irSource.transform.position, atmosphericExtinction),
                       signal = intensity / distanceSquared * transmission;

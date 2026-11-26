@@ -10,6 +10,10 @@ namespace WarThunderClone
 {
     internal sealed class GameManager : Singleton<GameManager>
     {
+        private const int Sa6LaunchersPerRadar = 4, GroundSpawnAttempts = 100;
+        //m
+        private const float Sa6LauncherRadius = 1852f;
+
         private static readonly AircraftType[] AircraftOrder = (AircraftType[])Enum.GetValues(typeof(AircraftType));
 
         [Header("Dependencies"), SerializeField] private CursorManager cursorManager = null;
@@ -30,6 +34,8 @@ namespace WarThunderClone
         internal Rigidbody PlayerRigidbody { get; private set; }
 
         [Header("Area"), SerializeField] private GameObject dummyAaaPrefab = null;
+        [SerializeField] private Sa6Radar sa6RadarPrefab = null;
+        [SerializeField] private Sa6Launcher sa6LauncherPrefab = null;
         [SerializeField] private CombatArea[] areas = null;
         [SerializeField] private AircraftSlot[] enemyAircraft = Array.Empty<AircraftSlot>();
         [SerializeField] private AircraftSpottingLabel spottingLabelPrefab = null;
@@ -54,7 +60,8 @@ namespace WarThunderClone
 
         private static bool TryGetGround(Vector3 position,
                                          Bounds bounds,
-                                         out Vector3 ground)
+                                         out Vector3 ground,
+                                         int layerMask = Physics.DefaultRaycastLayers)
         {
             position.y = bounds.max.y;
 
@@ -62,10 +69,44 @@ namespace WarThunderClone
                                        Vector3.down,
                                        out RaycastHit raycastHit,
                                        bounds.size.y,
-                                       Physics.DefaultRaycastLayers,
+                                       layerMask,
                                        QueryTriggerInteraction.Ignore);
             ground = hit ? raycastHit.point : position;
             return hit;
+        }
+
+        private static Vector3 GetSa6SpawnPosition(CombatArea area,
+                                                   Vector3 center,
+                                                   bool isLauncher)
+        {
+            Bounds bounds = area.Bounds;
+            for (int attempt = 0; attempt < GroundSpawnAttempts; ++attempt)
+            {
+                Vector3 position;
+                if (isLauncher)
+                {
+                    float radius = Sa6LauncherRadius;
+                    Bounds launcherBounds = bounds;
+                    launcherBounds.SetMinMax(Vector3.Max(bounds.min, center - Vector3.one * radius),  Vector3.Min(bounds.max, center + Vector3.one * radius));
+                    position = GetRandomPoint(launcherBounds);
+
+                    Vector2 offset = new(position.x - center.x, position.z - center.z);
+                    if (offset.sqrMagnitude > radius * radius)
+                        continue;
+                }
+                else
+                    position = Vector3.Lerp(GetRandomPoint(bounds),
+                                            center,
+                                            area.Sa6TargetBias);
+
+                if (TryGetGround(position,
+                                 bounds,
+                                 out Vector3 ground,
+                                 LayerMask.GetMask("World")))
+                    return ground;
+            }
+
+            throw new InvalidOperationException("Failed to find SA-6 spawn location.");
         }
 
         private static void HandoffTargetTracks(AircraftScript previous, AircraftScript replacement)
@@ -240,7 +281,48 @@ namespace WarThunderClone
                                 Quaternion.identity);
             }
 
+            SpawnSa6(area, targetPosition);
             SpawnAircraft(area);
+        }
+
+        private void SpawnSa6(CombatArea area, Vector3 targetPosition)
+        {
+            if (area.Sa6Count <= 0)
+                return;
+
+            GameObject group = new($"{area.name} SA-6");
+            group.SetActive(false);
+            try
+            {
+                for (int i = 0; i < area.Sa6Count; ++i)
+                {
+                    Vector3 radarPosition = GetSa6SpawnPosition(area,
+                                                                targetPosition,
+                                                                false);
+                    Sa6Radar radar = Instantiate(sa6RadarPrefab,
+                                                 radarPosition,
+                                                 Quaternion.identity,
+                                                 group.transform);
+                    for (int launcherIndex = 0; launcherIndex < Sa6LaunchersPerRadar; ++launcherIndex)
+                    {
+                        Vector3 launcherPosition = GetSa6SpawnPosition(area,
+                                                                       radarPosition,
+                                                                       true);
+                        Sa6Launcher launcher = Instantiate(sa6LauncherPrefab,
+                                                           launcherPosition,
+                                                           Quaternion.identity,
+                                                           group.transform);
+                        radar.Launchers.Add(launcher);
+                    }
+                }
+
+                group.SetActive(true);
+            }
+            catch
+            {
+                Destroy(group);
+                throw;
+            }
         }
 
         private void SpawnAircraft(CombatArea area)

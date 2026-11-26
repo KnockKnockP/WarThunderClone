@@ -29,6 +29,11 @@ namespace WarThunderClone
             }
         }
         internal RadarBand Band => RadarMath.GetFrequencyBand(Frequency);
+        internal bool ContinuousWave { get; set; }
+        internal RadarSignature Signature => new(family,
+                                                 Frequency,
+                                                 State,
+                                                 ContinuousWave && IsIlluminating);
         internal RadarEmissionState State { get; set; }
         internal bool IsEmitting => isActiveAndEnabled && State != RadarEmissionState.Off;
         internal bool IsIlluminating => IsEmitting && State == RadarEmissionState.Illuminate;
@@ -42,7 +47,7 @@ namespace WarThunderClone
 
         private void OnDisable() => Sources.Remove(this);
 
-        internal void SimulateIllumination(Transform owner, HashSet<RadarReflectionSource> missileTargets = null)
+        internal void SimulateIllumination(Transform owner)
         {
             if (!IsEmitting)
                 return;
@@ -53,24 +58,21 @@ namespace WarThunderClone
                 if (rwr == null || source.transform.IsChildOf(owner))
                     continue;
 
-                rwr.ReceiveEmission(this,
-                                    IsIlluminating &&
-                                    missileTargets != null &&
-                                    missileTargets.Contains(source));
+                rwr.ReceiveEmission(this);
             }
         }
 
         internal bool TryGetReceivedPower(Vector3 receiverPosition,
-                                          Vector2 frequencyRangeGHz,
+                                          Vector2 frequencyRangeHz,
                                           float receiveGainDb,
-                                          float minimumReceivedPowerDbm,
+                                          float minimumReceivedPower,
                                           out double receivedPower)
         {
             receivedPower = 0d;
             
-            double frequencyGHz = Frequency / 1_000_000_000d;
-            if (frequencyGHz < frequencyRangeGHz.x ||
-                frequencyGHz > frequencyRangeGHz.y ||
+            double frequency = Frequency;
+            if (frequency < frequencyRangeHz.x ||
+                frequency > frequencyRangeHz.y ||
                 !TryIlluminate(receiverPosition, out double transmitGain))
                 return false;
 
@@ -79,7 +81,7 @@ namespace WarThunderClone
                                                              UnitConvertor.FromDecibels(receiveGainDb),
                                                              wavelength,
                                                              Vector3.Distance(Position, receiverPosition));
-            return UnitConvertor.ToDecibels(receivedPower) + 30d >= minimumReceivedPowerDbm;
+            return receivedPower >= minimumReceivedPower;
         }
 
         internal bool TryIlluminate(Vector3 position, out double transmitGain)

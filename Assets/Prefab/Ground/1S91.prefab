@@ -230,14 +230,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2060123352904260412}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.1305261922, y: 0, z: 0, w: 0.9914448614}
+  m_LocalRotation: {x: -0.08715574, y: 0, z: 0, w: 0.9961947}
   m_LocalPosition: {x: 0, y: 0.78999996, z: 0.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1722478270690259887}
   m_Father: {fileID: 4017562986426342711}
-  m_LocalEulerAnglesHint: {x: -15, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -10, y: 0, z: 0}
 --- !u!33 &2503406222603614311
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -452,11 +452,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1604eed5427418fa861197df6d43662, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarTransmitter
-  family: 0
-  fov: 30
-  antennaGainDb: 37.4
-  transmitPower: 10000
-  wavelength: 0.03
+  family: 5
+  fov: 20
+  antennaGainDb: 42.2189
+  transmitPower: 600000
+  wavelength: 0.0352697
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -473,13 +473,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
   _rigidbody: {fileID: 5011969326342194875}
-  fov: 30
-  antennaGainDb: 37.4
-  maximumRange: 70000
-  systemLossDb: 11.72
-  noiseTemperature: 600
-  pulseDuration: 0.0000027
-  pulseCount: 1024
+  fov: 20
+  antennaGainDb: 42.2189
+  maximumRange: 50000
+  systemLossDb: 34.6092
+  noiseTemperature: 1155
+  pulseDuration: 5e-07
+  pulseCount: 22
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -528,11 +528,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1604eed5427418fa861197df6d43662, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarTransmitter
-  family: 0
-  fov: 2.3
-  antennaGainDb: 37.4
-  transmitPower: 10000
-  wavelength: 0.03
+  family: 5
+  fov: 1
+  antennaGainDb: 42.47013
+  transmitPower: 270000
+  wavelength: 0.0315571
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -549,13 +549,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
   _rigidbody: {fileID: 5011969326342194875}
-  fov: 2.3
-  antennaGainDb: 37.4
-  maximumRange: 30000
-  systemLossDb: 11.72
-  noiseTemperature: 600
-  pulseDuration: 0.0000027
-  pulseCount: 1024
+  fov: 1
+  antennaGainDb: 42.47013
+  maximumRange: 42000
+  systemLossDb: 35.84535
+  noiseTemperature: 1155
+  pulseDuration: 4.5e-07
+  pulseCount: 40
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -703,7 +703,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8679322020075449594}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 21500
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}

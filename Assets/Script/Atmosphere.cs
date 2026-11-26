@@ -75,7 +75,7 @@ namespace WarThunderClone
 
         internal static float GetIrTransmission(Vector3 origin,
                                                 Vector3 target,
-                                                float seaLevelExtinctionPerKilometre)
+                                                float seaLevelExtinctionPerMetre)
         {
             const int samples = 8;
 
@@ -85,8 +85,8 @@ namespace WarThunderClone
                                                 target.y,
                                                 (i + 0.5f) / samples));
 
-            float airColumnKilometres = Vector3.Distance(origin, target) * 0.001f * densityRatio / samples;
-            return Mathf.Exp(-Mathf.Max(0f, seaLevelExtinctionPerKilometre) * airColumnKilometres);
+            float airColumnMetres = Vector3.Distance(origin, target) * densityRatio / samples;
+            return Mathf.Exp(-Mathf.Max(0f, seaLevelExtinctionPerMetre) * airColumnMetres);
         }
 
         internal static float GetMachNumber(float airspeedMetresPerSecond, float altitudeMetres) => airspeedMetresPerSecond / GetSpeedOfSound(altitudeMetres);

@@ -262,7 +262,7 @@ MonoBehaviour:
     azimuthCenter: 0
     azimuthWidth: 360
     elevationLimit: 45
-  frequencyRangeGHz: {x: 0.5, y: 20}
+  frequencyRangeHz: {x: 5e+08, y: 2e+10}
   threatLibrary: {fileID: 11400000, guid: 0f41203aea06470dbe8006d2aa1c411a, type: 2}
   contactMemoryTime: 5
   symbology: 1

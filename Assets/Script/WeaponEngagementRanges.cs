@@ -9,11 +9,12 @@ namespace WarThunderClone
         [SerializeField] private WeaponType weapon = WeaponType.None;
         internal WeaponType Weapon => weapon;
 
-        [Min(0f), SerializeField] private float engagementRangeNmi = 0f;
-        internal float EngagementRangeNmi => engagementRangeNmi;
+        //m
+        [Min(0f), SerializeField] private float engagementRange = 0f;
+        internal float EngagementRange => engagementRange;
 
-        [Min(0f), SerializeField] private float employmentRangeNmi = 0f;
-        internal float EmploymentRangeNmi => employmentRangeNmi;
+        [Min(0f), SerializeField] private float employmentRange = 0f;
+        internal float EmploymentRange => employmentRange;
 
         //s
         [Min(0f), SerializeField] private float postLaunchCooldownSeconds = 20f;

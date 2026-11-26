@@ -24,6 +24,8 @@ namespace WarThunderClone
             AftIndicatorBearing
         };
 
+        [Header("Dependencies"), SerializeField] private RadarTransmitter onboardRadar = null;
+
         [Header("SPO-15LM"), Min(0f), SerializeField] private float searchMemoryTime = 10f;
         [SerializeField, Min(0f)] private float trackMemoryTime = 3f,
         //dB
@@ -103,7 +105,11 @@ namespace WarThunderClone
             return Mathf.Repeat(nearestBearing, 360f);
         }
 
-        private float GetPowerAboveThreshold(RwrContact contact) => (float)UnitConvertor.ToDecibels(contact.ReceivedPower) + 30f - MinimumReceivedPowerDbm;
+        protected override bool CanReceive(Vector3 localDirection) => localDirection.z <= 0f ||
+                                                                      onboardRadar == null ||
+                                                                      !onboardRadar.IsEmitting;
+
+        private float GetPowerAboveThreshold(RwrContact contact) => (float)UnitConvertor.ToDecibels(contact.ReceivedPower / MinimumReceivedPower);
 
         internal int GetSignalStrength(RwrContact contact)
         {

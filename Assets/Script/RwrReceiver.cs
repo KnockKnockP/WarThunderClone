@@ -5,19 +5,20 @@ namespace WarThunderClone
 {
     internal abstract class RwrReceiver : MonoBehaviour
     {
-        private const float DetectionThresholdDbm = -60f;
+        //W
+        private const float DetectionThreshold = 0.000000001f;
 
         [Header("Coverage"), SerializeField] private RwrCoverage coverage = new(0f,
                                                                                 360f,
                                                                                 60f);
 
-        //GHz
-        [Header("Frequency"), SerializeField] private Vector2 frequencyRangeGHz = new(0.5f, 20f);
+        //Hz
+        [Header("Frequency"), SerializeField] private Vector2 frequencyRangeHz = new(500000000f, 20000000000f);
 
         [Header("Identification"), SerializeField] private RwrThreatLibrary threatLibrary = null;
 
-        //dBm
-        protected float MinimumReceivedPowerDbm => DetectionThresholdDbm;
+        //W
+        protected float MinimumReceivedPower => DetectionThreshold;
         //s
         [Header("Reception"), Min(0f), SerializeField] private float contactMemoryTime = 5f;
         private readonly Dictionary<RadarTransmitter, RwrContact> _contacts = new();
@@ -34,7 +35,9 @@ namespace WarThunderClone
 
         internal virtual float GetReportedBearing(float bearing) => bearing;
 
-        internal void ReceiveEmission(RadarTransmitter transmitter, bool supportsMissile = false)
+        protected virtual bool CanReceive(Vector3 localDirection) => true;
+
+        internal void ReceiveEmission(RadarTransmitter transmitter)
         {
             if (!TryGetDirection(transmitter.Position,
                                  out float bearing,
@@ -43,9 +46,9 @@ namespace WarThunderClone
 
             const float antennaGainDb = 0f;
             if (!transmitter.TryGetReceivedPower(transform.position,
-                                                 frequencyRangeGHz,
+                                                 frequencyRangeHz,
                                                  antennaGainDb,
-                                                 DetectionThresholdDbm,
+                                                 DetectionThreshold,
                                                  out double power))
                 return;
 
@@ -55,11 +58,11 @@ namespace WarThunderClone
                 _contacts.Add(transmitter, contact);
             }
 
-            RadarEmissionState emissionState = supportsMissile ? RadarEmissionState.MissileIllumination : transmitter.State;
-            RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Family, emissionState) : RwrThreatAssessment.Unknown;
+            RadarSignature signature = transmitter.Signature;
+            RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(signature) : RwrThreatAssessment.Unknown;
             contact.Update(new Vector2(bearing, elevation),
                            power,
-                           emissionState,
+                           signature.State,
                            assessment);
         }
 
@@ -73,7 +76,7 @@ namespace WarThunderClone
                 return false;
 
             Vector3 direction = transform.InverseTransformDirection(emitterPosition - transform.position);
-            if (direction.sqrMagnitude == 0f)
+            if (direction.sqrMagnitude == 0f || !CanReceive(direction))
                 return false;
 
             Vector2 angles = RadarMath.GetGimbalAngles(direction);

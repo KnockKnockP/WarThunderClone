@@ -5,7 +5,8 @@ namespace WarThunderClone
 {
     internal sealed class AircraftSpottingLabel : MonoBehaviour
     {
-        private static readonly float SpottingRange = UnitConvertor.NauticalMilesToMetres(5f);
+        //m
+        private const float SpottingRange = 9260f;
 
         [SerializeField] private TextMeshPro label = null;
         [Min(0f), SerializeField] private float labelOffset = 7f, labelScale = 0.0015f;

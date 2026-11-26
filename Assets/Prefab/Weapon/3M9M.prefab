@@ -47,17 +47,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.IrSource
   swir:
     minimum: 0
-    maximum: 2907
+    maximum: 6401
     frontMinimumMultiplier: 0.02
     aspectExponent: 2
   mwir:
     minimum: 0
-    maximum: 764
+    maximum: 1613
     frontMinimumMultiplier: 0.1
     aspectExponent: 1
   lwir:
     minimum: 0
-    maximum: 76
+    maximum: 148
     frontMinimumMultiplier: 0.3
     aspectExponent: 1
 --- !u!1 &4198089400072295564
@@ -105,13 +105,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarReceiver
   _rigidbody: {fileID: 4182238037202405652}
-  fov: 12
-  antennaGainDb: 22.7
-  maximumRange: 70000
-  systemLossDb: 15
+  fov: 10.0409
+  antennaGainDb: 24.21314
+  maximumRange: 17300
+  systemLossDb: 32.99648
   noiseTemperature: 1155
-  pulseDuration: 0.0000027
-  pulseCount: 1024
+  pulseDuration: 4.5e-07
+  pulseCount: 40
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -221,7 +221,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5871968034727771000}
   serializedVersion: 5
-  m_Mass: 600
+  m_Mass: 604
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -259,7 +259,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.34, y: 0.34, z: 5.8}
+  m_Size: {x: 0.33, y: 0.33, z: 5.841}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6644912272222032186
 MonoBehaviour:
@@ -274,12 +274,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AeroBody
   rigidbody: {fileID: 4182238037202405652}
-  referenceArea: 0.09079203
-  liftSlope: 60.73353
-  sideSlope: 60.73353
-  maximumLiftCoefficient: 15.9
+  referenceArea: 0.08552986
+  liftSlope: 12.44406
+  sideSlope: 12.44406
+  maximumLiftCoefficient: 3.257846
   zeroLiftDrag: 0.34
-  inducedDrag: 0.014286
+  inducedDrag: 0.03917834
   dragRise:
     serializedVersion: 2
     m_Curve:
@@ -476,9 +476,9 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   response: 10
-  maximumTurnRate: 1.0471976
+  maximumTurnRate: 0.9229788
   maximumSideslip: 0.2617994
-  fullControlSpeed: 150
+  fullControlSpeed: 170
   maximumG: 16
   maximumYawG: 16
   rollRate: 0
@@ -501,12 +501,12 @@ MonoBehaviour:
   burnTime: 4
   sustainTime: 22
   ignitionDelay: 0
-  thrust: 0
-  sustainThrust: 0
+  thrust: 70615
+  sustainThrust: 42419
   nozzleExitArea: 0
   referencePressure: 101325
-  fuelMass: 0
-  sustainFuelMass: 0
+  fuelMass: 172
+  sustainFuelMass: 67
 --- !u!114 &117274164434633076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -528,15 +528,16 @@ MonoBehaviour:
   plumeSize: 3
   trailSize: 3
   rigidbody: {fileID: 4182238037202405652}
-  guidanceDelay: 0
+  guidanceDelay: 1.3
+  lifetime: 60
   pnValue: 3
-  proximityFuzeDelay: 1.8
-  proximityFuzeRadius: 20
+  proximityFuzeDelay: 4
+  proximityFuzeRadius: 30
   proximityFuzeLayer:
     serializedVersion: 2
     m_Bits: 64
   explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
-  blastRadius: 20
+  blastRadius: 30
   blastDamage: 50
   explosionVisualScale: 12
   _transform: {fileID: 6421442613984070502}
@@ -544,8 +545,8 @@ MonoBehaviour:
   capabilities: {fileID: 8749472512620328590}
   dataLink: {fileID: 0}
   foR: 120
-  gimbalSpeed: 20
-  trackMemoryTime: 0.75
+  gimbalSpeed: 52.88279
+  trackMemoryTime: 1
 --- !u!114 &8749472512620328590
 MonoBehaviour:
   m_ObjectHideFlags: 0

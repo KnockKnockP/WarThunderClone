@@ -16,7 +16,7 @@ namespace WarThunderClone
             
             foreach (WeaponEngagementRanges entry in Weapons)
             {
-                bool hasEngagementRange = entry.EngagementRangeNmi > 0f || entry.OverrideRanges, canEmployWeapon = hasEngagementRange && entry.EmploymentRangeNmi > 0f;
+                bool hasEngagementRange = entry.EngagementRange > 0f || entry.OverrideRanges, canEmployWeapon = hasEngagementRange && entry.EmploymentRange > 0f;
                 if (canEmployWeapon && aircraft.GetAmmo(entry.Weapon) > 0)
                     ranges.Add(entry);
             }

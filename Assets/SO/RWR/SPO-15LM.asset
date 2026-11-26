@@ -14,22 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RwrThreatLibrary
   emitters:
   - family: 1
+    frequencyRangeHz: {x: 8000000000, y: 12000000000}
     code: 'F'
     domain: 0
     detectTracking: 1
     warnOnActiveSeeker: 0
-  - family: 2
-    code: 'F'
-    domain: 0
-    detectTracking: 1
-    warnOnActiveSeeker: 0
-  - family: 3
-    code: 'F'
-    domain: 0
-    detectTracking: 1
-    warnOnActiveSeeker: 0
+    warnOnIllumination: 0
   - family: 4
+    frequencyRangeHz: {x: 8000000000, y: 12000000000}
     code: 'F'
     domain: 0
     detectTracking: 1
     warnOnActiveSeeker: 0
+    warnOnIllumination: 0
+  - family: 5
+    frequencyRangeHz: {x: 8000000000, y: 10000000000}
+    code: '3'
+    domain: 1
+    detectTracking: 1
+    warnOnActiveSeeker: 0
+    warnOnIllumination: 0
+  classifyContinuousWave: 1

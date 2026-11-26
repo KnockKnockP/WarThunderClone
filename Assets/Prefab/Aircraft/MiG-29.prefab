@@ -845,11 +845,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bb70540cac642539d151eb6b974e579, type: 3}
   m_Name:
   m_EditorClassIdentifier:
+  onboardRadar: {fileID: 8100000000000000612}
   coverage:
     azimuthCenter: 0
     azimuthWidth: 360
     elevationLimit: 30
-  frequencyRangeGHz: {x: 4.45, y: 10.354}
+  frequencyRangeHz: {x: 4.45e+09, y: 1.0354e+10}
   threatLibrary: {fileID: 11400000, guid: 4e3bc8a7a0f1460785998122619c77e0, type: 2}
   contactMemoryTime: 12
 --- !u!1 &2210837712241295287

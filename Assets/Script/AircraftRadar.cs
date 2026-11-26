@@ -97,7 +97,6 @@ namespace WarThunderClone
         internal static float DataLinkInterval => 0.2f;
         private readonly List<RadarMissileLink> _missileLinks = new();
         private readonly List<SemiActiveRadarMissile> _semiActiveMissiles = new();
-        private readonly HashSet<RadarReflectionSource> _illuminationTargets = new();
         private int _missileNumber;
         internal int DataLinkGeneration { get; private set; }
         internal IReadOnlyList<RadarMissileLink> MissileLinks => _missileLinks;
@@ -151,7 +150,7 @@ namespace WarThunderClone
                 _trackElapsed += Time.fixedDeltaTime;
 
             UpdateGimbal();
-            transmitter.SimulateIllumination(receiver.Owner, GetSemiActiveLaunchTargets());
+            UpdateIllumination();
             receiver.Simulate(transmitter,
                               iffToScanFor,
                               Mode == RadarMode.Stt);
@@ -240,18 +239,11 @@ namespace WarThunderClone
             receiver.ReplaceTarget(previous, replacement);
         }
 
-        private HashSet<RadarReflectionSource> GetSemiActiveLaunchTargets()
+        private void UpdateIllumination()
         {
-            _illuminationTargets.Clear();
             _semiActiveMissiles.RemoveAll(missile => missile == null || !missile.NeedsIllumination);
-            if (Mode != RadarMode.Stt)
-                return _illuminationTargets;
-
-            foreach (SemiActiveRadarMissile missile in _semiActiveMissiles)
-                if (missile.IlluminationTarget != null)
-                    _illuminationTargets.Add(missile.IlluminationTarget);
-
-            return _illuminationTargets;
+            transmitter.ContinuousWave = Mode == RadarMode.Stt && _semiActiveMissiles.Count > 0;
+            transmitter.SimulateIllumination(receiver.Owner);
         }
 
         internal void UnregisterMissileLink(MissileDataLink dataLink)

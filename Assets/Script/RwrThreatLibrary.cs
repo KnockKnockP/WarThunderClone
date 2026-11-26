@@ -7,12 +7,22 @@ namespace WarThunderClone
     internal sealed class RwrThreatLibrary : ScriptableObject
     {
         [SerializeField] private RwrEmitterDefinition[] emitters = Array.Empty<RwrEmitterDefinition>();
+        [SerializeField] private bool classifyContinuousWave = false;
 
-        internal RwrThreatAssessment Assess(RadarFamily family, RadarEmissionState emissionState)
+        internal RwrThreatAssessment Assess(RadarSignature signature)
         {
+            if (signature.State == RadarEmissionState.Off)
+                return RwrThreatAssessment.Unknown;
+
+            if (classifyContinuousWave && signature.ContinuousWave)
+                return new RwrThreatAssessment("X",
+                                               RwrThreatDomain.Unknown,
+                                               RwrThreatState.Track,
+                                               true);
+
             foreach (RwrEmitterDefinition emitter in emitters)
-                if (emitter.Family == family)
-                    return emitter.Assess(emissionState);
+                if (emitter.Matches(signature))
+                    return emitter.Assess(signature);
 
             return RwrThreatAssessment.Unknown;
         }

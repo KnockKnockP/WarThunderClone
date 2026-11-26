@@ -12,12 +12,12 @@ namespace WarThunderClone
         [Header("Coverage"), SerializeField] private Vector2 fov = new(120f, 120f);
         internal Vector2 Fov => fov;
 
-        //GHz
-        [Header("Reception"), SerializeField] private Vector2 frequencyRangeGHz = new(0.5f, 20f);
+        //Hz
+        [Header("Reception"), SerializeField] private Vector2 frequencyRangeHz = new(500000000f, 20000000000f);
         //dBi
         [SerializeField] private float antennaGainDb = 0f;
-        //dBm
-        [SerializeField] private float minimumReceivedPowerDbm = -45.05f;
+        //W
+        [Min(0f), SerializeField] private float minimumReceivedPower = 0.000000031260794f;
         //s
         [Min(0f), SerializeField] private float contactMemoryTime = 1f;
         private readonly Dictionary<RadarTransmitter, Agm88Contact> _contacts = new();
@@ -50,11 +50,11 @@ namespace WarThunderClone
                 if (Mathf.Abs(angles.x) > fov.x * 0.5f || Mathf.Abs(angles.y) > fov.y * 0.5f)
                     continue;
 
-                RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Family, transmitter.State) : RwrThreatAssessment.Unknown;
+                RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Signature) : RwrThreatAssessment.Unknown;
                 if (!assessment.Identified || !transmitter.TryGetReceivedPower(transform.position,
-                                                                               frequencyRangeGHz,
+                                                                               frequencyRangeHz,
                                                                                antennaGainDb,
-                                                                               minimumReceivedPowerDbm,
+                                                                               minimumReceivedPower,
                                                                                out double power))
                     continue;
 
