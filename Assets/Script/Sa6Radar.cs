@@ -7,8 +7,7 @@ namespace WarThunderClone
     internal sealed class Sa6Radar : MonoBehaviour, IRadarFireControl
     {
         private const int MaximumSupportedMissiles = 2;
-
-        //Sources and approximation details: Doc/SA6Numbers.md.
+        
         //m
         private const float LockRange = 42000f,
                             ShootRange = 17300f,
@@ -60,13 +59,15 @@ namespace WarThunderClone
         internal RadarReturn? TrackedReturn => isActiveAndEnabled && IsTracking ? _targetReturn : null;
         internal bool CanShoot => TrackedReturn.HasValue &&
                                   _hasTrackingReturn &&
-                                  _targetReturn.Value.Range is >= MinimumShootRange and <= ShootRange &&
+                                  IsWithinShootRange(_targetReturn.Value.Range) &&
                                   _targetReturn.Value.Position.y - transform.position.y is >= MinimumEngagementAltitude and <= MaximumEngagementAltitude &&
                                   _targetVelocity.sqrMagnitude is >= MinimumTargetSpeed * MinimumTargetSpeed and <= MaximumTargetSpeed * MaximumTargetSpeed &&
                                   _supportedMissiles.Count(missile => missile != null && missile.NeedsIllumination) < MaximumSupportedMissiles;
         private readonly List<SemiActiveRadarMissile> _supportedMissiles = new();
 
         internal readonly List<Sa6Launcher> Launchers = new();
+
+        internal static bool IsWithinShootRange(float range) => range is >= MinimumShootRange and <= ShootRange;
 
         bool IRadarFireControl.IsActive => this != null && isActiveAndEnabled;
         RadarTransmitter IRadarFireControl.Transmitter => trackingTransmitter;
