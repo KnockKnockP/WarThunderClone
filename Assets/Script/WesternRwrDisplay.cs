@@ -7,7 +7,6 @@ namespace WarThunderClone
     {
         [Header("Presentation"), SerializeField] private RectTransform threatRoot = null;
         [SerializeField] private RwrThreatIcon threatPrefab = null;
-        [Range(0f, 1f), SerializeField] private float threatRadius = 0.75f;
         private WesternRwr _receiver;
         private WesternRwrSymbology _symbology;
         private readonly Dictionary<RwrContact, RwrThreatIcon> _threats = new();
@@ -47,6 +46,7 @@ namespace WarThunderClone
                 threat.SetThreat(assessment.Code,
                                  assessment.Domain,
                                  assessment.State);
+                const float threatRadius = 0.75f;
                 threat.SetBearing(contact.Direction.x, threatRadius);
                 _expiredContacts.Remove(contact);
             }

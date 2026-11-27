@@ -29,22 +29,13 @@ namespace WarThunderClone
                             LaunchInterval = 5f;
 
         [Header("Search Radar"), SerializeField] private Transform searchAzimuth = null;
-        [SerializeField] private Transform searchElevation = null;
         [SerializeField] private RadarTransmitter searchTransmitter = null;
         [SerializeField] private RadarReceiver searchReceiver = null;
-        internal Transform SearchAzimuth => searchAzimuth;
-        internal Transform SearchElevation => searchElevation;
-        internal RadarTransmitter SearchTransmitter => searchTransmitter;
-        internal RadarReceiver SearchReceiver => searchReceiver;
 
         [Header("Tracking Radar"), SerializeField] private Transform trackingAzimuth = null;
         [SerializeField] private Transform trackingElevation = null;
         [SerializeField] private RadarTransmitter trackingTransmitter = null;
         [SerializeField] private RadarReceiver trackingReceiver = null;
-        internal Transform TrackingAzimuth => trackingAzimuth;
-        internal Transform TrackingElevation => trackingElevation;
-        internal RadarTransmitter TrackingTransmitter => trackingTransmitter;
-        internal RadarReceiver TrackingReceiver => trackingReceiver;
 
         [Header("IFF"), SerializeField] private Iff iffToScanFor = Iff.Blufor;
         private RadarReturn? _targetReturn;
@@ -54,15 +45,15 @@ namespace WarThunderClone
         private Vector3 PredictedTargetPosition => _targetReturn.Value.PredictPosition(_targetVelocity,
                                                                                      (float)(Time.fixedTimeAsDouble - _targetReturn.Value.Timestamp),
                                                                                      TrackMemoryTime);
-        internal bool IsTracking { get; private set; }
+        private bool IsTracking { get; set; }
         internal RadarReturn? TrackedReturn => isActiveAndEnabled && IsTracking ? _targetReturn : null;
-        internal bool CanShoot => TrackedReturn.HasValue &&
-                                  _hasTrackingReturn &&
-                                  IsWithinShootRange(_targetReturn.Value.Range) &&
-                                  _targetReturn.Value.Position.y - transform.position.y is >= MinimumEngagementAltitude and <= MaximumEngagementAltitude &&
-                                  _targetVelocity.sqrMagnitude is >= MinimumTargetSpeed * MinimumTargetSpeed and <= MaximumTargetSpeed * MaximumTargetSpeed &&
-                                  Time.fixedTime >= _nextLaunchTime &&
-                                  (_supportedMissile == null || !_supportedMissile.NeedsIllumination);
+        private bool CanShoot => TrackedReturn.HasValue &&
+                                 _hasTrackingReturn &&
+                                 IsWithinShootRange(_targetReturn.Value.Range) &&
+                                 _targetReturn.Value.Position.y - transform.position.y is >= MinimumEngagementAltitude and <= MaximumEngagementAltitude &&
+                                 _targetVelocity.sqrMagnitude is >= MinimumTargetSpeed * MinimumTargetSpeed and <= MaximumTargetSpeed * MaximumTargetSpeed &&
+                                 Time.fixedTime >= _nextLaunchTime &&
+                                 (_supportedMissile == null || !_supportedMissile.NeedsIllumination);
         private SemiActiveRadarMissile _supportedMissile;
         private float _nextLaunchTime;
 

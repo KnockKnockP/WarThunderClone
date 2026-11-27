@@ -17,9 +17,6 @@ namespace WarThunderClone
         [SerializeField] private WesternRwrSymbology symbology = WesternRwrSymbology.DomainSymbols;
         [SerializeField] private RwrThreatDomain domain;
         [SerializeField] private RwrThreatState state;
-        //Hz
-        [Min(0.1f), SerializeField] private float launchFlashRate = 2f;
-        [Range(0f, 1f), SerializeField] private float dimmedAlpha = 0.15f;
 
         private void OnEnable() => UpdateAppearance();
 
@@ -42,7 +39,9 @@ namespace WarThunderClone
 
         private void UpdateFlash()
         {
-            const float dimmingPhaseStart = 0.5f;
+            //Hz
+            const float launchFlashRate = 2f;
+            const float dimmedAlpha = 0.15f, dimmingPhaseStart = 0.5f;
             bool shouldDim = state == RwrThreatState.Launch && Mathf.Repeat(Time.time * launchFlashRate, 1f) >= dimmingPhaseStart;
             visibility.alpha = shouldDim ? dimmedAlpha : 1f;
         }

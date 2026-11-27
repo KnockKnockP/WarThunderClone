@@ -114,7 +114,7 @@ namespace WarThunderClone
             UpdateReload();
         }
 
-        protected virtual void Start()
+        private void Start()
         {
             InitializeLoadout();
             RefreshWeaponCollisions();
@@ -130,7 +130,7 @@ namespace WarThunderClone
 
         private void Update() => UpdateReload();
 
-        protected virtual void LateUpdate()
+        private void LateUpdate()
         {
             AnimateControlSurfaces();
             foreach (IrSource source in engineSources)

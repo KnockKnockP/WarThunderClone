@@ -9,7 +9,6 @@ namespace WarThunderClone
         internal double Timestamp { get; set; }
         //m
         internal Vector3 AntennaPosition { get; set; }
-        internal Quaternion AntennaRotation { private get; set; }
         internal Vector3 Direction { get; set; }
         //m
         internal float Range { get; set; }
@@ -19,10 +18,6 @@ namespace WarThunderClone
         internal float RadialVelocity { get; set; }
         //W
         internal double ReceivedPower { get; set; }
-        //Linear ratio
-        internal double SignalToNoiseRatio { private get; set; }
-        //dB
-        internal double DetectionMarginDb { private get; set; }
         //m
         internal Vector3 Position => AntennaPosition + Direction * Range;
 

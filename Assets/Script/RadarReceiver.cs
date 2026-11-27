@@ -169,14 +169,11 @@ namespace WarThunderClone
                 Source = source,
                 Timestamp = timestamp,
                 AntennaPosition = origin,
-                AntennaRotation = rotation,
                 Direction = direction,
                 Range = range,
                 RangeRate = Vector3.Dot(sourceVelocity - velocity, direction),
                 RadialVelocity = radialVelocity,
-                ReceivedPower = receivedPower,
-                SignalToNoiseRatio = signalToNoiseRatio,
-                DetectionMarginDb = detectionMarginDb
+                ReceivedPower = receivedPower
             };
             return true;
         }

@@ -45,7 +45,6 @@ namespace WarThunderClone
         protected RadarReturn? TrackedReturn { get; private set; }
         internal RadarSeekerMode SeekerMode => capabilities.SeekerMode;
         internal bool ShowLinkCountdown => capabilities.ShowLinkCountdown;
-        internal virtual RadarReflectionSource IlluminationTarget => null;
         //s
         internal virtual float TimeToPitbull => float.PositiveInfinity;
 
@@ -275,7 +274,7 @@ namespace WarThunderClone
 
         private bool IsWithinGimbalLimits(Vector3 direction) => direction.sqrMagnitude > 0f && Vector3.Angle(_transform.forward, direction) <= foR * 0.5f;
 
-        protected virtual void LoseTrack()
+        protected void LoseTrack()
         {
             HasRadarSource = false;
             TrackedReturn = null;

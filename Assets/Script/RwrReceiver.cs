@@ -54,7 +54,7 @@ namespace WarThunderClone
 
             if (!_contacts.TryGetValue(transmitter, out RwrContact contact))
             {
-                contact = new RwrContact(transmitter);
+                contact = new();
                 _contacts.Add(transmitter, contact);
             }
 
@@ -62,7 +62,6 @@ namespace WarThunderClone
             RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(signature) : RwrThreatAssessment.Unknown;
             contact.Update(new Vector2(bearing, elevation),
                            power,
-                           signature.State,
                            assessment);
         }
 

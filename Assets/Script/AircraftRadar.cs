@@ -7,6 +7,9 @@ namespace WarThunderClone
     {
         private const float ScanBarSpacingFraction = 0.6f;
 
+        //s
+        private static float DataLinkInterval => 0.2f;
+
         [Header("Dependencies"), SerializeField] private Transform _transform = null;
         [SerializeField] private RadarTransmitter transmitter = null;
         [SerializeField] private RadarReceiver receiver = null;
@@ -93,12 +96,10 @@ namespace WarThunderClone
         internal RadarReturn? SelectedReturn { get; private set; }
 
         [Header("Datalink"), SerializeField] private LayerMask dataLinkBlockingMask = 0;
-        //s
-        internal static float DataLinkInterval => 0.2f;
         private readonly List<RadarMissileLink> _missileLinks = new();
         private readonly List<SemiActiveRadarMissile> _semiActiveMissiles = new();
         private int _missileNumber;
-        internal int DataLinkGeneration { get; private set; }
+        private int DataLinkGeneration { get; set; }
         internal IReadOnlyList<RadarMissileLink> MissileLinks => _missileLinks;
 
         bool IRadarFireControl.IsActive => this != null && isActiveAndEnabled;
@@ -216,7 +217,7 @@ namespace WarThunderClone
             ++DataLinkGeneration;
         }
 
-        internal void RegisterMissileLink(MissileDataLink dataLink)
+        private void RegisterMissileLink(MissileDataLink dataLink)
         {
             if (!dataLink.IsOpen(this))
                 return;
@@ -228,7 +229,7 @@ namespace WarThunderClone
             _missileLinks.Add(new RadarMissileLink(dataLink, ++_missileNumber));
         }
 
-        internal void AddSemiActiveMissile(SemiActiveRadarMissile missile) => _semiActiveMissiles.Add(missile);
+        private void AddSemiActiveMissile(SemiActiveRadarMissile missile) => _semiActiveMissiles.Add(missile);
 
         internal void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)
         {
@@ -246,14 +247,14 @@ namespace WarThunderClone
             transmitter.SimulateIllumination(receiver.Owner);
         }
 
-        internal void UnregisterMissileLink(MissileDataLink dataLink)
+        private void UnregisterMissileLink(MissileDataLink dataLink)
         {
             for (int i = _missileLinks.Count - 1; i >= 0; i--)
                 if (_missileLinks[i].DataLink == dataLink)
                     _missileLinks.RemoveAt(i);
         }
 
-        internal bool CanSendDataLink(RadarMissile missile)
+        private bool CanSendDataLink(RadarMissile missile)
         {
             bool canTransmit = isActiveAndEnabled && transmitter.IsEmitting;
             if (!canTransmit)

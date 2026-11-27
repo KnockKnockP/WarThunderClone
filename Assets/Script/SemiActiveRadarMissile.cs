@@ -27,7 +27,6 @@ namespace WarThunderClone
                 return _launchRadar.TrackedReturn.HasValue;
             }
         }
-        internal override RadarReflectionSource IlluminationTarget => NeedsIllumination ? (LastSeekerReturn ?? _launchReturn)?.Source : null;
 
         private void OnDisable()
         {

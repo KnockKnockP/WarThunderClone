@@ -17,12 +17,8 @@ namespace WarThunderClone
 
         //Hz
         [Header("Reception"), SerializeField] private Vector2 frequencyRangeHz = new(500000000f, 20000000000f);
-        //dBi
-        [SerializeField] private float antennaGainDb = 0f;
         //W
         [Min(0f), SerializeField] private float minimumReceivedPower = 0.000000031260794f;
-        //s
-        [Min(0f), SerializeField] private float contactMemoryTime = 5f;
         private readonly Dictionary<RadarTransmitter, Agm88Contact> _contacts = new();
         internal IReadOnlyCollection<Agm88Contact> Contacts => _contacts.Values;
 
@@ -30,7 +26,7 @@ namespace WarThunderClone
         private RadarTransmitter _launchTarget;
         internal Agm88Contact SelectedContact { get; private set; }
         internal bool HasSelectedSignal { get; private set; }
-        internal Vector3 SelectedSignalDirection { get; private set; }
+        private Vector3 SelectedSignalDirection { get; set; }
         //radians/s
         internal Vector3 SelectedSignalAngularVelocity { get; private set; }
 
@@ -60,12 +56,6 @@ namespace WarThunderClone
             return true;
         }
 
-        internal void ClearSelection()
-        {
-            if (!missile.Launched)
-                ResetSelection();
-        }
-
         internal void CommitLaunch() => _launchTarget = SelectedContact?.Transmitter;
 
         internal void Simulate()
@@ -93,12 +83,14 @@ namespace WarThunderClone
                 if (Mathf.Abs(angles.x) > fov.x * 0.5f || Mathf.Abs(angles.y) > fov.y * 0.5f)
                     continue;
 
+                //dBi
+                const float antennaGainDb = 0f;
                 RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Signature) : RwrThreatAssessment.Unknown;
                 if (!assessment.Identified || !transmitter.TryGetReceivedPower(transform.position,
                                                                                frequencyRangeHz,
                                                                                antennaGainDb,
                                                                                minimumReceivedPower,
-                                                                               out double power))
+                                                                               out _))
                     continue;
 
                 if (!_contacts.TryGetValue(transmitter, out Agm88Contact contact))
@@ -107,10 +99,7 @@ namespace WarThunderClone
                     _contacts.Add(transmitter, contact);
                 }
 
-                contact.Update(angles,
-                               direction.normalized,
-                               power,
-                               assessment);
+                contact.Update(direction.normalized, assessment);
 
                 if (missile.Launched && transmitter == _launchTarget)
                     SelectedContact = contact;
@@ -124,6 +113,8 @@ namespace WarThunderClone
         {
             using (ListPool<RadarTransmitter>.Get(out List<RadarTransmitter> expiredEmitters))
             {
+                //s
+                const float contactMemoryTime = 5f;
                 foreach (KeyValuePair<RadarTransmitter, Agm88Contact> entry in _contacts)
                     if (entry.Key == null || Time.fixedTimeAsDouble - entry.Value.LastReceptionTime > contactMemoryTime)
                         expiredEmitters.Add(entry.Key);

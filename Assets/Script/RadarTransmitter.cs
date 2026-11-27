@@ -9,7 +9,6 @@ namespace WarThunderClone
         internal static IReadOnlyCollection<RadarTransmitter> ActiveSources => Sources;
 
         [Header("Identification"), SerializeField] private RadarFamily family = RadarFamily.AN_AWG_9;
-        internal RadarFamily Family => family;
 
         //degrees
         [Header("Antenna"), Range(0.01f, 179f), SerializeField] private float fov = 2.3f;
@@ -32,7 +31,7 @@ namespace WarThunderClone
             }
         }
         internal RadarBand Band => RadarMath.GetFrequencyBand(Frequency);
-        internal bool ContinuousWave { get; set; }
+        internal bool ContinuousWave { private get; set; }
         internal RadarSignature Signature => new(family,
                                                  Frequency,
                                                  State,

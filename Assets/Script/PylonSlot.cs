@@ -15,11 +15,5 @@ namespace WarThunderClone
             get => prefab;
             set => prefab = value;
         }
-
-        private PylonSlot(Transform mount, WeaponScript prefab)
-        {
-            this.mount = mount;
-            this.prefab = prefab;
-        }
     }
 }

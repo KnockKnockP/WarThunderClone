@@ -1,7 +1,6 @@
 F-16 RWR Symbols
 
-Keyword + Accessor + Method Ordering
-const
+Comment of unit in methods
 LINQ
 
 Radar Angular Normalization

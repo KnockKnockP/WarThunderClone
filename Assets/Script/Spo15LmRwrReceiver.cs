@@ -10,6 +10,9 @@ namespace WarThunderClone
                             SideIndicatorBearing = 90f,
                             AftIndicatorBearing = 135f;
 
+        //dB
+        private const float ElevationSensitivityLossDb = 12f;
+
         private static readonly float[] AzimuthBearings =
         {
             -AftIndicatorBearing,
@@ -26,11 +29,6 @@ namespace WarThunderClone
 
         [Header("Dependencies"), SerializeField] private RadarTransmitter onboardRadar = null;
 
-        [Header("SPO-15LM"), Min(0f), SerializeField] private float searchMemoryTime = 10f;
-        [SerializeField, Min(0f)] private float trackMemoryTime = 3f,
-        //dB
-                                                elevationSensitivityLossDb = 12f;
-
         internal RwrContact PrimaryThreat
         {
             get
@@ -38,6 +36,8 @@ namespace WarThunderClone
                 RwrContact primary = null;
                 foreach (RwrContact contact in Contacts)
                 {
+                    //s
+                    const float searchMemoryTime = 10f, trackMemoryTime = 3f;
                     bool tracking = contact.Assessment.State != RwrThreatState.Search;
                     float memoryTime = tracking ? trackMemoryTime : searchMemoryTime;
                     if (Time.fixedTimeAsDouble - contact.LastReceptionTime > memoryTime)
@@ -120,8 +120,8 @@ namespace WarThunderClone
                                signalSegmentCount);
         }
 
-        internal bool HasUpperIndication(RwrContact contact) => GetPowerAboveThreshold(contact) >= elevationSensitivityLossDb && contact.Direction.y > 0f;
+        internal bool HasUpperIndication(RwrContact contact) => GetPowerAboveThreshold(contact) >= ElevationSensitivityLossDb && contact.Direction.y > 0f;
 
-        internal bool HasLowerIndication(RwrContact contact) => GetPowerAboveThreshold(contact) >= elevationSensitivityLossDb && contact.Direction.y < 0f;
+        internal bool HasLowerIndication(RwrContact contact) => GetPowerAboveThreshold(contact) >= ElevationSensitivityLossDb && contact.Direction.y < 0f;
     }
 }

@@ -795,7 +795,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Sa6Radar
   searchAzimuth: {fileID: 535426545161264858}
-  searchElevation: {fileID: 2114097337585291376}
   searchTransmitter: {fileID: 6689646587555142178}
   searchReceiver: {fileID: 6966359311874273875}
   trackingAzimuth: {fileID: 7316171305648067024}

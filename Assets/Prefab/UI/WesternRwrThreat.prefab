@@ -78,8 +78,6 @@ MonoBehaviour:
   emitterCode: '?'
   domain: 0
   state: 0
-  launchFlashRate: 2
-  dimmedAlpha: 0.15
 --- !u!1 &850915731985750760
 GameObject:
   m_ObjectHideFlags: 0

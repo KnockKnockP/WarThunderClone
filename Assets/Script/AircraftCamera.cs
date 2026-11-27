@@ -7,7 +7,7 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private Camera camera = null;
         internal Camera Camera => camera;
         private Transform _aircraft, _latestOrdnance;
-        internal bool IsOrdnanceView { get; private set; }
+        private bool IsOrdnanceView { get; set; }
 
         [Header("Camera"), SerializeField]
         private Vector3 viewOffset = new(0f,
