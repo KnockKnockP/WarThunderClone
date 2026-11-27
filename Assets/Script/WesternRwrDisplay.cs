@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -8,7 +9,6 @@ namespace WarThunderClone
         [Header("Presentation"), SerializeField] private RectTransform threatRoot = null;
         [SerializeField] private RwrThreatIcon threatPrefab = null;
         private WesternRwr _receiver;
-        private WesternRwrSymbology _symbology;
         private readonly Dictionary<RwrContact, RwrThreatIcon> _threats = new();
         private readonly HashSet<RwrContact> _expiredContacts = new();
 
@@ -16,12 +16,11 @@ namespace WarThunderClone
 
         private void OnDisable() => ClearThreats();
 
-        internal void Initialize(WesternRwr receiver, WesternRwrSymbology symbology)
+        internal void Initialize(WesternRwr receiver)
         {
             ClearThreats();
             
             _receiver = receiver;
-            _symbology = symbology;
             UpdateThreats();
         }
 
@@ -36,6 +35,9 @@ namespace WarThunderClone
             _expiredContacts.UnionWith(_threats.Keys);
             foreach (RwrContact contact in _receiver.Contacts)
             {
+                if (HasHigherPriorityContact(contact))
+                    continue;
+
                 if (!_threats.TryGetValue(contact, out RwrThreatIcon threat))
                 {
                     threat = CreateThreat();
@@ -61,6 +63,16 @@ namespace WarThunderClone
             _expiredContacts.Clear();
         }
 
+        private bool HasHigherPriorityContact(RwrContact contact)
+        {
+            const float bearingTolerance = 1f;
+            RwrThreatAssessment assessment = contact.Assessment;
+            return _receiver.Contacts.Any(other => other.Assessment.Code == assessment.Code &&
+                                                   other.Assessment.Domain == assessment.Domain &&
+                                                   other.Assessment.State > assessment.State &&
+                                                   Mathf.Abs(Mathf.DeltaAngle(other.Direction.x, contact.Direction.x)) <= bearingTolerance);
+        }
+
         private void ClearThreats()
         {
             foreach (RwrThreatIcon threat in _threats.Values)
@@ -76,7 +88,7 @@ namespace WarThunderClone
         private RwrThreatIcon CreateThreat()
         {
             RwrThreatIcon threat = Instantiate(threatPrefab, threatRoot);
-            threat.SetSymbology(_symbology);
+            threat.SetPresentation(_receiver.Symbology, _receiver.FlashOnLaunch);
             return threat;
         }
     }

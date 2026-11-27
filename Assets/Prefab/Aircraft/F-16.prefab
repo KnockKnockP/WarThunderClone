@@ -266,6 +266,7 @@ MonoBehaviour:
   threatLibrary: {fileID: 11400000, guid: 0f41203aea06470dbe8006d2aa1c411a, type: 2}
   contactMemoryTime: 5
   symbology: 1
+  flashOnLaunch: 0
 --- !u!1 &662778548816504100
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,7 +1,3 @@
-F-16 HMD Code
-
-F-16 RWR Symbols
-
 Radar Angular Normalization
 Radar Elevation Scan
 Radar Azimuth Scan

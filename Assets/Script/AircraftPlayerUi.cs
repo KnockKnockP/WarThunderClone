@@ -101,7 +101,7 @@ namespace WarThunderClone
             if (_rwrDisplay == null && aircraft.Rwr is WesternRwr westernRwr)
             {
                 _rwrDisplay = Instantiate(rwrDisplayPrefab);
-                _rwrDisplay.Initialize(westernRwr, westernRwr.Symbology);
+                _rwrDisplay.Initialize(westernRwr);
             }
 
             if (_spo15Display == null && aircraft.Rwr is Spo15LmRwrReceiver spo15)
