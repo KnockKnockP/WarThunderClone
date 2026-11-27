@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using static System.Linq.Enumerable;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -191,13 +192,14 @@ namespace WarThunderClone
         {
             _weaponTypes.Clear();
 
-            foreach (WeaponScript weapon in weapons)
-            {
-                bool hasAmmo = weapon != null && weapon.Ammo > 0;
-                bool isSelectable = hasAmmo && weapon.Weapon != WeaponType.None;
-                if (isSelectable && !_weaponTypes.Contains(weapon.Weapon))
-                    _weaponTypes.Add(weapon.Weapon);
-            }
+            foreach (WeaponScript weapon
+                     in from weapon
+                         in weapons
+                     let hasAmmo = weapon != null && weapon.Ammo > 0
+                     let isSelectable = hasAmmo && weapon.Weapon != WeaponType.None
+                     where isSelectable && !_weaponTypes.Contains(weapon.Weapon)
+                     select weapon)
+                _weaponTypes.Add(weapon.Weapon);
 
             foreach (Pylon pylon in pylons)
                 pylon.GetWeaponTypes(_weaponTypes);
@@ -310,17 +312,7 @@ namespace WarThunderClone
             FireWeaponStop();
         }
 
-        private bool IsOutOfAmmo()
-        {
-            if (!_hasPylonLoadout)
-                return false;
-
-            foreach (Pylon pylon in pylons)
-                if (pylon.HasAmmo())
-                    return false;
-
-            return true;
-        }
+        private bool IsOutOfAmmo() => _hasPylonLoadout && pylons.All(pylon => !pylon.HasAmmo());
 
         private void UpdateReload()
         {
@@ -371,12 +363,13 @@ namespace WarThunderClone
             if (weaponType == WeaponType.None)
                 return null;
 
-            foreach (WeaponScript weapon in weapons)
-            {
-                bool matchesWeaponType = weapon != null && weapon.Weapon == weaponType;
-                if (matchesWeaponType && weapon.Ammo > 0)
-                    return weapon;
-            }
+            foreach (WeaponScript weapon
+                     in from weapon
+                         in weapons
+                     let matchesWeaponType = weapon != null && weapon.Weapon == weaponType
+                     where matchesWeaponType && weapon.Ammo > 0
+                     select weapon)
+                return weapon;
 
             foreach (Pylon pylon in pylons)
             {
@@ -467,17 +460,6 @@ namespace WarThunderClone
             return true;
         }
 
-        internal int GetAmmo(WeaponType weaponType)
-        {
-            int ammo = 0;
-            foreach (WeaponScript weapon in weapons)
-                if (weapon != null && weapon.Weapon == weaponType)
-                    ammo += weapon.Ammo;
-
-            foreach (Pylon pylon in pylons)
-                ammo += pylon.GetAmmo(weaponType);
-
-            return ammo;
-        }
+        internal int GetAmmo(WeaponType weaponType) => weapons.Where(weapon => weapon != null && weapon.Weapon == weaponType).Sum(weapon => weapon.Ammo) + pylons.Sum(pylon => pylon.GetAmmo(weaponType));
     }
 }

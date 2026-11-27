@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using static System.Linq.Enumerable;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -54,7 +55,7 @@ namespace WarThunderClone
 
             if (!_contacts.TryGetValue(transmitter, out RwrContact contact))
             {
-                contact = new();
+                contact = new RwrContact();
                 _contacts.Add(transmitter, contact);
             }
 
@@ -87,9 +88,8 @@ namespace WarThunderClone
         private void ExpireContacts()
         {
             _expiredEmitters.Clear();
-            foreach (KeyValuePair<RadarTransmitter, RwrContact> entry in _contacts)
-                if (Time.fixedTimeAsDouble - entry.Value.LastReceptionTime > contactMemoryTime)
-                    _expiredEmitters.Add(entry.Key);
+            foreach (KeyValuePair<RadarTransmitter, RwrContact> entry in _contacts.Where(entry => Time.fixedTimeAsDouble - entry.Value.LastReceptionTime > contactMemoryTime))
+                _expiredEmitters.Add(entry.Key);
 
             foreach (RadarTransmitter emitter in _expiredEmitters)
                 _contacts.Remove(emitter);

@@ -5,6 +5,9 @@ namespace WarThunderClone
 {
     internal sealed class RadarReceiver : MonoBehaviour
     {
+        //m/s
+        internal const float RadialVelocityGate = 50f;
+
         [Header("Dependencies"), SerializeField] private Rigidbody _rigidbody = null;
         internal Transform Owner => _rigidbody.transform;
 
@@ -24,16 +27,6 @@ namespace WarThunderClone
         //s
         [Min(0.000000001f), SerializeField] private float pulseDuration = 0.0000027f;
         [Min(1), SerializeField] private int pulseCount = 1024;
-
-        //m/s
-        internal float RadialVelocityGate
-        {
-            get
-            {
-                const float radialVelocityGate = 50f;
-                return radialVelocityGate;
-            }
-        }
 
         [Header("Collision"), SerializeField] private LayerMask blockingMask = 0;
 

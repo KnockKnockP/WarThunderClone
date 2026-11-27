@@ -1,7 +1,6 @@
-F-16 RWR Symbols
+F-16 HMD Code
 
-Comment of unit in methods
-LINQ
+F-16 RWR Symbols
 
 Radar Angular Normalization
 Radar Elevation Scan

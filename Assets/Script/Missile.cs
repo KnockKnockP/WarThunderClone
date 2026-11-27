@@ -1,3 +1,4 @@
+using static System.Linq.Enumerable;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -61,19 +62,15 @@ namespace WarThunderClone
             float elapsed = Time.time - _launchTime;
             if (IsProximityFuzeArmed)
             {
-                foreach (Collider collider in Physics.OverlapSphere(transform.position,
-                                                                    proximityFuzeRadius,
-                                                                    proximityFuzeLayer,
-                                                                    QueryTriggerInteraction.Ignore))
+                if ((from collider
+                        in Physics.OverlapSphere(transform.position,
+                                                 proximityFuzeRadius,
+                                                 proximityFuzeLayer,
+                                                 QueryTriggerInteraction.Ignore)
+                        let belongsToMissile = collider.transform.IsChildOf(transform)
+                        where !belongsToMissile
+                        select Owner != null && collider.transform.IsChildOf(Owner)).Any(belongsToOwner => !belongsToOwner))
                 {
-                    bool belongsToMissile = collider.transform.IsChildOf(transform);
-                    if (belongsToMissile)
-                        continue;
-
-                    bool belongsToOwner = Owner != null && collider.transform.IsChildOf(Owner);
-                    if (belongsToOwner)
-                        continue;
-
                     Detonate();
                     return;
                 }
@@ -104,7 +101,7 @@ namespace WarThunderClone
 
         internal override void FireWeaponStart() => Launch();
 
-        internal void Launch()
+        private void Launch()
         {
             if (Launched)
                 return;

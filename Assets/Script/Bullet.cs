@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal sealed class Bullet : MonoBehaviour
     {
-        private const float ProjectileLifetime = 5f;
+        internal const float ProjectileLifetime = 5f;
 
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
         private float _damage;
@@ -12,8 +12,6 @@ namespace WarThunderClone
 
         [Header("Impact"), SerializeField] private BulletImpactEffect impactEffectPrefab = null;
         [Min(0.1f), SerializeField] private float impactScale = 1f;
-        
-        internal float LifeTime => ProjectileLifetime;
 
         private void OnCollisionEnter(Collision collision)
         {

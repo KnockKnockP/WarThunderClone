@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using static System.Linq.Enumerable;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -8,7 +9,7 @@ namespace WarThunderClone
         private const float ScanBarSpacingFraction = 0.6f;
 
         //s
-        private static float DataLinkInterval => 0.2f;
+        private const float DataLinkInterval = 0.2f;
 
         [Header("Dependencies"), SerializeField] private Transform _transform = null;
         [SerializeField] private RadarTransmitter transmitter = null;
@@ -222,9 +223,8 @@ namespace WarThunderClone
             if (!dataLink.IsOpen(this))
                 return;
 
-            foreach (RadarMissileLink link in _missileLinks)
-                if (link.DataLink == dataLink)
-                    return;
+            if (_missileLinks.Any(link => link.DataLink == dataLink))
+                return;
 
             _missileLinks.Add(new RadarMissileLink(dataLink, ++_missileNumber));
         }
@@ -478,7 +478,7 @@ namespace WarThunderClone
             foreach (RadarReturn radarReturn in returns)
             {
                 float velocityDifference = previousRadialVelocity.HasValue ? Mathf.Abs(radarReturn.RadialVelocity - previousRadialVelocity.Value) : 0f;
-                bool outsideVelocityGate = previousRadialVelocity.HasValue && velocityDifference > receiver.RadialVelocityGate;
+                bool outsideVelocityGate = previousRadialVelocity.HasValue && velocityDifference > RadarReceiver.RadialVelocityGate;
                 if (outsideVelocityGate || velocityDifference > bestVelocityDifference)
                     continue;
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using static System.Linq.Enumerable;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -28,16 +29,6 @@ namespace WarThunderClone
             return loadout;
         }
 
-        internal WeaponScript GetWeaponPrefab(WeaponType weaponType)
-        {
-            if (weaponType == WeaponType.None)
-                return null;
-
-            foreach (WeaponScript prefab in weaponPrefabs)
-                if (prefab != null && prefab.Weapon == weaponType)
-                    return prefab;
-
-            return null;
-        }
+        internal WeaponScript GetWeaponPrefab(WeaponType weaponType) => weaponType == WeaponType.None ? null : weaponPrefabs.FirstOrDefault(prefab => prefab != null && prefab.Weapon == weaponType);
     }
 }

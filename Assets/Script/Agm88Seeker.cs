@@ -83,7 +83,6 @@ namespace WarThunderClone
                 if (Mathf.Abs(angles.x) > fov.x * 0.5f || Mathf.Abs(angles.y) > fov.y * 0.5f)
                     continue;
 
-                //dBi
                 const float antennaGainDb = 0f;
                 RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Signature) : RwrThreatAssessment.Unknown;
                 if (!assessment.Identified || !transmitter.TryGetReceivedPower(transform.position,
@@ -113,7 +112,6 @@ namespace WarThunderClone
         {
             using (ListPool<RadarTransmitter>.Get(out List<RadarTransmitter> expiredEmitters))
             {
-                //s
                 const float contactMemoryTime = 5f;
                 foreach (KeyValuePair<RadarTransmitter, Agm88Contact> entry in _contacts)
                     if (entry.Key == null || Time.fixedTimeAsDouble - entry.Value.LastReceptionTime > contactMemoryTime)

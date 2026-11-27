@@ -36,7 +36,6 @@ namespace WarThunderClone
                 RwrContact primary = null;
                 foreach (RwrContact contact in Contacts)
                 {
-                    //s
                     const float searchMemoryTime = 10f, trackMemoryTime = 3f;
                     bool tracking = contact.Assessment.State != RwrThreatState.Search;
                     float memoryTime = tracking ? trackMemoryTime : searchMemoryTime;

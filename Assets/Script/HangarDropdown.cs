@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using static System.Linq.Enumerable;
 using TMPro;
 using UnityEngine;
 
@@ -35,8 +36,7 @@ namespace WarThunderClone
             dropdown.ClearOptions();
 
             List<string> labels = new(_options.Length);
-            foreach (WeaponType option in _options)
-                labels.Add(option.ToString());
+            labels.AddRange(_options.Select(option => option.ToString()));
 
             dropdown.AddOptions(labels);
             dropdown.value = Mathf.Max(0, Array.IndexOf(_options, selection));

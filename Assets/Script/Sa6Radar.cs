@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
+using static System.Linq.Enumerable;
 using UnityEngine;
 
 namespace WarThunderClone

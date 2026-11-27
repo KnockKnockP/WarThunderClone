@@ -39,7 +39,6 @@ namespace WarThunderClone
             if (loadout is not F16AircraftLoadoutDefinition f16Loadout)
                 return;
 
-            f16Loadout.ValidateLoadout();
             LoadoutManager manager = LoadoutManager.Instance;
             pylons[leftWingtipIndex].SetLoadout(manager.GetWeaponPrefab(f16Loadout.LeftWingtip), weaponSlot);
             pylons[leftOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f16Loadout.LeftOuterPylon), weaponSlot);

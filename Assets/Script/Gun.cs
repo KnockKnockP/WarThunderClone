@@ -89,7 +89,7 @@ namespace WarThunderClone
             bool hasImpact = Ballistics.TryPredictImpact(muzzlePoint.position,
                                                          velocity,
                                                          0f,
-                                                         bulletPrefab.LifeTime,
+                                                         Bullet.ProjectileLifetime,
                                                          Physics.AllLayers & ~(1 << bulletPrefab.gameObject.layer),
                                                          Owner != null ? Owner : transform,
                                                          out Vector3 impactPoint);

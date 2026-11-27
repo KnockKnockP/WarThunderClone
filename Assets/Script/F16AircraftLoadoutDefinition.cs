@@ -46,12 +46,8 @@ namespace WarThunderClone
 
         internal override AircraftType Aircraft => AircraftType.F_16;
 
-        internal void ValidateLoadout() {}
-
         internal override void BuildUI(HangarScript hangarScript)
         {
-            ValidateLoadout();
-
             hangarScript.AddText("Left Wing");
             hangarScript.AddDropdown("Wingtip",
                                      PylonSelections,

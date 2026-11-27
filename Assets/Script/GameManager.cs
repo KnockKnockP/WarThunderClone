@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using static System.Linq.Enumerable;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -331,10 +332,7 @@ namespace WarThunderClone
             if (count == 0)
                 return;
             
-            List<AircraftSlot> candidates = new();
-            foreach (AircraftSlot slot in enemyAircraft)
-                if (area.AllowsAircraft(slot.Aircraft))
-                    candidates.Add(slot);
+            List<AircraftSlot> candidates = enemyAircraft.Where(slot => area.AllowsAircraft(slot.Aircraft)).ToList();
 
             if (candidates.Count == 0)
                 return;

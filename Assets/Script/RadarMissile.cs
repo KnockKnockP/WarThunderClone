@@ -202,7 +202,7 @@ namespace WarThunderClone
             foreach (RadarReturn radarReturn in returns)
             {
                 float velocityDifference = radialVelocity.HasValue ? Mathf.Abs(radarReturn.RadialVelocity - radialVelocity.Value) : 0f;
-                bool outsideVelocityGate = radialVelocity.HasValue && velocityDifference > receiver.RadialVelocityGate;
+                bool outsideVelocityGate = radialVelocity.HasValue && velocityDifference > RadarReceiver.RadialVelocityGate;
                 if (outsideVelocityGate || velocityDifference > bestVelocityDifference)
                     continue;
 

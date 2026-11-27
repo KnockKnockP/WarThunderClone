@@ -86,13 +86,13 @@ namespace WarThunderClone
             hangarScript.AddDropdown("Side Mount",
                                      OuterPylonSelections,
                                      leftOuterPylonSide,
-                                     value => SetLoadout(ref leftOuterPylonSide,
+                                     value => SetLoadout(out leftOuterPylonSide,
                                                          value,
                                                          hangarScript));
             hangarScript.AddDropdown("Bottom Mount",
                                      OuterPylonBottomSelections,
                                      leftOuterPylonBottom,
-                                     value => SetLoadout(ref leftOuterPylonBottom,
+                                     value => SetLoadout(out leftOuterPylonBottom,
                                                          value,
                                                          hangarScript));
 
@@ -100,13 +100,13 @@ namespace WarThunderClone
             hangarScript.AddDropdown("Side Mount",
                                      OuterPylonSelections,
                                      rightOuterPylonSide,
-                                     value => SetLoadout(ref rightOuterPylonSide,
+                                     value => SetLoadout(out rightOuterPylonSide,
                                                          value,
                                                          hangarScript));
             hangarScript.AddDropdown("Bottom Mount",
                                      OuterPylonBottomSelections,
                                      rightOuterPylonBottom,
-                                     value => SetLoadout(ref rightOuterPylonBottom,
+                                     value => SetLoadout(out rightOuterPylonBottom,
                                                          value,
                                                          hangarScript));
 
@@ -114,30 +114,30 @@ namespace WarThunderClone
             hangarScript.AddDropdown("Station 3",
                                      BellyPylonSelections,
                                      bellyStation3,
-                                     value => SetLoadout(ref bellyStation3,
+                                     value => SetLoadout(out bellyStation3,
                                                          value,
                                                          hangarScript));
             hangarScript.AddDropdown("Station 4",
                                      BellyPylonSelections,
                                      bellyStation4,
-                                     value => SetLoadout(ref bellyStation4,
+                                     value => SetLoadout(out bellyStation4,
                                                          value,
                                                          hangarScript));
             hangarScript.AddDropdown("Station 5",
                                      BellyPylonSelections,
                                      bellyStation5,
-                                     value => SetLoadout(ref bellyStation5,
+                                     value => SetLoadout(out bellyStation5,
                                                          value,
                                                          hangarScript));
             hangarScript.AddDropdown("Station 6",
                                      BellyPylonSelections,
                                      bellyStation6,
-                                     value => SetLoadout(ref bellyStation6,
+                                     value => SetLoadout(out bellyStation6,
                                                          value,
                                                          hangarScript));
         }
 
-        private void SetLoadout(ref WeaponType station,
+        private void SetLoadout(out WeaponType station,
                                 WeaponType selection,
                                 HangarScript hangarScript)
         {

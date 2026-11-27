@@ -33,7 +33,6 @@ namespace WarThunderClone
 
         private void UpdateSpeedArrow()
         {
-
             const float speedChangeDeadZone = 3f;
             float direction = Mathf.Abs(Aircraft.SpeedChangeRate) <= speedChangeDeadZone ? 0f : Mathf.Sign(Aircraft.SpeedChangeRate);
             speedArrow.anchoredPosition = new Vector2(direction * speedLine.rect.width * 0.5f, speedArrow.anchoredPosition.y);
@@ -87,7 +86,7 @@ namespace WarThunderClone
 
             WeaponScript weapon = Aircraft.GetNextWeapon();
             bool infraredReady = weapon is IrMissile { Launched: false } infraredMissile && infraredMissile.Seeker.HasIrSource,
-                 radarReady = weapon is R27ERScript { Launched: false } &&
+                 radarReady = weapon is R27ErScript { Launched: false } &&
                               Aircraft.Radar.Mode == RadarMode.Stt &&
                               Aircraft.Radar.TryGetLaunchReturn(out _);
             puskRazreshon.SetActive(infraredReady || radarReady);

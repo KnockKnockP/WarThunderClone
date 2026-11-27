@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class R27ERScript : SemiActiveRadarMissile
+    internal sealed class R27ErScript : SemiActiveRadarMissile
     {
         //m
         [Header("Terminal"), Min(0f), SerializeField] private float terminalAcquisitionRange = 30000f;

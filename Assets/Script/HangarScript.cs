@@ -65,13 +65,10 @@ namespace WarThunderClone
         internal void AddDropdown(string text,
                                   WeaponType[] options,
                                   WeaponType selection,
-                                  Action<WeaponType> onChanged)
-        {
-            Instantiate(dropdownPrefab, loadoutContent).Initialize(text,
-                                                                   options,
-                                                                   selection,
-                                                                   onChanged);
-        }
+                                  Action<WeaponType> onChanged) => Instantiate(dropdownPrefab, loadoutContent).Initialize(text,
+                                                                                                                          options,
+                                                                                                                          selection,
+                                                                                                                          onChanged);
 
         public void BackToMainMenu()
         {
