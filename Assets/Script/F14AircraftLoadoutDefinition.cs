@@ -27,21 +27,21 @@ namespace WarThunderClone
 
         [Header("Left Outer"), SerializeField] private WeaponType leftOuterPylonSide = WeaponType.AIM_9L;
         internal WeaponType LeftOuterPylonSide => leftOuterPylonSide;
-        [SerializeField] private WeaponType leftOuterPylonBottom = WeaponType.AIM_9L;
+        [SerializeField] private WeaponType leftOuterPylonBottom = WeaponType.AIM_54C;
         internal WeaponType LeftOuterPylonBottom => leftOuterPylonBottom;
 
         [Header("Right Outer"), SerializeField] private WeaponType rightOuterPylonSide = WeaponType.AIM_9L;
         internal WeaponType RightOuterPylonSide => rightOuterPylonSide;
-        [SerializeField] private WeaponType rightOuterPylonBottom = WeaponType.AIM_9L;
+        [SerializeField] private WeaponType rightOuterPylonBottom = WeaponType.AIM_54C;
         internal WeaponType RightOuterPylonBottom => rightOuterPylonBottom;
 
-        [Header("Belly"), SerializeField] private WeaponType bellyStation3 = WeaponType.None;
+        [Header("Belly"), SerializeField] private WeaponType bellyStation3 = WeaponType.AIM_54C;
         internal WeaponType BellyStation3 => bellyStation3;
-        [SerializeField] private WeaponType bellyStation4 = WeaponType.None;
+        [SerializeField] private WeaponType bellyStation4 = WeaponType.AIM_54C;
         internal WeaponType BellyStation4 => bellyStation4;
-        [SerializeField] private WeaponType bellyStation5 = WeaponType.None;
+        [SerializeField] private WeaponType bellyStation5 = WeaponType.AIM_54C;
         internal WeaponType BellyStation5 => bellyStation5;
-        [SerializeField] private WeaponType bellyStation6 = WeaponType.None;
+        [SerializeField] private WeaponType bellyStation6 = WeaponType.AIM_54C;
         internal WeaponType BellyStation6 => bellyStation6;
         private bool HasAim54 => leftOuterPylonBottom == WeaponType.AIM_54C ||
                                  rightOuterPylonBottom == WeaponType.AIM_54C ||

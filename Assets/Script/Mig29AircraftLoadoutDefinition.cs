@@ -27,10 +27,10 @@ namespace WarThunderClone
         internal WeaponType LeftOuterPylon => leftOuterPylon;
         [SerializeField] private WeaponType leftMiddlePylon = WeaponType.R_73;
         internal WeaponType LeftMiddlePylon => leftMiddlePylon;
-        [SerializeField] private WeaponType leftInnerPylon = WeaponType.R_73;
+        [SerializeField] private WeaponType leftInnerPylon = WeaponType.R_27ER;
         internal WeaponType LeftInnerPylon => leftInnerPylon;
 
-        [Header("Right Wing"), SerializeField] private WeaponType rightInnerPylon = WeaponType.R_73;
+        [Header("Right Wing"), SerializeField] private WeaponType rightInnerPylon = WeaponType.R_27ER;
         internal WeaponType RightInnerPylon => rightInnerPylon;
         [SerializeField] private WeaponType rightMiddlePylon = WeaponType.R_73;
         internal WeaponType RightMiddlePylon => rightMiddlePylon;

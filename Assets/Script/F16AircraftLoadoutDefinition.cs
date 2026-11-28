@@ -26,22 +26,22 @@ namespace WarThunderClone
             WeaponType.AGM_88C
         };
 
-        [Header("Left Wing"), SerializeField] private WeaponType leftWingtip = WeaponType.AIM_9L;
+        [Header("Left Wing"), SerializeField] private WeaponType leftWingtip = WeaponType.AIM_9M;
         internal WeaponType LeftWingtip => leftWingtip;
-        [SerializeField] private WeaponType leftOuterPylon = WeaponType.AIM_9L;
+        [SerializeField] private WeaponType leftOuterPylon = WeaponType.AIM_9M;
         internal WeaponType LeftOuterPylon => leftOuterPylon;
-        [SerializeField] private WeaponType leftMiddlePylon = WeaponType.AIM_9L;
+        [SerializeField] private WeaponType leftMiddlePylon = WeaponType.AGM_88C;
         internal WeaponType LeftMiddlePylon => leftMiddlePylon;
-        [SerializeField] private WeaponType leftInnerPylon = WeaponType.None;
+        [SerializeField] private WeaponType leftInnerPylon = WeaponType.AGM_88C;
         internal WeaponType LeftInnerPylon => leftInnerPylon;
 
-        [Header("Right Wing"), SerializeField] private WeaponType rightInnerPylon = WeaponType.None;
+        [Header("Right Wing"), SerializeField] private WeaponType rightInnerPylon = WeaponType.AGM_88C;
         internal WeaponType RightInnerPylon => rightInnerPylon;
-        [SerializeField] private WeaponType rightMiddlePylon = WeaponType.AIM_9L;
+        [SerializeField] private WeaponType rightMiddlePylon = WeaponType.AGM_88C;
         internal WeaponType RightMiddlePylon => rightMiddlePylon;
-        [SerializeField] private WeaponType rightOuterPylon = WeaponType.AIM_9L;
+        [SerializeField] private WeaponType rightOuterPylon = WeaponType.AIM_9M;
         internal WeaponType RightOuterPylon => rightOuterPylon;
-        [SerializeField] private WeaponType rightWingtip = WeaponType.AIM_9L;
+        [SerializeField] private WeaponType rightWingtip = WeaponType.AIM_9M;
         internal WeaponType RightWingtip => rightWingtip;
 
         internal override AircraftType Aircraft => AircraftType.F_16;

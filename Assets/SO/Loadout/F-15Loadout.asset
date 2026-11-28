@@ -12,3 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c8b22d77dc2497b913c98755fb9d5bd, type: 3}
   m_Name: F-15Loadout
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F15AircraftLoadoutDefinition
+  leftWingInboard: 10
+  leftWingOutboard: 10
+  leftWingBottom: 3
+  rightWingInboard: 10
+  rightWingOutboard: 10
+  rightWingBottom: 3
+  leftCft: 3
+  rightCft: 6
+  belly: 3
