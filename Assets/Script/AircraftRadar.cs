@@ -6,10 +6,9 @@ namespace WarThunderClone
 {
     internal sealed class AircraftRadar : MonoBehaviour, IMissileDataLinkSource
     {
-        private const float ScanBarSpacingFraction = 0.6f;
-
-        //s
-        private const float DataLinkInterval = 0.2f;
+        private const float ScanBarSpacingFraction = 0.6f,
+                            //s
+                            DataLinkInterval = 0.2f;
 
         [Header("Dependencies"), SerializeField] private Transform _transform = null;
         [SerializeField] private RadarTransmitter transmitter = null;
@@ -23,12 +22,15 @@ namespace WarThunderClone
         [Range(0f, 90f), SerializeField] private float maximumElevation = 54f;
         //degrees/s
         [Min(0f), SerializeField] private float gimbalSpeed = 80f;
+        //degrees
         private Vector2 _gimbalAngles;
+        internal float AntennaAzimuth => _gimbalAngles.x;
         //degrees
         private float Fov => receiver.Fov;
-        private Quaternion AntennaRotation => _transform.rotation * RadarMath.GetGimbalRotation(_gimbalAngles);
+        private Quaternion AntennaRotation => ScanRotation * RadarMath.GetGimbalRotation(_gimbalAngles);
         internal float FoR => foR;
-        internal Quaternion MountRotation => _transform.rotation;
+        private Quaternion MountRotation => _transform.rotation;
+        internal Quaternion ScanRotation { get; private set; } = Quaternion.identity;
         
         [Header("Scan"), SerializeField] private Vector2[] scanZones =
         {
@@ -124,7 +126,11 @@ namespace WarThunderClone
 
         private void Awake() => SetScanCenter(ScanCenter);
 
-        private void OnEnable() => transmitter.State = RadarEmissionState.Search;
+        private void OnEnable()
+        {
+            UpdateScanRotation();
+            transmitter.State = RadarEmissionState.Search;
+        }
 
         private void FixedUpdate() => Simulate();
 
@@ -132,7 +138,7 @@ namespace WarThunderClone
         {
             transmitter.State = RadarEmissionState.Off;
             _gimbalAngles = Vector2.zero;
-            receiver.transform.rotation = AntennaRotation;
+            receiver.transform.rotation = MountRotation;
             BreakLock();
             ClearSelection();
         }
@@ -145,6 +151,8 @@ namespace WarThunderClone
 
         private void Simulate()
         {
+            UpdateScanRotation();
+
             if (SelectedReturn.HasValue && !IsReturnValid(SelectedReturn.Value))
                 ClearSelection();
 
@@ -163,6 +171,13 @@ namespace WarThunderClone
                 UpdateTracking();
 
             UpdateMissileLinks();
+        }
+
+        private void UpdateScanRotation()
+        {
+            Vector3 forward = Vector3.ProjectOnPlane(_transform.forward, Vector3.up);
+            if (forward.sqrMagnitude > 0.0001f)
+                ScanRotation = Quaternion.LookRotation(forward, Vector3.up);
         }
 
         private void UpdateGimbal()
@@ -192,12 +207,12 @@ namespace WarThunderClone
 
         private bool MoveGimbal(Vector2 angles)
         {
-            Vector2 target = ClampGimbalAngles(angles);
-            _gimbalAngles = Vector2.MoveTowards(ClampGimbalAngles(_gimbalAngles),
-                                                target,
-                                                gimbalSpeed * Time.fixedDeltaTime);
+            Vector2 target = ClampGimbalAngles(angles), next = Vector2.MoveTowards(ClampGimbalAngles(_gimbalAngles),
+                                                                                   target,
+                                                                                   gimbalSpeed * Time.fixedDeltaTime);
+            _gimbalAngles = ClampGimbalAngles(next);
             receiver.transform.rotation = AntennaRotation;
-            return _gimbalAngles == target;
+            return next == target;
         }
 
         private Vector2 GetScanAngles()
@@ -206,6 +221,7 @@ namespace WarThunderClone
                 return GetRasterTarget(ScanCenter,
                                        ScanTravelBound,
                                        ScanBarCount);
+            
             Vector2 center = GetAnglesToPosition(_acquisitionReturn.Position);
             return _acquisitionAligned ? GetRasterTarget(center,
                                                          AcquisitionTravel,
@@ -586,18 +602,33 @@ namespace WarThunderClone
             return center + new Vector2(_scanDirection * travel.x * 0.5f, elevation);
         }
 
-        private Vector2 GetAnglesToPosition(Vector3 position) => RadarMath.GetGimbalAngles(Quaternion.Inverse(_transform.rotation) * (position - _transform.position));
+        private Vector2 GetAnglesToPosition(Vector3 position) => RadarMath.GetGimbalAngles(Quaternion.Inverse(ScanRotation) * (position - _transform.position));
+
+        private Vector2 GetMountAngles(Vector2 angles)
+        {
+            Vector3 direction = ScanRotation * (RadarMath.GetGimbalRotation(angles) * Vector3.forward);
+            return RadarMath.GetGimbalAngles(Quaternion.Inverse(MountRotation) * direction);
+        }
 
         private bool IsWithinGimbalLimits(Vector2 angles)
         {
-            bool withinAzimuth = Mathf.Abs(angles.x) <= foR * 0.5f, withinElevation = angles.y >= minimumElevation && angles.y <= maximumElevation;
+            Vector2 mountAngles = GetMountAngles(angles);
+            bool withinAzimuth = Mathf.Abs(mountAngles.x) <= foR * 0.5f, withinElevation = mountAngles.y >= minimumElevation && mountAngles.y <= maximumElevation;
             return withinAzimuth && withinElevation;
         }
 
-        private Vector2 ClampGimbalAngles(Vector2 angles) => new(Mathf.Clamp(angles.x,
-                                                                             -foR * 0.5f,
-                                                                             foR * 0.5f), Mathf.Clamp(angles.y,
-                                                                                                      minimumElevation,
-                                                                                                      maximumElevation));
+        private Vector2 ClampGimbalAngles(Vector2 angles)
+        {
+            Vector2 mountAngles = GetMountAngles(angles);
+            mountAngles.x = Mathf.Clamp(mountAngles.x,
+                                       -foR * 0.5f,
+                                       foR * 0.5f);
+            mountAngles.y = Mathf.Clamp(mountAngles.y,
+                                       minimumElevation,
+                                       maximumElevation);
+            
+            Vector3 direction = MountRotation * (RadarMath.GetGimbalRotation(mountAngles) * Vector3.forward);
+            return RadarMath.GetGimbalAngles(Quaternion.Inverse(ScanRotation) * direction);
+        }
     }
 }

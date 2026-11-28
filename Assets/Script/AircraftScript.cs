@@ -56,7 +56,8 @@ namespace WarThunderClone
         //m/s
         [Min(0f), SerializeField] private float flareEjectionSpeed = 10f;
         [Min(0), SerializeField] private int flareCount;
-        private int _flareCapacity;
+        internal int FlareCapacity { get; private set; }
+
         internal int FlareCount => flareCount;
 
         [Header("Chaff"), SerializeField] private Chaff chaffPrefab = null;
@@ -102,7 +103,7 @@ namespace WarThunderClone
         private void Awake()
         {
             CurrentHealth = MaxHealth;
-            _flareCapacity = flareCount;
+            FlareCapacity = flareCount;
             _chaffCapacity = chaffCount;
             InitializeControlSurfaces();
         }
@@ -326,7 +327,7 @@ namespace WarThunderClone
             foreach (Pylon pylon in pylons)
                 pylon.Reload();
 
-            flareCount = _flareCapacity;
+            flareCount = FlareCapacity;
             chaffCount = _chaffCapacity;
             
             UpdateWeaponTypes();

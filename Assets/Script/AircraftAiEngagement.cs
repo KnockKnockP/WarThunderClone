@@ -17,6 +17,10 @@ namespace WarThunderClone
         private Missile _lastLaunchedMissile;
         private float _postLaunchCooldownUntil, _nextReleaseAttempt;
 
+        private readonly HashSet<IrMissile> _detectedIrMissiles = new();
+        private int _remainingFlares;
+        private float _nextFlareTime;
+
         private readonly List<RwrContact> _launchWarnings = new();
         private RwrContact _defenseContact;
         private Vector3 _defenseDirection;
@@ -33,7 +37,8 @@ namespace WarThunderClone
                 return;
             }
 
-            aircraft.Reload(checkAmmo: true);
+            aircraft.Reload(true);
+            UpdateFlareDefense();
 
             if (UpdateDefense())
                 return;
@@ -79,6 +84,8 @@ namespace WarThunderClone
 
         private void OnDisable()
         {
+            _detectedIrMissiles.Clear();
+            _remainingFlares = 0;
             _launchWarnings.Clear();
             _defenseContact = null;
             controller.SetPursuitDestination(null);
@@ -88,6 +95,47 @@ namespace WarThunderClone
         {
             _catalog = catalog;
             enabled = true;
+        }
+
+        private void UpdateFlareDefense()
+        {
+            const float detectionRange = 3704f;
+            Vector3 position = aircraft.transform.position;
+            _detectedIrMissiles.RemoveWhere(missile => missile == null);
+            
+            foreach (IrSource source in IrSource.ActiveSources)
+            {
+                if ((source.transform.position - position).sqrMagnitude > detectionRange * detectionRange)
+                    continue;
+
+                IrMissile missile = source.GetComponentInParent<IrMissile>();
+                if (missile == null ||
+                    !missile.Launched ||
+                    missile.Owner == aircraft.transform ||
+                    !_detectedIrMissiles.Add(missile))
+                    continue;
+
+                const float flareProbability = 0.5f, flareFraction = 0.25f;
+                if (Random.value >= flareProbability)
+                    continue;
+
+                if (_remainingFlares == 0)
+                    _nextFlareTime = Time.fixedTime;
+
+                _remainingFlares += Mathf.CeilToInt(aircraft.FlareCapacity * flareFraction);
+            }
+
+            _remainingFlares = Mathf.Min(_remainingFlares, aircraft.FlareCount);
+            if (_remainingFlares == 0 ||
+                aircraft.IsReloading ||
+                Time.fixedTime < _nextFlareTime)
+                return;
+
+            aircraft.DispenseFlare();
+            --_remainingFlares;
+
+            const float flareInterval = 0.1f;
+            _nextFlareTime = Time.fixedTime + flareInterval;
         }
 
         private bool UpdateDefense()

@@ -13,6 +13,7 @@ namespace WarThunderClone
         [SerializeField] private HasDisplay hasDisplay = null;
         [SerializeField] private RectTransform scanZone = null,
                                                radarBrickPrefab = null,
+                                               azimuthIndicator = null,
                                                elevationIndicator = null;
         [SerializeField] private TMP_Text scanRangeText = null,
                                           displayRangeText = null,
@@ -145,6 +146,7 @@ namespace WarThunderClone
             increaseRangeButton.gameObject.SetActive(!showingHas);
             displayRangeText.gameObject.SetActive(!showingHas);
             
+            azimuthIndicator.gameObject.SetActive(!showingHas);
             elevationIndicator.gameObject.SetActive(!showingHas);
 
             if (showingHas)
@@ -238,7 +240,17 @@ namespace WarThunderClone
             scanZone.sizeDelta = new Vector2(_radar.ScanZone.x * angleScale, 0f);
             scanZone.anchoredPosition = new Vector2(_radar.ScanCenter.x * angleScale, 0f);
             
+            UpdateAzimuthIndicator();
             UpdateElevationIndicator();
+        }
+
+        private void UpdateAzimuthIndicator()
+        {
+            Rect area = bScope.rect;
+            float halfWidth = azimuthIndicator.rect.width * 0.5f, position = Mathf.Lerp(area.xMin + halfWidth,
+                                                                                        area.xMax - halfWidth,
+                                                                                        _radar.AntennaAzimuth / _radar.FoR + 0.5f);
+            azimuthIndicator.anchoredPosition = new Vector2(position, 0f);
         }
 
         private void UpdateElevationIndicator()
@@ -311,7 +323,7 @@ namespace WarThunderClone
             if (measurement.Range > _radar.DisplayRange)
                 return false;
 
-            Vector3 direction = Quaternion.Inverse(_radar.MountRotation) * measurement.Direction;
+            Vector3 direction = Quaternion.Inverse(_radar.ScanRotation) * measurement.Direction;
             float azimuth = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
             if (Mathf.Abs(azimuth) > _radar.FoR * 0.5f)
                 return false;
