@@ -13,6 +13,8 @@ namespace WarThunderClone
         [Header("Weapons"), SerializeField] private TMP_Text missileText = null;
         [SerializeField] private TMP_Text rangeText = null;
         [SerializeField] private RectTransform seekerDiamond = null, cagedSeeker = null;
+
+        [Header("RWR"), SerializeField] private HmdRwrIndicator rwrIndicator = null;
         protected override bool CanActivate => true;
 
         private void Awake() => _canvas = GetComponent<Canvas>();
@@ -22,6 +24,8 @@ namespace WarThunderClone
             UpdateSeeker(active);
             if (!active)
                 return;
+
+            rwrIndicator.SetData(Aircraft.Rwr, AimDirection);
 
             speedText.text = $"{Mathf.RoundToInt(UnitConvertor.MetresPerSecondToKnots(Aircraft.Speed))}";
             altitudeText.text = $"{Mathf.RoundToInt(UnitConvertor.MetresToFeet(Aircraft.Altitude))}";

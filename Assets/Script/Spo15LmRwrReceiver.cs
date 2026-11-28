@@ -29,7 +29,7 @@ namespace WarThunderClone
 
         [Header("Dependencies"), SerializeField] private RadarTransmitter onboardRadar = null;
 
-        internal RwrContact PrimaryThreat
+        internal override RwrContact PrimaryThreat
         {
             get
             {

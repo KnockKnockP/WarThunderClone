@@ -25,6 +25,23 @@ namespace WarThunderClone
         private readonly Dictionary<RadarTransmitter, RwrContact> _contacts = new();
         private readonly List<RadarTransmitter> _expiredEmitters = new();
         internal IReadOnlyCollection<RwrContact> Contacts => _contacts.Values;
+        internal virtual RwrContact PrimaryThreat
+        {
+            get
+            {
+                if (!isActiveAndEnabled)
+                    return null;
+
+                RwrContact primary = null;
+                foreach (RwrContact contact in Contacts)
+                    if (primary == null ||
+                        contact.Assessment.State > primary.Assessment.State ||
+                        (contact.Assessment.State == primary.Assessment.State && contact.ReceivedPower > primary.ReceivedPower))
+                        primary = contact;
+
+                return primary;
+            }
+        }
 
         private void FixedUpdate() => ExpireContacts();
 
