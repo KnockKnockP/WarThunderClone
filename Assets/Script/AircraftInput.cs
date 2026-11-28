@@ -12,7 +12,7 @@ namespace WarThunderClone
 
         private static float Smooth(float current, float target)
         {
-            const float releaseRate = 4f, inputRate = 2f;
+            const float releaseRate = 3f, inputRate = 3f;
             return Mathf.MoveTowards(current,
                                      target,
                                      (target == 0f ? releaseRate : inputRate) * Time.deltaTime);
@@ -54,6 +54,9 @@ namespace WarThunderClone
                 UpdateThrottle();
 
             UpdateWeapons();
+
+            if (GameInput.AcmLock.WasPressedThisFrame())
+                aircraft.Radar.AcquireAcm(GetComponent<AircraftPlayerUi>().RadarAimDirection);
         }
 
         private void OnDisable() => ClearWeaponCommands();

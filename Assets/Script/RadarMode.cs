@@ -4,6 +4,7 @@ namespace WarThunderClone
     {
         Ltws,
         Acquiring,
-        Stt
+        Stt,
+        Acm
     }
 }

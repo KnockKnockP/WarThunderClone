@@ -121,7 +121,7 @@ namespace WarThunderClone
 
         public void ToggleLock()
         {
-            if (ShowingHas || _radar.Mode == RadarMode.Acquiring)
+            if (ShowingHas || _radar.Mode is RadarMode.Acquiring or RadarMode.Acm)
                 return;
 
             if (_radar.Mode == RadarMode.Stt)
@@ -184,6 +184,7 @@ namespace WarThunderClone
             modeText.text = _radar.Mode switch
             {
                 RadarMode.Acquiring => "ACQ",
+                RadarMode.Acm => "ACM",
                 RadarMode.Stt => "STT",
                 _ => "LTWS"
             };
@@ -192,6 +193,7 @@ namespace WarThunderClone
             lockText.text = _radar.Mode switch
             {
                 RadarMode.Acquiring => "Acquiring",
+                RadarMode.Acm => "Acquiring",
                 RadarMode.Stt => "Break",
                 _ => "Lock"
             };

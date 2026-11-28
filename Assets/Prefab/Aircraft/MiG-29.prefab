@@ -2274,6 +2274,8 @@ MonoBehaviour:
   displayRangeIndex: 3
   acquisitionAngle: 11
   acquisitionDuration: 3.5
+  acmAngles: {x: 2.5, y: 2.5}
+  acmRange: 10000
   trackingAngle: 3.5
   trackingRangeGate: 250
   trackMemoryTime: 3

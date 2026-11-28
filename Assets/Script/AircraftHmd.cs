@@ -11,11 +11,14 @@ namespace WarThunderClone
         protected Vector3 ViewDirection => _camera.transform.forward;
         protected AircraftScript Aircraft { get; private set; }
         protected virtual bool CanActivate { get; }
+        internal bool IsVisible => isActiveAndEnabled &&
+                                   !_camera.IsCentered &&
+                                   CanActivate;
+        internal Vector3 AimDirection => ViewDirection;
 
         private void LateUpdate()
         {
-            bool active = !_camera.IsCentered && CanActivate;
-            
+            bool active = IsVisible;
             display.gameObject.SetActive(active);
             UpdateDisplay(active);
         }

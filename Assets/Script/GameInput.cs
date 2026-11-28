@@ -25,6 +25,7 @@ namespace WarThunderClone
         internal static InputAction Aircraft3 { get; private set; }
         internal static InputAction Aircraft4 { get; private set; }
         internal static InputAction RadarSlew { get; private set; }
+        internal static InputAction AcmLock { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
@@ -50,6 +51,7 @@ namespace WarThunderClone
             Aircraft3 = actions.FindAction("Game/Aircraft3", true);
             Aircraft4 = actions.FindAction("Game/Aircraft4", true);
             RadarSlew = actions.FindAction("Radar/Slew", true);
+            AcmLock = actions.FindAction("Radar/AcmLock", true);
         }
     }
 }

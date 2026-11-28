@@ -506,6 +506,16 @@
                     "interactions": "",
                     "initialStateCheck": true,
                     "priority": 0
+                },
+                {
+                    "name": "AcmLock",
+                    "type": "Button",
+                    "id": "59a7428f-5d72-46ea-b7e8-16c92702c63d",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -563,6 +573,17 @@
                     "action": "Slew",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "b9c0ff2a-5c6a-4c47-ab5d-7c86b3689ed3",
+                    "path": "<Keyboard>/capsLock",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "AcmLock",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },

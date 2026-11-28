@@ -78,8 +78,14 @@ namespace WarThunderClone
                                                maximumElevation));
             }
         }
-        private Vector2 ScanTravelBound => new(ScanZone.x - Fov, ScanZone.y - Fov);
-        private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * ScanBarSpacingFraction)) + 1 : 1;
+        private Vector2 ScanTravelBound => GetScanTravel(ScanZone);
+        private int ScanBarCount => GetScanBarCount(ScanTravelBound);
+        private Vector2 RasterTravel => Mode switch
+        {
+            RadarMode.Acquiring => AcquisitionTravel,
+            RadarMode.Acm => AcmTravel,
+            _ => ScanTravelBound
+        };
         internal float ElevationScanFraction => Mode == RadarMode.Ltws && ScanBarCount > 1 ? (float)_scanBar / (ScanBarCount - 1) : 0.5f;
         //s
         private float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
@@ -94,10 +100,19 @@ namespace WarThunderClone
         //s
         private float _acquisitionElapsed, _acquisitionTimeLimit;
         private Vector2 AcquisitionTravel => Vector2.one * acquisitionAngle;
-        private int AcquisitionBarCount => Mathf.CeilToInt(AcquisitionTravel.y / (Fov * ScanBarSpacingFraction)) + 1;
         internal RadarMode Mode { get; private set; }
         internal RadarReturn? AcquiredReturn { get; private set; }
         private RadarTrackMode TrackingMode { get; set; }
+
+        //degrees
+        [Header("ACM"), SerializeField] private Vector2 acmAngles = new(2.3f, 2.3f);
+        //m
+        [Min(0f), SerializeField] private float acmRange = 9260f;
+        private Vector3 _acmDirection;
+        private bool _acmScanComplete;
+        private Vector3 AcmDirection => MountRotation * _acmDirection;
+        private Vector2 AcmCenter => RadarMath.GetGimbalAngles(Quaternion.Inverse(ScanRotation) * AcmDirection);
+        private Vector2 AcmTravel => GetScanTravel(acmAngles);
 
         //degrees
         [Header("Tracking"), Range(0.01f, 179f), SerializeField] private float trackingAngle = 2.3f;
@@ -181,10 +196,20 @@ namespace WarThunderClone
                               iffToScanFor,
                               Mode == RadarMode.Stt);
             
-            if (Mode == RadarMode.Acquiring)
-                UpdateAcquisition();
-            else if (Mode == RadarMode.Stt)
-                UpdateTracking();
+            switch (Mode)
+            {
+                case RadarMode.Acquiring:
+                    UpdateAcquisition();
+                    break;
+
+                case RadarMode.Acm:
+                    UpdateAcmAcquisition();
+                    break;
+
+                case RadarMode.Stt:
+                    UpdateTracking();
+                    break;
+            }
 
             UpdateMissileLinks();
         }
@@ -207,18 +232,20 @@ namespace WarThunderClone
             if (!MoveGimbal(GetScanAngles()))
                 return;
 
-            if (Mode == RadarMode.Ltws)
-                AdvanceScan(ScanBarCount);
-            else if (Mode == RadarMode.Acquiring)
+            if (Mode != RadarMode.Ltws && !_acquisitionAligned)
             {
-                if (_acquisitionAligned)
-                    AdvanceScan(AcquisitionBarCount);
-                else
-                {
-                    _acquisitionAligned = true;
-                    ResetScan();
-                }
+                _acquisitionAligned = true;
+                ResetScan();
+                return;
             }
+
+            int barCount = GetScanBarCount(RasterTravel);
+            if (Mode == RadarMode.Acm &&
+                _shouldChangeScanBar &&
+                _scanBar == barCount - 1)
+                _acmScanComplete = true;
+            else
+                AdvanceScan(barCount);
         }
 
         private bool MoveGimbal(Vector2 angles)
@@ -233,15 +260,18 @@ namespace WarThunderClone
 
         private Vector2 GetScanAngles()
         {
-            if (Mode == RadarMode.Ltws)
-                return GetRasterTarget(ScanCenter,
-                                       ScanTravelBound,
-                                       ScanBarCount);
-            
-            Vector2 center = GetAnglesToPosition(_acquisitionReturn.Position);
-            return _acquisitionAligned ? GetRasterTarget(center,
-                                                         AcquisitionTravel,
-                                                         AcquisitionBarCount) : center;
+            Vector2 center = Mode switch
+            {
+                RadarMode.Acquiring => GetAnglesToPosition(_acquisitionReturn.Position),
+                RadarMode.Acm => AcmCenter,
+                _ => ScanCenter
+            };
+            if (Mode != RadarMode.Ltws && !_acquisitionAligned)
+                return center;
+
+            return GetRasterTarget(center,
+                                   RasterTravel,
+                                   GetScanBarCount(RasterTravel));
         }
 
         internal void ClearMissileLinks()
@@ -420,6 +450,29 @@ namespace WarThunderClone
             ResetLockState();
         }
 
+        internal void AcquireAcm(Vector3 direction)
+        {
+            if (Mode == RadarMode.Stt)
+                BreakLock();
+
+            bool canScan = Mode == RadarMode.Ltws &&
+                           isActiveAndEnabled &&
+                           gimbalSpeed > 0f &&
+                           direction.sqrMagnitude > 0f;
+            if (!canScan)
+                return;
+
+            UpdateScanRotation();
+            Vector2 angles = RadarMath.GetGimbalAngles(Quaternion.Inverse(ScanRotation) * direction);
+            if (!IsWithinGimbalLimits(angles))
+                return;
+
+            ResetLockState();
+            ClearSelection();
+            _acmDirection = Quaternion.Inverse(MountRotation) * direction.normalized;
+            Mode = RadarMode.Acm;
+        }
+
         private void ResetLockState()
         {
             if (transmitter.State != RadarEmissionState.Off)
@@ -427,10 +480,9 @@ namespace WarThunderClone
             
             AcquiredReturn = null;
             _acquisitionReturn = default;
-            _acquisitionAligned = false;
-            _acquisitionElapsed = 0f;
-            _acquisitionTimeLimit = 0f;
-            _trackVelocity = Vector3.zero;
+            _acquisitionAligned = _acmScanComplete =  false;
+            _acquisitionElapsed = _acquisitionTimeLimit = 0f;
+            _trackVelocity = _acmDirection = Vector3.zero;
             _trackElapsed = 0f;
             TrackingMode = RadarTrackMode.PulseDoppler;
             ResetScan();
@@ -446,15 +498,46 @@ namespace WarThunderClone
                                                      receiver.Returns,
                                                      _acquisitionReturn.RadialVelocity);
             if (radarReturn.HasValue)
-            {
-                AcquiredReturn = radarReturn;
-                _trackVelocity = radarReturn.Value.Source.Velocity;
-                _trackElapsed = 0f;
-                Mode = RadarMode.Stt;
-                transmitter.State = RadarEmissionState.Illuminate;
-            }
+                AcquireReturn(radarReturn.Value);
             else if (_acquisitionElapsed >= _acquisitionTimeLimit)
                 BreakLock();
+        }
+
+        private void UpdateAcmAcquisition()
+        {
+            RadarReturn? bestReturn = null;
+            Vector2 center = AcmCenter;
+            float bestAngle = float.PositiveInfinity;
+            foreach (RadarReturn radarReturn in receiver.Returns)
+            {
+                if (radarReturn.Range > acmRange)
+                    continue;
+
+                Vector2 angles = GetAnglesToPosition(radarReturn.Position), offset = new(Mathf.DeltaAngle(center.x, angles.x), angles.y - center.y);
+                float angle = offset.sqrMagnitude;
+                bool withinAcm = Mathf.Abs(offset.x) <= acmAngles.x * 0.5f && Mathf.Abs(offset.y) <= acmAngles.y * 0.5f;
+                if (!withinAcm ||
+                    angle > bestAngle ||
+                    !IsWithinGimbalLimits(angles))
+                    continue;
+
+                bestAngle = angle;
+                bestReturn = radarReturn;
+            }
+
+            if (bestReturn.HasValue)
+                AcquireReturn(bestReturn.Value);
+            else if (_acmScanComplete)
+                BreakLock();
+        }
+
+        private void AcquireReturn(RadarReturn radarReturn)
+        {
+            AcquiredReturn = radarReturn;
+            _trackVelocity = radarReturn.Source.Velocity;
+            _trackElapsed = 0f;
+            Mode = RadarMode.Stt;
+            transmitter.State = RadarEmissionState.Illuminate;
         }
 
         private void UpdateTracking()
@@ -589,6 +672,10 @@ namespace WarThunderClone
                                                                                            maximumElevation - halfRange.y);
             return new Vector2(azimuth, elevation);
         }
+
+        private Vector2 GetScanTravel(Vector2 angles) => Vector2.Max(Vector2.zero, angles - Vector2.one * Fov);
+
+        private int GetScanBarCount(Vector2 travel) => travel.y > 0f ? Mathf.CeilToInt(travel.y / (Fov * ScanBarSpacingFraction)) + 1 : 1;
 
         private void ResetScan()
         {

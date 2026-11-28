@@ -19,6 +19,7 @@ namespace WarThunderClone
         private RadarDisplay _radarDisplay;
         private WesternRwrDisplay _rwrDisplay;
         private Spo15LmRwrDisplay _spo15Display;
+        internal Vector3 RadarAimDirection => _hmd != null && _hmd.IsVisible ? _hmd.AimDirection : aircraft.transform.forward;
 
         private void LateUpdate()
         {
