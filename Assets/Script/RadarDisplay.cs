@@ -13,14 +13,15 @@ namespace WarThunderClone
         [SerializeField] private HasDisplay hasDisplay = null;
         [SerializeField] private RectTransform scanZone = null,
                                                radarBrickPrefab = null,
-                                               azimuthIndicator = null,
-                                               elevationIndicator = null;
+                                               azimuthIndicator = null;
         [SerializeField] private TMP_Text scanRangeText = null,
                                           displayRangeText = null,
                                           modeText = null,
                                           sttText = null,
                                           lockText = null,
-                                          dataLinkText = null;
+                                          dataLinkText = null,
+                                          lowerElevationIndicator = null,
+                                          upperElevationIndicator = null;
         [SerializeField] private Button decreaseRangeButton = null,
                                         increaseRangeButton = null,
                                         lockButton = null,
@@ -147,7 +148,8 @@ namespace WarThunderClone
             displayRangeText.gameObject.SetActive(!showingHas);
             
             azimuthIndicator.gameObject.SetActive(!showingHas);
-            elevationIndicator.gameObject.SetActive(!showingHas);
+            lowerElevationIndicator.gameObject.SetActive(!showingHas);
+            upperElevationIndicator.gameObject.SetActive(!showingHas);
 
             if (showingHas)
             {
@@ -241,7 +243,7 @@ namespace WarThunderClone
             scanZone.anchoredPosition = new Vector2(_radar.ScanCenter.x * angleScale, 0f);
             
             UpdateAzimuthIndicator();
-            UpdateElevationIndicator();
+            UpdateElevationIndicators();
         }
 
         private void UpdateAzimuthIndicator()
@@ -253,15 +255,36 @@ namespace WarThunderClone
             azimuthIndicator.anchoredPosition = new Vector2(position, 0f);
         }
 
-        private void UpdateElevationIndicator()
+        private void UpdateElevationIndicators()
+        {
+            Vector2 bounds = _radar.ElevationScanBounds;
+            float range = _radar.AcquiredReturn?.Range ?? _radar.SelectedReturn?.Range ?? _radar.DisplayRange;
+            UpdateElevationIndicator(lowerElevationIndicator,
+                                     bounds.x,
+                                     range);
+            UpdateElevationIndicator(upperElevationIndicator,
+                                     bounds.y,
+                                     range);
+        }
+
+        private void UpdateElevationIndicator(TMP_Text indicator,
+                                              float elevation,
+                                              float range)
         {
             Rect area = bScope.rect;
-
-            const float elevationSpanDegrees = 180f;
             float height = Mathf.Lerp(area.yMin,
                                       area.yMax,
-                                      _radar.ScanCenter.y / elevationSpanDegrees + 0.5f);
-            elevationIndicator.anchoredPosition = new Vector2(elevationIndicator.anchoredPosition.x, bScope.anchoredPosition.y + height);
+                                      Mathf.InverseLerp(_radar.MinimumElevation,
+                                                        _radar.MaximumElevation,
+                                                        elevation));
+            RectTransform marker = indicator.rectTransform;
+            marker.anchoredPosition = new Vector2(marker.anchoredPosition.x, bScope.anchoredPosition.y + height);
+
+            float altitude = _aircraft.Altitude + range * Mathf.Sin(elevation * Mathf.Deg2Rad);
+            if (_aircraft.PreferredUnit == PreferredUnit.Imperial)
+                altitude = UnitConvertor.MetresToFeet(altitude);
+
+            indicator.text = $"{altitude / 1000f:0} >";
         }
 
         private void UpdateBricks()

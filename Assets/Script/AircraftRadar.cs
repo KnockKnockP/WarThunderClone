@@ -20,6 +20,8 @@ namespace WarThunderClone
         [Header("Antenna"), Range(0f, 179f), SerializeField] private float foR = 130f;
         [Range(-90f, 0f), SerializeField] private float minimumElevation = -76f;
         [Range(0f, 90f), SerializeField] private float maximumElevation = 54f;
+        internal float MinimumElevation => minimumElevation;
+        internal float MaximumElevation => maximumElevation;
         //degrees/s
         [Min(0f), SerializeField] private float gimbalSpeed = 80f;
         //degrees
@@ -63,6 +65,19 @@ namespace WarThunderClone
         //degrees
         internal Vector2 ScanCenter { get; private set; }
         internal Vector2 ScanZone => scanZones[ScanRangeIndex];
+        internal Vector2 ElevationScanBounds
+        {
+            get
+            {
+                float center = Mode == RadarMode.Ltws ? ScanCenter.y : _gimbalAngles.y, halfHeight = (Mode == RadarMode.Ltws ? ScanZone.y : Fov) * 0.5f;
+                return new Vector2(Mathf.Clamp(center - halfHeight,
+                                               minimumElevation,
+                                               maximumElevation),
+                                   Mathf.Clamp(center + halfHeight,
+                                               minimumElevation,
+                                               maximumElevation));
+            }
+        }
         private Vector2 ScanTravelBound => new(ScanZone.x - Fov, ScanZone.y - Fov);
         private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * ScanBarSpacingFraction)) + 1 : 1;
         //s

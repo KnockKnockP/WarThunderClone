@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 128
+    maxTextureSize: 512
     resizeAlgorithm: 1
     textureFormat: -1
     textureCompression: 0
@@ -107,12 +107,12 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 69
-        height: 69
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: ""
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -120,7 +120,7 @@ TextureImporter:
       spriteID: e62c25061565f8770800000000000000
       internalID: 8615199519691424366
       vertices: []
-      indices: ""
+      indices: 
       edges: []
       weights: []
     outline: []
@@ -141,4 +141,4 @@ TextureImporter:
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
-  assetBundleVariant: ""
+  assetBundleVariant: 
