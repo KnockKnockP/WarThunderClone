@@ -106,12 +106,12 @@ namespace WarThunderClone
 
         //degrees
         [Header("ACM"), SerializeField] private Vector2 acmAngles = new(2.3f, 2.3f);
+        internal Vector2 AcmAngles => acmAngles;
         //m
         [Min(0f), SerializeField] private float acmRange = 9260f;
         private Vector3 _acmDirection;
-        private bool _acmScanComplete;
         private Vector3 AcmDirection => MountRotation * _acmDirection;
-        private Vector2 AcmCenter => RadarMath.GetGimbalAngles(Quaternion.Inverse(ScanRotation) * AcmDirection);
+        internal Vector2 AcmCenter => RadarMath.GetGimbalAngles(Quaternion.Inverse(ScanRotation) * AcmDirection);
         private Vector2 AcmTravel => GetScanTravel(acmAngles);
 
         //degrees
@@ -239,13 +239,7 @@ namespace WarThunderClone
                 return;
             }
 
-            int barCount = GetScanBarCount(RasterTravel);
-            if (Mode == RadarMode.Acm &&
-                _shouldChangeScanBar &&
-                _scanBar == barCount - 1)
-                _acmScanComplete = true;
-            else
-                AdvanceScan(barCount);
+            AdvanceScan(GetScanBarCount(RasterTravel));
         }
 
         private bool MoveGimbal(Vector2 angles)
@@ -440,8 +434,14 @@ namespace WarThunderClone
             ResetLockState();
         }
 
-        internal void AcquireAcm(Vector3 direction)
+        internal void ToggleAcm(Vector3 direction)
         {
+            if (Mode == RadarMode.Acm)
+            {
+                BreakLock();
+                return;
+            }
+
             if (Mode == RadarMode.Stt)
                 BreakLock();
 
@@ -458,9 +458,11 @@ namespace WarThunderClone
 
             ResetLockState();
             ClearSelection();
-            _acmDirection = Quaternion.Inverse(MountRotation) * direction.normalized;
+            UpdateAcmDirection(direction);
             Mode = RadarMode.Acm;
         }
+
+        internal void UpdateAcmDirection(Vector3 direction) => _acmDirection = Quaternion.Inverse(MountRotation) * direction.normalized;
 
         private void ResetLockState()
         {
@@ -469,7 +471,7 @@ namespace WarThunderClone
             
             AcquiredReturn = null;
             _acquisitionReturn = default;
-            _acquisitionAligned = _acmScanComplete =  false;
+            _acquisitionAligned = false;
             _acquisitionElapsed = _acquisitionTimeLimit = 0f;
             _trackVelocity = _acmDirection = Vector3.zero;
             _trackElapsed = 0f;
@@ -516,8 +518,6 @@ namespace WarThunderClone
 
             if (bestReturn.HasValue)
                 AcquireReturn(bestReturn.Value);
-            else if (_acmScanComplete)
-                BreakLock();
         }
 
         private void AcquireReturn(RadarReturn radarReturn)

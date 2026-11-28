@@ -8,6 +8,7 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private RectTransform hud = null;
         [SerializeField] private RectTransform pipper = null;
         [SerializeField] private Image pipperImage = null;
+        [SerializeField] private AcmScanIndicator acmIndicator = null;
         private Canvas _canvas;
         protected Camera HudCamera { get; private set; }
         protected AircraftHmd Hmd { get; private set; }
@@ -24,6 +25,7 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
+            acmIndicator.SetData(Aircraft.Radar, HudCamera);
             if (!AnchorToAircraftForward())
                 return;
 

@@ -54,9 +54,7 @@ namespace WarThunderClone
                 UpdateThrottle();
 
             UpdateWeapons();
-
-            if (GameInput.AcmLock.WasPressedThisFrame())
-                aircraft.Radar.AcquireAcm(GetComponent<AircraftPlayerUi>().RadarAimDirection);
+            UpdateAcm();
         }
 
         private void OnDisable() => ClearWeaponCommands();
@@ -75,6 +73,20 @@ namespace WarThunderClone
         {
             const float throttleStep = 0.1f;
             controls.SetThrottle(controls.Throttle + GameInput.Throttle.ReadValue<float>() * throttleStep);
+        }
+
+        private void UpdateAcm()
+        {
+            AircraftRadar radar = aircraft.Radar;
+            bool pressed = GameInput.AcmLock.WasPressedThisFrame();
+            if (!pressed && radar.Mode != RadarMode.Acm)
+                return;
+
+            Vector3 direction = GetComponent<AircraftPlayerUi>().RadarAimDirection;
+            if (pressed)
+                radar.ToggleAcm(direction);
+            else
+                radar.UpdateAcmDirection(direction);
         }
 
         private void UpdateWeapons()
