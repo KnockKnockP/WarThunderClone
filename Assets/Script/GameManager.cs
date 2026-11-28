@@ -389,7 +389,7 @@ namespace WarThunderClone
             _spawnedAircraft.FireWeaponStop();
             previousInput.ClearWeaponCommands();
 
-            _spawnedAircraft.Radar?.ClearMissileLinks();
+            _spawnedAircraft.Radar.ClearMissileLinks();
             _spawnedPlayer.SetActive(false);
 
             next.gameObject.SetActive(true);

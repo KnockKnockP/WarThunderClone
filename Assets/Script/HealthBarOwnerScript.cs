@@ -21,7 +21,7 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
-            _healthBar.value = _health.MaxHealth > 0f ? _health.CurrentHealth / _health.MaxHealth : 0f;
+            _healthBar.value = _health.CurrentHealth / _health.MaxHealth;
 
             _healthBar.transform.SetPositionAndRotation(transform.position + offset, _camera.transform.rotation);
             _healthBar.transform.localScale = Vector3.one * (Vector3.Distance(_camera.transform.position, _healthBar.transform.position) * scale);

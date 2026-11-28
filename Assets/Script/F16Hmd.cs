@@ -33,7 +33,7 @@ namespace WarThunderClone
             missileText.text = $"{Aircraft.GetAmmo(WeaponType.AIM_9L) + Aircraft.GetAmmo(WeaponType.AIM_9M)} SRM-V";
 
             AircraftRadar radar = Aircraft.Radar;
-            rangeText.text = radar.Mode == RadarMode.Stt && radar.AcquiredReturn.HasValue ? $"F{UnitConvertor.MetresToNauticalMiles(radar.AcquiredReturn.Value.Range):000.0}" : "XXX";
+            rangeText.text = radar.Mode == RadarMode.Stt ? $"F{UnitConvertor.MetresToNauticalMiles(radar.AcquiredReturn.Value.Range):000.0}" : "XXX";
         }
 
         private void UpdateSeeker(bool active)

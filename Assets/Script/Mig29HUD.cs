@@ -74,9 +74,7 @@ namespace WarThunderClone
             UpdateGunPipper();
 
             const int ammoDisplaySteps = 4;
-            ammoText.text = Mathf.Clamp(Gun.AmmoCapacity > 0 ? Mathf.CeilToInt(Gun.Ammo * (float)ammoDisplaySteps / Gun.AmmoCapacity) : 0,
-                                        0,
-                                        ammoDisplaySteps).ToString();
+            ammoText.text = Mathf.CeilToInt(Gun.Ammo * (float)ammoDisplaySteps / Gun.AmmoCapacity).ToString();
         }
 
         private void UpdateMissileMode()
@@ -108,9 +106,10 @@ namespace WarThunderClone
         {
             AircraftRadar radar = Aircraft.Radar;
             bool showRadarSteering = Aircraft.SelectedWeapon != Gun.Weapon && radar.Mode == RadarMode.Stt;
-            if (!showRadarSteering || radar.AcquiredReturn is not {} track)
+            if (!showRadarSteering)
                 return;
             
+            RadarReturn track = radar.AcquiredReturn.Value;
             Vector3 direction = Aircraft.transform.InverseTransformDirection(track.Position - Aircraft.transform.position);
             Vector2 angles = RadarMath.GetGimbalAngles(direction), travel = ((RectTransform)steeringCircle.parent).rect.size * 0.5f;
             steeringCircle.anchoredPosition = Vector2.Scale(Vector2.ClampMagnitude(angles / radar.FoR, 1f), travel);

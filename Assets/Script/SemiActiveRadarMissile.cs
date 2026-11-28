@@ -134,9 +134,7 @@ namespace WarThunderClone
                 return false;
 
             RadarReturn? trackedReturn = radar.TrackedReturn;
-            bool hasIlluminatedTrack = trackedReturn.HasValue &&
-                                       radar.Transmitter != null &&
-                                       radar.Transmitter.IsIlluminating;
+            bool hasIlluminatedTrack = trackedReturn.HasValue && radar.Transmitter.IsIlluminating;
             if (!hasIlluminatedTrack)
                 return false;
 

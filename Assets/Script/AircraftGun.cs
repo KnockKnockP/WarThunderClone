@@ -25,13 +25,6 @@ namespace WarThunderClone
 
         internal void Reload() => ammo = AmmoCapacity;
 
-        protected override bool TryConsumeAmmo()
-        {
-            if (!CanFire)
-                return false;
-
-            --ammo;
-            return true;
-        }
+        protected override void ConsumeAmmo() => --ammo;
     }
 }

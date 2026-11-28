@@ -41,9 +41,7 @@ namespace WarThunderClone
                                bool collectPulseReturns = false)
         {
             ClearReturns();
-            bool canSimulate = isActiveAndEnabled &&
-                               transmitter != null &&
-                               transmitter.IsEmitting;
+            bool canSimulate = isActiveAndEnabled && transmitter.IsEmitting;
             if (!canSimulate)
                 return;
 

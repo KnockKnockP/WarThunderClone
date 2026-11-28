@@ -12,7 +12,6 @@ namespace WarThunderClone
         {
             if (Launched ||
                 !isActiveAndEnabled ||
-                seeker == null ||
                 !seeker.isActiveAndEnabled)
                 return false;
 

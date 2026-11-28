@@ -56,9 +56,7 @@ namespace WarThunderClone
                       rightOuterPylonIndex = 5,
                       weaponSlot = 0;
 
-            if (loadout is not Mig29AircraftLoadoutDefinition mig29Loadout)
-                return;
-
+            Mig29AircraftLoadoutDefinition mig29Loadout = (Mig29AircraftLoadoutDefinition)loadout;
             LoadoutManager manager = LoadoutManager.Instance;
             pylons[leftOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftOuterPylon), weaponSlot);
             pylons[leftMiddlePylonIndex].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftMiddlePylon), weaponSlot);

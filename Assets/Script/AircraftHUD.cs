@@ -24,7 +24,7 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
-            if (Aircraft == null || !AnchorToAircraftForward())
+            if (!AnchorToAircraftForward())
                 return;
 
             UpdateDisplay();

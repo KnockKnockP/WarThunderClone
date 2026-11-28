@@ -45,9 +45,7 @@ namespace WarThunderClone
 
             CollectObservations();
             AircraftRadar radar = aircraft.Radar;
-            bool supportingMissile = _supportedMissile is SemiActiveRadarMissile { NeedsIllumination: true } &&
-                                     radar.Mode == RadarMode.Stt &&
-                                     radar.AcquiredReturn.HasValue;
+            bool supportingMissile = _supportedMissile is SemiActiveRadarMissile { NeedsIllumination: true } && radar.Mode == RadarMode.Stt;
             if (supportingMissile && radar.Transmitter.IsIlluminating)
             {
                 controller.SetPursuitDestination(radar.AcquiredReturn.Value.Position);
@@ -290,7 +288,7 @@ namespace WarThunderClone
             AircraftRadar radar = aircraft.Radar;
             if (radar.Mode == RadarMode.Stt)
             {
-                if (sarh.Missile == null || radar.AcquiredReturn?.Source != target)
+                if (sarh.Missile == null || radar.AcquiredReturn.Value.Source != target)
                     radar.BreakLock();
                 else if (observation.RadarReturn.HasValue && TryRelease(sarh.Missile, sarh.CooldownSeconds))
                     _supportedMissile = sarh.Missile;

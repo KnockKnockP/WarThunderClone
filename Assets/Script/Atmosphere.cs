@@ -86,7 +86,7 @@ namespace WarThunderClone
                                                 (i + 0.5f) / samples));
 
             float airColumnMetres = Vector3.Distance(origin, target) * densityRatio / samples;
-            return Mathf.Exp(-Mathf.Max(0f, seaLevelExtinctionPerMetre) * airColumnMetres);
+            return Mathf.Exp(-seaLevelExtinctionPerMetre * airColumnMetres);
         }
 
         internal static float GetMachNumber(float airspeedMetresPerSecond, float altitudeMetres) => airspeedMetresPerSecond / GetSpeedOfSound(altitudeMetres);

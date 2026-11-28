@@ -77,7 +77,7 @@ namespace WarThunderClone
             }
 
             RadarSignature signature = transmitter.Signature;
-            RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(signature) : RwrThreatAssessment.Unknown;
+            RwrThreatAssessment assessment = threatLibrary.Assess(signature);
             contact.Update(new Vector2(bearing, elevation),
                            power,
                            assessment);

@@ -280,16 +280,7 @@ namespace WarThunderClone
             ++DataLinkGeneration;
         }
 
-        private void RegisterMissileLink(MissileDataLink dataLink)
-        {
-            if (!dataLink.IsOpen(this))
-                return;
-
-            if (_missileLinks.Any(link => link.DataLink == dataLink))
-                return;
-
-            _missileLinks.Add(new RadarMissileLink(dataLink, ++_missileNumber));
-        }
+        private void RegisterMissileLink(MissileDataLink dataLink) => _missileLinks.Add(new RadarMissileLink(dataLink, ++_missileNumber));
 
         private void AddSemiActiveMissile(SemiActiveRadarMissile missile) => _semiActiveMissiles.Add(missile);
 
@@ -342,7 +333,7 @@ namespace WarThunderClone
                 }
 
                 RadarReturn? latest = null;
-                if (Mode == RadarMode.Stt && AcquiredReturn?.Source == link.Source)
+                if (Mode == RadarMode.Stt && AcquiredReturn.Value.Source == link.Source)
                     latest = AcquiredReturn;
 
                 foreach (RadarReturn radarReturn in receiver.Returns)
@@ -394,8 +385,7 @@ namespace WarThunderClone
                 return TryGetSelectedReturn(out radarReturn);
 
             radarReturn = default;
-            bool hasActiveTrack = isActiveAndEnabled && AcquiredReturn.HasValue;
-            if (!hasActiveTrack || !IsReturnValid(AcquiredReturn.Value))
+            if (!isActiveAndEnabled || !IsReturnValid(AcquiredReturn.Value))
                 return false;
 
             radarReturn = GetLatestReturn(AcquiredReturn.Value);
@@ -457,8 +447,7 @@ namespace WarThunderClone
 
             bool canScan = Mode == RadarMode.Ltws &&
                            isActiveAndEnabled &&
-                           gimbalSpeed > 0f &&
-                           direction.sqrMagnitude > 0f;
+                           gimbalSpeed > 0f;
             if (!canScan)
                 return;
 

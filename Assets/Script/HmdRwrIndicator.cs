@@ -10,7 +10,7 @@ namespace WarThunderClone
 
         internal void SetData(RwrReceiver receiver, Vector3 viewDirection)
         {
-            RwrContact threat = receiver != null && receiver.isActiveAndEnabled ? receiver.PrimaryThreat : null;
+            RwrContact threat = receiver.PrimaryThreat;
             gameObject.SetActive(threat != null);
             if (threat == null)
                 return;
@@ -22,8 +22,6 @@ namespace WarThunderClone
                                                   -azimuth);
 
             threatText.text = threat.Assessment.Code;
-            threatDiamond.gameObject.SetActive(true);
-
             float angle = receiver.GetReportedBearing(threat.Direction.x) * Mathf.Deg2Rad, radius = ring.rect.width * 0.5f + threatDiamond.rect.width * 0.5f + 3f;
             threatDiamond.anchoredPosition = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * radius;
         }

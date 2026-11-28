@@ -23,12 +23,6 @@ namespace WarThunderClone
             const float arrivalRadius = 250f;
             if (!_pursuitDestination.HasValue && toDestination.sqrMagnitude <= arrivalRadius * arrivalRadius)
             {
-                if (_patrolWaypoints == null)
-                {
-                    ClearDestination();
-                    return;
-                }
-
                 _patrolWaypointIndex = (_patrolWaypointIndex + 1) % _patrolWaypoints.Length;
                 _destination = _patrolWaypoints[_patrolWaypointIndex];
                 toDestination = _destination - rigidbody.position;

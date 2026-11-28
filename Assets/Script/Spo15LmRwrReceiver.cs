@@ -104,9 +104,7 @@ namespace WarThunderClone
             return Mathf.Repeat(nearestBearing, 360f);
         }
 
-        protected override bool CanReceive(Vector3 localDirection) => localDirection.z <= 0f ||
-                                                                      onboardRadar == null ||
-                                                                      !onboardRadar.IsEmitting;
+        protected override bool CanReceive(Vector3 localDirection) => localDirection.z <= 0f || !onboardRadar.IsEmitting;
 
         private float GetPowerAboveThreshold(RwrContact contact) => (float)UnitConvertor.ToDecibels(contact.ReceivedPower / MinimumReceivedPower);
 

@@ -74,7 +74,7 @@ namespace WarThunderClone
         private void UpdateRadarTrack()
         {
             AircraftRadar radar = Aircraft.Radar;
-            if (radar.Mode != RadarMode.Stt || !radar.AcquiredReturn.HasValue)
+            if (radar.Mode != RadarMode.Stt)
                 return;
 
             RadarReturn radarReturn = radar.AcquiredReturn.Value;
@@ -133,19 +133,17 @@ namespace WarThunderClone
         private void UpdateSidewinderMode()
         {
             modeText.text = Aircraft.Ammo > 0 ? $"{Aircraft.Ammo} SRM" : "AAM";
-            if (Hmd != null && Hmd.IsVisible)
+            if (Hmd.IsVisible)
                 return;
 
             if (Aircraft.GetNextWeapon() is not IrMissile missile)
                 return;
 
             IrSeeker seeker = missile.Seeker;
-            bool hasIrSource = seeker != null && seeker.HasIrSource;
-            Vector3 direction = seeker != null ? seeker.AimDirection : Aircraft.transform.forward;
-            if (!TryProjectToHud(HudCamera.transform.position + direction, out Vector2 position))
+            if (!TryProjectToHud(HudCamera.transform.position + seeker.AimDirection, out Vector2 position))
                 return;
 
-            RectTransform symbol = hasIrSource ? uncagedSeeker : cagedSeeker;
+            RectTransform symbol = seeker.HasIrSource ? uncagedSeeker : cagedSeeker;
             symbol.anchoredPosition = position;
             symbol.gameObject.SetActive(true);
         }

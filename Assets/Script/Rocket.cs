@@ -32,9 +32,6 @@ namespace WarThunderClone
 
         private static void ScaleParticles(ParticleSystem particles, float multiplier)
         {
-            if (particles == null)
-                return;
-
             ParticleSystem.MainModule settings = particles.main;
             settings.startSizeMultiplier *= multiplier;
         }

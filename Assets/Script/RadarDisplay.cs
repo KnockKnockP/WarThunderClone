@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using static System.Linq.Enumerable;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -37,7 +36,7 @@ namespace WarThunderClone
         private Vector2 _displayScanCenter;
         private int _displayScanIndex = -1;
         private RadarBrick _selectedBrick;
-        private bool ShowingHas => _aircraft != null && _aircraft.SelectedWeapon == WeaponType.AGM_88C;
+        private bool ShowingHas => _aircraft.SelectedWeapon == WeaponType.AGM_88C;
 
         private void Update()
         {
@@ -157,7 +156,7 @@ namespace WarThunderClone
             {
                 Agm88Seeker seeker = (_aircraft.GetNextWeapon() as Agm88Script)?.Seeker;
                 hasDisplay.SetSeeker(seeker);
-                foreach (RadarBrick brick in _bricks.Where(brick => brick != null))
+                foreach (RadarBrick brick in _bricks)
                     brick.gameObject.SetActive(false);
 
                 scanZone.gameObject.SetActive(false);
@@ -223,7 +222,7 @@ namespace WarThunderClone
 
         private void UpdateSttTelemetry()
         {
-            bool tracking = _radar.Mode == RadarMode.Stt && _radar.AcquiredReturn.HasValue;
+            bool tracking = _radar.Mode == RadarMode.Stt;
             sttText.gameObject.SetActive(tracking);
             if (!tracking)
                 return;
@@ -313,7 +312,7 @@ namespace WarThunderClone
             for (int i = _bricks.Count - 1; i >= 0; i--)
             {
                 RadarBrick brick = _bricks[i];
-                if (brick == null || now - brick.Return.Timestamp > maximumAge)
+                if (now - brick.Return.Timestamp > maximumAge)
                 {
                     RemoveBrick(brick);
                     _bricks.RemoveAt(i);
@@ -377,8 +376,7 @@ namespace WarThunderClone
             if (_selectedBrick == brick)
                 ClearSelection();
 
-            if (brick != null)
-                Destroy(brick.gameObject);
+            Destroy(brick.gameObject);
         }
 
         private void ClearBricks()

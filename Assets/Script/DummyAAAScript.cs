@@ -51,29 +51,19 @@ namespace WarThunderClone
                 return;
             }
 
-            if (Aim())
-            {
-                gun.FireWeaponStart();
-                _isFiring = true;
-
-                _nextFireTime = Time.fixedTime + burstDuration;
-            }
-            else
-                SetNewFiringTime();
+            Aim();
+            gun.FireWeaponStart();
+            _isFiring = true;
+            _nextFireTime = Time.fixedTime + burstDuration;
         }
 
         private void SetNewFiringTime() => _nextFireTime = Time.fixedTime + Random.Range(fireInterval.x, fireInterval.y);
 
-        //TODO: Make it return false if the target is outside of range or is friendly.
-        private bool Aim()
+        private void Aim()
         {
             Rigidbody target = GameManager.Instance.PlayerRigidbody;
-            if (target == null)
-                return false;
-
             Vector3 direction = GetLeadDirection(target.worldCenterOfMass - gun.MuzzlePoint.position, target.linearVelocity - rigidbody.GetPointVelocity(gun.MuzzlePoint.position));
             pivot.rotation = Quaternion.FromToRotation(gun.MuzzlePoint.forward, direction) * pivot.rotation;
-            return true;
         }
 
         private Vector3 GetLeadDirection(Vector3 offset, Vector3 velocity)

@@ -45,14 +45,6 @@ namespace WarThunderClone
 
         internal void Open()
         {
-            bool hasLinkEndpoints = _radar is { IsActive: true } && Missile != null;
-            if (!isActiveAndEnabled || !hasLinkEndpoints)
-                return;
-
-            bool missileInFlight = Missile.isActiveAndEnabled && Missile.Launched;
-            if (!missileInFlight || !TargetReturn.HasValue)
-                return;
-
             _generation = _radar.DataLinkGeneration;
             _isOpen = true;
             _radar.RegisterMissileLink(this);

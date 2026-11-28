@@ -51,9 +51,6 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
-            if (_aircraft == null)
-                return;
-
             UpdateOrdnanceTarget();
 
             if (GameInput.OrdnanceView.WasPressedThisFrame())
@@ -142,9 +139,7 @@ namespace WarThunderClone
         {
             UpdateOrdnanceTarget();
             _ordnance.Push(ordnance);
-            if (IsOrdnanceView &&
-                HasOrdnance &&
-                _ordnanceHoldUntil == 0f)
+            if (IsOrdnanceView && _ordnanceHoldUntil == 0f)
                 StartOrdnanceView();
         }
 

@@ -22,7 +22,7 @@ Ammo: {aircraftScript.Ammo}{reloadLine}
 Flare: {aircraftScript.FlareCount}
 Chaff: {aircraftScript.ChaffCount}
 
-Engine: {Mathf.Clamp01(throttle) * 100f:0}%
+Engine: {throttle * 100f:0}%
 
 G: {aircraftScript.GForce:0}G
 AoA: {aircraftScript.AoA:0}°

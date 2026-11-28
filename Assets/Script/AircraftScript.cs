@@ -126,7 +126,7 @@ namespace WarThunderClone
         private void OnCollisionEnter(Collision collision)
         {
             GameManager manager = GameManager.Instance;
-            if (manager != null && collision.gameObject.layer == LayerMask.NameToLayer("World"))
+            if (collision.gameObject.layer == LayerMask.NameToLayer("World"))
                 manager.OnGroundCollision(this);
         }
 
@@ -196,7 +196,7 @@ namespace WarThunderClone
             foreach (WeaponScript weapon
                      in from weapon
                          in weapons
-                     let hasAmmo = weapon != null && weapon.Ammo > 0
+                     let hasAmmo = weapon.Ammo > 0
                      let isSelectable = hasAmmo && weapon.Weapon != WeaponType.None
                      where isSelectable && !_weaponTypes.Contains(weapon.Weapon)
                      select weapon)
@@ -367,7 +367,7 @@ namespace WarThunderClone
             foreach (WeaponScript weapon
                      in from weapon
                          in weapons
-                     let matchesWeaponType = weapon != null && weapon.Weapon == weaponType
+                     let matchesWeaponType = weapon.Weapon == weaponType
                      where matchesWeaponType && weapon.Ammo > 0
                      select weapon)
                 return weapon;
@@ -461,6 +461,6 @@ namespace WarThunderClone
             return true;
         }
 
-        internal int GetAmmo(WeaponType weaponType) => weapons.Where(weapon => weapon != null && weapon.Weapon == weaponType).Sum(weapon => weapon.Ammo) + pylons.Sum(pylon => pylon.GetAmmo(weaponType));
+        internal int GetAmmo(WeaponType weaponType) => weapons.Where(weapon => weapon.Weapon == weaponType).Sum(weapon => weapon.Ammo) + pylons.Sum(pylon => pylon.GetAmmo(weaponType));
     }
 }

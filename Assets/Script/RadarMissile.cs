@@ -108,11 +108,8 @@ namespace WarThunderClone
             if (!CanReceive)
             {
                 LoseTrack();
-                if (_hasSeekerCue)
-                {
-                    UpdatePrediction();
-                    UpdateGimbal();
-                }
+                UpdatePrediction();
+                UpdateGimbal();
                 return;
             }
 

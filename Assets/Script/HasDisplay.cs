@@ -73,9 +73,7 @@ namespace WarThunderClone
 
         internal void SelectContact(HasContactIcon icon, PointerEventData eventData)
         {
-            if (_seeker == null ||
-                !_icons.TryGetValue(icon.Contact, out HasContactIcon current) ||
-                current != icon)
+            if (_seeker == null)
                 return;
 
             bool passedThrough = icon.Contact == _seeker.SelectedContact && TrySelectContactBehind(icon, eventData);
@@ -89,9 +87,6 @@ namespace WarThunderClone
 
         private bool TrySelectContactBehind(HasContactIcon selected, PointerEventData eventData)
         {
-            if (EventSystem.current == null)
-                return false;
-
             using (ListPool<RaycastResult>.Get(out List<RaycastResult> hits))
             {
                 EventSystem.current.RaycastAll(eventData, hits);
@@ -106,8 +101,6 @@ namespace WarThunderClone
 
                     if (!behindSelected ||
                         icon == null ||
-                        !_icons.TryGetValue(icon.Contact, out HasContactIcon current) ||
-                        current != icon ||
                         !_seeker.TrySelectContact(icon.Contact))
                         continue;
 

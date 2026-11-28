@@ -26,7 +26,7 @@ namespace WarThunderClone
 
         private void UpdateThreats()
         {
-            if (_receiver == null || !_receiver.isActiveAndEnabled)
+            if (!_receiver.isActiveAndEnabled)
             {
                 ClearThreats();
                 return;

@@ -70,7 +70,7 @@ namespace WarThunderClone
                                                  currentBurnTime) + GetConsumedFuel(sustainFuelMass,
                                                                                     sustainTime,
                                                                                     currentSustainTime);
-            rigidbody.mass = Mathf.Max(0.001f, rigidbody.mass - consumedFuel);
+            rigidbody.mass -= consumedFuel;
         }
     }
 }

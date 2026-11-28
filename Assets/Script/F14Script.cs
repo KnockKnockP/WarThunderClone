@@ -29,9 +29,7 @@ namespace WarThunderClone
                       primaryBottomSlot = 1,
                       secondaryBottomSlot = 2;
 
-            if (loadout is not F14AircraftLoadoutDefinition f14Loadout)
-                return;
-
+            F14AircraftLoadoutDefinition f14Loadout = (F14AircraftLoadoutDefinition)loadout;
             LoadoutManager manager = LoadoutManager.Instance;
             f14Loadout.ValidateLoadout();
             pylons[leftOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f14Loadout.LeftOuterPylonSide), sideSlot);

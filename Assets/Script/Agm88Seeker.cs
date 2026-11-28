@@ -41,7 +41,6 @@ namespace WarThunderClone
         {
             if (!isActiveAndEnabled ||
                 missile.Launched ||
-                contact == null ||
                 contact.Transmitter == null ||
                 !_contacts.TryGetValue(contact.Transmitter, out Agm88Contact current) ||
                 current != contact)
@@ -84,7 +83,7 @@ namespace WarThunderClone
                     continue;
 
                 const float antennaGainDb = 0f;
-                RwrThreatAssessment assessment = threatLibrary != null ? threatLibrary.Assess(transmitter.Signature) : RwrThreatAssessment.Unknown;
+                RwrThreatAssessment assessment = threatLibrary.Assess(transmitter.Signature);
                 if (!assessment.Identified || !transmitter.TryGetReceivedPower(transform.position,
                                                                                frequencyRangeHz,
                                                                                antennaGainDb,

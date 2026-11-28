@@ -122,13 +122,7 @@ namespace WarThunderClone
 
         internal bool TryRelease(WeaponScript weapon)
         {
-            if (weapon == null || weapon.Ammo <= 0)
-                return false;
-
             int index = Array.FindIndex(_attachments, attachment => attachment.Weapon == weapon);
-            if (index < 0)
-                return false;
-
             SynchronizeAttachedBodies();
             if (!weapon.TryPrepareRelease())
                 return false;
@@ -144,8 +138,7 @@ namespace WarThunderClone
             rigidbody.linearVelocity = _carrier.GetPointVelocity(rigidbody.worldCenterOfMass);
             rigidbody.angularVelocity = _carrier.angularVelocity;
 
-            if (GameManager.Instance != null)
-                GameManager.Instance.RegisterProjectile(weapon.transform, weapon.Owner);
+            GameManager.Instance.RegisterProjectile(weapon.transform, weapon.Owner);
             
             weapon.FireWeaponStart();
             return true;

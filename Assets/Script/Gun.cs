@@ -37,12 +37,13 @@ namespace WarThunderClone
                 if (!shotOverdue && !shotAtIntervalEnd)
                     break;
 
-                if (!CanFire || !TryConsumeAmmo())
+                if (!CanFire)
                 {
                     IsFiring = false;
                     return;
                 }
 
+                ConsumeAmmo();
                 _nextShootTime += interval;
 
                 FireShot();
@@ -52,7 +53,7 @@ namespace WarThunderClone
             }
         }
 
-        protected virtual bool TryConsumeAmmo() => true;
+        protected virtual void ConsumeAmmo() {}
 
         private void FireShot()
         {

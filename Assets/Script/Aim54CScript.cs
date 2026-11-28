@@ -147,7 +147,6 @@ namespace WarThunderClone
             bool seekerReady = radar is { IsActive: true } &&
                                dataLinkSource != null &&
                                activeTransmitter.isActiveAndEnabled &&
-                               radar.Transmitter != null &&
                                radar.Transmitter.IsEmitting;
             if (!seekerReady || !radar.TryGetLaunchReturn(out RadarReturn launchReturn))
                 return false;

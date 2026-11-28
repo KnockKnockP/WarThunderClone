@@ -20,7 +20,7 @@ namespace WarThunderClone
                                                                                  float responseTime,
                                                                                  float deltaTime)
         {
-            float retention = responseTime > 0f ? Mathf.Exp(-deltaTime / responseTime) : 0f,
+            float retention = Mathf.Exp(-deltaTime / responseTime),
                   directionGain = 1f - retention * retention,
                   rateGain = (1f - retention) * (1f - retention);
             Vector3 axis = Vector3.Cross(predictedDirection, measuredDirection);

@@ -19,8 +19,7 @@ namespace WarThunderClone
             DontDestroyOnLoad(gameObject);
 
             foreach (AircraftLoadoutDefinition definition in defaultLoadouts)
-                if (definition != null)
-                    _loadouts.Add(definition.Aircraft, Instantiate(definition));
+                _loadouts.Add(definition.Aircraft, Instantiate(definition));
         }
 
         internal AircraftLoadoutDefinition GetLoadout(AircraftType aircraft)
@@ -29,6 +28,6 @@ namespace WarThunderClone
             return loadout;
         }
 
-        internal WeaponScript GetWeaponPrefab(WeaponType weaponType) => weaponType == WeaponType.None ? null : weaponPrefabs.FirstOrDefault(prefab => prefab != null && prefab.Weapon == weaponType);
+        internal WeaponScript GetWeaponPrefab(WeaponType weaponType) => weaponType == WeaponType.None ? null : weaponPrefabs.First(prefab => prefab.Weapon == weaponType);
     }
 }
