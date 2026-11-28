@@ -41,16 +41,10 @@ namespace WarThunderClone
 
         private bool TryProject(Vector2 offset, out Vector2 position)
         {
-            position = default;
-            
             Vector2 angles = _radar.AcmCenter + Vector2.Scale(_radar.AcmAngles * 0.5f, offset);
             Vector3 direction = _radar.ScanRotation * (RadarMath.GetGimbalRotation(angles) * Vector3.forward), screenPoint = _camera.WorldToScreenPoint(_camera.transform.position + direction);
-            Canvas canvas = ring.canvas;
-            Camera canvasCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            return screenPoint.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform,
-                                                                                                 screenPoint,
-                                                                                                 canvasCamera,
-                                                                                                 out position);
+            position = transform.InverseTransformPoint(screenPoint);
+            return screenPoint.z > 0f;
         }
     }
 }
