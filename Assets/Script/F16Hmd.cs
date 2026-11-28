@@ -12,8 +12,7 @@ namespace WarThunderClone
         
         [Header("Weapons"), SerializeField] private TMP_Text missileText = null;
         [SerializeField] private TMP_Text rangeText = null;
-        [SerializeField] private RectTransform seekerDiamond = null;
-        private IrSeeker _slavedSeeker;
+        [SerializeField] private RectTransform seekerDiamond = null, cagedSeeker = null;
         protected override bool CanActivate => true;
 
         private void Awake() => _canvas = GetComponent<Canvas>();
@@ -35,24 +34,13 @@ namespace WarThunderClone
 
         private void UpdateSeeker(bool active)
         {
-            bool sidewinderSelected = Aircraft.SelectedWeapon is WeaponType.AIM_9L or WeaponType.AIM_9M;
-            IrMissile missile = active && sidewinderSelected ? Aircraft.GetNextWeapon() as IrMissile : null;
-            IrSeeker seeker = missile != null ? missile.Seeker : null;
-            if (_slavedSeeker != seeker)
-            {
-                if (_slavedSeeker != null)
-                    _slavedSeeker.SlavedDirection = null;
-
-                _slavedSeeker = seeker;
-            }
-
+            IrSeeker seeker = active && SlavedMissile != null ? SlavedMissile.Seeker : null;
             seekerDiamond.gameObject.SetActive(false);
+            cagedSeeker.gameObject.SetActive(false);
             if (seeker == null)
                 return;
 
-            bool hasIrSource = seeker.HasIrSource;
-            seeker.SlavedDirection = hasIrSource ? null : ViewDirection;
-            Vector3 direction = hasIrSource ? seeker.IrSourceDirection : ViewDirection, screenPoint = ViewCamera.WorldToScreenPoint(ViewCamera.transform.position + direction);
+            Vector3 screenPoint = ViewCamera.WorldToScreenPoint(ViewCamera.transform.position + seeker.AimDirection);
             if (screenPoint.z <= 0f)
                 return;
 
@@ -63,8 +51,9 @@ namespace WarThunderClone
                                                                          out Vector2 position))
                 return;
 
-            seekerDiamond.anchoredPosition = position;
-            seekerDiamond.gameObject.SetActive(true);
+            RectTransform symbol = seeker.HasIrSource ? seekerDiamond : cagedSeeker;
+            symbol.anchoredPosition = position;
+            symbol.gameObject.SetActive(true);
         }
     }
 }

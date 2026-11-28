@@ -45,10 +45,10 @@ namespace WarThunderClone
         private Vector3 PredictedIrSourceDirection { get; set; }
         private IrSource TrackedSource { get; set; }
         internal bool HasIrSource => TrackedSource != null;
-        internal Vector3 IrSourceDirection { get; private set; }
+        private Vector3 IrSourceDirection { get; set; }
+        internal Vector3 AimDirection => HasIrSource ? IrSourceDirection : _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
         //radians/s
         internal Vector3 IrSourceAngularVelocity { get; private set; }
-        internal Vector3? SlavedDirection { private get; set; }
 
         private static Vector3 RotateDirectionTowards(Vector3 current,
                                                       Vector3 target,
@@ -102,7 +102,7 @@ namespace WarThunderClone
             TrackedSource = replacement;
         }
 
-        internal void Simulate()
+        internal void Simulate(Vector3? cueDirection = null)
         {
             GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
 
@@ -114,7 +114,7 @@ namespace WarThunderClone
             UpdateTrack(hadIrSource);
             UpdatePrediction();
             
-            UpdateGimbal();
+            UpdateGimbal(cueDirection);
 
             _worldSeekerDirection = _transform.rotation * (Vector3.forward + GimbalDirectionOffset).normalized;
         }
@@ -302,14 +302,15 @@ namespace WarThunderClone
                                                                                           Time.deltaTime);
         }
 
-        private void UpdateGimbal()
+        private void UpdateGimbal(Vector3? cueDirection)
         {
-            bool useSlavedDirection = !missile.Launched && SlavedDirection.HasValue;
             Vector3 direction;
-            if (useSlavedDirection)
-                direction = SlavedDirection.Value;
+            if (HasIrSource)
+                direction = PredictedIrSourceDirection;
+            else if (!missile.Launched && cueDirection.HasValue)
+                direction = cueDirection.Value;
             else
-                direction = HasIrSource ? PredictedIrSourceDirection : _transform.forward;
+                direction = _transform.forward;
 
             Vector3 toSource = Quaternion.Inverse(_transform.rotation) * direction;
             Vector3 limitedGimbal = RotateDirectionTowards(Vector3.forward,

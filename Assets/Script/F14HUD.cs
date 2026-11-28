@@ -57,7 +57,7 @@ namespace WarThunderClone
             bool hasIrSource = seeker != null && seeker.HasIrSource;
             PipperImage.sprite = hasIrSource ? PipperSprite : boresightSprite;
 
-            Vector3 direction = hasIrSource ? seeker.IrSourceDirection : Aircraft.transform.forward;
+            Vector3 direction = seeker != null ? seeker.AimDirection : Aircraft.transform.forward;
             SetPipperPosition(HudCamera.transform.position + direction);
         }
 

@@ -81,16 +81,16 @@ namespace WarThunderClone
             if (_telemetry == null)
                 _telemetry = Instantiate(telemetryPrefab);
 
-            if (_hud == null)
-            {
-                _hud = Instantiate(hudPrefab);
-                _hud.Initialize(aircraft);
-            }
-
             if (hmdPrefab != null && _hmd == null)
             {
                 _hmd = Instantiate(hmdPrefab);
                 _hmd.Initialize(aircraft);
+            }
+
+            if (_hud == null)
+            {
+                _hud = Instantiate(hudPrefab);
+                _hud.Initialize(aircraft, _hmd);
             }
 
             if (_radarDisplay == null)

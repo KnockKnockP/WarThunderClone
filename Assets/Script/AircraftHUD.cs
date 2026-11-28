@@ -10,6 +10,7 @@ namespace WarThunderClone
         [SerializeField] private Image pipperImage = null;
         private Canvas _canvas;
         protected Camera HudCamera { get; private set; }
+        protected AircraftHmd Hmd { get; private set; }
 
         protected float HudScaleFactor => _canvas.scaleFactor;
         protected RectTransform Pipper => pipper;
@@ -29,9 +30,10 @@ namespace WarThunderClone
             UpdateDisplay();
         }
 
-        internal void Initialize(AircraftScript aircraft)
+        internal void Initialize(AircraftScript aircraft, AircraftHmd hmd)
         {
             Aircraft = aircraft;
+            Hmd = hmd;
             Gun = aircraft.GetComponent<AircraftGun>();
             HudCamera = FindAnyObjectByType<Camera>();
             _canvas = hud.GetComponentInParent<Canvas>();

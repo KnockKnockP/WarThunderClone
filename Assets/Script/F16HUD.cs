@@ -133,12 +133,15 @@ namespace WarThunderClone
         private void UpdateSidewinderMode()
         {
             modeText.text = Aircraft.Ammo > 0 ? $"{Aircraft.Ammo} SRM" : "AAM";
+            if (Hmd != null && Hmd.IsVisible)
+                return;
+
             if (Aircraft.GetNextWeapon() is not IrMissile missile)
                 return;
 
             IrSeeker seeker = missile.Seeker;
             bool hasIrSource = seeker != null && seeker.HasIrSource;
-            Vector3 direction = hasIrSource ? seeker.IrSourceDirection : Aircraft.transform.forward;
+            Vector3 direction = seeker != null ? seeker.AimDirection : Aircraft.transform.forward;
             if (!TryProjectToHud(HudCamera.transform.position + direction, out Vector2 position))
                 return;
 

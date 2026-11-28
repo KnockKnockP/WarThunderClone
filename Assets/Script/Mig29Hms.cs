@@ -9,26 +9,18 @@ namespace WarThunderClone
         [SerializeField] private Sprite prelockSprite = null;
         [SerializeField] private Sprite postlockSprite = null;
         [Min(0f), SerializeField] private float postlockScale = 1.26f;
-        private IrSeeker _slavedSeeker;
-        protected override bool CanActivate => Aircraft.SelectedWeapon == WeaponType.R_73 && Aircraft.GetNextWeapon() is R73Script;
+        protected override bool CanActivate => Aircraft.SelectedWeapon is WeaponType.R_73 or WeaponType.R_27ER && Aircraft.GetNextWeapon() is Missile;
 
         protected override void UpdateDisplay(bool active)
         {
-            IrMissile missile = active ? Aircraft.GetNextWeapon() as IrMissile : null;
-            IrSeeker seeker = missile != null ? missile.Seeker : null;
-            if (_slavedSeeker != seeker)
-            {
-                if (_slavedSeeker != null)
-                    _slavedSeeker.SlavedDirection = null;
-                
-                _slavedSeeker = seeker;
-            }
-
-            if (seeker == null)
+            if (!active)
                 return;
 
-            seeker.SlavedDirection = ViewDirection;
-            bool locked = seeker.HasIrSource;
+            bool locked = Aircraft.SelectedWeapon switch
+            {
+                WeaponType.R_27ER => Aircraft.Radar.Mode == RadarMode.Stt && Aircraft.Radar.TryGetLaunchReturn(out _),
+                _ => SlavedMissile != null && SlavedMissile.Seeker.HasIrSource
+            };
             reticle.sprite = locked ? postlockSprite : prelockSprite;
             reticle.rectTransform.localScale = Vector3.one * (locked ? postlockScale : 1f);
         }
