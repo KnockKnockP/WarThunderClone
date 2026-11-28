@@ -123,7 +123,7 @@ MonoBehaviour:
   aircraft: {fileID: 5348594538789089399}
   controls: {fileID: 4386440250772856067}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
-  hudPrefab: {fileID: 8100000000000000103, guid: 0ad0600d2c70bfa449f208561efcce83, type: 3}
+  hudPrefab: {fileID: 2916489351807734008, guid: 093b8974928659a4fa26a419f82c83e0, type: 3}
   hmdPrefab: {fileID: 0}
   radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
   rwrDisplayPrefab: {fileID: 2970859116721079449, guid: c2ed897d1c2c10c4fb9db076dffa9af1, type: 3}

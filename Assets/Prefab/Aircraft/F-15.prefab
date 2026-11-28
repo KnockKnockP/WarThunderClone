@@ -130,7 +130,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 8259953792651721852}
@@ -2229,7 +2229,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 2299487505887223335}
@@ -2928,7 +2928,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 1333039696172544800}
@@ -3455,7 +3455,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 5905770115601670417}
@@ -3820,12 +3820,11 @@ MonoBehaviour:
   maximumElevation: 60
   gimbalSpeed: 70
   scanZones:
-  - {x: 120, y: 7}
+  - {x: 15, y: 10}
+  - {x: 30, y: 7}
+  - {x: 60, y: 4}
   - {x: 120, y: 4}
   - {x: 120, y: 13}
-  - {x: 60, y: 4}
-  - {x: 30, y: 7}
-  - {x: 15, y: 10}
   displayRanges:
   - 18520
   - 37040
@@ -4145,7 +4144,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c515ed077b6a15943b9fb13b6c16b94d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Pylon
   slots:
   - mount: {fileID: 3483804552257193309}

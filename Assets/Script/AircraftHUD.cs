@@ -25,7 +25,9 @@ namespace WarThunderClone
 
         private void LateUpdate()
         {
-            acmIndicator.SetData(Aircraft.Radar, HudCamera);
+            if (acmIndicator != null)
+                acmIndicator.SetData(Aircraft.Radar, HudCamera);
+
             if (!AnchorToAircraftForward())
                 return;
 
