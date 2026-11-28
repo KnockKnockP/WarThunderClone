@@ -7,6 +7,7 @@ namespace WarThunderClone
         N019,
         WGU_11_B,
         AN_APG_68_V5,
-        SURN_1S91
+        SURN_1S91,
+        AN_APG_70
     }
 }

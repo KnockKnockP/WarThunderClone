@@ -48,3 +48,10 @@ MonoBehaviour:
     detectTracking: 1
     warnOnActiveSeeker: 0
     warnOnIllumination: 1
+  - family: 6
+    frequencyRangeHz: {x: 8000000000, y: 12000000000}
+    code: '15'
+    domain: 0
+    detectTracking: 1
+    warnOnActiveSeeker: 0
+    warnOnIllumination: 1

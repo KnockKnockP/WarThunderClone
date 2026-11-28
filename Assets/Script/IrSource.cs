@@ -43,7 +43,7 @@ namespace WarThunderClone
                 IrBand.Mwir => mwir,
                 _ => lwir
             };
-            float aspect = (Vector3.Dot(transform.forward, (seekerPosition - transform.position).normalized) + 1f) * 0.5f;
+            float aspect = Mathf.Clamp01((Vector3.Dot(transform.forward, (seekerPosition - transform.position).normalized) + 1f) * 0.5f);
 
             return Mathf.Lerp(irSettings.Minimum,
                               irSettings.Maximum,
