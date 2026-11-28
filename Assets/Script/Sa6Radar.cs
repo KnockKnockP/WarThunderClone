@@ -7,8 +7,7 @@ namespace WarThunderClone
     internal sealed class Sa6Radar : MonoBehaviour, IRadarFireControl
     {
         //m
-        private const float LockRange = 42000f,
-                            ShootRange = 17300f,
+        private const float EngagementRange = 12000f,
                             MinimumShootRange = 3500f,
                             MinimumEngagementAltitude = 60f,
                             MaximumEngagementAltitude = 7000f,
@@ -53,13 +52,14 @@ namespace WarThunderClone
                                  _targetReturn.Value.Position.y - transform.position.y is >= MinimumEngagementAltitude and <= MaximumEngagementAltitude &&
                                  _targetVelocity.sqrMagnitude is >= MinimumTargetSpeed * MinimumTargetSpeed and <= MaximumTargetSpeed * MaximumTargetSpeed &&
                                  Time.fixedTime >= _nextLaunchTime &&
-                                 (_supportedMissile == null || !_supportedMissile.NeedsIllumination);
+                                 !SupportingMissile;
         private SemiActiveRadarMissile _supportedMissile;
+        private bool SupportingMissile => _supportedMissile != null && _supportedMissile.NeedsIllumination;
         private float _nextLaunchTime;
 
         internal readonly List<Sa6Launcher> Launchers = new();
 
-        internal static bool IsWithinShootRange(float range) => range is >= MinimumShootRange and <= ShootRange;
+        internal static bool IsWithinShootRange(float range) => range is >= MinimumShootRange and <= EngagementRange;
 
         bool IRadarFireControl.IsActive => this != null && isActiveAndEnabled;
         RadarTransmitter IRadarFireControl.Transmitter => trackingTransmitter;
@@ -116,7 +116,7 @@ namespace WarThunderClone
         private void AcquireTarget()
         {
             foreach (RadarReturn radarReturn in searchReceiver.Returns)
-                if (radarReturn.Range <= LockRange && (!_targetReturn.HasValue || radarReturn.Range < _targetReturn.Value.Range))
+                if (radarReturn.Range <= EngagementRange && (!_targetReturn.HasValue || radarReturn.Range < _targetReturn.Value.Range))
                 {
                     _targetReturn = radarReturn;
                     _targetVelocity = radarReturn.Source.Velocity;
@@ -127,10 +127,10 @@ namespace WarThunderClone
         {
             RadarReflectionSource source = _targetReturn.Value.Source;
             Vector3 position = PredictedTargetPosition;
-            bool validTarget = source != null &&
-                               source.isActiveAndEnabled &&
-                               source.MatchesIff(iffToScanFor) &&
-                               (position - trackingTransmitter.Position).sqrMagnitude <= LockRange * LockRange;
+            bool withinRange = (position - trackingTransmitter.Position).sqrMagnitude <= EngagementRange * EngagementRange, validTarget = source != null &&
+                                                                                                                                          source.isActiveAndEnabled &&
+                                                                                                                                          source.MatchesIff(iffToScanFor) &&
+                                                                                                                                          (withinRange || SupportingMissile);
             if (!validTarget || !AimTracking(position))
             {
                 DropTrack();

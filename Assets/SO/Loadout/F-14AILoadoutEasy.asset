@@ -16,7 +16,7 @@ MonoBehaviour:
   leftOuterPylonBottom: 2
   rightOuterPylonSide: 2
   rightOuterPylonBottom: 2
-  bellyStation3: 6
-  bellyStation4: 6
-  bellyStation5: 6
-  bellyStation6: 6
+  bellyStation3: 0
+  bellyStation4: 0
+  bellyStation5: 0
+  bellyStation6: 0
