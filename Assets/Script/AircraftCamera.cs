@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -6,7 +7,9 @@ namespace WarThunderClone
     {
         [Header("Dependencies"), SerializeField] private Camera camera = null;
         internal Camera Camera => camera;
-        private Transform _aircraft, _latestOrdnance;
+        private Transform _aircraft;
+        private readonly Stack<Transform> _ordnance = new();
+        private Transform LatestOrdnance => _ordnance.Count > 0 ? _ordnance.Peek() : null;
         private bool IsOrdnanceView { get; set; }
 
         [Header("Camera"), SerializeField]
@@ -31,7 +34,7 @@ namespace WarThunderClone
         private Quaternion _heading = Quaternion.identity;
         private readonly CameraOrbit _aircraftOrbit = new(), _ordnanceOrbit = new();
         private CameraOrbit ActiveOrbit => IsOrdnanceView ? _ordnanceOrbit : _aircraftOrbit;
-        private bool HasOrdnance => _latestOrdnance != null && _latestOrdnance.gameObject.activeInHierarchy;
+        private bool HasOrdnance => LatestOrdnance != null && LatestOrdnance.gameObject.activeInHierarchy;
 
         private void Awake()
         {
@@ -46,8 +49,7 @@ namespace WarThunderClone
             if (_aircraft == null)
                 return;
 
-            if (IsOrdnanceView && !HasOrdnance)
-                IsOrdnanceView = false;
+            UpdateOrdnanceTarget();
 
             if (GameInput.OrdnanceView.WasPressedThisFrame())
             {
@@ -73,7 +75,7 @@ namespace WarThunderClone
 
         private void SetTransform()
         {
-            Transform target = IsOrdnanceView ? _latestOrdnance : _aircraft;
+            Transform target = IsOrdnanceView ? LatestOrdnance : _aircraft;
             CameraOrbit orbit = ActiveOrbit;
             transform.SetPositionAndRotation(target.position + orbit.Offset, orbit.Rotation);
         }
@@ -91,15 +93,32 @@ namespace WarThunderClone
             return Quaternion.AngleAxis(-pitch, _heading * Vector3.right) * _heading;
         }
 
+        private void UpdateOrdnanceTarget()
+        {
+            if (HasOrdnance)
+                return;
+
+            while (_ordnance.Count > 0 && !HasOrdnance)
+                _ordnance.Pop();
+
+            if (!IsOrdnanceView)
+                return;
+
+            if (HasOrdnance)
+                StartOrdnanceView();
+            else
+                IsOrdnanceView = false;
+        }
+
         private void StartOrdnanceView()
         {
-            _ordnanceOrbit.Initialize(ordnanceViewOffset, GetDefaultRotation(_latestOrdnance));
+            _ordnanceOrbit.Initialize(ordnanceViewOffset, GetDefaultRotation(LatestOrdnance));
             IsOrdnanceView = true;
         }
 
         internal void SetLatestOrdnance(Transform ordnance)
         {
-            _latestOrdnance = ordnance;
+            _ordnance.Push(ordnance);
             if (IsOrdnanceView && HasOrdnance)
                 StartOrdnanceView();
         }
@@ -107,7 +126,7 @@ namespace WarThunderClone
         internal void Initialize(Transform aircraft)
         {
             _aircraft = aircraft;
-            _latestOrdnance = null;
+            _ordnance.Clear();
             IsOrdnanceView = false;
             _aircraftOrbit.Initialize(viewOffset, GetDefaultRotation(aircraft));
 

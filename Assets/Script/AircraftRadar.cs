@@ -80,6 +80,7 @@ namespace WarThunderClone
         }
         private Vector2 ScanTravelBound => new(ScanZone.x - Fov, ScanZone.y - Fov);
         private int ScanBarCount => ScanTravelBound.y > 0f ? Mathf.CeilToInt(ScanTravelBound.y / (Fov * ScanBarSpacingFraction)) + 1 : 1;
+        internal float ElevationScanFraction => Mode == RadarMode.Ltws && ScanBarCount > 1 ? (float)_scanBar / (ScanBarCount - 1) : 0.5f;
         //s
         private float ScanCycleDuration => gimbalSpeed > 0f ? (ScanTravelBound.x * ScanBarCount + ScanTravelBound.y * 2f) / gimbalSpeed : 0f;
         internal float ReturnLifetime => ScanCycleDuration + 1f;

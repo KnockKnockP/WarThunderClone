@@ -21,7 +21,8 @@ namespace WarThunderClone
                                           lockText = null,
                                           dataLinkText = null,
                                           lowerElevationIndicator = null,
-                                          upperElevationIndicator = null;
+                                          upperElevationIndicator = null,
+                                          elevationScanIndicator = null;
         [SerializeField] private Button decreaseRangeButton = null,
                                         increaseRangeButton = null,
                                         lockButton = null,
@@ -150,6 +151,7 @@ namespace WarThunderClone
             azimuthIndicator.gameObject.SetActive(!showingHas);
             lowerElevationIndicator.gameObject.SetActive(!showingHas);
             upperElevationIndicator.gameObject.SetActive(!showingHas);
+            elevationScanIndicator.gameObject.SetActive(!showingHas);
 
             if (showingHas)
             {
@@ -265,6 +267,12 @@ namespace WarThunderClone
             UpdateElevationIndicator(upperElevationIndicator,
                                      bounds.y,
                                      range);
+
+            RectTransform marker = elevationScanIndicator.rectTransform;
+            float height = Mathf.Lerp(lowerElevationIndicator.rectTransform.anchoredPosition.y,
+                                      upperElevationIndicator.rectTransform.anchoredPosition.y,
+                                      _radar.ElevationScanFraction);
+            marker.anchoredPosition = new Vector2(marker.anchoredPosition.x, height);
         }
 
         private void UpdateElevationIndicator(TMP_Text indicator,
