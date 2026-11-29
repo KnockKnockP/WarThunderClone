@@ -1,4 +1,3 @@
-Bigger Terrain
 Fog
 OOB Reset
 Better Visuals

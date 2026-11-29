@@ -237,6 +237,7 @@ GameObject:
   - component: {fileID: 168458125}
   - component: {fileID: 168458126}
   - component: {fileID: 168458127}
+  - component: {fileID: 168458128}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -315,6 +316,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e9cfa733fa46a191464ca8c99b9f52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.CursorManager
+--- !u!114 &168458128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168458124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73fb1be52594da385a1892c7bb78977, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.MapBoundsFog
+  shader: {fileID: 4800000, guid: a22ea58b7f3d4376a0c72b6c7bb798f1, type: 3}
 --- !u!1 &316419059
 GameObject:
   m_ObjectHideFlags: 0
