@@ -96,7 +96,7 @@ namespace WarThunderClone
             if (direction.sqrMagnitude == 0f || !CanReceive(direction))
                 return false;
 
-            Vector2 angles = RadarMath.GetGimbalAngles(direction);
+            Vector2 angles = GimbalMath.GetAngles(direction);
             bearing = Mathf.Repeat(angles.x, 360f);
             elevation = angles.y;
             return coverage.Contains(bearing, elevation);

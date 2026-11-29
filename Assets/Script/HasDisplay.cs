@@ -120,7 +120,7 @@ namespace WarThunderClone
             if (contact.WorldDirection.sqrMagnitude == 0f)
                 return false;
 
-            Vector2 angles = RadarMath.GetGimbalAngles(_seeker.transform.InverseTransformDirection(contact.WorldDirection)), fov = _seeker.Fov;
+            Vector2 angles = GimbalMath.GetAngles(_seeker.transform.InverseTransformDirection(contact.WorldDirection)), fov = _seeker.Fov;
             if (Mathf.Abs(angles.x) > fov.x * 0.5f || Mathf.Abs(angles.y) > fov.y * 0.5f)
                 return false;
 

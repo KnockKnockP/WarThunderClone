@@ -177,20 +177,16 @@ namespace WarThunderClone
         private bool AimTracking(Vector3 position)
         {
             Vector3 direction = trackingAzimuth.parent.InverseTransformDirection(position - trackingTransmitter.Position);
-            Vector2 angles = RadarMath.GetGimbalAngles(direction);
+            Vector2 angles = GimbalMath.GetAngles(direction);
             if (angles.y is < MinimumElevation or > MaximumElevation)
                 return false;
 
-            trackingAzimuth.localRotation = Quaternion.RotateTowards(trackingAzimuth.localRotation,
-                                                                     Quaternion.Euler(0f,
-                                                                                      angles.x,
-                                                                                      0f),
-                                                                     TrackingAzimuthSpeed * Time.fixedDeltaTime);
-            trackingElevation.localRotation = Quaternion.RotateTowards(trackingElevation.localRotation,
-                                                                       Quaternion.Euler(-angles.y,
-                                                                                        0f,
-                                                                                        0f),
-                                                                       TrackingElevationSpeed * Time.fixedDeltaTime);
+            GimbalMath.RotateAzimuth(trackingAzimuth,
+                                    angles.x,
+                                    TrackingAzimuthSpeed * Time.fixedDeltaTime);
+            GimbalMath.RotateElevation(trackingElevation,
+                                      angles.y,
+                                      TrackingElevationSpeed * Time.fixedDeltaTime);
             return true;
         }
 

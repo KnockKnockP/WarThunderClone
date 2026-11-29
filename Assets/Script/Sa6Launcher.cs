@@ -24,12 +24,9 @@ namespace WarThunderClone
                 return;
 
             Vector3 direction = azimuthPivot.parent.InverseTransformDirection(trackedReturn.Value.Position - azimuthPivot.position);
-            float azimuth = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
-            azimuthPivot.localRotation = Quaternion.RotateTowards(azimuthPivot.localRotation,
-                                                                  Quaternion.Euler(0f,
-                                                                                   azimuth,
-                                                                                   0f),
-                                                                  AzimuthSpeed * Time.fixedDeltaTime);
+            GimbalMath.RotateAzimuth(azimuthPivot,
+                                    GimbalMath.GetAngles(direction).x,
+                                    AzimuthSpeed * Time.fixedDeltaTime);
         }
 
         internal bool TryFire()

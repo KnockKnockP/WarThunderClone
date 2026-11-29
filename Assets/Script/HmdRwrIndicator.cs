@@ -16,7 +16,7 @@ namespace WarThunderClone
                 return;
 
             Vector3 localView = receiver.transform.InverseTransformDirection(viewDirection);
-            float azimuth = RadarMath.GetGimbalAngles(localView).x;
+            float azimuth = GimbalMath.GetAngles(localView).x;
             ring.localRotation = Quaternion.Euler(0f,
                                                   0f,
                                                   -azimuth);

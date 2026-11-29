@@ -50,16 +50,6 @@ namespace WarThunderClone
         //radians/s
         internal Vector3 IrSourceAngularVelocity { get; private set; }
 
-        private static Vector3 RotateDirectionTowards(Vector3 current,
-                                                      Vector3 target,
-                                                      float maximumAngle)
-        {
-            float angle = SeekerTrackingMath.GetAngle(current, target);
-            return angle > 0f ? Vector3.Slerp(current,
-                                              target,
-                                              Mathf.Min(1f, maximumAngle / angle)) : current;
-        }
-
         private void OnDisable() => _signalHistory.Clear();
 
         internal bool IsTracking(Transform target)
@@ -122,9 +112,9 @@ namespace WarThunderClone
         private Vector3 GetLocalGimbalDirection()
         {
             Vector3 direction = _worldSeekerDirection.sqrMagnitude > 0f ? Quaternion.Inverse(_transform.rotation) * _worldSeekerDirection : (Vector3.forward + GimbalDirectionOffset).normalized;
-            return RotateDirectionTowards(Vector3.forward,
-                                          direction,
-                                          foR * 0.5f * Mathf.Deg2Rad);
+            return SeekerTrackingMath.RotateDirectionTowards(Vector3.forward,
+                                                             direction,
+                                                             foR * 0.5f * Mathf.Deg2Rad);
         }
 
         private void UpdatePrediction() => PredictedIrSourceDirection = SeekerTrackingMath.PredictDirection(_trackedDirection,
@@ -313,13 +303,13 @@ namespace WarThunderClone
                 direction = _transform.forward;
 
             Vector3 toSource = Quaternion.Inverse(_transform.rotation) * direction;
-            Vector3 limitedGimbal = RotateDirectionTowards(Vector3.forward,
-                                                           toSource,
-                                                           foR * 0.5f * Mathf.Deg2Rad);
+            Vector3 limitedGimbal = SeekerTrackingMath.RotateDirectionTowards(Vector3.forward,
+                                                                              toSource,
+                                                                              foR * 0.5f * Mathf.Deg2Rad);
 
-            GimbalDirectionOffset = RotateDirectionTowards((Vector3.forward + GimbalDirectionOffset).normalized,
-                                                           limitedGimbal,
-                                                           gimbalSpeed * Mathf.Deg2Rad * Time.deltaTime) - Vector3.forward;
+            GimbalDirectionOffset = SeekerTrackingMath.RotateDirectionTowards((Vector3.forward + GimbalDirectionOffset).normalized,
+                                                                              limitedGimbal,
+                                                                              gimbalSpeed * Mathf.Deg2Rad * Time.deltaTime) - Vector3.forward;
         }
     }
 }

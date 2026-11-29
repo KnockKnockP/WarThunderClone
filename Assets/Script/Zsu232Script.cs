@@ -95,15 +95,16 @@ namespace WarThunderClone
                         firingTolerance = 2f,
                         traverseSpeed = 60f, elevationSpeed = 40f;
             Vector3 direction = GetLeadDirection(offset, velocity - rigidbody.GetPointVelocity(gun.MuzzlePoint.position)), local = transform.InverseTransformDirection(direction);
-            float desiredYaw = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg,
-                  desiredElevation = Mathf.Atan2(local.y, new Vector2(local.x, local.z).magnitude) * Mathf.Rad2Deg,
-                  yaw = Mathf.MoveTowardsAngle(traversePivot.localEulerAngles.y, desiredYaw, traverseSpeed * deltaTime),
-                  currentElevation = -Mathf.DeltaAngle(0f, elevationPivot.localEulerAngles.x),
-                  elevation = Mathf.MoveTowards(currentElevation, Mathf.Clamp(desiredElevation, minimumElevation, maximumElevation), elevationSpeed * deltaTime);
-
-            traversePivot.localRotation = Quaternion.Euler(0f, yaw, 0f);
-            elevationPivot.localRotation = Quaternion.Euler(-elevation, 0f, 0f);
-            return desiredElevation is >= minimumElevation and <= maximumElevation && Vector3.Angle(gun.MuzzlePoint.forward, direction) <= firingTolerance;
+            Vector2 angles = GimbalMath.GetAngles(local);
+            GimbalMath.RotateAzimuth(traversePivot,
+                                    angles.x,
+                                    traverseSpeed * deltaTime);
+            GimbalMath.RotateElevation(elevationPivot,
+                                      Mathf.Clamp(angles.y,
+                                                  minimumElevation,
+                                                  maximumElevation),
+                                      elevationSpeed * deltaTime);
+            return angles.y is >= minimumElevation and <= maximumElevation && Vector3.Angle(gun.MuzzlePoint.forward, direction) <= firingTolerance;
         }
 
         private void StopBurst()

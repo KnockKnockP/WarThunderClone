@@ -169,11 +169,11 @@ namespace WarThunderClone
 
             if (newWarning || warning.LastReceptionTime != _defenseReceptionTime)
             {
-                _defenseDirection = rwr.transform.TransformDirection(RadarMath.GetGimbalRotation(warning.Direction) * Vector3.forward);
+                _defenseDirection = rwr.transform.TransformDirection(GimbalMath.GetRotation(warning.Direction) * Vector3.forward);
                 _defenseReceptionTime = warning.LastReceptionTime;
             }
 
-            float reportedBearing = rwr.GetReportedBearing(RadarMath.GetGimbalAngles(rwr.transform.InverseTransformDirection(_defenseDirection)).x),
+            float reportedBearing = rwr.GetReportedBearing(GimbalMath.GetAngles(rwr.transform.InverseTransformDirection(_defenseDirection)).x),
                   turn = Mathf.DeltaAngle(_defenseBearing, reportedBearing);
             
             const float defenseDistance = 5000f;

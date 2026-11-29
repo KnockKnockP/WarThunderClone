@@ -254,18 +254,15 @@ namespace WarThunderClone
 
         private void UpdateGimbal()
         {
-            Vector3 limitedDirection = Vector3.RotateTowards(_transform.forward,
-                                                             PredictedRadarSourceDirection,
-                                                             foR * 0.5f * Mathf.Deg2Rad,
-                                                             0f);
-            _worldSeekerDirection = Vector3.RotateTowards(_worldSeekerDirection,
-                                                          limitedDirection,
-                                                          gimbalSpeed * Mathf.Deg2Rad * Time.fixedDeltaTime,
-                                                          0f);
-            _worldSeekerDirection = Vector3.RotateTowards(_transform.forward,
-                                                          _worldSeekerDirection,
-                                                          foR * 0.5f * Mathf.Deg2Rad,
-                                                          0f);
+            Vector3 limitedDirection = SeekerTrackingMath.RotateDirectionTowards(_transform.forward,
+                                                                                PredictedRadarSourceDirection,
+                                                                                foR * 0.5f * Mathf.Deg2Rad);
+            _worldSeekerDirection = SeekerTrackingMath.RotateDirectionTowards(_worldSeekerDirection,
+                                                                             limitedDirection,
+                                                                             gimbalSpeed * Mathf.Deg2Rad * Time.fixedDeltaTime);
+            _worldSeekerDirection = SeekerTrackingMath.RotateDirectionTowards(_transform.forward,
+                                                                             _worldSeekerDirection,
+                                                                             foR * 0.5f * Mathf.Deg2Rad);
             receiver.transform.rotation = Quaternion.LookRotation(_worldSeekerDirection, _transform.up);
         }
 

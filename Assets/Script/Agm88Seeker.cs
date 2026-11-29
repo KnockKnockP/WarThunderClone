@@ -78,7 +78,7 @@ namespace WarThunderClone
                 if (direction.sqrMagnitude == 0f)
                     continue;
 
-                Vector2 angles = RadarMath.GetGimbalAngles(transform.InverseTransformDirection(direction));
+                Vector2 angles = GimbalMath.GetAngles(transform.InverseTransformDirection(direction));
                 if (Mathf.Abs(angles.x) > fov.x * 0.5f || Mathf.Abs(angles.y) > fov.y * 0.5f)
                     continue;
 

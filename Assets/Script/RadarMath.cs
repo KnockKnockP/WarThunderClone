@@ -22,17 +22,6 @@ namespace WarThunderClone
             _ => RadarBand.Unknown
         };
 
-        internal static Quaternion GetGimbalRotation(Vector2 angles) => Quaternion.Euler(-angles.y,
-                                                                                         angles.x,
-                                                                                         0f);
-
-
-        internal static Vector2 GetGimbalAngles(Vector3 direction)
-        {
-            float horizontal = new Vector2(direction.x, direction.z).magnitude;
-            return new Vector2(Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg, Mathf.Atan2(direction.y, horizontal) * Mathf.Rad2Deg);
-        }
-
         internal static double GetBeamGain(double angle, double fov)
         {
             const double fullWidthHalfMaximumScale = 4d;
