@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.RenderGraphModule;
-using UnityEngine.Rendering.Universal;
+using UnityEngine.Rendering.HighDefinition;
 
 namespace WarThunderClone
 {
@@ -15,7 +14,7 @@ namespace WarThunderClone
         [Header("Dependencies"), SerializeField] private Shader shader = null;
 
         private Material _material;
-        private FogPass _pass;
+        private MapBoundsFogPass _pass;
         private Vector4 _bounds;
 
         private void OnEnable()
@@ -47,13 +46,21 @@ namespace WarThunderClone
                                          0.86f,
                                          1f));
 
-            _pass = new FogPass(_material);
-            RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
+            _pass = new MapBoundsFogPass(_material);
+            CustomPassVolume.RegisterGlobalCustomPass(CustomPassInjectionPoint.BeforePostProcess, _pass);
+        }
+
+        private void Start()
+        {
+            RefreshBounds();
+            if (_material != null)
+                _material.SetVector(BoundsId, _bounds);
         }
 
         private void OnDisable()
         {
-            RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+            if (_pass != null)
+                CustomPassVolume.UnregisterGlobalCustomPass(_pass);
             CoreUtils.Destroy(_material);
             _material = null;
             _pass = null;
@@ -86,64 +93,5 @@ namespace WarThunderClone
                                   halfSize.y);
         }
 
-        private void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
-        {
-            if (_material == null ||
-                !Application.isPlaying ||
-                camera.cameraType != CameraType.Game)
-                return;
-
-            UniversalAdditionalCameraData cameraData = camera.GetUniversalAdditionalCameraData();
-            ScriptableRenderer renderer = cameraData.scriptableRenderer;
-            if (renderer == null || cameraData.renderType != CameraRenderType.Base)
-                return;
-            
-            RefreshBounds();
-            if (_bounds.z <= 0f)
-                return;
-
-            _material.SetVector(BoundsId,
-                                _bounds);
-            renderer.EnqueuePass(_pass);
-        }
-
-        private sealed class FogPass : ScriptableRenderPass
-        {
-            private sealed class PassData
-            {
-                internal Material Material;
-            }
-
-            private readonly Material _material;
-
-            internal FogPass(Material material)
-            {
-                _material = material;
-                renderPassEvent = RenderPassEvent.BeforeRenderingPostProcessing;
-                ConfigureInput(ScriptableRenderPassInput.Depth);
-            }
-
-            public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
-            {
-                UniversalResourceData resources = frameData.Get<UniversalResourceData>();
-                if (!resources.cameraDepthTexture.IsValid())
-                    return;
-
-                using IRasterRenderGraphBuilder builder = renderGraph.AddRasterRenderPass("Map Bounds Fog", out PassData passData);
-                passData.Material = _material;
-                builder.SetRenderAttachment(resources.activeColorTexture,
-                                            0,
-                                            AccessFlags.ReadWrite);
-                builder.UseTexture(resources.cameraDepthTexture);
-                builder.UseAllGlobalTextures(true);
-                builder.SetRenderFunc(static (PassData data, RasterGraphContext graphContext) =>
-                                          graphContext.cmd.DrawProcedural(Matrix4x4.identity,
-                                                                          data.Material,
-                                                                          0,
-                                                                          MeshTopology.Triangles,
-                                                                          3,
-                                                                          1));
-            }
-        }
     }
 }

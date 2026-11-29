@@ -2,7 +2,7 @@ Shader "Hidden/WarThunderClone/Map Bounds Fog"
 {
     SubShader
     {
-        Tags { "RenderPipeline" = "UniversalPipeline" }
+        Tags { "RenderPipeline" = "HDRenderPipeline" }
         ZWrite Off
         ZTest Always
         Cull Off
@@ -15,38 +15,19 @@ Shader "Hidden/WarThunderClone/Map Bounds Fog"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma target 4.5
 
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+            #include "Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipeline/RenderPass/CustomPass/CustomPassCommon.hlsl"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Random.hlsl"
             
             float4 _MapFogBounds,
                    _MapFogParams,
                    _MapFogParams2;
-            half4 _MapFogColor;
+            half4 _MapFogColor, _MapFogSunColor;
+            float3 _MapFogSunDirection;
 
             #define STEPS_PER_PIECE 8
 
-            struct Attributes
-            {
-                uint vertexID : SV_VertexID;
-                UNITY_VERTEX_INPUT_INSTANCE_ID
-            };
-
-            struct Varyings
-            {
-                float4 positionCS : SV_POSITION;
-                UNITY_VERTEX_OUTPUT_STEREO
-            };
-
-            Varyings Vert(Attributes input)
-            {
-                Varyings output;
-                UNITY_SETUP_INSTANCE_ID(input);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
-                output.positionCS = GetFullScreenTriangleVertexPosition(input.vertexID);
-                return output;
-            }
             
             float EdgeDistance(float2 p)
             {
@@ -113,16 +94,10 @@ Shader "Hidden/WarThunderClone/Map Bounds Fog"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
-                float2 uv = input.positionCS.xy / _ScaledScreenParams.xy;
-                #if UNITY_REVERSED_Z
-                float depth = SampleSceneDepth(uv);
+                float depth = LoadCameraDepth(input.positionCS.xy);
                 bool sky = depth <= 1e-7;
-                #else
-                float depth = lerp(UNITY_NEAR_CLIP_VALUE, 1.0, SampleSceneDepth(uv));
-                bool sky = depth >= 1.0 - 1e-7;
-                #endif
-
-                float3 origin = _WorldSpaceCameraPos, toSurface = ComputeWorldSpacePosition(uv, depth, UNITY_MATRIX_I_VP) - origin;
+                PositionInputs position = GetPositionInput(input.positionCS.xy, _ScreenSize.zw, max(depth, 1e-7), UNITY_MATRIX_I_VP, UNITY_MATRIX_V);
+                float3 origin = GetAbsolutePositionWS(float3(0.0, 0.0, 0.0)), toSurface = position.positionWS;
                 float rayLength = max(1e-3, sqrt(dot(toSurface, toSurface)));
                 float3 direction = toSurface / rayLength;
                 if (sky)
@@ -146,8 +121,8 @@ Shader "Hidden/WarThunderClone/Map Bounds Fog"
                     discard;
 
                 half3 color = _MapFogColor.rgb;
-                half sun = pow(saturate(dot(direction, _MainLightPosition.xyz)), 12.0);
-                color += _MainLightColor.rgb * sun * _MapFogParams2.y;
+                half sun = pow(saturate(dot(direction, _MapFogSunDirection)), 12.0);
+                color += _MapFogSunColor.rgb * sun * _MapFogParams2.y;
                 return half4(color, alpha);
             }
             ENDHLSL
