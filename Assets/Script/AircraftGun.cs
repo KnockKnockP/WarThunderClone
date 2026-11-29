@@ -5,6 +5,15 @@ namespace WarThunderClone
     internal sealed class AircraftGun : Gun
     {
         [Header("Dependencies"), SerializeField] private AircraftScript aircraft = null;
+
+        [Header("Parameters"), Min(1f), SerializeField] private float roundsPerMinute = 600f;
+        [Min(0f), SerializeField] private float damage = 10f;
+        //m/s
+        [Min(1f), SerializeField] private float muzzleSpeed = 1000f;
+        protected override float RoundsPerMinute => roundsPerMinute;
+        protected override float Damage => damage;
+        internal override float MuzzleSpeed => muzzleSpeed;
+
         protected override bool CanFire
         {
             get

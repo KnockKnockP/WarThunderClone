@@ -269,7 +269,7 @@ MonoBehaviour:
   - aircraft: 3
     prefab: {fileID: 5348594538789089399, guid: 719c7c06c8134190abe38a5693345ba8, type: 3}
   initialSpeed: 200
-  dummyAaaPrefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
+  zsu232Prefab: {fileID: 688289152658781653, guid: 4770f7db99c4b6c4182894efe1aff790, type: 3}
   sa6RadarPrefab: {fileID: 4591581280041018771, guid: 12db98878da0dd240a7652568f9429e7, type: 3}
   sa6LauncherPrefab: {fileID: 4115703330773825378, guid: 1b30d4bac4e6b104fab0d12e07c884bf, type: 3}
   areas:

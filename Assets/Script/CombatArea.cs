@@ -27,15 +27,16 @@ namespace WarThunderClone
         //m
         [Header("Patrol"), Min(1f), SerializeField] private float minPatrolLegLength = 7408f, maxPatrolLegLength = 14816f;
         
-        [Header("Ground"), Min(0), SerializeField] private int minDummyAaaCount = 0, maxDummyAaaCount = 0;
-        internal int MinDummyAaaCount => minDummyAaaCount;
-        internal int MaxDummyAaaCount => maxDummyAaaCount;
+        [Header("Ground"), Min(0), SerializeField] private int minZsu232Count = 0;
+        [Min(0), SerializeField] private int maxZsu232Count = 0;
+        internal int MinZsu232Count => minZsu232Count;
+        internal int MaxZsu232Count => maxZsu232Count;
         
         [SerializeField] private TargetScript targetPrefab = null;
         internal TargetScript TargetPrefab => targetPrefab;
         
-        [Range(0f, 1f), SerializeField] private float dummyAaaTargetBias = 0f;
-        internal float DummyAaaTargetBias => dummyAaaTargetBias;
+        [Range(0f, 1f), SerializeField] private float zsu232TargetBias = 0f;
+        internal float Zsu232TargetBias => zsu232TargetBias;
 
         [Header("SA-6"), Min(0), SerializeField] private int sa6Count = 0;
         internal int Sa6Count => sa6Count;

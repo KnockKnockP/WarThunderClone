@@ -3,21 +3,21 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal class Gun : WeaponScript
+    internal abstract class Gun : WeaponScript
     {
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
         [SerializeField] private Bullet bulletPrefab = null;
-        private Vector3 MuzzleVelocity => muzzlePoint.forward * muzzleSpeed + rigidbody.GetPointVelocity(muzzlePoint.position);
+        private Vector3 MuzzleVelocity => muzzlePoint.forward * MuzzleSpeed + rigidbody.GetPointVelocity(muzzlePoint.position);
         [SerializeField] private Transform muzzlePoint = null;
+        [SerializeField] private Transform[] additionalMuzzlePoints = Array.Empty<Transform>();
         internal Transform MuzzlePoint => muzzlePoint;
 
-        [Header("Parameters"), Min(1f), SerializeField] private float roundsPerMinute = 600f;
-        [Min(0f), SerializeField] private float damage = 10f;
-        //m/s
-        [Min(1f), SerializeField] private float muzzleSpeed = 1000f;
-        internal float MuzzleSpeed => muzzleSpeed;
+        protected abstract float RoundsPerMinute { get; }
+        protected abstract float Damage { get; }
+        internal abstract float MuzzleSpeed { get; }
         
         private double _nextShootTime;
+        private int _nextMuzzleIndex;
         private bool IsFiring { get; set; }
         protected virtual bool CanFire => isActiveAndEnabled;
         internal override int Ammo => int.MaxValue;
@@ -28,7 +28,7 @@ namespace WarThunderClone
 
         private void FireShots(bool includeEnd)
         {
-            double interval = 60d / roundsPerMinute;
+            double interval = 60d / RoundsPerMinute;
             while (IsFiring)
             {
                 bool shotOverdue = _nextShootTime < Time.fixedTimeAsDouble, shotAtIntervalEnd = !shotOverdue &&
@@ -57,11 +57,15 @@ namespace WarThunderClone
 
         private void FireShot()
         {
+            int muzzleCount = 1 + additionalMuzzlePoints.Length;
+            Transform muzzle = _nextMuzzleIndex == 0 ? muzzlePoint : additionalMuzzlePoints[_nextMuzzleIndex - 1];
+            _nextMuzzleIndex = (_nextMuzzleIndex + 1) % muzzleCount;
             Bullet bullet = Instantiate(bulletPrefab,
-                                        muzzlePoint.position,
-                                        muzzlePoint.rotation);
-            bullet.Initialize(MuzzleVelocity,
-                              damage,
+                                        muzzle.position,
+                                        muzzle.rotation);
+            Vector3 velocity = muzzle.forward * MuzzleSpeed + rigidbody.GetPointVelocity(muzzle.position);
+            bullet.Initialize(velocity,
+                              Damage,
                               Owner != null ? Owner : transform);
         }
 
