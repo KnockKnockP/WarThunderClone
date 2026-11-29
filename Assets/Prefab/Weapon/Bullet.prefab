@@ -96,6 +96,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Bullet
   rigidbody: {fileID: 5400000}
+  collider: {fileID: 13500000}
   impactEffectPrefab: {fileID: 3651759838143452551, guid: f3fdaa377286a2344b1f6406f1c62d27, type: 3}
   impactScale: 1
 --- !u!1 &2182977680678750711

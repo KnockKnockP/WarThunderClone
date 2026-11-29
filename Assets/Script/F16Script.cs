@@ -9,7 +9,7 @@ namespace WarThunderClone
                       leftBombSlot = 2,
                       rightBombSlot = 3;
 
-            WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
+            WeaponScript prefab = LoadoutManager.GetWeaponPrefab(selection);
             bool hasBombs = selection == WeaponType.Mk_82;
             pylon.SetLoadout(hasBombs ? null : prefab, weaponSlot);
             pylon.SetLoadout(hasBombs ? prefab : null, bottomBombSlot);
@@ -37,15 +37,14 @@ namespace WarThunderClone
                       weaponSlot = 0;
 
             F16AircraftLoadoutDefinition f16Loadout = (F16AircraftLoadoutDefinition)loadout;
-            LoadoutManager manager = LoadoutManager.Instance;
-            pylons[leftWingtipIndex].SetLoadout(manager.GetWeaponPrefab(f16Loadout.LeftWingtip), weaponSlot);
-            pylons[leftOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f16Loadout.LeftOuterPylon), weaponSlot);
+            pylons[leftWingtipIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f16Loadout.LeftWingtip), weaponSlot);
+            pylons[leftOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f16Loadout.LeftOuterPylon), weaponSlot);
             ConfigureBombPylon(pylons[leftMiddlePylonIndex], f16Loadout.LeftMiddlePylon);
             ConfigureBombPylon(pylons[leftInnerPylonIndex], f16Loadout.LeftInnerPylon);
             ConfigureBombPylon(pylons[rightInnerPylonIndex], f16Loadout.RightInnerPylon);
             ConfigureBombPylon(pylons[rightMiddlePylonIndex], f16Loadout.RightMiddlePylon);
-            pylons[rightOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f16Loadout.RightOuterPylon), weaponSlot);
-            pylons[rightWingtipIndex].SetLoadout(manager.GetWeaponPrefab(f16Loadout.RightWingtip), weaponSlot);
+            pylons[rightOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f16Loadout.RightOuterPylon), weaponSlot);
+            pylons[rightWingtipIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f16Loadout.RightWingtip), weaponSlot);
         }
     }
 }

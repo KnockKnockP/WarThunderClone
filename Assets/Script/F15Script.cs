@@ -5,7 +5,7 @@ namespace WarThunderClone
         private static void ConfigureCftPylon(Pylon pylon, WeaponType selection)
         {
             const int bombSlots = 6, totalSlots = 8;
-            WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
+            WeaponScript prefab = LoadoutManager.GetWeaponPrefab(selection);
             for (int i = 0; i < totalSlots; i++)
             {
                 WeaponType slotWeapon = i < bombSlots ? WeaponType.Mk_82 : WeaponType.AIM_7M;
@@ -32,16 +32,15 @@ namespace WarThunderClone
                       bottomSlot = 2;
 
             F15AircraftLoadoutDefinition f15Loadout = (F15AircraftLoadoutDefinition)loadout;
-            LoadoutManager manager = LoadoutManager.Instance;
-            pylons[leftWingIndex].SetLoadout(manager.GetWeaponPrefab(f15Loadout.LeftWingInboard), inboardSlot);
-            pylons[leftWingIndex].SetLoadout(manager.GetWeaponPrefab(f15Loadout.LeftWingOutboard), outboardSlot);
-            pylons[leftWingIndex].SetLoadout(manager.GetWeaponPrefab(f15Loadout.LeftWingBottom), bottomSlot);
-            pylons[rightWingIndex].SetLoadout(manager.GetWeaponPrefab(f15Loadout.RightWingInboard), inboardSlot);
-            pylons[rightWingIndex].SetLoadout(manager.GetWeaponPrefab(f15Loadout.RightWingOutboard), outboardSlot);
-            pylons[rightWingIndex].SetLoadout(manager.GetWeaponPrefab(f15Loadout.RightWingBottom), bottomSlot);
+            pylons[leftWingIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f15Loadout.LeftWingInboard), inboardSlot);
+            pylons[leftWingIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f15Loadout.LeftWingOutboard), outboardSlot);
+            pylons[leftWingIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f15Loadout.LeftWingBottom), bottomSlot);
+            pylons[rightWingIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f15Loadout.RightWingInboard), inboardSlot);
+            pylons[rightWingIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f15Loadout.RightWingOutboard), outboardSlot);
+            pylons[rightWingIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f15Loadout.RightWingBottom), bottomSlot);
             ConfigureCftPylon(pylons[leftCftIndex], f15Loadout.LeftCft);
             ConfigureCftPylon(pylons[rightCftIndex], f15Loadout.RightCft);
-            pylons[bellyIndex].SetLoadout(manager.GetWeaponPrefab(f15Loadout.Belly), 0);
+            pylons[bellyIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f15Loadout.Belly), 0);
         }
     }
 }

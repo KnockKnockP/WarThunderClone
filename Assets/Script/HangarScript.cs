@@ -43,7 +43,7 @@ namespace WarThunderClone
             foreach (KeyValuePair<AircraftType, Button> entry in _aircraftButtons)
                 entry.Value.interactable = entry.Key != aircraft;
 
-            _selectedLoadout = LoadoutManager.Instance.GetLoadout(aircraft);
+            _selectedLoadout = LoadoutManager.GetLoadout(aircraft);
             RefreshLoadoutUI();
         }
 

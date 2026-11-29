@@ -1,5 +1,3 @@
-AAA
-
 Bigger Terrain
 Fog
 OOB Reset

@@ -94,7 +94,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Zsu232Gun
   weaponType: 0
   rigidbody: {fileID: 250638302711246925}
-  bulletPrefab: {fileID: 11400000, guid: a2ee0b61496dfe044bab6adde7001173, type: 3}
+  bulletPrefab: {fileID: 11400000, guid: 90cf9ae55cd04d03b2973f906be7467e, type: 3}
   muzzlePoint: {fileID: 7523315031648961964}
   additionalMuzzlePoints:
   - {fileID: 1470198692888944814}

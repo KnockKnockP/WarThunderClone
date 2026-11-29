@@ -5,7 +5,7 @@ namespace WarThunderClone
         private static void ConfigureBellyPylon(Pylon pylon, WeaponType selection)
         {
             const int sparrowSlot = 0, phoenixSlot = 1;
-            WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
+            WeaponScript prefab = LoadoutManager.GetWeaponPrefab(selection);
             pylon.SetLoadout(selection == WeaponType.AIM_7M ? prefab : null, sparrowSlot);
             pylon.SetLoadout(selection == WeaponType.AIM_54C ? prefab : null, phoenixSlot);
         }
@@ -30,24 +30,23 @@ namespace WarThunderClone
                       secondaryBottomSlot = 2;
 
             F14AircraftLoadoutDefinition f14Loadout = (F14AircraftLoadoutDefinition)loadout;
-            LoadoutManager manager = LoadoutManager.Instance;
             f14Loadout.ValidateLoadout();
-            pylons[leftOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f14Loadout.LeftOuterPylonSide), sideSlot);
-            pylons[rightOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f14Loadout.RightOuterPylonSide), sideSlot);
+            pylons[leftOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f14Loadout.LeftOuterPylonSide), sideSlot);
+            pylons[rightOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f14Loadout.RightOuterPylonSide), sideSlot);
 
-            WeaponScript mk82 = manager.GetWeaponPrefab(WeaponType.Mk_82);
+            WeaponScript mk82 = LoadoutManager.GetWeaponPrefab(WeaponType.Mk_82);
             if (f14Loadout.LeftOuterPylonBottom == WeaponType.Mk_82)
             {
                 pylons[leftOuterPylonIndex].SetLoadout(mk82, primaryBottomSlot);
                 pylons[leftOuterPylonIndex].SetLoadout(mk82, secondaryBottomSlot);
             } else
-                pylons[leftOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f14Loadout.LeftOuterPylonBottom), primaryBottomSlot);
+                pylons[leftOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f14Loadout.LeftOuterPylonBottom), primaryBottomSlot);
             if (f14Loadout.RightOuterPylonBottom == WeaponType.Mk_82)
             {
                 pylons[rightOuterPylonIndex].SetLoadout(mk82, primaryBottomSlot);
                 pylons[rightOuterPylonIndex].SetLoadout(mk82, secondaryBottomSlot);
             } else
-                pylons[rightOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(f14Loadout.RightOuterPylonBottom), primaryBottomSlot);
+                pylons[rightOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(f14Loadout.RightOuterPylonBottom), primaryBottomSlot);
 
             ConfigureBellyPylon(pylons[bellyStation3Index], f14Loadout.BellyStation3);
             ConfigureBellyPylon(pylons[bellyStation4Index], f14Loadout.BellyStation4);

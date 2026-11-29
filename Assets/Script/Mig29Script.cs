@@ -25,7 +25,7 @@ namespace WarThunderClone
 
         private static void ConfigureInnerPylon(Pylon pylon, WeaponType selection)
         {
-            WeaponScript prefab = LoadoutManager.Instance.GetWeaponPrefab(selection);
+            WeaponScript prefab = LoadoutManager.GetWeaponPrefab(selection);
             if (selection == WeaponType.FAB_250)
             {
                 const int firstBombSlot = 1, secondBombSlot = 2;
@@ -57,13 +57,12 @@ namespace WarThunderClone
                       weaponSlot = 0;
 
             Mig29AircraftLoadoutDefinition mig29Loadout = (Mig29AircraftLoadoutDefinition)loadout;
-            LoadoutManager manager = LoadoutManager.Instance;
-            pylons[leftOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftOuterPylon), weaponSlot);
-            pylons[leftMiddlePylonIndex].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.LeftMiddlePylon), weaponSlot);
+            pylons[leftOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(mig29Loadout.LeftOuterPylon), weaponSlot);
+            pylons[leftMiddlePylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(mig29Loadout.LeftMiddlePylon), weaponSlot);
             ConfigureInnerPylon(pylons[leftInnerPylonIndex], mig29Loadout.LeftInnerPylon);
             ConfigureInnerPylon(pylons[rightInnerPylonIndex], mig29Loadout.RightInnerPylon);
-            pylons[rightMiddlePylonIndex].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightMiddlePylon), weaponSlot);
-            pylons[rightOuterPylonIndex].SetLoadout(manager.GetWeaponPrefab(mig29Loadout.RightOuterPylon), weaponSlot);
+            pylons[rightMiddlePylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(mig29Loadout.RightMiddlePylon), weaponSlot);
+            pylons[rightOuterPylonIndex].SetLoadout(LoadoutManager.GetWeaponPrefab(mig29Loadout.RightOuterPylon), weaponSlot);
         }
     }
 }

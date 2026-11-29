@@ -7,11 +7,21 @@ namespace WarThunderClone
         internal const float ProjectileLifetime = 5f;
 
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
+        [SerializeField] private Collider collider = null;
+        private EntityId _colliderId;
         private float _damage;
         private bool _hit;
 
         [Header("Impact"), SerializeField] private BulletImpactEffect impactEffectPrefab = null;
         [Min(0.1f), SerializeField] private float impactScale = 1f;
+
+        private void Awake()
+        {
+            collider.hasModifiableContacts = true;
+            _colliderId = collider.GetEntityId();
+        }
+
+        private void OnEnable() => BulletContacts.Register(_colliderId);
 
         private void OnCollisionEnter(Collision collision)
         {
@@ -27,6 +37,8 @@ namespace WarThunderClone
 
             Destroy(gameObject);
         }
+
+        private void OnDisable() => BulletContacts.Unregister(_colliderId);
 
         internal void Initialize(Vector3 velocity,
                                  float damage,

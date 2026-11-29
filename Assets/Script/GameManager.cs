@@ -138,12 +138,10 @@ namespace WarThunderClone
 
             Time.timeScale = 1f;
             resultPanel.SetActive(false);
-
-            LoadoutManager manager = LoadoutManager.Instance;
             SpawnPlayerAircraft();
             SpawnAdditionalAircraft();
 
-            _spawnedAircraft.InitializeLoadout(manager.GetLoadout(AircraftType.F_14), _playerRoot);
+            _spawnedAircraft.InitializeLoadout(LoadoutManager.GetLoadout(AircraftType.F_14), _playerRoot);
             _spawnedPlayer.GetComponent<AircraftPlayerUi>().SetVisible(true);
             InitializeCamera();
 
@@ -393,7 +391,7 @@ namespace WarThunderClone
             _spawnedPlayer.SetActive(false);
 
             next.gameObject.SetActive(true);
-            next.InitializeLoadout(LoadoutManager.Instance.GetLoadout(aircraftType), _playerRoot);
+            next.InitializeLoadout(LoadoutManager.GetLoadout(aircraftType), _playerRoot);
             next.ApplyFlightState(flightState);
 
             AircraftInput input = next.GetComponent<AircraftInput>();

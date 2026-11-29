@@ -1,33 +1,49 @@
 using System.Collections.Generic;
-using static System.Linq.Enumerable;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace WarThunderClone
 {
-    internal sealed class LoadoutManager : Singleton<LoadoutManager>
+    internal static class LoadoutManager
     {
-        [SerializeField] private AircraftLoadoutDefinition[] defaultLoadouts = null;
-        [SerializeField] private WeaponScript[] weaponPrefabs = null;
-        private readonly Dictionary<AircraftType, AircraftLoadoutDefinition> _loadouts = new();
+        private static readonly Dictionary<AircraftType, AircraftLoadoutDefinition> Loadouts = new();
+        private static readonly Dictionary<WeaponType, WeaponScript> WeaponPrefabs = new();
 
-        protected override void Awake()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reset()
         {
-            base.Awake();
-            if (Instance != this)
-                return;
-
-            DontDestroyOnLoad(gameObject);
-
-            foreach (AircraftLoadoutDefinition definition in defaultLoadouts)
-                _loadouts.Add(definition.Aircraft, Instantiate(definition));
+            Application.quitting -= Reset;
+            
+            foreach (AircraftLoadoutDefinition loadout in Loadouts.Values)
+                Object.Destroy(loadout);
+            
+            Loadouts.Clear();
+            WeaponPrefabs.Clear();
         }
 
-        internal AircraftLoadoutDefinition GetLoadout(AircraftType aircraft)
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Initialize()
         {
-            _loadouts.TryGetValue(aircraft, out AircraftLoadoutDefinition loadout);
+            LoadoutCatalog catalog = Resources.Load<LoadoutCatalog>("LoadoutCatalog");
+            foreach (AircraftLoadoutDefinition definition in catalog.DefaultLoadouts)
+            {
+                AircraftLoadoutDefinition loadout = Object.Instantiate(definition);
+                loadout.hideFlags = HideFlags.DontSave;
+                Loadouts.Add(loadout.Aircraft, loadout);
+            }
+            
+            foreach (WeaponScript prefab in catalog.WeaponPrefabs)
+                WeaponPrefabs.Add(prefab.Weapon, prefab);
+            
+            Application.quitting += Reset;
+        }
+
+        internal static AircraftLoadoutDefinition GetLoadout(AircraftType aircraft)
+        {
+            Loadouts.TryGetValue(aircraft, out AircraftLoadoutDefinition loadout);
             return loadout;
         }
 
-        internal WeaponScript GetWeaponPrefab(WeaponType weaponType) => weaponType == WeaponType.None ? null : weaponPrefabs.First(prefab => prefab.Weapon == weaponType);
+        internal static WeaponScript GetWeaponPrefab(WeaponType weaponType) => weaponType == WeaponType.None ? null : WeaponPrefabs[weaponType];
     }
 }
