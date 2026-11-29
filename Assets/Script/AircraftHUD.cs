@@ -23,6 +23,27 @@ namespace WarThunderClone
         protected AircraftScript Aircraft { get; private set; }
         protected AircraftGun Gun { get; private set; }
 
+        protected static void SetCcipLine(RectTransform ccipLine,
+                                          Vector3 startPosition,
+                                          Vector3 endPosition)
+        {
+            Vector2 start = ccipLine.parent.InverseTransformPoint(startPosition),
+                    end = ccipLine.parent.InverseTransformPoint(endPosition),
+                    direction = end - start;
+            ccipLine.anchoredPosition = start;
+            ccipLine.sizeDelta = new Vector2(ccipLine.sizeDelta.x, direction.magnitude);
+            SetCcipLineRotation(ccipLine, direction);
+            ccipLine.gameObject.SetActive(true);
+        }
+
+        private static void SetCcipLineRotation(RectTransform ccipLine, Vector2 direction)
+        {
+            const float verticalAxisOffsetDegrees = 90f;
+            ccipLine.localRotation = Quaternion.Euler(0f,
+                                                      0f,
+                                                      Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - verticalAxisOffsetDegrees);
+        }
+
         private void LateUpdate()
         {
             if (acmIndicator != null)
@@ -99,11 +120,7 @@ namespace WarThunderClone
         protected void SetCcipLine(RectTransform ccipLine, Vector3 worldPoint)
         {
             Vector3 screenUp = HudCamera.WorldToScreenPoint(worldPoint + Vector3.up) - HudCamera.WorldToScreenPoint(worldPoint);
-
-            const float verticalAxisOffsetDegrees = 90f;
-            ccipLine.localRotation = Quaternion.Euler(0f,
-                                                      0f,
-                                                      Mathf.Atan2(screenUp.y, screenUp.x) * Mathf.Rad2Deg - verticalAxisOffsetDegrees);
+            SetCcipLineRotation(ccipLine, screenUp);
         }
 
         protected bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)

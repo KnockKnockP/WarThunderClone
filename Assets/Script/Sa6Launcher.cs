@@ -7,10 +7,7 @@ namespace WarThunderClone
         //degrees/s
         private const float AzimuthSpeed = 15f,
         //degrees
-                            AlignmentTolerance = 1f,
-        //m
-                            LaunchClearanceDistance = 100f,
-                            LaunchClearanceRadius = 0.165f;
+                            AlignmentTolerance = 1f;
 
         [Header("Dependencies"), SerializeField] private Rigidbody rigidbody = null;
         [SerializeField] private Pylon pylon = null;
@@ -46,27 +43,13 @@ namespace WarThunderClone
                 return false;
 
             pylon.SynchronizeAttachedBodies();
-            Vector3 position = missile.transform.position,
-                    direction = radarReturn.Position - position,
-                    horizontalDirection = Vector3.ProjectOnPlane(direction, azimuthPivot.parent.up);
+            Vector3 direction = radarReturn.Position - missile.transform.position, horizontalDirection = Vector3.ProjectOnPlane(direction, azimuthPivot.parent.up);
             if (!Sa6Radar.IsWithinShootRange(direction.magnitude) ||
                 horizontalDirection.sqrMagnitude == 0f ||
                 Vector3.Angle(azimuthPivot.forward, horizontalDirection) > AlignmentTolerance)
                 return false;
 
-            int worldMask = LayerMask.GetMask("World");
-            bool blocked = Physics.Linecast(position,
-                                            radarReturn.Position,
-                                            worldMask,
-                                            QueryTriggerInteraction.Ignore) || Physics.SphereCast(position,
-                                                                                                  LaunchClearanceRadius,
-                                                                                                  missile.transform.forward,
-                                                                                                  out _,
-                                                                                                  LaunchClearanceDistance,
-                                                                                                  worldMask,
-                                                                                                  QueryTriggerInteraction.Ignore);
-            return !blocked &&
-                   missile.TryPrepareLaunch(Radar) &&
+            return missile.TryPrepareLaunch(Radar) &&
                    pylon.TryRelease(missile);
         }
     }

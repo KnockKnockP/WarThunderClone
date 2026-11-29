@@ -103,22 +103,9 @@ namespace WarThunderClone
             bombPipper.localRotation = Quaternion.Euler(0f, 
                                                         0f, 
                                                         Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
-            UpdateCcipLine(bombCcipLineEnd);
-        }
-
-        private void UpdateCcipLine(RectTransform lineEnd)
-        {
-            Vector2 start = ccipLine.parent.InverseTransformPoint(boresight.position),
-                    end = ccipLine.parent.InverseTransformPoint(lineEnd.position),
-                    direction = end - start;
-            ccipLine.anchoredPosition = start;
-            ccipLine.sizeDelta = new Vector2(ccipLine.sizeDelta.x, direction.magnitude);
-
-            const float verticalAxisOffsetDegrees = 90f;
-            ccipLine.localRotation = Quaternion.Euler(0f,
-                                                      0f,
-                                                      Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - verticalAxisOffsetDegrees);
-            ccipLine.gameObject.SetActive(true);
+            SetCcipLine(ccipLine,
+                        boresight.position,
+                        bombCcipLineEnd.position);
         }
         
         private void UpdateGunMode()
@@ -127,7 +114,9 @@ namespace WarThunderClone
             if (!SetPipperPosition(Gun.GetPredictionPoint()))
                 return;
             
-            UpdateCcipLine(ccipLineEnd);
+            SetCcipLine(ccipLine,
+                        boresight.position,
+                        ccipLineEnd.position);
         }
         
         private void UpdateSidewinderMode()

@@ -7,7 +7,7 @@ namespace WarThunderClone
     internal sealed class Sa6Radar : MonoBehaviour, IRadarFireControl
     {
         //m
-        private const float EngagementRange = 12000f,
+        private const float EngagementRange = 27780f,
                             MinimumShootRange = 3500f,
                             MinimumEngagementAltitude = 60f,
                             MaximumEngagementAltitude = 7000f,
