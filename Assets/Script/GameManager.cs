@@ -44,6 +44,9 @@ namespace WarThunderClone
         private WeaponEngagementCatalog WeaponEngagements => weaponEngagementCatalog;
         private readonly List<TargetScript> _spawnedTargets = new();
 
+        private readonly Dictionary<Terrain, Rect> _terrainBounds = new();
+        private Vector2 _mapCenter;
+
         [Header("Objectives UI"), SerializeField] private RectTransform objectivesUi = null;
         [SerializeField] private TMP_Text objectivesText = null, hitReportPrefab = null;
         private readonly Dictionary<AircraftScript, AircraftType> _aircraftTypes = new();
@@ -152,6 +155,8 @@ namespace WarThunderClone
             UpdateBattleStatus();
         }
 
+        private void Start() => CacheTerrainBounds();
+
         private void FixedUpdate()
         {
             if (_gameEnded)
@@ -163,6 +168,8 @@ namespace WarThunderClone
                 SwitchDestroyedAircraft();
                 return;
             }
+
+            ReturnPlayerFromOob();
 
             if (!_requestedAircraft.HasValue)
                 return;
@@ -200,6 +207,53 @@ namespace WarThunderClone
                     Gizmos.DrawWireCube(area.Bounds.center, area.Bounds.size);
         }
 #endif
+
+        private void CacheTerrainBounds()
+        {
+            Vector2 min = new(float.PositiveInfinity, float.PositiveInfinity), max = min;
+            foreach (Terrain terrain in Terrain.activeTerrains)
+            {
+                Vector3 origin = terrain.GetPosition(), size = terrain.terrainData.size;
+                Rect bounds = new(new Vector2(origin.x, origin.z), new Vector2(size.x, size.z));
+                _terrainBounds.Add(terrain, bounds);
+                
+                min = Vector2.Min(min, bounds.min);
+                max = Vector2.Max(max, bounds.max);
+            }
+            
+            _mapCenter = (min + max) * 0.5f;
+        }
+
+        private void ReturnPlayerFromOob()
+        {
+            Vector3 position = PlayerRigidbody.position;
+            Vector2 horizontalPosition = new(position.x, position.z);
+            if (_terrainBounds.Values.Any(bounds => bounds.Contains(horizontalPosition)))
+                return;
+            
+            const float returnDistance = 18520f;
+            horizontalPosition = Vector2.MoveTowards(horizontalPosition,
+                                                     _mapCenter,
+                                                     returnDistance);
+            position.x = horizontalPosition.x;
+            position.z = horizontalPosition.y;
+            foreach (Terrain terrain in
+                     from entry
+                         in _terrainBounds
+                     let terrain = entry.Key
+                     where entry.Value.Contains(horizontalPosition)
+                     select terrain)
+            {
+                const float minimumGroundClearance = 50f;
+                float groundHeight = terrain.SampleHeight(position) + terrain.GetPosition().y;
+                position.y = Mathf.Max(position.y, groundHeight + minimumGroundClearance);
+                break;
+            }
+
+            FlightState state = _spawnedAircraft.CaptureFlightState();
+            state.Position = position;
+            _spawnedAircraft.ApplyFlightState(state);
+        }
 
         private void SpawnPlayerAircraft()
         {
