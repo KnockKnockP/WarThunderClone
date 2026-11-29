@@ -23,7 +23,8 @@ namespace WarThunderClone
                 return;
 
             _material = CoreUtils.CreateEngineMaterial(shader);
-            
+            _material.SetVector(BoundsId, _bounds);
+
             const float fadeWidth = 25000f,
                         heightFalloff = 4000f,
                         wallHeight = 6000f,
@@ -33,7 +34,7 @@ namespace WarThunderClone
                                             edgeDensity,
                                             heightFalloff,
                                             wallHeight));
-            
+
             const float skyDistance = 400000f, sunScatter = 0.35f;
             _material.SetVector(Params2Id,
                                 new Vector4(skyDistance,
@@ -52,7 +53,7 @@ namespace WarThunderClone
 
         private void Start()
         {
-            RefreshBounds();
+            CacheBounds();
             if (_material != null)
                 _material.SetVector(BoundsId, _bounds);
         }
@@ -65,8 +66,8 @@ namespace WarThunderClone
             _material = null;
             _pass = null;
         }
-        
-        private void RefreshBounds()
+
+        private void CacheBounds()
         {
             Terrain[] terrains = Terrain.activeTerrains;
             if (terrains.Length == 0)
@@ -86,12 +87,14 @@ namespace WarThunderClone
                 max = Vector2.Max(max, new Vector2(position.x + size.x, position.z + size.z));
             }
 
+            if (min.x == float.MaxValue)
+                return;
+
             Vector2 center = (min + max) * 0.5f, halfSize = (max - min) * 0.5f;
             _bounds = new Vector4(center.x,
                                   center.y,
                                   halfSize.x,
                                   halfSize.y);
         }
-
     }
 }

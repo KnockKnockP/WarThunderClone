@@ -97,7 +97,7 @@ Shader "Hidden/WarThunderClone/Map Bounds Fog"
                 float depth = LoadCameraDepth(input.positionCS.xy);
                 bool sky = depth <= 1e-7;
                 PositionInputs position = GetPositionInput(input.positionCS.xy, _ScreenSize.zw, max(depth, 1e-7), UNITY_MATRIX_I_VP, UNITY_MATRIX_V);
-                float3 origin = GetAbsolutePositionWS(float3(0.0, 0.0, 0.0)), toSurface = position.positionWS;
+                float3 origin = _WorldSpaceCameraPos, toSurface = GetAbsolutePositionWS(position.positionWS) - origin;
                 float rayLength = max(1e-3, sqrt(dot(toSurface, toSurface)));
                 float3 direction = toSurface / rayLength;
                 if (sky)

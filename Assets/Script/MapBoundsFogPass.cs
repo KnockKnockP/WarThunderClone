@@ -6,7 +6,9 @@ namespace WarThunderClone
 {
     internal sealed class MapBoundsFogPass : CustomPass
     {
-        private static readonly int SunDirectionId = Shader.PropertyToID("_MapFogSunDirection"), SunColorId = Shader.PropertyToID("_MapFogSunColor");
+        private static readonly int BoundsId = Shader.PropertyToID("_MapFogBounds"),
+                                    SunDirectionId = Shader.PropertyToID("_MapFogSunDirection"),
+                                    SunColorId = Shader.PropertyToID("_MapFogSunColor");
 
         private readonly Material _material;
         protected override bool executeInSceneView => false;
@@ -21,7 +23,7 @@ namespace WarThunderClone
 
         protected override void Execute(CustomPassContext context)
         {
-            if (!Application.isPlaying || context.hdCamera.camera.cameraType != CameraType.Game || _material == null)
+            if (!Application.isPlaying || context.hdCamera.camera.cameraType != CameraType.Game || _material == null || _material.GetVector(BoundsId).z <= 0f)
                 return;
 
             Light sun = RenderSettings.sun;
