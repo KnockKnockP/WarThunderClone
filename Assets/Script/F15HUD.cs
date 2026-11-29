@@ -25,6 +25,15 @@ namespace WarThunderClone
 
         protected override void UpdateDisplay()
         {
+            UpdateBoresight(boresight);
+            UpdateSymbology();
+        }
+
+        internal void RefreshDisplay() => UpdateSymbology();
+
+        private void UpdateSymbology()
+        {
+
             string altitude = Mathf.RoundToInt(UnitConvertor.MetresToFeet(Aircraft.Altitude)).ToString();
             int largeDigitCount = Mathf.Max(0, altitude.Length - 3);
 
@@ -98,6 +107,7 @@ namespace WarThunderClone
         {
             char missileType = Aircraft.SelectedWeapon == WeaponType.AIM_9L ? 'L' : 'M';
             ammoText.text = $"S{Aircraft.Ammo}{missileType}";
+
             if (Aircraft.GetNextWeapon() is not IrMissile missile)
                 return;
 

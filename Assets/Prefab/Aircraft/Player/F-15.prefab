@@ -124,6 +124,6 @@ MonoBehaviour:
   controls: {fileID: 4386440250772856067}
   telemetryPrefab: {fileID: 5912284793829704989, guid: 375e3f21efaf6144c802acf876222673, type: 3}
   hudPrefab: {fileID: 2916489351807734008, guid: 093b8974928659a4fa26a419f82c83e0, type: 3}
-  hmdPrefab: {fileID: 0}
+  hmdPrefab: {fileID: 5010668044694722130, guid: 23fecc6282d9a6842bef4cfc44a84256, type: 3}
   radarDisplayPrefab: {fileID: 1004, guid: e16492bc39ee47089b96168b058add14, type: 3}
   rwrDisplayPrefab: {fileID: 2970859116721079449, guid: c2ed897d1c2c10c4fb9db076dffa9af1, type: 3}

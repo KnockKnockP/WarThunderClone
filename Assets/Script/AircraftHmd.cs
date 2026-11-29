@@ -32,7 +32,7 @@ namespace WarThunderClone
             UpdateDisplay(false);
         }
 
-        internal void Initialize(AircraftScript aircraft)
+        internal virtual void Initialize(AircraftScript aircraft)
         {
             Aircraft = aircraft;
             _camera = FindAnyObjectByType<AircraftCamera>();

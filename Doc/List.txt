@@ -1,4 +1,3 @@
-F-15E AIM-9M
 F-15E HMD
 
 HVT

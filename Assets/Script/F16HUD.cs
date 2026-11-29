@@ -45,17 +45,9 @@ namespace WarThunderClone
             uncagedSeeker.gameObject.SetActive(false);
             harmBox.gameObject.SetActive(false);
             
-            UpdateBoresight();
+            UpdateBoresight(boresight);
             UpdateWeaponMode();
             UpdateRadarTrack();
-        }
-
-        private void UpdateBoresight()
-        {
-            bool visible = TryProjectToHud(HudCamera.transform.position + Aircraft.transform.forward * HudCamera.farClipPlane, out Vector2 position);
-            boresight.gameObject.SetActive(visible);
-            if (visible)
-                boresight.anchoredPosition = position;
         }
 
         private void UpdateWeaponMode()

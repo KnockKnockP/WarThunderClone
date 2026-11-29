@@ -90,6 +90,14 @@ namespace WarThunderClone
             return visible;
         }
 
+        protected void UpdateBoresight(RectTransform boresight)
+        {
+            bool visible = TryProjectToHud(HudCamera.transform.position + Aircraft.transform.forward * HudCamera.farClipPlane, out Vector2 position);
+            boresight.gameObject.SetActive(visible);
+            if (visible)
+                boresight.anchoredPosition = position;
+        }
+
         protected void UpdateGunPipper()
         {
             pipperImage.sprite = pipperSprite;

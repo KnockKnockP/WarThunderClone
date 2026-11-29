@@ -673,7 +673,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -748,7 +748,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -885,7 +885,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa015e4dac5e4be6af1ea1be9f55baa4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.UiBorder
   m_Material: {fileID: 0}
   m_Color: {r: 0.5686275, g: 1, b: 0.7137255, a: 1}
@@ -1225,7 +1225,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1362,7 +1362,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1687,6 +1687,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2632885199062339422}
   - {fileID: 1482145639670399905}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1757,7 +1758,7 @@ MonoBehaviour:
   hud: {fileID: 1482145639670399905}
   pipper: {fileID: 6572159767570864567}
   pipperImage: {fileID: 6858881605030195017}
-  acmIndicator: {fileID: 0}
+  acmIndicator: {fileID: 9035295998624968180}
   pipperSprite: {fileID: 21300000, guid: 00ffd4fc9b141c847b07f7f0935c1f7d, type: 3}
   speedText: {fileID: 3589774863454649109}
   altitudeText: {fileID: 5311235301834607556}
@@ -2191,3 +2192,136 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
+--- !u!1001 &5309418616761081442
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6608688912606962053}
+    m_Modifications:
+    - target: {fileID: 2051934263259869995, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_Name
+      value: AcmScanIndicator
+      objectReference: {fileID: 0}
+    - target: {fileID: 2051934263259869995, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2572552726107286706, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 5a4f2ec01eed9ab48983cfe2339a9093, type: 3}
+    - target: {fileID: 2572552726107286706, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2572552726107286706, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2572552726107286706, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -1320
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -440
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+--- !u!224 &2632885199062339422 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7865320396258365756, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+  m_PrefabInstance: {fileID: 5309418616761081442}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9035295998624968180 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3804708044884898710, guid: 01cb14b729e6e6540a123895cb7e61bb, type: 3}
+  m_PrefabInstance: {fileID: 5309418616761081442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a1fa58ee2674dc08c0f2dfddce90b92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AcmScanIndicator
