@@ -6,19 +6,19 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: HVT_RoofCollision
+  m_Name: F15_TailplaneLeft
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
-    indexCount: 24
+    indexCount: 60
     topology: 0
     baseVertex: 0
     firstVertex: 0
-    vertexCount: 6
+    vertexCount: 12
     localAABB:
-      m_Center: {x: -7, y: 21.9, z: 0}
-      m_Extent: {x: 30, y: 2.1000004, z: 15}
+      m_Center: {x: -3.04, y: -0.029999997, z: -6.2415}
+      m_Extent: {x: 1.2600001, y: 0.11999999, z: 1.6915}
   m_Shapes:
     vertices: []
     shapes: []
@@ -35,10 +35,10 @@ Mesh:
   m_KeepVertices: 0
   m_KeepIndices: 0
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200050004000300000003000400000004000100010004000500010005000200000002000500000005000300y
+  m_IndexBuffer: 000002000100060007000800000003000200060008000900000004000300060009000a0000000500040006000a000b00000001000700000007000600010002000800010008000700020003000900020009000800030004000a0003000a000900040005000b0004000b000a00050000000600050006000b00y
   m_VertexData:
     serializedVersion: 3
-    m_VertexCount: 6
+    m_VertexCount: 12
     m_Channels:
     - stream: 0
       offset: 0
@@ -96,8 +96,8 @@ Mesh:
       offset: 0
       format: 0
       dimension: 0
-    m_DataSize: 144
-    _typelessdata: 000014c266669e41000070c1ecbc893decf5753fecbc893e000014c20000c041000000004c1d3e3d159e7ebf4c1dbebd000014c266669e410000704118d0083e034f743f18d088be0000b84166669e41000070c118d008be034f743f18d0883e0000b8410000c041000000004c1d3ebd159e7ebf4c1dbe3d0000b84166669e4100007041ecbc89bdecf5753fecbc89be
+    m_DataSize: 288
+    _typelessdata: 666676c0999919be23dbfdc09bc22a3949897e3f62b1da3d0ad7e3bf999919be0000f0c08e9673bee421783fa977803da470fdbf999919be9a9991c0b33d80bd8e2c7f3f04ac4dbdba492cc0999919be9565a0c04eb3793e93ae713f874b63be9a9989c0999919bea60adec0c1d64c3e79ef773f5adf17be9a9989c0999919be85ebe1c0503c653f1232df3d4ffcdc3e666676c0eb51b83d23dbfdc02cf3fa3ca3437fbf71e98d3d0ad7e3bfeb51b83d0000f0c0e21e14bed6677abf0cef183ea470fdbfeb51b83d9a9991c0f9362abed8497cbfad3c0bbdba492cc0eb51b83d9565a0c0ac93293e536878bf7f5434be9a9989c0eb51b83da60adec09838ae3e802b66bf80fd8cbe9a9989c0eb51b83d85ebe1c09d47693fce1c3ebee73abc3e
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
@@ -151,8 +151,8 @@ Mesh:
       m_BitSize: 0
     m_UVInfo: 0
   m_LocalAABB:
-    m_Center: {x: -7, y: 21.9, z: 0}
-    m_Extent: {x: 30, y: 2.1000004, z: 15}
+    m_Center: {x: -3.04, y: -0.029999997, z: -6.2415}
+    m_Extent: {x: 1.2600001, y: 0.11999999, z: 1.6915}
   m_CookingOptions: 30
   m_PreBakeConvexCollisionMesh: 0
   m_PreBakeTriangleCollisionMesh: 0
