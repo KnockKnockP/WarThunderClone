@@ -13,6 +13,10 @@ namespace WarThunderClone
             symbology.Initialize(aircraft, null);
         }
 
-        protected override void UpdateDisplay(bool active) => symbology.RefreshDisplay();
+        protected override void UpdateDisplay(bool active)
+        {
+            if (active)
+                symbology.RefreshDisplay();
+        }
     }
 }

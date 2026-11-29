@@ -116,22 +116,6 @@ namespace WarThunderClone
         private Vector3 GetLeadDirection(Vector3 offset, Vector3 velocity)
         {
             float time = offset.magnitude / gun.MuzzleSpeed;
-
-            const int maximumIterations = 10;
-            for (int i = 0; i < maximumIterations; ++i)
-            {
-                Vector3 direction = offset + velocity * time - Physics.gravity * (0.5f * time * time);
-                float distance = direction.magnitude;
-                if (distance < 0.0001f)
-                    break;
-
-                float rate = Vector3.Dot(direction / distance, velocity - Physics.gravity * time) - gun.MuzzleSpeed;
-                if (Mathf.Abs(rate) < 0.0001f)
-                    break;
-
-                time = Mathf.Max(0f, time - (distance - gun.MuzzleSpeed * time) / rate);
-            }
-
             return offset + velocity * time - Physics.gravity * (0.5f * time * time);
         }
     }

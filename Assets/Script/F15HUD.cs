@@ -27,6 +27,11 @@ namespace WarThunderClone
         {
             UpdateBoresight(boresight);
             UpdateSymbology();
+
+            if (Aircraft.SelectedWeapon == WeaponType.Mk_82 && Pipper.gameObject.activeSelf)
+                SetCcipLine(ccipLine,
+                            Pipper.position,
+                            boresight.position);
         }
 
         internal void RefreshDisplay() => UpdateSymbology();
@@ -86,10 +91,7 @@ namespace WarThunderClone
             modeText.gameObject.SetActive(true);
             modeText.text = "CDIP SYSG";
 
-            if (UpdateBombPipper(out _))
-                SetCcipLine(ccipLine,
-                            Pipper.position,
-                            boresight.position);
+            UpdateBombPipper(out _);
         }
 
         private void UpdateAirToAirMode()
