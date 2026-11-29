@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace WarThunderClone
 {
-    internal sealed class Zsu232Script : MonoBehaviour, IHealth
+    internal sealed class Zu232Script : MonoBehaviour, IHealth
     {
         [Header("Dependencies"), SerializeField] private Gun gun = null;
         [SerializeField] private Transform traversePivot = null, elevationPivot = null;

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2136275418960214301}
   - component: {fileID: 8100000000000000013}
   m_Layer: 0
-  m_Name: ZSU-23-2
+  m_Name: ZU-23-2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -75,7 +75,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a592e46e04a4a93addf79b40a34f58a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Zsu232Script
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Zu232Script
   gun: {fileID: 8100000000000000013}
   traversePivot: {fileID: 7487944127088557533}
   elevationPivot: {fileID: 3342591196503916543}
@@ -91,7 +91,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a9167c183614109bff8a4059b5e0f81, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Zsu232Gun
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Zu232Gun
   weaponType: 0
   rigidbody: {fileID: 250638302711246925}
   bulletPrefab: {fileID: 11400000, guid: 90cf9ae55cd04d03b2973f906be7467e, type: 3}

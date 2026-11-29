@@ -27,9 +27,9 @@ MonoBehaviour:
     loadout: {fileID: 11400000, guid: e09a4a9814594638844abbe9dbe62fa9, type: 2}
   minPatrolLegLength: 46300
   maxPatrolLegLength: 55560
-  minZsu232Count: 7
-  maxZsu232Count: 7
+  minZu232Count: 7
+  maxZu232Count: 7
   targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}
-  zsu232TargetBias: 0.985
+  zu232TargetBias: 0.985
   sa6Count: 0
   sa6TargetBias: 0.7

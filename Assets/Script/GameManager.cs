@@ -4,6 +4,7 @@ using static System.Linq.Enumerable;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -34,7 +35,7 @@ namespace WarThunderClone
         private float _nextManualSwitchTime;
         internal Rigidbody PlayerRigidbody { get; private set; }
 
-        [Header("Area"), SerializeField] private GameObject zsu232Prefab = null;
+        [Header("Area"), SerializeField, FormerlySerializedAs("zsu232Prefab")] private GameObject zu232Prefab = null;
         [SerializeField] private Sa6Radar sa6RadarPrefab = null;
         [SerializeField] private Sa6Launcher sa6LauncherPrefab = null;
         [SerializeField] private CombatArea[] areas = null;
@@ -320,16 +321,16 @@ namespace WarThunderClone
                                                 Quaternion.identity));
             }
 
-            int count = Random.Range(area.MinZsu232Count, area.MaxZsu232Count + 1);
+            int count = Random.Range(area.MinZu232Count, area.MaxZu232Count + 1);
             for (int i = 0; i < count; ++i)
             {
                 Vector3 position = Vector3.Lerp(GetRandomPoint(bounds),
                                                 targetPosition,
-                                                area.Zsu232TargetBias);
+                                                area.Zu232TargetBias);
                 if (TryGetGround(position,
                                  bounds,
                                  out Vector3 ground))
-                    Instantiate(zsu232Prefab,
+                    Instantiate(zu232Prefab,
                                 ground,
                                 Quaternion.identity);
             }
