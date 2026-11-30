@@ -1,0 +1,66 @@
+<linker>
+  <assembly fullname="Unity.RenderPipelines.HighDefinition.Runtime">
+    <!-- HDRP 17.6 discovers RenderPipelineMaterial subclasses using reflection in
+         HDUtils.GetRenderPipelineMaterialList. High stripping otherwise removes
+         their constructors and prevents the render pipeline from initializing.
+         MaterialDebugSettings also reflects their SurfaceData and BSDFData fields. -->
+    <type fullname="UnityEngine.Rendering.HighDefinition.AxF" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.AxF/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.AxF/BSDFData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Eye" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.Eye/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Eye/BSDFData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Fabric" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.Fabric/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Fabric/BSDFData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Hair" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.Hair/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Hair/BSDFData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Lit" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.Lit/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Lit/BSDFData" preserve="fields" />
+    <type fullname="UnityEditor.VFX.HDRP.SixWaySmokeLit" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEditor.VFX.HDRP.SixWaySmokeLit/SurfaceData" preserve="fields" />
+    <type fullname="UnityEditor.VFX.HDRP.SixWaySmokeLit/BSDFData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.StackLit" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.StackLit/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.StackLit/BSDFData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Unlit" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.Unlit/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Unlit/BSDFData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Water" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.Water/SurfaceData" preserve="fields" />
+    <type fullname="UnityEngine.Rendering.HighDefinition.Water/BSDFData" preserve="fields" />
+    <!-- SkyUpdateContext creates sky and cloud renderers through Activator too. -->
+    <type fullname="UnityEngine.Rendering.HighDefinition.PhysicallyBasedSkyRenderer" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.GradientSkyRenderer" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.HDRISkyRenderer" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+    <type fullname="UnityEngine.Rendering.HighDefinition.CloudLayerRenderer" preserve="nothing">
+      <method signature="System.Void .ctor()" />
+    </type>
+  </assembly>
+</linker>
