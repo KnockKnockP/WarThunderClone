@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c01b22ea80eb49d2a07830f4a703de9b, type: 3}
+  m_Name: Area3
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.CombatArea
+  bounds:
+    m_Center: {x: 103712, y: 5000, z: 77784}
+    m_Extent: {x: 22224, y: 5000, z: 18520}
+  minAircraftCount: 2
+  maxAircraftCount: 3
+  aircraftTypes: 9
+  aiLoadouts:
+  - aircraft: 0
+    loadout: {fileID: 11400000, guid: cf5fc101abdb47f45b511b91b3d99765, type: 2}
+  - aircraft: 3
+    loadout: {fileID: 11400000, guid: 65d4f89c9de9fc74fac3b5f68cea4a8c, type: 2}
+  minPatrolLegLength: 5556
+  maxPatrolLegLength: 7408
+  minZu232Count: 1
+  maxZu232Count: 2
+  targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}
+  zu232TargetBias: 0.8
+  sa6Count: 1
+  sa6TargetBias: 0.9

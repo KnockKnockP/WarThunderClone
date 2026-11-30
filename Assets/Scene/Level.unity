@@ -289,6 +289,7 @@ MonoBehaviour:
   areas:
   - {fileID: 11400000, guid: 506b272cd26a4d27b569f42c6d17be08, type: 2}
   - {fileID: 11400000, guid: f36cfc93e92260543ae3e31fec1f4027, type: 2}
+  - {fileID: 11400000, guid: 0887a713c70c5f34e80ec23df9ec5111, type: 2}
   enemyAircraft:
   - aircraft: 0
     prefab: {fileID: 80648706472406512, guid: e4ad7f07813dc7242a2ba24c9f267922, type: 3}
