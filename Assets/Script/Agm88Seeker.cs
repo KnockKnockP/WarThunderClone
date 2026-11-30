@@ -57,6 +57,7 @@ namespace WarThunderClone
 
         internal void CommitLaunch() => _launchTarget = SelectedContact?.Transmitter;
 
+        //AI
         internal void Simulate()
         {
             if (!isActiveAndEnabled)
@@ -107,6 +108,7 @@ namespace WarThunderClone
             UpdateSelectedSignal();
         }
 
+        //AI
         private void ExpireContacts()
         {
             using (ListPool<RadarTransmitter>.Get(out List<RadarTransmitter> expiredEmitters))
@@ -126,6 +128,7 @@ namespace WarThunderClone
             }
         }
 
+        //AI
         private void UpdateSelectedSignal()
         {
             if (SelectedContact is not { IsReceiving: true })

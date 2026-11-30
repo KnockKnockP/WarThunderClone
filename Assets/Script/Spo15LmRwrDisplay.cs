@@ -39,10 +39,10 @@ namespace WarThunderClone
             upperIndicator.color = primary != null && _receiver.HasUpperIndication(primary) ? yellow : unlit;
             lowerIndicator.color = primary != null && _receiver.HasLowerIndication(primary) ? yellow : unlit;
             
-            for (int i = 0; i < signalSegments.Length; i++)
+            for (int i = 0; i < signalSegments.Length; ++i)
                 signalSegments[i].color = i < strength ? yellow : unlit;
             
-            for (int i = 0; i < azimuthIndicators.Length; i++)
+            for (int i = 0; i < azimuthIndicators.Length; ++i)
             {
                 bool lit = primary != null && Spo15LmRwrReceiver.IsAzimuthIndicatorLit(primary.Direction.x, i);
                 azimuthIndicators[i].color = lit ? yellow : unlit;

@@ -43,6 +43,7 @@ namespace WarThunderClone
             _remainingIgnitionDelay = ignitionDelay;
         }
 
+        //AI
         internal float Simulate()
         {
             if (!Ignited)

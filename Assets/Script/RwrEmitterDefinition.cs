@@ -6,7 +6,6 @@ namespace WarThunderClone
     [Serializable]
     internal struct RwrEmitterDefinition
     {
-#pragma warning disable CS0649 // Unity deserialization populates these serialized fields.
         [SerializeField] private RadarFamily family;
         //Hz
         [SerializeField] private Vector2 frequencyRangeHz;
@@ -16,12 +15,12 @@ namespace WarThunderClone
         [SerializeField] private bool detectTracking,
                                       warnOnActiveSeeker,
                                       warnOnIllumination;
-#pragma warning restore CS0649
 
         internal bool Matches(RadarSignature signature) => signature.Family == family &&
                                                            signature.Frequency >= frequencyRangeHz.x &&
                                                            signature.Frequency <= frequencyRangeHz.y;
 
+        //AI
         internal RwrThreatAssessment Assess(RadarSignature signature)
         {
             bool launchWarning = warnOnActiveSeeker || (signature.ContinuousWave && warnOnIllumination),

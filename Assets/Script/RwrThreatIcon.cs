@@ -34,6 +34,7 @@ namespace WarThunderClone
             UpdateFlash();
         }
 
+        //AI
         private void UpdateFlash()
         {
             const float launchFlashRate = 2f,
@@ -60,6 +61,7 @@ namespace WarThunderClone
             UpdateAppearance();
         }
 
+        //AI
         internal void SetBearing(float bearing, float normalizedRadius)
         {
             Rect area = ((RectTransform)_transform.parent).rect;

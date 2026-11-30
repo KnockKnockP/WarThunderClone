@@ -62,7 +62,7 @@ namespace WarThunderClone
         private static Vector3 GetRandomPoint(Bounds bounds) => new(Random.Range(bounds.min.x, bounds.max.x),
                                                                     bounds.max.y,
                                                                     Random.Range(bounds.min.z, bounds.max.z));
-
+        
         private static bool TryGetGround(Vector3 position,
                                          Bounds bounds,
                                          out Vector3 ground,
@@ -80,6 +80,7 @@ namespace WarThunderClone
             return hit;
         }
 
+        //AI
         private static Vector3 GetSa6SpawnPosition(CombatArea area,
                                                    Vector3 center,
                                                    bool isLauncher)
@@ -90,13 +91,12 @@ namespace WarThunderClone
                 Vector3 position;
                 if (isLauncher)
                 {
-                    float radius = Sa6LauncherRadius;
                     Bounds launcherBounds = bounds;
-                    launcherBounds.SetMinMax(Vector3.Max(bounds.min, center - Vector3.one * radius),  Vector3.Min(bounds.max, center + Vector3.one * radius));
+                    launcherBounds.SetMinMax(Vector3.Max(bounds.min, center - Vector3.one * Sa6LauncherRadius),  Vector3.Min(bounds.max, center + Vector3.one * Sa6LauncherRadius));
                     position = GetRandomPoint(launcherBounds);
 
                     Vector2 offset = new(position.x - center.x, position.z - center.z);
-                    if (offset.sqrMagnitude > radius * radius)
+                    if (offset.sqrMagnitude > Sa6LauncherRadius * Sa6LauncherRadius)
                         continue;
                 }
                 else
@@ -209,6 +209,7 @@ namespace WarThunderClone
         }
 #endif
 
+        //AI
         private void CacheTerrainBounds()
         {
             Vector2 min = new(float.PositiveInfinity, float.PositiveInfinity), max = min;
@@ -225,6 +226,7 @@ namespace WarThunderClone
             _mapCenter = (min + max) * 0.5f;
         }
 
+        //AI
         private void ReturnPlayerFromOob()
         {
             Vector3 position = PlayerRigidbody.position;
@@ -427,6 +429,7 @@ namespace WarThunderClone
             }
         }
 
+        //AI
         private bool TrySwitchAircraft(AircraftType aircraftType)
         {
             if (!_aircraft.TryGetValue(aircraftType, out AircraftScript next))
@@ -470,9 +473,9 @@ namespace WarThunderClone
         private void SwitchDestroyedAircraft()
         {
             int currentIndex = Array.IndexOf(AircraftOrder, _currentAircraftType);
-            for (int offset = 1; offset < AircraftOrder.Length; offset++)
+            for (int i = 1; i < AircraftOrder.Length; ++i)
             {
-                AircraftType type = AircraftOrder[(currentIndex + offset) % AircraftOrder.Length];
+                AircraftType type = AircraftOrder[(currentIndex + i) % AircraftOrder.Length];
                 if (TrySwitchAircraft(type))
                     return;
             }
@@ -480,6 +483,7 @@ namespace WarThunderClone
             EndGame(GameEndReason.AllAircraftLost);
         }
 
+        //AI
         private void RefreshPlayerWeaponCollisions()
         {
             _spawnedAircraft.RefreshWeaponCollisions();
@@ -558,6 +562,7 @@ namespace WarThunderClone
             EndGame(GameEndReason.GroundCollision);
         }
 
+        //AI
         internal void RegisterProjectile(Transform projectile, Transform owner)
         {
             ProjectileCollisions.IgnoreOwner(projectile, owner);

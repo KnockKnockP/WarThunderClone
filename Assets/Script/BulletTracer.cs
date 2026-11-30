@@ -14,6 +14,7 @@ namespace WarThunderClone
         private Vector3 _previousPosition;
         private float _distanceTravelled;
 
+        //AI
         private static void SetStreak(LineRenderer line,
                                       Vector3 head,
                                       Vector3 direction,
@@ -36,6 +37,7 @@ namespace WarThunderClone
                       0f);
         }
 
+        //AI
         private void LateUpdate()
         {
             Vector3 position = transform.position;

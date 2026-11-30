@@ -17,6 +17,7 @@ namespace WarThunderClone
         private MapBoundsFogPass _pass;
         private Vector4 _bounds;
 
+        //AI
         private void OnEnable()
         {
             if (shader == null)
@@ -51,6 +52,7 @@ namespace WarThunderClone
             CustomPassVolume.RegisterGlobalCustomPass(CustomPassInjectionPoint.BeforePostProcess, _pass);
         }
 
+        //AI
         private void Start()
         {
             CacheBounds();
@@ -58,6 +60,7 @@ namespace WarThunderClone
                 _material.SetVector(BoundsId, _bounds);
         }
 
+        //AI
         private void OnDisable()
         {
             if (_pass != null)
@@ -67,6 +70,7 @@ namespace WarThunderClone
             _pass = null;
         }
 
+        //AI
         private void CacheBounds()
         {
             Terrain[] terrains = Terrain.activeTerrains;

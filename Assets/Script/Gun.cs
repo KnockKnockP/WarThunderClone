@@ -55,11 +55,13 @@ namespace WarThunderClone
 
         protected virtual void ConsumeAmmo() {}
 
+        //AI
         private void FireShot()
         {
             int muzzleCount = 1 + additionalMuzzlePoints.Length;
             Transform muzzle = _nextMuzzleIndex == 0 ? muzzlePoint : additionalMuzzlePoints[_nextMuzzleIndex - 1];
             _nextMuzzleIndex = (_nextMuzzleIndex + 1) % muzzleCount;
+            
             Bullet bullet = Instantiate(bulletPrefab,
                                         muzzle.position,
                                         muzzle.rotation);
@@ -88,6 +90,7 @@ namespace WarThunderClone
             IsFiring = false;
         }
 
+        //AI
         internal Vector3 GetPredictionPoint()
         {
             Vector3 velocity = MuzzleVelocity;

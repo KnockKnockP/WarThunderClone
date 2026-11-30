@@ -15,8 +15,8 @@ MonoBehaviour:
   bounds:
     m_Center: {x: 0, y: 5000, z: -7408}
     m_Extent: {x: 5556, y: 5000, z: 5556}
-  minAircraftCount: 2
-  maxAircraftCount: 3
+  minAircraftCount: 1
+  maxAircraftCount: 2
   aircraftTypes: 2
   aiLoadouts:
   - aircraft: 1
@@ -24,7 +24,7 @@ MonoBehaviour:
   minPatrolLegLength: 3704
   maxPatrolLegLength: 5556
   minZu232Count: 1
-  maxZu232Count: 3
+  maxZu232Count: 1
   targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}
   zu232TargetBias: 0.8
   sa6Count: 0

@@ -16,6 +16,7 @@ namespace WarThunderClone
                                              Mathf.Min(1f, maximumRadiansDelta / angle)) : current;
         }
 
+        //AI
         internal static Vector3 PredictDirection(Vector3 trackedDirection,
                                                  Vector3 angularVelocity,
                                                  float deltaTime)
@@ -24,6 +25,7 @@ namespace WarThunderClone
             return angularSpeed > 0f ? Quaternion.AngleAxis(angularSpeed * deltaTime * Mathf.Rad2Deg, angularVelocity / angularSpeed) * trackedDirection : trackedDirection;
         }
 
+        //AI
         internal static (Vector3 Direction, Vector3 AngularVelocity) FilterTrack(Vector3 predictedDirection,
                                                                                  Vector3 measuredDirection,
                                                                                  Vector3 angularVelocity,

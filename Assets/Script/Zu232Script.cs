@@ -33,6 +33,7 @@ namespace WarThunderClone
             SetNewFiringTime();
         }
 
+        //AI
         private void FixedUpdate()
         {
             const int obstructionLayers = 1 << 3;
@@ -80,6 +81,7 @@ namespace WarThunderClone
             _nextFireTime = Time.fixedTime + fireInterval;
         }
 
+        //AI
         private bool TrackTarget(Vector3 position,
                                  Vector3 velocity,
                                  float deltaTime)
@@ -114,6 +116,7 @@ namespace WarThunderClone
             SetNewFiringTime();
         }
 
+        //AI
         private Vector3 GetLeadDirection(Vector3 offset, Vector3 velocity)
         {
             float time = offset.magnitude / gun.MuzzleSpeed;

@@ -52,6 +52,7 @@ namespace WarThunderClone
         internal Vector3 Velocity => rigidbody.linearVelocity;
         internal float Mach => Atmosphere.GetMachNumber(Velocity.magnitude, rigidbody.position.y);
 
+        //AI
         internal void Simulate(float externalThrust = 0f)
         {
             float densityRatio = DensityRatio;

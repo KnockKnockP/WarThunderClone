@@ -163,6 +163,9 @@ MonoBehaviour:
   antennaGainDb: 24.028282
   transmitPower: 100
   wavelength: 0.03
+  modelSideLobes: 0
+  sideLobeAttenuationDb: 30
+  backLobeAttenuationDb: 50
   blockingMask:
     serializedVersion: 2
     m_Bits: 8
@@ -493,6 +496,7 @@ MonoBehaviour:
   trailSize: 3
   rigidbody: {fileID: 3812260510552490151}
   guidanceDelay: 2.5
+  lifetime: 0
   pnValue: 6
   proximityFuzeDelay: 10
   proximityFuzeRadius: 16.764
@@ -501,7 +505,7 @@ MonoBehaviour:
     m_Bits: 64
   explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
   blastRadius: 40
-  blastDamage: 50
+  blastDamage: 25
   explosionVisualScale: 18
   _transform: {fileID: 8729529400791495059}
   receiver: {fileID: 1217587818581387920}
@@ -513,8 +517,6 @@ MonoBehaviour:
   activeTransmitter: {fileID: 8100000000000000052}
   activeRange: 18520
   acquisitionTime: 3
-  loftHeight: 18288
-  fullLoftRange: 55560
 --- !u!114 &8100000000000000902
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -22,12 +22,14 @@ namespace WarThunderClone
             _ => RadarBand.Unknown
         };
 
+        //AI
         internal static double GetBeamGain(double angle, double fov)
         {
             const double fullWidthHalfMaximumScale = 4d;
             return Math.Exp(-fullWidthHalfMaximumScale * Math.Log(2d) * angle * angle / (fov * fov));
         }
 
+        //AI
         internal static double GetReceivedPower(double transmitPower,
                                                 double transmitGain,
                                                 double receiveGain,
@@ -47,6 +49,7 @@ namespace WarThunderClone
                           loss);
         }
 
+        //AI
         internal static double GetDirectReceivedPower(double transmitPower,
                                                       double transmitGain,
                                                       double receiveGain,
@@ -58,12 +61,14 @@ namespace WarThunderClone
             return transmitPower * transmitGain * receiveGain * propagation * propagation;
         }
 
+        //AI
         internal static double GetNoisePower(double noiseTemperature, double pulseDuration)
         {
             const double boltzmannConstant = 1.380649e-23;
             return boltzmannConstant * noiseTemperature / pulseDuration;
         }
 
+        //AI
         internal static double GetSignalToNoiseRatio(double receivedPower,
                                                      double noisePower,
                                                      int pulseCount) => receivedPower / noisePower * pulseCount;

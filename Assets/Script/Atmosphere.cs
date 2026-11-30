@@ -27,6 +27,7 @@ namespace WarThunderClone
             -0.002f
         };
 
+        //AI
         internal static float GetDensityRatio(float altitudeMetres)
         {
             GetState(altitudeMetres,
@@ -37,6 +38,7 @@ namespace WarThunderClone
             return pressure / (GasConstant * temperature * seaLevelAirDensity);
         }
 
+        //AI
         internal static float GetPressure(float altitudeMetres)
         {
             GetState(altitudeMetres,
@@ -45,6 +47,7 @@ namespace WarThunderClone
             return pressure;
         }
 
+        //AI
         private static void GetState(float altitudeMetres,
                                      out float temperature,
                                      out float pressure)
@@ -73,6 +76,7 @@ namespace WarThunderClone
             pressure *= Mathf.Exp(-standardGravity * (altitude - baseHeight) / (GasConstant * temperature));
         }
 
+        //AI
         internal static float GetIrTransmission(Vector3 origin,
                                                 Vector3 target,
                                                 float seaLevelExtinctionPerMetre)
@@ -89,8 +93,10 @@ namespace WarThunderClone
             return Mathf.Exp(-seaLevelExtinctionPerMetre * airColumnMetres);
         }
 
+        //AI
         internal static float GetMachNumber(float airspeedMetresPerSecond, float altitudeMetres) => airspeedMetresPerSecond / GetSpeedOfSound(altitudeMetres);
 
+        //AI
         private static float GetSpeedOfSound(float altitudeMetres)
         {
             GetState(altitudeMetres,

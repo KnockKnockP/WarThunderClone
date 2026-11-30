@@ -56,6 +56,7 @@ MonoBehaviour:
     m_Bits: 8
   useFovGatingIrccm: 1
   postLaunchFov: 0.75
+  useRiseTimeIrccm: 0
 --- !u!1 &7714695720259057092
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,6 +385,7 @@ MonoBehaviour:
   trailSize: 3
   rigidbody: {fileID: 3599331650331081743}
   guidanceDelay: 0.35
+  lifetime: 0
   pnValue: 6
   proximityFuzeDelay: 0.5
   proximityFuzeRadius: 6
@@ -392,7 +394,7 @@ MonoBehaviour:
     m_Bits: 64
   explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
   blastRadius: 20
-  blastDamage: 50
+  blastDamage: 25
   explosionVisualScale: 10
   seeker: {fileID: 7555701907291765855}
 --- !u!1 &8705504473516190073

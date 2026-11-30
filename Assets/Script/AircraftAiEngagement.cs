@@ -95,6 +95,7 @@ namespace WarThunderClone
             enabled = true;
         }
 
+        //AI
         private void UpdateFlareDefense()
         {
             const float detectionRange = 3704f;
@@ -136,6 +137,7 @@ namespace WarThunderClone
             _nextFlareTime = Time.fixedTime + flareInterval;
         }
 
+        //AI
         private bool UpdateDefense()
         {
             RwrReceiver rwr = aircraft.Rwr;
@@ -156,7 +158,7 @@ namespace WarThunderClone
             {
                 _defenseContact = warning;
 
-                const float notchingProbability = 0.5f;
+                const float notchingProbability = 0.25f;
                 _notching = Random.value < notchingProbability;
                 _defenseAltitude = aircraft.transform.position.y;
                 _nextChaffTime = Time.fixedTime;
@@ -254,6 +256,7 @@ namespace WarThunderClone
             return false;
         }
 
+        //AI
         private void UpdateWeaponEmployment(RadarReflectionSource target, AiTargetObservation observation)
         {
             float distance = Vector3.Distance(observation.Position, aircraft.transform.position);
@@ -322,6 +325,7 @@ namespace WarThunderClone
             return true;
         }
 
+        //AI
         private void CollectObservations()
         {
             _observations.Clear();

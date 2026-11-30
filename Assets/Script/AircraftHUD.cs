@@ -23,6 +23,7 @@ namespace WarThunderClone
         protected AircraftScript Aircraft { get; private set; }
         protected AircraftGun Gun { get; private set; }
 
+        //AI
         protected static void SetCcipLine(RectTransform ccipLine,
                                           Vector3 startPosition,
                                           Vector3 endPosition)
@@ -36,6 +37,7 @@ namespace WarThunderClone
             ccipLine.gameObject.SetActive(true);
         }
 
+        //AI
         private static void SetCcipLineRotation(RectTransform ccipLine, Vector2 direction)
         {
             const float verticalAxisOffsetDegrees = 90f;
@@ -66,6 +68,7 @@ namespace WarThunderClone
 
         protected abstract void UpdateDisplay();
 
+        //AI
         private bool AnchorToAircraftForward()
         {
             Vector3 screenPoint = HudCamera.WorldToScreenPoint(HudCamera.transform.position + Aircraft.transform.forward * HudCamera.farClipPlane);
@@ -125,12 +128,14 @@ namespace WarThunderClone
             return visible;
         }
 
+        //AI
         protected void SetCcipLine(RectTransform ccipLine, Vector3 worldPoint)
         {
             Vector3 screenUp = HudCamera.WorldToScreenPoint(worldPoint + Vector3.up) - HudCamera.WorldToScreenPoint(worldPoint);
             SetCcipLineRotation(ccipLine, screenUp);
         }
 
+        //AI
         protected bool TryProjectToHud(Vector3 worldPoint, out Vector2 position)
         {
             Vector3 screenPoint = HudCamera.WorldToScreenPoint(worldPoint);

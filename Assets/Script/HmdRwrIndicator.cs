@@ -8,6 +8,7 @@ namespace WarThunderClone
         [Header("Symbols"), SerializeField] private TMP_Text threatText = null;
         [SerializeField] private RectTransform threatDiamond = null, ring = null;
 
+        //AI
         internal void SetData(RwrReceiver receiver, Vector3 viewDirection)
         {
             RwrContact threat = receiver.PrimaryThreat;

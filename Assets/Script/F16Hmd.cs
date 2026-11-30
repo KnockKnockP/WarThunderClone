@@ -36,6 +36,7 @@ namespace WarThunderClone
             rangeText.text = radar.Mode == RadarMode.Stt ? $"F{UnitConvertor.MetresToNauticalMiles(radar.AcquiredReturn.Value.Range):000.0}" : "XXX";
         }
 
+        //AI
         private void UpdateSeeker(bool active)
         {
             IrSeeker seeker = active && SlavedMissile != null ? SlavedMissile.Seeker : null;

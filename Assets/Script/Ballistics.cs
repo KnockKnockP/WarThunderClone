@@ -4,7 +4,7 @@ namespace WarThunderClone
 {
     internal static class Ballistics
     {
-
+        //AI
         internal static Vector3 GetDragAcceleration(Vector3 position,
                                                     Vector3 velocity,
                                                     float dragAreaPerMass)
@@ -17,6 +17,7 @@ namespace WarThunderClone
             return -velocity * (density * dragAreaPerMass * velocity.magnitude * 0.5f);
         }
 
+        //AI
         internal static bool TryPredictImpact(Vector3 position,
                                               Vector3 velocity,
                                               float dragAreaPerMass,
@@ -73,6 +74,8 @@ namespace WarThunderClone
 
             return false;
         }
+        
+        //AI
         private static Vector3 GetAcceleration(Vector3 position,
                                                Vector3 velocity,
                                                float dragAreaPerMass) => Physics.gravity + GetDragAcceleration(position,

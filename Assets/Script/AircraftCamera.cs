@@ -41,6 +41,7 @@ namespace WarThunderClone
         private CameraOrbit ActiveOrbit => IsOrdnanceView ? _ordnanceOrbit : _aircraftOrbit;
         private bool HasOrdnance => LatestOrdnance != null && LatestOrdnance.gameObject.activeInHierarchy;
 
+        //AI
         private void Awake()
         {
             _fieldOfView = camera.fieldOfView;
@@ -67,7 +68,6 @@ namespace WarThunderClone
 
         private void UpdateOrbit(Vector2 mouseDelta)
         {
-
             const float zoomSensitivityScale = 0.5f, sensitivity = 3f;
             float mouseSensitivity = sensitivity * (GameInput.Zoom.IsPressed() ? zoomSensitivityScale : 1f);
             ActiveOrbit.Rotate(mouseDelta * mouseSensitivity);
@@ -82,6 +82,7 @@ namespace WarThunderClone
             transform.SetPositionAndRotation(position + orbit.Offset, orbit.Rotation);
         }
 
+        //AI
         private Quaternion GetDefaultRotation(Transform target)
         {
             Vector3 forward = Vector3.ProjectOnPlane(target.forward, Vector3.up);

@@ -14,6 +14,7 @@ namespace WarThunderClone
         private int _patrolWaypointIndex;
         private bool HasDestination => _hasDestination || _pursuitDestination.HasValue;
 
+        //AI
         private void FixedUpdate()
         {
             if (!HasDestination)

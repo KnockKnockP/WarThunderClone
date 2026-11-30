@@ -25,8 +25,8 @@ namespace WarThunderClone
 
             Vector3 direction = azimuthPivot.parent.InverseTransformDirection(trackedReturn.Value.Position - azimuthPivot.position);
             GimbalMath.RotateAzimuth(azimuthPivot,
-                                    GimbalMath.GetAngles(direction).x,
-                                    AzimuthSpeed * Time.fixedDeltaTime);
+                                     GimbalMath.GetAngles(direction).x,
+                                     AzimuthSpeed * Time.fixedDeltaTime);
         }
 
         internal bool TryFire()
@@ -46,8 +46,7 @@ namespace WarThunderClone
                 Vector3.Angle(azimuthPivot.forward, horizontalDirection) > AlignmentTolerance)
                 return false;
 
-            return missile.TryPrepareLaunch(Radar) &&
-                   pylon.TryRelease(missile);
+            return missile.TryPrepareLaunch(Radar) && pylon.TryRelease(missile);
         }
     }
 }

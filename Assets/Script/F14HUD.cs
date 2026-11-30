@@ -74,6 +74,7 @@ namespace WarThunderClone
             SetSttPipperPosition(radar.AcquiredReturn.Value.Position);
         }
 
+        //AI
         private void SetSttPipperPosition(Vector3 targetPosition)
         {
             Transform aircraftTransform = Aircraft.transform;

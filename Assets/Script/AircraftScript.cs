@@ -206,6 +206,7 @@ namespace WarThunderClone
                 pylon.GetWeaponTypes(_weaponTypes);
         }
 
+        //AI
         private void AnimateControlSurfaces()
         {
             Vector3 command = controls.Stick;
@@ -251,7 +252,7 @@ namespace WarThunderClone
             _previousVelocity = velocity;
         }
 
-        internal FlightState CaptureFlightState() => _pendingFlightState ?? new()
+        internal FlightState CaptureFlightState() => _pendingFlightState ?? new FlightState
         {
             Position = rigidbody.position,
             Rotation = rigidbody.rotation,
@@ -358,6 +359,7 @@ namespace WarThunderClone
 
         internal WeaponScript GetNextWeapon(WeaponType weaponType) => GetNextWeapon(weaponType, out _);
 
+        //AI
         private WeaponScript GetNextWeapon(WeaponType weaponType, out Pylon sourcePylon)
         {
             sourcePylon = null;
@@ -424,6 +426,7 @@ namespace WarThunderClone
 
         internal void FireWeaponStart() => TryFireWeapon(SelectedWeapon);
 
+        //AI
         internal bool TryFireWeapon(WeaponType weaponType)
         {
             if (IsDestroyed || IsReloading)

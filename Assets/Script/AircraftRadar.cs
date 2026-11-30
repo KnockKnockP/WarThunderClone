@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using static System.Linq.Enumerable;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -180,6 +179,7 @@ namespace WarThunderClone
             _missileLinks.Clear();
         }
 
+        //AI
         private void Simulate()
         {
             UpdateScanRotation();
@@ -214,6 +214,7 @@ namespace WarThunderClone
             UpdateMissileLinks();
         }
 
+        //AI
         private void UpdateScanRotation()
         {
             Vector3 forward = Vector3.ProjectOnPlane(_transform.forward, Vector3.up);
@@ -221,6 +222,7 @@ namespace WarThunderClone
                 ScanRotation = Quaternion.LookRotation(forward, Vector3.up);
         }
 
+        //AI
         private void UpdateGimbal()
         {
             if (Mode == RadarMode.Stt)
@@ -242,6 +244,7 @@ namespace WarThunderClone
             AdvanceScan(GetScanBarCount(RasterTravel));
         }
 
+        //AI
         private bool MoveGimbal(Vector2 angles)
         {
             Vector2 target = ClampGimbalAngles(angles), next = Vector2.MoveTowards(ClampGimbalAngles(_gimbalAngles),
@@ -251,7 +254,8 @@ namespace WarThunderClone
             receiver.transform.rotation = AntennaRotation;
             return next == target;
         }
-
+        
+        //AI
         private Vector2 GetScanAngles()
         {
             Vector2 center = Mode switch
@@ -287,6 +291,7 @@ namespace WarThunderClone
             receiver.ReplaceTarget(previous, replacement);
         }
 
+        //AI
         private void UpdateIllumination()
         {
             _semiActiveMissiles.RemoveAll(missile => missile == null || !missile.NeedsIllumination);
@@ -314,6 +319,7 @@ namespace WarThunderClone
             return !isOccluded;
         }
 
+        //AI
         private void UpdateMissileLinks()
         {
             for (int i = _missileLinks.Count - 1; i >= 0; i--)
@@ -373,6 +379,7 @@ namespace WarThunderClone
             return true;
         }
 
+        //AI
         internal bool TryGetLaunchReturn(out RadarReturn radarReturn)
         {
             if (Mode != RadarMode.Stt)
@@ -386,6 +393,7 @@ namespace WarThunderClone
             return true;
         }
 
+        //AI
         private RadarReturn GetLatestReturn(RadarReturn radarReturn)
         {
             foreach (RadarReturn current in receiver.Returns)
@@ -408,6 +416,7 @@ namespace WarThunderClone
             return isFresh;
         }
 
+        //AI
         internal bool TryAcquire(RadarReturn radarReturn)
         {
             bool canScan = Mode == RadarMode.Ltws && isActiveAndEnabled;
@@ -434,6 +443,7 @@ namespace WarThunderClone
             ResetLockState();
         }
 
+        //AI
         internal void ToggleAcm(Vector3 direction)
         {
             if (Mode == RadarMode.Acm)
@@ -479,6 +489,7 @@ namespace WarThunderClone
             ResetScan();
         }
 
+        //AI
         private void UpdateAcquisition()
         {
             _acquisitionElapsed += Time.fixedDeltaTime;
@@ -494,6 +505,7 @@ namespace WarThunderClone
                 BreakLock();
         }
 
+        //AI
         private void UpdateAcmAcquisition()
         {
             RadarReturn? bestReturn = null;
@@ -529,6 +541,7 @@ namespace WarThunderClone
             transmitter.State = RadarEmissionState.Illuminate;
         }
 
+        //AI
         private void UpdateTracking()
         {
             RadarReflectionSource trackedSource = AcquiredReturn.Value.Source;
@@ -684,13 +697,14 @@ namespace WarThunderClone
             _shouldChangeScanBar = !_shouldChangeScanBar;
         }
 
+        //AI
         private Vector2 GetRasterTarget(Vector2 center,
                                        Vector2 travel,
                                        int barCount)
         {
             float elevation = barCount > 1 ? Mathf.Lerp(-travel.y * 0.5f,
-                                                       travel.y * 0.5f,
-                                                       (float)_scanBar / (barCount - 1)) : 0f;
+                                                        travel.y * 0.5f,
+                                                        (float)_scanBar / (barCount - 1)) : 0f;
             return center + new Vector2(_scanDirection * travel.x * 0.5f, elevation);
         }
 
@@ -709,6 +723,7 @@ namespace WarThunderClone
             return withinAzimuth && withinElevation;
         }
 
+        //AI
         private Vector2 ClampGimbalAngles(Vector2 angles)
         {
             Vector2 mountAngles = GetMountAngles(angles);

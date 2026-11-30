@@ -110,7 +110,6 @@ GameObject:
   - component: {fileID: 245582028167364648}
   - component: {fileID: 3597604310670536453}
   - component: {fileID: 821828561031579799}
-  - component: {fileID: 8023985653205134910}
   m_Layer: 5
   m_Name: AircraftTelemetry
   m_TagString: Untagged
@@ -165,26 +164,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Speed: 0 kt
-
-    Mach: 0.00
-
-    Altitude: 0 ft
-
-
-    Weapon: None
-
-    Ammo: 0
-
-
-    Engine: 0%
-
-
-    G: 0G
-
-    AoA: 0°
-
-    Durability: 100'
+  m_text: "Speed: 0 kt\nMach: 0.00\nAltitude: 0 ft\n\nWeapon: None\nAmmo: 0\n\nEngine: 0%\n\nG: 0G\nAoA: 0\xB0\nDurability: 100"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -211,8 +191,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 35
+  m_fontSizeBase: 35
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -256,18 +236,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &8023985653205134910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8540178929006331430}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.8}
-  m_EffectDistance: {x: 1, y: -1}
-  m_UseGraphicAlpha: 1

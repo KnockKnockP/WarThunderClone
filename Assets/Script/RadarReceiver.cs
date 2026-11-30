@@ -36,6 +36,7 @@ namespace WarThunderClone
 
         private void OnDisable() => ClearReturns();
 
+        //AI
         internal void Simulate(RadarTransmitter transmitter,
                                Iff? iffToScanFor = null,
                                bool collectPulseReturns = false)
@@ -93,6 +94,7 @@ namespace WarThunderClone
                 _pulseReturns[i] = _pulseReturns[i].WithReplacedSource(previous, replacement);
         }
 
+        //AI
         private bool TryGetReturn(RadarReflectionSource source,
                                   RadarTransmitter transmitter,
                                   Vector3 origin,

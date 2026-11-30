@@ -22,6 +22,7 @@ namespace WarThunderClone
             Rotation = _referenceRotation;
         }
 
+        //AI
         internal void Rotate(Vector2 deltaDegrees)
         {
             _yaw += deltaDegrees.x;

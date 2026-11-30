@@ -55,6 +55,7 @@ namespace WarThunderClone
 
         protected virtual bool CanReceive(Vector3 localDirection) => true;
 
+        //AI
         internal void ReceiveEmission(RadarTransmitter transmitter)
         {
             if (!TryGetDirection(transmitter.Position,
@@ -83,9 +84,10 @@ namespace WarThunderClone
                            assessment);
         }
 
+        //AI
         private bool TryGetDirection(Vector3 emitterPosition,
-                                      out float bearing,
-                                      out float elevation)
+                                     out float bearing,
+                                     out float elevation)
         {
             bearing = 0f;
             elevation = 0f;

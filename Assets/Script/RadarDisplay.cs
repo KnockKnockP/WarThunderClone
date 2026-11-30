@@ -45,6 +45,7 @@ namespace WarThunderClone
             
             const float slewDegreesPerSecond = 40f;
             Vector2 input = GameInput.RadarSlew.ReadValue<Vector2>();
+            input.y *= 0.5f;
             if (input != Vector2.zero)
                 _radar.MoveScanCenter(Vector2.ClampMagnitude(input, 1f) * (Time.deltaTime * slewDegreesPerSecond));
         }
@@ -98,7 +99,9 @@ namespace WarThunderClone
 
         internal void SelectBrick(RadarBrick brick)
         {
-            if (ShowingHas || !_bricks.Contains(brick) || !_radar.TrySelectReturn(brick.Return))
+            if (ShowingHas ||
+                !_bricks.Contains(brick) ||
+                !_radar.TrySelectReturn(brick.Return))
                 return;
 
             if (_selectedBrick != null)
@@ -236,6 +239,7 @@ namespace WarThunderClone
                                                                                                                                                                $"{UnitConvertor.MetresPerSecondToKnots(closureRate):+0;-0;0} kt";
         }
 
+        //AI
         private void UpdateScanZone()
         {
             scanZone.gameObject.SetActive(_radar.Mode == RadarMode.Ltws);
@@ -258,6 +262,7 @@ namespace WarThunderClone
             azimuthIndicator.anchoredPosition = new Vector2(position, 0f);
         }
 
+        //AI
         private void UpdateElevationIndicators()
         {
             Vector2 bounds = _radar.ElevationScanBounds;
@@ -276,6 +281,7 @@ namespace WarThunderClone
             marker.anchoredPosition = new Vector2(marker.anchoredPosition.x, height);
         }
 
+        //AI
         private void UpdateElevationIndicator(TMP_Text indicator,
                                               float elevation,
                                               float range)
@@ -296,6 +302,7 @@ namespace WarThunderClone
             indicator.text = $"{altitude / 1000f:0} >";
         }
 
+        //AI
         private void UpdateBricks()
         {
             if (_displayScanIndex != _radar.ScanRangeIndex || _displayScanCenter != _radar.ScanCenter)
@@ -309,7 +316,7 @@ namespace WarThunderClone
 
             double now = Time.timeAsDouble;
             float maximumAge = _radar.ReturnLifetime;
-            for (int i = _bricks.Count - 1; i >= 0; i--)
+            for (int i = _bricks.Count - 1; i >= 0; --i)
             {
                 RadarBrick brick = _bricks[i];
                 if (now - brick.Return.Timestamp > maximumAge)
@@ -349,6 +356,7 @@ namespace WarThunderClone
             }
         }
 
+        //AI
         private bool TryGetBrickPosition(RadarReturn measurement, out Vector2 position)
         {
             position = Vector2.zero;

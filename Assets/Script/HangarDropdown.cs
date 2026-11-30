@@ -16,6 +16,7 @@ namespace WarThunderClone
         private RectTransform _canvas;
         private float _listHeight;
 
+        //AI
         private void LateUpdate()
         {
             ((RectTransform)dropdown.transform).GetWorldCorners(_corners);

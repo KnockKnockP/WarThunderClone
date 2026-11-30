@@ -356,6 +356,7 @@ MonoBehaviour:
   trailSize: 3
   rigidbody: {fileID: 2655812242521441873}
   guidanceDelay: 0.6
+  lifetime: 0
   pnValue: 4
   proximityFuzeDelay: 1.8
   proximityFuzeRadius: 8
@@ -364,11 +365,12 @@ MonoBehaviour:
     m_Bits: 64
   explosionPrefab: {fileID: 4850734526325398121, guid: e1d6495ca0d9aaf4280da0b0d514614a, type: 3}
   blastRadius: 24.384
-  blastDamage: 50
+  blastDamage: 25
   explosionVisualScale: 12
   _transform: {fileID: 4375176181501779110}
   receiver: {fileID: 1217587818581387920}
   capabilities: {fileID: 8100000000000000901}
+  dataLink: {fileID: 0}
   foR: 120
   gimbalSpeed: 20
   trackMemoryTime: 0.75
@@ -382,7 +384,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa32f2d89a4e4ca79d7f3fa9c0b3c101, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.RadarMissileCapabilities
   seekerMode: 0
   showLinkCountdown: 0

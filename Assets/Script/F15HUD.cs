@@ -38,7 +38,6 @@ namespace WarThunderClone
 
         private void UpdateSymbology()
         {
-
             string altitude = Mathf.RoundToInt(UnitConvertor.MetresToFeet(Aircraft.Altitude)).ToString();
             int largeDigitCount = Mathf.Max(0, altitude.Length - 3);
 

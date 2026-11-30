@@ -17,26 +17,6 @@ namespace WarThunderClone
         protected override bool OwnsSeekerTransmitter => true;
         protected override bool CanReceive => Launched && SeekerActive && base.CanReceive;
 
-        //m
-        [Header("Loft"), Min(0f), SerializeField] private float loftHeight = 18288f, fullLoftRange = 55560f;
-        private Vector3 MidcourseAimPosition
-        {
-            get
-            {
-                Vector3 position = DataLink.PredictedTargetPosition;
-                if (SeekerActive)
-                    return position;
-
-                float blend = Mathf.InverseLerp(activeRange,
-                                                fullLoftRange,
-                                                Vector3.Distance(position, transform.position));
-                position.y += Mathf.SmoothStep(0f,
-                                               loftHeight,
-                                               blend);
-                return position;
-            }
-        }
-
         internal override float TimeToPitbull
         {
             get
@@ -66,6 +46,7 @@ namespace WarThunderClone
 
         protected override void OnLaunched() => DataLink.Open();
 
+        //AI
         protected override void UpdateSensor()
         {
             if (_guidanceLost)
@@ -95,9 +76,9 @@ namespace WarThunderClone
             UpdateEmissionState();
 
             if (HasAcquiredTrack)
-                TrySetSeekerCue(PredictedSeekerPosition);
+                SetSeekerCue(PredictedSeekerPosition);
             else if (DataLink.TargetReturn.HasValue)
-                TrySetSeekerCue(DataLink.PredictedTargetPosition);
+                SetSeekerCue(DataLink.PredictedTargetPosition);
 
             base.UpdateSensor();
 
@@ -124,14 +105,15 @@ namespace WarThunderClone
             if (DataLink.TryGetGuidanceAcceleration(transform.position,
                                                     aeroBody.Velocity,
                                                     pnValue,
-                                                    out Vector3 acceleration,
-                                                    MidcourseAimPosition))
+                                                    out Vector3 acceleration))
                 SetGuidanceAcceleration(acceleration);
         }
 
         private void UpdateEmissionState()
         {
-            bool shouldEmit = Launched && SeekerActive && !_guidanceLost;
+            bool shouldEmit = Launched &&
+                              SeekerActive &&
+                              !_guidanceLost;
             if (!shouldEmit)
             {
                 activeTransmitter.State = RadarEmissionState.Off;
@@ -141,6 +123,7 @@ namespace WarThunderClone
             activeTransmitter.State = HasRadarSource ? RadarEmissionState.Track : RadarEmissionState.Search;
         }
 
+        //AI
         internal override bool TryPrepareLaunch(IRadarFireControl radar)
         {
             IMissileDataLinkSource dataLinkSource = radar as IMissileDataLinkSource;

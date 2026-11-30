@@ -10,6 +10,7 @@ namespace WarThunderClone
 
         private void Awake() => Destroy(gameObject, lifetime);
 
+        //AI
         internal void Explode(Vector3 position,
                               float radius,
                               float damage,
@@ -28,6 +29,7 @@ namespace WarThunderClone
                                weapon);
         }
 
+        //AI
         private void ApplyDamage(float radius,
                                  float damage,
                                  bool useDamageFalloff,

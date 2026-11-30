@@ -58,6 +58,7 @@ namespace WarThunderClone
             }
         }
 
+        //AI
         internal static bool IsAzimuthIndicatorLit(float bearing, int indicatorIndex)
         {
             float signedBearing = Mathf.DeltaAngle(0f, bearing),
@@ -91,7 +92,7 @@ namespace WarThunderClone
         internal override float GetReportedBearing(float bearing)
         {
             float nearestBearing = 0f, smallestError = float.PositiveInfinity;
-            for (int i = 0; i < AzimuthBearings.Length; i++)
+            for (int i = 0; i < AzimuthBearings.Length; ++i)
             {
                 float error = Mathf.Abs(Mathf.DeltaAngle(bearing, AzimuthBearings[i]));
                 if (!IsAzimuthIndicatorLit(bearing, i) || error >= smallestError)

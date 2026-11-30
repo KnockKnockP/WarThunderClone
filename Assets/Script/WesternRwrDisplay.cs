@@ -24,6 +24,7 @@ namespace WarThunderClone
             UpdateThreats();
         }
 
+        //AI
         private void UpdateThreats()
         {
             if (!_receiver.isActiveAndEnabled)

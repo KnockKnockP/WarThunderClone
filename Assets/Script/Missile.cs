@@ -86,6 +86,7 @@ namespace WarThunderClone
 
         protected virtual void OnLaunched() {}
 
+        //AI
         protected void SetGuidanceAcceleration(Vector3 acceleration)
         {
             Vector3 velocity = aeroBody.Velocity;

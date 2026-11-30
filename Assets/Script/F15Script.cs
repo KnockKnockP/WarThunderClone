@@ -6,7 +6,7 @@ namespace WarThunderClone
         {
             const int bombSlots = 6, totalSlots = 8;
             WeaponScript prefab = LoadoutManager.GetWeaponPrefab(selection);
-            for (int i = 0; i < totalSlots; i++)
+            for (int i = 0; i < totalSlots; ++i)
             {
                 WeaponType slotWeapon = i < bombSlots ? WeaponType.Mk_82 : WeaponType.AIM_7M;
                 pylon.SetLoadout(selection == slotWeapon ? prefab : null, i);

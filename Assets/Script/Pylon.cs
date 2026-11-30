@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace WarThunderClone
@@ -67,14 +68,7 @@ namespace WarThunderClone
             }
         }
 
-        internal bool HasAmmo()
-        {
-            foreach (PylonAttachment attachment in _attachments)
-                if (attachment.Weapon != null && attachment.Weapon.Ammo > 0)
-                    return true;
-
-            return false;
-        }
+        internal bool HasAmmo() => _attachments.Any(attachment => attachment.Weapon != null && attachment.Weapon.Ammo > 0);
 
         internal void RefreshOwnerCollisions()
         {
@@ -94,31 +88,17 @@ namespace WarThunderClone
             }
         }
 
-        internal int GetAmmo(WeaponType weaponType)
-        {
-            int ammo = 0;
-            foreach (PylonAttachment attachment in _attachments)
-            {
-                WeaponScript weapon = attachment.Weapon;
-                if (weapon != null && weapon.Weapon == weaponType)
-                    ammo += weapon.Ammo;
-            }
+        internal int GetAmmo(WeaponType weaponType) => _attachments.Select(attachment => attachment.Weapon)
+                                                                   .Where(weapon => weapon != null && weapon.Weapon == weaponType)
+                                                                   .Sum(weapon => weapon.Ammo);
 
-            return ammo;
-        }
-
-        internal WeaponScript GetNextWeapon(WeaponType weaponType)
-        {
-            foreach (PylonAttachment attachment in _attachments)
-            {
-                WeaponScript weapon = attachment.Weapon;
-                bool matchesWeaponType = weapon != null && weapon.Weapon == weaponType;
-                if (matchesWeaponType && weapon.Ammo > 0)
-                    return weapon;
-            }
-
-            return null;
-        }
+        internal WeaponScript GetNextWeapon(WeaponType weaponType) => (from attachment
+                                                                       in _attachments
+                                                                       select attachment.Weapon
+                                                                       into weapon
+                                                                       let matchesWeaponType = weapon != null && weapon.Weapon == weaponType
+                                                                       where matchesWeaponType && weapon.Ammo > 0
+                                                                       select weapon).FirstOrDefault();
 
         internal bool TryRelease(WeaponScript weapon)
         {

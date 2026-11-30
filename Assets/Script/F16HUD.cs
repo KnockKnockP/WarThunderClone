@@ -80,6 +80,7 @@ namespace WarThunderClone
             targetBox.gameObject.SetActive(true);
         }
 
+        //AI
         private void UpdateBombMode()
         {
             if (Aircraft.GetNextWeapon() is not Bomb bomb ||
@@ -129,6 +130,7 @@ namespace WarThunderClone
             symbol.gameObject.SetActive(true);
         }
         
+        //AI
         private void UpdateHarmMode()
         {
             modeText.text = "HARM";

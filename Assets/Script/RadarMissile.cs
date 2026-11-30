@@ -61,6 +61,7 @@ namespace WarThunderClone
                 DataLink.ReplaceTarget(previous, replacement);
         }
 
+        //AI
         protected bool TrySetLaunchCue(RadarTransmitter transmitter, RadarReturn radarReturn)
         {
             bool seekerReady = !Launched &&
@@ -82,21 +83,21 @@ namespace WarThunderClone
             return true;
         }
 
-        protected bool TrySetSeekerCue(Vector3 position)
+        protected void SetSeekerCue(Vector3 position)
         {
             if (!isActiveAndEnabled)
-                return false;
+                return;
 
             Vector3 direction = (position - receiver.transform.position).normalized;
             if (direction.sqrMagnitude == 0f)
-                return false;
+                return;
 
             _hasSeekerCue = true;
             _seekerCueDirection = direction;
             _seekerCueRange = Vector3.Distance(position, receiver.transform.position);
-            return true;
         }
 
+        //AI
         protected override void UpdateSensor()
         {
             if (!_hasSeekerCue)
@@ -147,7 +148,7 @@ namespace WarThunderClone
             UpdateTrack(hadTrackMemory);
             UpdatePrediction();
         }
-
+        
         protected override void UpdateGuidance()
         {
             if (HasRadarSource)
@@ -167,6 +168,7 @@ namespace WarThunderClone
             SetGuidanceAcceleration(Vector3.Cross(angularVelocity, aeroBody.Velocity) * pnValue);
         }
 
+        //AI
         private RadarReturn? GetBestReturn()
         {
             Vector3 position = HasTrackMemory ? PredictedSeekerPosition : receiver.transform.position + _seekerCueDirection * _seekerCueRange;
@@ -189,6 +191,7 @@ namespace WarThunderClone
             return radarReturn ?? GetBestReturn(receiver.PulseReturns, position);
         }
 
+        //AI
         private RadarReturn? GetBestReturn(IReadOnlyList<RadarReturn> returns,
                                            Vector3 position,
                                            float? radialVelocity = null)

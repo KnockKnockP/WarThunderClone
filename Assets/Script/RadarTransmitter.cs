@@ -64,6 +64,7 @@ namespace WarThunderClone
             }
         }
 
+        //AI
         internal bool TryGetReceivedPower(Vector3 receiverPosition,
                                           Vector2 frequencyRangeHz,
                                           float receiveGainDb,
@@ -92,6 +93,7 @@ namespace WarThunderClone
                                                                                                      false,
                                                                                                      out transmitGain);
 
+        //AI
         private bool TryGetTransmitGain(Vector3 position,
                                         bool includeSideLobes,
                                         out double transmitGain)
@@ -108,6 +110,7 @@ namespace WarThunderClone
             return !isOccluded;
         }
 
+        //AI
         private double GetAntennaGain(Vector3 position, bool includeSideLobes)
         {
             Vector3 toPosition = position - Position;

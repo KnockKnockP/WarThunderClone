@@ -86,6 +86,7 @@ namespace WarThunderClone
                 launcher.Radar = this;
         }
 
+        //AI
         private void FixedUpdate()
         {
             searchAzimuth.Rotate(Vector3.up, SearchRotationSpeed * Time.fixedDeltaTime);
@@ -123,6 +124,7 @@ namespace WarThunderClone
                 }
         }
 
+        //AI
         private void UpdateTracking()
         {
             RadarReflectionSource source = _targetReturn.Value.Source;

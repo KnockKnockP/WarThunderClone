@@ -46,11 +46,11 @@ namespace WarThunderClone
 
         internal bool AllowsAircraft(AircraftType aircraft) => (aircraftTypes & (AircraftTypeMask)(1 << (int)aircraft)) != 0;
 
-        internal AircraftLoadoutDefinition GetAiLoadout(AircraftType aircraft) => (from entry
-            in AILoadouts
-            let loadout = entry.Loadout
-            where entry.Aircraft == aircraft && loadout.Aircraft == aircraft
-            select loadout).FirstOrDefault();
+        internal AircraftLoadoutDefinition GetAiLoadout(AircraftType aircraft) => (from entry 
+                                                                                   in AILoadouts 
+                                                                                   let loadout = entry.Loadout
+                                                                                   where entry.Aircraft == aircraft && loadout.Aircraft == aircraft
+                                                                                   select loadout).FirstOrDefault();
 
         internal float GetRandomPatrolLegLength() => Random.Range(minPatrolLegLength, maxPatrolLegLength);
     }

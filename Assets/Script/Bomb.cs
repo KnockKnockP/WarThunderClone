@@ -54,9 +54,7 @@ namespace WarThunderClone
             if (_released)
                 return;
 
-            _released = true;
-
-            rigidbody.useGravity = true;
+            _released = rigidbody.useGravity = true;
             rigidbody.linearDamping = 0f;
             rigidbody.isKinematic = false;
         }

@@ -13,6 +13,7 @@ namespace WarThunderClone
         private readonly Material _material;
         protected override bool executeInSceneView => false;
 
+        //AI
         internal MapBoundsFogPass(Material material)
         {
             _material = material;
@@ -21,9 +22,13 @@ namespace WarThunderClone
             targetDepthBuffer = TargetBuffer.None;
         }
 
+        //AI
         protected override void Execute(CustomPassContext context)
         {
-            if (!Application.isPlaying || context.hdCamera.camera.cameraType != CameraType.Game || _material == null || _material.GetVector(BoundsId).z <= 0f)
+            if (!Application.isPlaying ||
+                context.hdCamera.camera.cameraType != CameraType.Game ||
+                _material == null ||
+                _material.GetVector(BoundsId).z <= 0f)
                 return;
 
             Light sun = RenderSettings.sun;

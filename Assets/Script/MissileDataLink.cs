@@ -52,9 +52,7 @@ namespace WarThunderClone
 
         internal void Close()
         {
-            if (_radar != null)
-                _radar.UnregisterMissileLink(this);
-
+            _radar?.UnregisterMissileLink(this);
             _radar = null;
             _isOpen = false;
         }
@@ -72,6 +70,7 @@ namespace WarThunderClone
             return Missile.isActiveAndEnabled && Missile.Launched;
         }
 
+        //AI
         internal void Receive(IMissileDataLinkSource radar, RadarReturn radarReturn)
         {
             if (!IsOpen(radar) || Time.time < _nextUpdateTime)
@@ -90,6 +89,7 @@ namespace WarThunderClone
                 _nextUpdateTime = Time.time + radar.DataLinkInterval;
         }
 
+        //AI
         internal bool TryUpdateTargetReturn(RadarReturn radarReturn)
         {
             if (!TargetReturn.HasValue)
@@ -105,6 +105,7 @@ namespace WarThunderClone
             return true;
         }
 
+        //AI
         internal bool TryGetGuidanceAcceleration(Vector3 missilePosition,
                                                  Vector3 missileVelocity,
                                                  float navigationConstant,

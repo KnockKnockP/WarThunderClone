@@ -92,6 +92,7 @@ namespace WarThunderClone
             TrackedSource = replacement;
         }
 
+        //AI
         internal void Simulate(Vector3? cueDirection = null)
         {
             GimbalDirectionOffset = GetLocalGimbalDirection() - Vector3.forward;
@@ -121,6 +122,7 @@ namespace WarThunderClone
                                                                                                             IrSourceAngularVelocity,
                                                                                                             Time.deltaTime);
 
+        //AI
         private void UpdateSeeker()
         {
             float halfFov = ActiveFov * 0.5f * Mathf.Deg2Rad,
@@ -208,6 +210,7 @@ namespace WarThunderClone
             IrSourceDirection = HasIrSource ? direction.normalized : Vector3.zero;
         }
 
+        //AI
         private bool IsSignalRejected(IrSource source,
                                       float signal,
                                       float trackedSignal,

@@ -7,19 +7,20 @@ namespace WarThunderClone
     internal static class BulletContacts
     {
         private static readonly HashSet<EntityId> Colliders = new();
-
+        
         internal static void Register(EntityId collider)
         {
             lock (Colliders)
                 Colliders.Add(collider);
         }
-
+        
         internal static void Unregister(EntityId collider)
         {
             lock (Colliders)
                 Colliders.Remove(collider);
         }
 
+        //AI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Initialize()
         {
@@ -36,6 +37,7 @@ namespace WarThunderClone
 
         private static void ModifyCcdContacts(PhysicsScene scene, NativeArray<ModifiableContactPair> pairs) => SuppressImpulses(pairs, true);
 
+        //AI
         private static void SuppressImpulses(NativeArray<ModifiableContactPair> pairs, bool ccd)
         {
             lock (Colliders)

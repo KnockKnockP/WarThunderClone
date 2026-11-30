@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3722504910568637335, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
       propertyPath: maxHealth
-      value: 50
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 3954139740876069721, guid: 31cfddab3c552de4a988a8a510d10357, type: 3}
       propertyPath: iffToScanFor
@@ -95,7 +95,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1910d6b7f03d4f9ea57f40f8e6ef372f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiController
   aircraft: {fileID: 5129838922523623939}
   rigidbody: {fileID: 1524303755012180064}
@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0efcf2a898c94609a54ac98d0cf57814, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.AircraftAiEngagement
   aircraft: {fileID: 5129838922523623939}
   controller: {fileID: 3270006888570791869}
@@ -124,5 +124,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 86d477780775e884383da1fb928d64eb, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.F16Script

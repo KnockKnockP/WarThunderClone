@@ -25,6 +25,7 @@ namespace WarThunderClone
             _seeker = null;
         }
 
+        //AI
         internal void SetSeeker(Agm88Seeker seeker)
         {
             if (_seeker != seeker)
@@ -85,6 +86,7 @@ namespace WarThunderClone
             UpdateSelection();
         }
 
+        //AI
         private bool TrySelectContactBehind(HasContactIcon selected, PointerEventData eventData)
         {
             using (ListPool<RaycastResult>.Get(out List<RaycastResult> hits))

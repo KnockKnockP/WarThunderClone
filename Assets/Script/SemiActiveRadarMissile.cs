@@ -48,6 +48,7 @@ namespace WarThunderClone
                 DataLink.Open();
         }
 
+        //AI
         protected override void UpdateSensor()
         {
             if (GuidanceLost)
@@ -66,7 +67,7 @@ namespace WarThunderClone
             }
 
             if (_launchReturn.HasValue)
-                TrySetSeekerCue(PredictedTargetPosition);
+                SetSeekerCue(PredictedTargetPosition);
 
             base.UpdateSensor();
 
@@ -118,7 +119,7 @@ namespace WarThunderClone
             if (DataLink != null)
                 DataLink.Close();
             
-            base.LoseTrack();
+            LoseTrack();
         }
 
         internal override void ReplaceTarget(RadarReflectionSource previous, RadarReflectionSource replacement)
@@ -127,6 +128,7 @@ namespace WarThunderClone
             _launchReturn = _launchReturn?.WithReplacedSource(previous, replacement);
         }
 
+        //AI
         internal override bool TryPrepareLaunch(IRadarFireControl radar)
         {
             bool radarReady = radar is { IsActive: true };

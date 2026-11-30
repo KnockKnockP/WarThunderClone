@@ -21,6 +21,7 @@ namespace WarThunderClone
             WeaponPrefabs.Clear();
         }
 
+        //AI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {

@@ -38,6 +38,7 @@ namespace WarThunderClone
             speedArrow.anchoredPosition = new Vector2(direction * speedLine.rect.width * 0.5f, speedArrow.anchoredPosition.y);
         }
 
+        //AI
         private void UpdateAttitudeIndicator()
         {
             Vector3 forward = Aircraft.transform.forward, levelUp = Vector3.ProjectOnPlane(Vector3.up, forward);
@@ -102,6 +103,7 @@ namespace WarThunderClone
             ccipLine.gameObject.SetActive(true);
         }
 
+        //AI
         private void UpdateSteeringCircle()
         {
             AircraftRadar radar = Aircraft.Radar;
