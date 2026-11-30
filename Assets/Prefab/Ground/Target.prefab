@@ -75,7 +75,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc89c63dfda3b8a449edf3e69851a8bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.TargetScript
-  maxHealth: 600
+  maxHealth: 6000
 --- !u!114 &1627830032421072802
 MonoBehaviour:
   m_ObjectHideFlags: 0

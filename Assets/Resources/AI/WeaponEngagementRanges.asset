@@ -38,3 +38,8 @@ MonoBehaviour:
     employmentRange: 27780
     postLaunchCooldownSeconds: 15
     overrideRanges: 0
+  - weapon: 10
+    engagementRange: 9260
+    employmentRange: 3704
+    postLaunchCooldownSeconds: 5
+    overrideRanges: 1

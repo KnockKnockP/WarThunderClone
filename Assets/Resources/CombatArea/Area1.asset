@@ -13,23 +13,19 @@ MonoBehaviour:
   m_Name: Area1
   m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.CombatArea
   bounds:
-    m_Center: {x: -397.75, y: 5000, z: -14596.024}
-    m_Extent: {x: 43149.57, y: 5000, z: 7290.979}
-  minAircraftCount: 0
-  maxAircraftCount: 0
-  aircraftTypes: 9
+    m_Center: {x: 0, y: 5000, z: -7408}
+    m_Extent: {x: 5556, y: 5000, z: 5556}
+  minAircraftCount: 2
+  maxAircraftCount: 3
+  aircraftTypes: 2
   aiLoadouts:
-  - aircraft: 0
-    loadout: {fileID: 11400000, guid: 362989a5af2668c41abf16e4bbd7401e, type: 2}
   - aircraft: 1
-    loadout: {fileID: 11400000, guid: 69ef92bb8af043678847d4cac8373f2e, type: 2}
-  - aircraft: 3
-    loadout: {fileID: 11400000, guid: e09a4a9814594638844abbe9dbe62fa9, type: 2}
-  minPatrolLegLength: 46300
-  maxPatrolLegLength: 55560
-  minZu232Count: 7
-  maxZu232Count: 7
+    loadout: {fileID: 11400000, guid: b1f3a40bc73925646ba1a4ecc82a2143, type: 2}
+  minPatrolLegLength: 3704
+  maxPatrolLegLength: 5556
+  minZu232Count: 1
+  maxZu232Count: 3
   targetPrefab: {fileID: 8980435385336431656, guid: 543c99517291fec4e9410071a26e4bfc, type: 3}
-  zu232TargetBias: 0.985
+  zu232TargetBias: 0.8
   sa6Count: 0
-  sa6TargetBias: 0.7
+  sa6TargetBias: 0

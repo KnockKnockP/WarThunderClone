@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d9cb967690b486bab118e6de6d3eee2, type: 3}
+  m_Name: MiG-29LoadoutEasy
+  m_EditorClassIdentifier: Assembly-CSharp::WarThunderClone.Mig29AircraftLoadoutDefinition
+  leftOuterPylon: 5
+  leftMiddlePylon: 5
+  leftInnerPylon: 5
+  rightInnerPylon: 5
+  rightMiddlePylon: 5
+  rightOuterPylon: 5
